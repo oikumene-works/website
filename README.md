@@ -14,9 +14,9 @@ These are accepted planning decisions, not a claim that the project directory ha
 
 ## Scope
 
-- Bilingual static landing, home, about, feedback-preview, privacy-preview and 404 pages.
+- Bilingual static landing, home, about, email contact, privacy, rights and 404 pages.
 - Independent FI and EN copy in a shared source structure (`src/content.mjs`); the wording is a working draft, not an accepted editorial decision. The description follows the existing CBE README. No questionnaire, user answer data, scoring or historical profiles are included.
-- Feedback controls are intentionally disabled. There is no form action, script, analytics, mail delivery, or storage. The proposed feedback address has not been tested. Do not enable collection before server-side validation, abuse protection, delivery and privacy tests pass.
+- There is no website feedback form, application script, site analytics or application storage. The operator has tested contact@oikumene.works for incoming and outgoing email. The email provider agreement review remains open. Do not introduce a form or other collection feature without the applicable privacy and security checks.
 - Every HTML page is `noindex, nofollow`; `robots.txt` disallows crawling, and Cloudflare Static Assets `_headers` sets preview safety headers. These do not make a preview URL private. Never include secrets or real feedback in a public preview.
 
 ## Local development
@@ -54,9 +54,13 @@ Do not add a second CLI configuration in parallel. Keep the DNS zone pending unt
 ## Launch gates
 
 - Editorial review of both languages and actual project scope.
-- Tested feedback API and verified Tuta recipient; no accounts or automatic transmission of player answers.
+- Verified contact mailbox; resolve the applicable email provider arrangements. No feedback API, user accounts or automatic transmission of player answers are required for the initial site.
 - Verified preview deployment, headers and link tests, accessibility testing and complete privacy information.
 - Authoritative DNS comparison and controlled nameserver migration; incoming and outgoing Tuta mail tests.
 - Production release explicitly gated after these checks.
 
 License of this new website repository remains to be confirmed before public release. The separate CBE project's original material is CC0 1.0 as documented in that repository; no third-party material or original pilot source has been copied here.
+
+## Legal information and publication workflow
+
+Read [LEGAL_AND_COMPLIANCE.md](docs/LEGAL_AND_COMPLIANCE.md) for the approved operating practices and open legal checks. Bilingual public-information copy is maintained in `src/legal-content.mjs`; do not edit generated HTML independently. See [PUBLIC_INFORMATION_HANDOFF.md](docs/PUBLIC_INFORMATION_HANDOFF.md) for integration and remaining publication checks. The general rights page is explanatory, not a new licence grant.
