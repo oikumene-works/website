@@ -50,7 +50,7 @@ Cloudflare's [Zone Analytics documentation](https://developers.cloudflare.com/an
 | Processing documentation and rights | Operational procedure approved; monthly reminder enabled | Confirm mailbox notification/folder setup and restricted records; complete applicable processing documentation and balancing assessments |
 | Website and project rights | Initial inventory complete; licence scope decisions and third-party audit open | See section 12. Decide website rights separately and TASI's currently unlicensed material; verify provenance and distribution-specific obligations before reusing content or distributing binaries |
 | Name and mark | Preliminary review complete; no registration planned; focused checks remain | Section 13: retain name and mark; finish outstanding proportionate conflict checks before launch. No clearance assumed |
-| Editorial responsibility | Open | Assess applicable Finnish publication rules; define corrections, attribution, AI-assisted content review, complaint/removal route and project-specific limitations |
+| Editorial responsibility | Working principles agreed; implementation and legal-scope checks remain | Sections 14–15: implement source review, AI transparency, contribution descriptions and corrections; confirm applicable law and project-specific limitations before publication |
 | Accessibility | Open | Confirm legal scope; WCAG 2.2 AA as proposed voluntary engineering target; test keyboard, screen reader, contrast, zoom and both languages |
 | Launch review | Blocked | Complete applicable obligations and evidence; keep existing explicit production gate |
 
@@ -381,7 +381,7 @@ The operator explicitly rejected percentage estimates of human and AI contributi
 
 The operator agreed to the preceding optional, edited CBE development-history proposal, including genuine side paths and abandoned approaches. Treat it as a project content opportunity rather than a compliance deliverable or a requirement for other projects. Its length, detailed selection, timing and actual publication are still open. No CBE repository or website changes made.
 
-### Error handling and corrections — proposal, 2026-11-29
+### Error handling and corrections — approved practice, 2026-11-29
 
 Apply the same correction principles to human- and AI-originated errors. The response should be proportionate to the significance of the error for users, not to its source. Proposed practices:
 
@@ -391,4 +391,8 @@ Apply the same correction principles to human- and AI-originated errors. The res
 - Accept reports through the existing contact@oikumene.works channel; a separate form, bug-reporting system or corrections database is not required for the website at this stage. Use existing project issue tracking and release records where useful, with no unnecessary personal details. Investigate credible reports, correct verified mistakes and give appropriate feedback when practical. Do not promise continuous monitoring, a universal response-time guarantee or that all errors will be found. If a report raises a substantive unresolved issue, distinguish that uncertainty from a verified error.
 - Preserve a useful correction record for substantive changes, without publishing confidential data, unnecessarily reproducing harmful errors, or maintaining an additional parallel register. Use a brief correction note or existing changelog; remove or restrict harmful or unlawful material as appropriate. The operator remains responsible for publication decisions; assistant checks do not establish continuous monitoring.
 
-This is a proposed voluntary publication practice; operator acceptance is pending. It does not decide whether special legal correction or reply duties apply to particular future publications, or adopt a new legal obligation. No website, mail settings, application code, or licence changes made. Next, after agreement, close the policy-level AI/editorial discussion (implementation and applicable-law checks remain open) and proceed to accessibility.
+This voluntary publication practice was accepted by the operator on 29 November 2026. It does not decide whether special legal correction or reply duties apply to particular future publications, or adopt a new legal obligation. No website, mail settings, application code, or licence changes made. Next, after agreement, close the policy-level AI/editorial discussion (implementation and applicable-law checks remain open) and proceed to accessibility.
+
+### Corrections practice adopted — 2026-11-29
+
+The operator accepted the correction practice and asked where material corrections would be announced. Use the affected public page as the primary location: a short dated note next to the corrected content, or an obvious link to the correction if needed. For software use existing release notes; for serious errors add a sufficiently prominent project-page warning and other appropriate notifications as warranted by impact and any applicable legal duties. No separate news channel or public corrections register by default. Minor typos do not need public correction notes. This completes the policy-level discussion of ordinary editorial corrections; implementation and any applicable specific legal obligations remain open. No public site changes made.
