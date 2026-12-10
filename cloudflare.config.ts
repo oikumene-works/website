@@ -3,7 +3,7 @@ export default {
   worker: {
     name: "website",
     compatibilityDate: "2026-11-25",
-    workersDev: true,
+    workersDev: false,
     previewUrls: true,
     assets: {
       htmlHandling: "auto-trailing-slash",
