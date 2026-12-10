@@ -45,9 +45,10 @@ export const projects = [
     "id": "deep-research-guide",
     "fi": {
       "name": "Syvätutkimusohjeen muodostaja",
-      "description": "Suunnitteilla: tutkimustehtävään mukautuva ohje tekoälyavusteiseen tutkimiseen.",
+      "description": "Suunnitteilla: työkalu, joka laatii tekoälylle ohjeen antamasi kysymyksen tai väitteen perusteelliseen tutkimiseen.",
       "detail": [
-        "Kokeiltava kehityssuunta on yksi työkalu, jossa tutkimusohje mukautuu tutkimustehtävään. Nykyinen v0.7-ohje on tarkoitettu yhden väitteen lähdekriittiseen tutkimiseen. Sen rinnalle suunnitellaan menetelmää avoimien tutkimuskysymysten käsittelyyn. Nykyinen ohje on käytettävissä alla olevasta linkistä."
+        "Työkalu ei itse käynnistä tekoälyä, vaan antaa sinulle valmiin ohjeen, jonka voit kopioida valitsemasi tekoälyn keskusteluun.",
+        "Nykyinen v0.7-ohje on tarkoitettu yhden väitteen lähdekriittiseen tutkimiseen. Sen rinnalle suunnitellaan menetelmää avoimien tutkimuskysymysten käsittelyyn. Nykyinen ohje on käytettävissä yllä olevasta linkistä."
       ]
     },
     "en": {
