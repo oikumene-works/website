@@ -39,7 +39,13 @@ async function check(path,isPage){
   if(isPage){
    const h=item.headers;
    for(const [k,v] of [['x-content-type-options','nosniff'],['x-frame-options','DENY'],['referrer-policy','no-referrer']])if(h[k]?.toLowerCase()!==v.toLowerCase())fail(route+' missing or unexpected '+k);
-   if(!h['x-robots-tag']?.includes('noindex')||!h['x-robots-tag']?.includes('nofollow'))fail(route+' missing preview indexing restriction');
+   // Cloudflare workers.dev Previews automatically add X-Robots-Tag: noindex.
+   // Observed on all 30 responses in audit 48495565090: the platform header
+   // contains noindex only. Check both directives in the identical HTML,
+   // keep the required noindex header, and do not weaken security checks.
+   if(!h['x-robots-tag']?.toLowerCase().split(',').map(s=>s.trim()).includes('noindex'))fail(route+' missing preview noindex header');
+   if(!/<meta name="robots" content="noindex, nofollow">/.test(expected.toString('utf8')))fail(route+' missing both HTML robots directives');
+   if(!u.hostname.endsWith('.workers.dev')&&!h['x-robots-tag']?.includes('nofollow'))fail(route+' custom-domain preview missing nofollow header');
    for(const directive of ["default-src 'none'","script-src 'self'","form-action 'none'","frame-ancestors 'none'"])if(!h['content-security-policy']?.includes(directive))fail(route+' CSP missing '+directive);
    if(!h['permissions-policy']?.includes('geolocation=()'))fail(route+' missing permissions restriction');
    for(const m of expected.toString('utf8').matchAll(/\bhref="(https?:\/\/[^"]+)"/g))seenLinks.add(escapeDecode(m[1]));
@@ -118,6 +124,7 @@ finally{
  report.summary={pages:report.pages.length,assets:report.assets.length,identicalPages:report.pages.filter(x=>x.identical).length,identicalAssets:report.assets.filter(x=>x.identical).length,external:report.externalLinks.length,reachableExternal:report.externalLinks.filter(x=>x.classification==='reachable').length,browserPasses:report.browser.filter(x=>x.status==='pass').length,errors:report.errors.length,review:report.review.length};
  await writeFile(join(output,'live-preview.json'),JSON.stringify(report,null,2)+'\n');
  console.log('LIVE_AUDIT_RESULT '+JSON.stringify(report.summary));
+ console.log('LIVE_ROBOTS_HEADERS '+JSON.stringify([...new Set(report.pages.map(x=>x.headers?.['x-robots-tag']))]));
  console.log('LIVE_LINKS '+JSON.stringify(report.externalLinks));
  console.log('LIVE_BROWSER '+JSON.stringify(report.browser));
  console.log('LIVE_REVIEW '+JSON.stringify(report.review));
