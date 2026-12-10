@@ -22,7 +22,7 @@ export const projects = [
     },
     "en": {
       "name": "Explore Christian Perspectives",
-      "description": "For independent exploration and comparison of some perspectives on individual questions of Christian faith.",
+      "description": "For comparing and independently exploring some perspectives on specific questions of Christian faith.",
       "detail": [
         "An experimental project based on questions and sources. The first pilot concerns the Bible and interpretive authority. The application is still in development."
       ],
@@ -53,9 +53,10 @@ export const projects = [
     },
     "en": {
       "name": "Deep Research Prompt Builder",
-      "description": "Planned: research instructions tailored to the task for AI-assisted research.",
+      "description": "Planned: a tool that prepares instructions for an AI to investigate your question or claim in depth.",
       "detail": [
-        "The proposed approach is a single tool that adapts research instructions to the task. The current v0.7 guide is intended for source-critical investigation of a single claim. A method for open research questions is planned alongside it. The current guide is available via the link below."
+        "The tool does not start an AI conversation itself. Instead, it gives you ready-to-use instructions that you can copy into a chat with the AI of your choice.",
+        "The current v0.7 guide is intended for source-critical investigation of a single claim. A method for open research questions is planned alongside it. The current guide is available via the link above."
       ]
     },
     "actions": [
