@@ -1,19 +1,14 @@
 // SPDX-License-Identifier: MPL-2.0
 (() => {
   'use strict';
-  const key = 'oikumene.language';
-  const supported = value => typeof value === 'string' && ['fi','en'].includes(value);
-  document.addEventListener('click', event => {
-    const link = event.target.closest?.('a[data-language-choice]');
-    const lang = link?.dataset.languageChoice;
-    if (supported(lang)) {
-      try { localStorage.setItem(key,lang); } catch { /* links still work */ }
-    }
-  });
+  // Retire only the obsolete preference from pre-release preview origins.
+  // Never read a saved choice or create new browser storage.
+  if (location.hostname.endsWith('.workers.dev')) {
+    try { localStorage.removeItem('oikumene.language'); } catch { /* storage unavailable */ }
+  }
   if (location.pathname !== '/') return;
-  let saved = null;
-  try { saved = localStorage.getItem(key); } catch { /* storage unavailable */ }
+  const supported = value => typeof value === 'string' && ['fi','en'].includes(value);
   const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
   const browser = languages.map(s => String(s || '').toLowerCase().split('-')[0]).find(supported);
-  location.replace('/' + (supported(saved) ? saved : browser || 'en') + '/' + location.search + location.hash);
+  location.replace('/' + (browser || 'en') + '/' + location.search + location.hash);
 })();

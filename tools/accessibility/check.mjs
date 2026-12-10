@@ -144,6 +144,38 @@ async function keyboard(page,route) {
   record.steps.push('Space closes/opens; nested folder reached by Tab');
 }
 
+async function verifyLanguage(browser,origin){
+  const c=await browser.newContext({locale:'en-GB',viewport:normal});
+  try {
+    await c.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+    const page=await c.newPage();page.setDefaultTimeout(5000);
+    await page.goto(origin+'/');await page.waitForURL(origin+'/en/');
+    assert.equal(await page.evaluate(()=>localStorage.length),0,'fresh root creates no saved preference');
+    await page.getByRole('link',{name:'FI – Suomi',exact:true}).click();
+    await page.waitForURL(origin+'/fi/');
+    assert.equal(await page.evaluate(()=>localStorage.length),0,'language link creates no saved preference');
+    await page.goto(origin+'/fi/tietoa/');assert.equal(new URL(page.url()).pathname,'/fi/tietoa/');
+    await page.goto(origin+'/');await page.waitForURL(origin+'/en/');
+    assert.equal(await page.evaluate(()=>localStorage.length),0,'repeat visit follows browser language without new storage');
+    await page.evaluate(()=>localStorage.setItem('oikumene.language','fi'));
+    await page.goto(origin+'/');await page.waitForURL(origin+'/en/');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('oikumene.language')),'fi','ordinary host neither uses nor changes obsolete value');
+    await page.evaluate(()=>localStorage.clear());
+    await page.goto(origin+'/fi/');
+    assert.equal(new URL(page.url()).pathname,'/fi/');
+    report.language={status:'pass',scope:'local Chromium, no persistent preference, repeat and explicit routes'};
+  } finally {await c.close();}
+  const noJs=await browser.newContext({javaScriptEnabled:false,locale:'fi-FI',viewport:normal});
+  try{
+    await noJs.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+    const page=await noJs.newPage();page.setDefaultTimeout(5000);
+    await page.goto(origin+'/');assert.equal(new URL(page.url()).pathname,'/');
+    await page.getByRole('link',{name:'Suomi',exact:true}).click();await page.waitForURL(origin+'/fi/');
+    await page.getByRole('link',{name:'EN – English',exact:true}).click();await page.waitForURL(origin+'/en/');
+    report.language.noJavaScript='pass';
+  }finally{await noJs.close();}
+}
+
 try {
   await mkdir(output,{recursive:true});
   await inventory(root);
@@ -161,6 +193,9 @@ try {
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
   const origin='http://127.0.0.1:'+server.address().port;
   browser=await chromium.launch();
+  if(selection.mode==='full'||selection.routes.some(r=>r==='/'||home(r))){
+    try{await verifyLanguage(browser,origin);}catch(e){problems('/','language routing and storage',e);}
+  }
   const context=await browser.newContext({viewport:normal,locale:'en-GB',bypassCSP:true});
   // No external requests; the static test server deliberately does not emulate
   // production response headers, TLS, caching or provider security challenges.

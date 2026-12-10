@@ -75,7 +75,7 @@ export const legal = {
           "heading": "Evästeet, kielivalinta ja käyttömäärät",
           "paragraphs": [
             "Sivusto ei lisää analytiikka- tai mainosevästeitä eikä käytä omaa seurantaskriptiä. Cloudflare voi käyttää turvallisuustoimintoihinsa liittyviä evästeitä esimerkiksi turvatarkistuksen yhteydessä.",
-            "Kun valitset sivuston kielen kielilinkistä, valinta (fi tai en) tallennetaan mahdollisuuksien mukaan selaimen paikalliseen tallennustilaan (localStorage, avain oikumene.language). Valintaa käytetään vain seuraavilla sivuston juuriosoitteen käynneillä kielen valitsemiseen; sitä ei lähetetä palvelimelle erillisenä tietona eikä käytetä seurantaan. Tallennuksella ei ole automaattista vanhenemisaikaa. Voit vaihtaa kieltä milloin tahansa tai poistaa tallennetun valinnan selaimen sivustotiedoista. Kielilinkit toimivat myös ilman tallennusta ja JavaScriptiä.",
+            "Kun avaat sivuston juuriosoitteen, aloituskieli valitaan selaimen kieliasetusten perusteella. Voit vaihtaa kieltä milloin tahansa kielilinkeistä, myös ilman JavaScriptiä. Sivusto ei tallenna kielivalintaa selaimeen. Aiemman esikatselun tallentama kielivalinta poistetaan mahdollisuuksien mukaan esikatseluosoitteessa.",
             "Tavoitteena on käyttää varsinaisen verkkotunnuksen käyttöönoton jälkeen vain palvelun valmiita koontitilastoja sivuston kokonaiskäyttömäärän arvioimiseksi. Mahdollinen tilastointi ja sen perusteet kuvataan tässä ennen käyttöönottoa. Esikatselussa ei ole otettu käyttöön erillistä kävijäseurantaa."
           ],
           "links": [
@@ -358,7 +358,7 @@ export const legal = {
           "heading": "Cookies, language preference and usage totals",
           "paragraphs": [
             "The website does not add analytics or advertising cookies or use its own tracking script. Cloudflare may use security-related cookies, for example during a security challenge.",
-            "When you choose the site's language using a language link, your choice (fi or en) is saved in browser local storage where available (localStorage, key oikumene.language). The choice is used only to select the language on later visits to the root page; it is not sent to the server as a separate value or used for tracking. The stored choice has no automatic expiry. You can switch languages at any time or delete the stored preference in your browser's site data settings. Language links also work without storage or JavaScript.",
+            "When you open the root address of the website, the initial language is selected according to your browser's language settings. You can switch languages at any time using the language links, including without JavaScript. The website does not save your language choice in the browser. At preview addresses, the preference saved by an earlier preview is removed where possible.",
             "Once the custom domain is active, we intend to use only existing aggregate service statistics to estimate overall usage. Any such measurement and its basis will be described here before use. No separate visitor tracking has been enabled in the preview."
           ],
           "links": [

@@ -96,18 +96,39 @@ test('zero, one and multiple actions and optional metadata; no generic compulsor
  assert.ok(pages['en/projects/fixture/index.html'].includes('href="https://example.com/en">Read</a>'));
  assert.ok(!pages['en/projects/fixture/index.html'].includes('https://example.com/second'));
 });
-test('language preference: explicit URL, saved choice, browser order and English fallback',async()=>{
+test('language selection: explicit URL, browser preference, no remembered choice',async()=>{
  const code=await read('assets/language.js');
- function simulate(path,languages,saved,blocked=false){
-  let redirect=null,listener,stored=null;
-  runInNewContext(code,{document:{addEventListener:(type,cb)=>listener=cb},location:{pathname:path,search:'',hash:'',replace:s=>redirect=s},navigator:{languages,language:languages[0]},localStorage:{getItem:()=>{if(blocked)throw Error('blocked');return saved;},setItem:(k,v)=>{if(blocked)throw Error('blocked');assert.equal(k,'oikumene.language');stored=v;}}});
-  return {redirect,click:lang=>{listener({target:{closest:()=>({dataset:{languageChoice:lang}})}});return stored;}};
+ function simulate(path,languages,{hostname='oikumene.works',legacy='fi',blocked=false,search='',hash='',language=languages[0]}={}){
+  let redirect=null;
+  const calls=[];
+  const data=new Map([['oikumene.language',legacy],['unrelated','retain']]);
+  const storage={
+   getItem(){calls.push('read');throw Error('must not read any saved preference');},
+   setItem(){calls.push('write');throw Error('must not store anything');},
+   removeItem(k){calls.push('remove:'+k);if(blocked)throw Error('blocked');data.delete(k);}
+  };
+  runInNewContext(code,{location:{hostname,pathname:path,search,hash,replace:s=>redirect=s},navigator:{languages,language},get localStorage(){calls.push('storage');return storage;}});
+  return {redirect,calls,data};
  }
- assert.equal(simulate('/fi/',['en'],'en').redirect,null);assert.equal(simulate('/en/projects/tasi/',['fi'],'fi').redirect,null);
- assert.equal(simulate('/',['en'],'fi').redirect,'/fi/');assert.equal(simulate('/',['sv-SE','fi-FI'],null).redirect,'/fi/');
- assert.equal(simulate('/',['en-US','fi'],null).redirect,'/en/');assert.equal(simulate('/',['de-DE'],null).redirect,'/en/');
- assert.equal(simulate('/',['fi-FI'],null,true).redirect,'/fi/');assert.equal(simulate('/fi/',['fi'],null).click('en'),'en');
- assert.equal(simulate('/fi/',['fi'],null,true).click('en'),null);
+ for(const path of ['/fi/','/en/projects/tasi/','/404.html']){
+  const r=simulate(path,['en']);assert.equal(r.redirect,null);assert.deepEqual(r.calls,[]);
+ }
+ const examples=[
+  [['en'],'/en/'],[['sv-SE','fi-FI'],'/fi/'],[['en-US','fi'],'/en/'],
+  [['de-DE'],'/en/'],[[],'/en/']
+ ];
+ for(const [languages,expected] of examples){
+  const r=simulate('/',languages);assert.equal(r.redirect,expected);assert.deepEqual(r.calls,[]);
+ }
+ assert.equal(simulate('/',[],{language:'fi'}).redirect,'/fi/');
+ assert.equal(simulate('/',['fi'],{search:'?x=1',hash:'#example'}).redirect,'/fi/?x=1#example');
+ const preview=simulate('/',['en'],{hostname:'preview-integrated-site-website.oikumene.workers.dev'});
+ assert.equal(preview.redirect,'/en/');assert.deepEqual(preview.calls,['storage','remove:oikumene.language']);
+ assert.equal(preview.data.has('oikumene.language'),false);assert.equal(preview.data.get('unrelated'),'retain');
+ const blocked=simulate('/',['fi'],{hostname:'website.oikumene.workers.dev',blocked:true});
+ assert.equal(blocked.redirect,'/fi/');assert.deepEqual(blocked.calls,['storage','remove:oikumene.language']);
+ const localized=simulate('/fi/',['en'],{hostname:'website.oikumene.workers.dev'});
+ assert.equal(localized.redirect,null);assert.equal(localized.data.has('oikumene.language'),false);
 });
 
 
@@ -120,7 +141,9 @@ test('public information is integrated in both languages',async()=>{
    for(const k of ['about','privacy','rights','feedback'])assert.ok(footer.includes('href="'+c.paths[k]+'"'),path+' '+k);
   }
   const priv=await read(fileFor(c.paths.privacy));
-  for(const s of ['Jyri Wennström','contact@oikumene.works','Cloudflare','Tutao GmbH','localStorage','oikumene.language'])assert.ok(priv.includes(s),s);
+  for(const s of ['Jyri Wennström','contact@oikumene.works','Cloudflare','Tutao GmbH'])assert.ok(priv.includes(s),s);
+  assert.ok(priv.includes(c.locale==='fi'?'ei tallenna kielivalintaa selaimeen':'does not save your language choice in the browser'));
+  assert.doesNotMatch(priv,/localStorage|oikumene\.language/);
   const rights=await read(fileFor(c.paths.rights));assert.ok(rights.includes(c.paths.feedback));
   const contact=await read(fileFor(c.paths.feedback));assert.ok(contact.includes('mailto:contact@oikumene.works'));
  }
