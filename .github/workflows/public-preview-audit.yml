@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Public preview audit
+on:
+  push:
+    branches:
+      - 'preview/integrated-site'
+    paths:
+      - 'tools/accessibility/live-preview-check.mjs'
+      - '.github/workflows/public-preview-audit.yml'
+  workflow_dispatch:
+    inputs:
+      origin:
+        description: 'Exact Oikumene HTTPS origin to check against checked-out generated assets'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  public-preview-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Build and verify static source
+        run: npm test
+      - name: Install development-only dependencies
+        working-directory: tools/accessibility
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium
+        working-directory: tools/accessibility
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Audit live HTTPS site and outgoing public links
+        working-directory: tools/accessibility
+        env:
+          AUDIT_ORIGIN: ${{ inputs.origin || 'https://1beaa427-website.oikumene.workers.dev' }}
+        run: node live-preview-check.mjs "$AUDIT_ORIGIN"
+      - name: Save audit results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: public-preview-audit
+          path: tools/accessibility/results/live-preview.json
+          if-no-files-found: warn
+          retention-days: 7

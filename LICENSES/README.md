@@ -6,7 +6,7 @@ This is a scoped licence notice, not a licence for the whole repository. It impl
 
 - `src/render.mjs`, `src/styles.css`, `src/language.js`
 - `scripts/build.mjs`, `scripts/site.test.mjs`
-- `cloudflare.config.ts`, `.github/workflows/accessibility.yml`, `tools/accessibility/check.mjs`
+- `cloudflare.config.ts`, `.github/workflows/accessibility.yml`, `tools/accessibility/check.mjs`, `tools/accessibility/live-preview-check.mjs`, `.github/workflows/public-preview-audit.yml`
 
 These files carry SPDX-License-Identifier: MPL-2.0. The following original technical configuration files, where comments are impractical or unnecessary, are also identified by this notice: `package.json`, `tools/accessibility/package.json`, `.gitignore`, `tools/accessibility/.gitignore`, `src/preview-headers.txt`. This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with a covered file, You can obtain one at https://mozilla.org/MPL/2.0/.
 

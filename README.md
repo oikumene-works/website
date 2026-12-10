@@ -39,7 +39,7 @@ The editable single source of truth is `src/brand.mjs`. Change its geometry and 
 
 ## Cloudflare deployment (technical preview only)
 
-The selected platform is **Cloudflare Workers + Static Assets**, in the separate **Oikumene** account. The source is this repository. `cloudflare.config.ts` explicitly names the Worker `website`, enables its workers.dev host and Preview URLs, and configures static HTML routing and custom 404 handling. No custom domain or server-side bindings are configured.
+The selected platform is **Cloudflare Workers + Static Assets**, in the separate **Oikumene** account. The source is this repository. `cloudflare.config.ts` explicitly names the Worker `website`, disables the retired default workers.dev host and retains Preview URLs, and configures static HTML routing and custom 404 handling. No custom domain or server-side bindings are configured.
 
 Initial Workers Builds settings (repository root, main branch):
 
