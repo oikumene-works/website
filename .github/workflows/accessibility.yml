@@ -1,0 +1,59 @@
+name: Accessibility
+on:
+  push:
+    branches:
+      - main
+      - 'preview/**'
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'tools/accessibility/**'
+      - 'package.json'
+      - 'cloudflare.config.ts'
+      - '.github/workflows/accessibility.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: accessibility-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Build and run existing tests
+        run: npm test
+      - name: Install locked development-only dependencies
+        working-directory: tools/accessibility
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium and OS dependencies
+        working-directory: tools/accessibility
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Run browser accessibility checks
+        working-directory: tools/accessibility
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            npm run test:full
+          else
+            npm test -- --base "$BEFORE"
+          fi
+      - name: Save findings, review items and failure screenshots
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: accessibility-results
+          path: tools/accessibility/results/
+          if-no-files-found: warn
+          retention-days: 7
