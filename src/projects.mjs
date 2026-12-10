@@ -4,7 +4,7 @@ export const projects = [
     "id": "christian-belief-explorer",
     "fi": {
       "name": "Tutki kristillisiä näkemyksiä",
-      "description": "Joidenkin kristillisen uskon yksittäisiin kysymyksiin liittyvien näkemysten itsenäiseen tutkimiseen ja vertailuun.",
+      "description": "Joidenkin kristillisen uskon yksittäisiin kysymyksiin liittyvien näkemysten vertailuun ja itsenäiseen tutkimiseen.",
       "detail": [
         "Kysymyksiin ja lähteisiin perustuva kokeellinen hanke. Ensimmäinen pilotti käsittelee Raamattua ja sen tulkinnan auktoriteettia. Varsinainen sovellus on kehitteillä."
       ],
