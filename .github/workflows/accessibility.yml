@@ -51,7 +51,7 @@ jobs:
           fi
       - name: Save findings, review items and failure screenshots
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: accessibility-results
           path: tools/accessibility/results/

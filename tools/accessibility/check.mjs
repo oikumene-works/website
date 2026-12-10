@@ -70,6 +70,11 @@ async function load(page,origin,route,viewport){
   if(route==='/') assert.equal(new URL(page.url()).pathname,'/','neutral language landing should remain for this scan');
   assert.equal(await page.locator('h1').count(),1,'one main heading');
   assert.equal(await page.getByRole('main').count(),1,'one main landmark');
+  if(/^\/(fi|en)\//.test(route)) {
+    const choices=page.locator('.language-choice');
+    assert.equal(await choices.getByRole('link',{name:'FI – Suomi',exact:true}).count(),1,'Finnish language link name includes its visible label');
+    assert.equal(await choices.getByRole('link',{name:'EN – English',exact:true}).count(),1,'English language link name includes its visible label');
+  }
   await page.evaluate(()=>document.fonts.ready);
 }
 async function expand(page){
