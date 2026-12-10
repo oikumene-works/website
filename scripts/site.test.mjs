@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir,readFile,stat } from 'node:fs/promises';
@@ -126,4 +127,26 @@ test('public information is integrated in both languages',async()=>{
  for(const path of ['index.html','404.html']){
   const h=await read(path);assert.ok(h.includes('href="/fi/yksityisyys/"'));assert.ok(h.includes('href="/en/privacy/"'));
  }
+});
+
+test('scoped licensing notices and additional permission anchors are present',async()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url));
+ const notice=await readFile(join(root,'LICENSES','MPL-2.0.txt'),'utf8');
+ assert.match(notice,/^Mozilla Public License Version 2\.0/);
+ assert.match(notice,/Exhibit A - Source Code Form License Notice/);
+ for(const path of ['src/render.mjs','src/styles.css','src/language.js','scripts/build.mjs','scripts/site.test.mjs','cloudflare.config.ts','.github/workflows/accessibility.yml','tools/accessibility/check.mjs'])assert.match(await readFile(join(root,path),'utf8'),/SPDX-License-Identifier: MPL-2\.0/);
+ for(const path of ['src/brand.mjs','src/content.mjs','src/legal-content.mjs','src/projects.mjs'])assert.doesNotMatch(await readFile(join(root,path),'utf8'),/^\/\/ SPDX-License-Identifier: MPL-2\.0/m);
+ for(const [generated,source] of [['assets/site.css','src/styles.css'],['assets/language.js','src/language.js']])assert.equal(await read(generated),await readFile(join(root,source),'utf8'));
+ for(const c of Object.values(site)){
+  const rights=await read(fileFor(c.paths.rights));
+  assert.equal((rights.match(/id="commercial-use-1-0"/g)||[]).length,1);
+  assert.match(rights,/LICENSES\/MPL-2\.0\.txt/);
+  assert.match(rights,/LICENSES\/README\.md/);
+  assert.match(rights,/https:\/\/creativecommons\.org\/licenses\/by-nc\/4\.0\//);
+  const terms=c.rights.sections.find(s=>s.id==='commercial-use-1-0');
+  assert.equal(terms.clauses.length,5);
+  assert.equal(terms.clauses[2].blocks.find(b=>b.items).items.length,3);
+  assert.ok(terms.paragraphs.some(p=>p.includes(c.locale==='fi'?'ei ole vielä merkitty':'has yet been so designated')));
+ }
+ for(const file of await findHtml())assert.match(await readFile(file,'utf8'),/<!-- Technical template source: MPL-2\.0\./);
 });

@@ -11,7 +11,7 @@ Apply this objective to all website decisions, including technical architecture,
 **Third design preview, 28 November 2026:** two initially closed, independently expandable home folders: For Reflection and Research, then Projects (Software; Tools and Solutions). All eight entries are included, with stable existing URLs, separate data and native HTML disclosures. The revised Finnish About text and Agape page are included; their English translations and the project summaries are editorial drafts. The feedback form is postponed until needed; the verified contact@oikumene.works address is displayed as a mailto link. No production or DNS changes.
 ## Integrated public-information preview — 10 December 2026
 
-The third design preview and legal-information draft are integrated in this review branch. The eight project entries, original routes, approved Finnish principles, A2+ and native folders remain intact. About, Contact, Privacy and Rights and licences are available in both languages, with links in the footer. The English and project descriptions remain drafts; no final removal of Ewoc has been authorised. The separate commercial-use permission and MPL-2.0 choices are recorded in the main legal document, but are not yet operative notices for identified files or works.
+The third design preview and legal-information draft are integrated in this review branch. The eight project entries, original routes, approved Finnish principles, A2+ and native folders remain intact. About, Contact, Privacy and Rights and licences are available in both languages, with links in the footer. The English and project descriptions remain drafts; no final removal of Ewoc has been authorised. The file-specific MPL-2.0 notice is implemented in the review branch; see [licence scope](LICENSES/README.md). The prepared separate commercial-use permission is presented in both rights pages but applies only to expressly designated material. No editorial works are designated yet.
 
 ## Scope
 
@@ -29,7 +29,7 @@ npm test
 npm run preview
 ```
 
-Open <http://127.0.0.1:8080/>. Generated files are committed in `public/` for inspection and reproducible first deployment. Edit the source, not generated HTML, then run `npm run build`. No npm dependencies are required for the scaffold. Do not put credentials in the repository.
+Open <http://127.0.0.1:8080/>. Generated files are committed in `public/` for inspection and reproducible first deployment. Edit the source, not generated HTML, then run `npm run build`. No npm dependencies are required for the static build. Optional development-only browser accessibility checks have their own locked dependencies; see [accessibility checks](tools/accessibility/README.md). Do not put credentials in the repository.
 
 ## Site-wide visual identity
 
@@ -60,6 +60,6 @@ Do not add a second CLI configuration in parallel. Keep the DNS zone pending unt
 - Authoritative DNS comparison and controlled nameserver migration; incoming and outgoing Tuta mail tests.
 - Production release explicitly gated after these checks.
 
-MPL-2.0 has been selected for eligible original website technical code; provenance, exact file-level scope and notices still need implementation. General editorial reuse terms are separate and do not alter existing project licences. The separate CBE project's original material is CC0 1.0 as documented in that repository; no third-party material or original pilot source has been copied here.
+Eligible identified original website technical code is licensed under MPL-2.0; see [the exact file scope and exclusions](LICENSES/README.md) and [the standard licence text](LICENSES/MPL-2.0.txt). General editorial reuse terms are separate and do not alter existing project licences. The separate CBE project's original material is CC0 1.0 as documented in that repository; no third-party material or original pilot source has been copied here.
 
 Read [LEGAL_AND_COMPLIANCE.md](docs/LEGAL_AND_COMPLIANCE.md) and [SITE_INTEGRATION.md](docs/SITE_INTEGRATION.md) before launch. The language preference is an existing localStorage feature; the updated privacy notice describes its actual persistence. Review proportionality and the Finnish terminal-storage rules before release. There is no new tracking or form. Do not treat this preview as a production release.

@@ -1,4 +1,3 @@
-// Public-information copy; no new licence grant.
 export const legal = {
   "fi": {
     "about": {
@@ -153,6 +152,26 @@ export const legal = {
           "links": []
         },
         {
+          "heading": "Sivuston tekninen koodi",
+          "paragraphs": [
+            "Nimenomaisesti merkityt sivuston omat tekniset lähdekooditiedostot ovat käytettävissä Mozilla Public License 2.0 -lisenssillä (MPL-2.0), myös kaupalliseen käyttöön. Toimituksellisen aineiston kaupallisen käytön lisälupa ei koske tätä koodia. Lähdekoodi ja lisenssin tarkka soveltamisala ovat saatavilla maksutta alla olevista linkeistä."
+          ],
+          "links": [
+            {
+              "label": "Tekninen lähdekoodi",
+              "url": "https://github.com/oikumene-works/website/tree/preview/integrated-site"
+            },
+            {
+              "label": "Lisenssin soveltamisala ja poissuljetut aineistot",
+              "url": "https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md"
+            },
+            {
+              "label": "Mozilla Public License 2.0",
+              "url": "https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/MPL-2.0.txt"
+            }
+          ]
+        },
+        {
           "heading": "Maksuton alkuperäinen aineisto",
           "paragraphs": [
             "Oikumenen käyttöoikeusajattelun lähtökohtana on, että aineistoa voi hyödyntää vapaasti ja että tieto alkuperäisen aineiston maksuttomasta saatavuudesta säilyy. Jos aineistoa tai sen muunnelmaa tarjotaan maksullisesti, tavoitteena on, että asiakkaalle kerrotaan ennen ostopäätöstä alkuperä ja mistä alkuperäisen aineiston saa maksutta. Sitovat ehdot määräytyvät aineiston nimenomaisen lisenssin mukaan."
@@ -175,6 +194,88 @@ export const legal = {
             {
               "label": "Yhteydenotto",
               "url": "/fi/palaute/"
+            }
+          ]
+        },
+        {
+          "id": "commercial-use-1-0",
+          "heading": "Oikumenen kaupallisen käytön lisälupa 1.0",
+          "paragraphs": [
+            "Alla ovat erillisen lisäluvan ehdot. Aineiston käyttöoikeus perustuu tähän lisälupaan vain, jos aineisto on nimenomaisesti merkitty sen ja CC BY-NC 4.0 -lisenssin piiriin. Tässä esikatselussa tällaista aineistoa ei ole vielä merkitty. Tämä teksti ei itsessään myönnä oikeuksia merkitsemättömään aineistoon."
+          ],
+          "clauses": [
+            {
+              "heading": "1. Soveltamisala.",
+              "blocks": [
+                {
+                  "paragraph": [
+                    "Tämä lisälupa koskee vain aineistoa, jonka oikeudenhaltija on nimenomaisesti merkinnyt sekä ",
+                    {
+                      "label": "CC BY-NC 4.0 -lisenssin",
+                      "url": "https://creativecommons.org/licenses/by-nc/4.0/deed.fi"
+                    },
+                    " että tämän lisäluvan piiriin. Lupa koskee ainoastaan niitä tekijänoikeuksia ja lähioikeuksia, joita luvan myöntäjällä on oikeus myöntää. Kolmansien osapuolten aineistot sekä Oikumenen nimi ja tunnukset eivät kuulu lupaan, ellei toisin ole erikseen ilmoitettu. Tämä ei estä asianmukaista lähteen ilmoittamista."
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "2. Myönnettävä lupa.",
+              "blocks": [
+                {
+                  "paragraph": [
+                    "Oikeudenhaltija myöntää jokaiselle tämän lisäluvan piiriin kuuluvaa aineistoa käyttävälle suoraan maksuttoman, maailmanlaajuisen, ei-yksinomaisen, edelleenlisensoimattoman käyttöluvan kopioida, jakaa, saattaa yleisön saataviin ja muokata aineistoa sekä käyttää ja jakaa siitä tehtyjä muunnelmia myös kaupallisessa tarkoituksessa. Lupa kattaa samat tekijänoikeudet ja lähioikeudet kuin kyseisen aineiston CC BY-NC 4.0 -lisenssi, mutta ilman ei-kaupallisen käytön rajoitusta. Lisälupaan sovelletaan itsenäisinä ehtoina CC BY-NC 4.0:n muita ehtoja soveltuvin osin, myös lähteen ja lisenssin ilmoittamista, muutosten merkitsemistä ja vastuunrajoituksia koskevia ehtoja. Viittaukset lisenssiin luetaan tässä yhteydessä viittauksiksi tähän erilliseen lisälupaan; kaupallista käyttöä koskevaa korvausvarausta ei sovelleta siltä osin kuin korvauksesta voidaan lain mukaan luopua. Jaettaessa aineistoa ilmoitetaan molemmat käyttöluvat ja niiden ehdot tai linkit niihin."
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "3. Maksulliset tarjoukset.",
+              "blocks": [
+                {
+                  "paragraph": [
+                    "Jos tämän lisäluvan nojalla tarjoat aineistoa, siitä tehtyä muunnelmaa tai niitä sisältävää tuotetta tai palvelua maksua vastaan (esimerkiksi kirjaa, koottua aineistoa tai opetusta, jossa aineisto on osa tarjottua sisältöä), kerro asiakkaalle selkeästi ja helposti havaittavalla tavalla ennen sitovaa ostopäätöstä:"
+                  ]
+                },
+                {
+                  "items": [
+                    [
+                      "mikä aineisto on peräisin Oikumenesta;"
+                    ],
+                    [
+                      "että alkuperäisen Oikumenen aineiston saa maksutta;"
+                    ],
+                    [
+                      "mistä alkuperäisen aineiston saa maksutta (suora linkki tai osoite)."
+                    ]
+                  ]
+                },
+                {
+                  "paragraph": [
+                    "Tietoa ei saa jättää pelkästään oston jälkeen saatavaan aineistoon. Muunnelmaa ei saa esittää muuttamattomana alkuperäisenä eikä Oikumenen hyväksyntää saa antaa harhaanjohtavasti ymmärtää. Lupa ei aseta hintarajaa, vaadi myyjän omaa lisäpanosta tai edellytä hänen omien muunnelmiensa tai muun työnsä tarjoamista maksutta. Aineiston käyttäminen ammatillisessa tai sisäisessä työssä ei yksinään laukaise maksullista tarjousta koskevaa ilmoitusvelvollisuutta. Tämä ei estä CC-lisenssin mukaisen lähdeviitteen edellyttämistä jaettaessa aineistoa."
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "4. Voimassaolo.",
+              "blocks": [
+                {
+                  "paragraph": [
+                    "Lisälupa on voimassa luvan kattamien oikeuksien suoja-ajan ja on peruuttamaton ehtoja noudatettaessa. Ehtojen rikkominen päättää lisäluvan nojalla saadut oikeudet automaattisesti. Ne palautuvat rikkomuksen korjaamispäivästä, jos rikkomus korjataan 30 päivän kuluessa sen havaitsemisesta, tai oikeudenhaltijan nimenomaisesti palauttaessa luvan. Tämä ei poista mahdollisia aiempaan rikkomukseen liittyviä oikeussuojakeinoja. Lisäluvan päättyminen ei itsessään päätä CC BY-NC 4.0:n tai muun erillisen luvan nojalla saatuja oikeuksia."
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "5. Muut oikeudet.",
+              "blocks": [
+                {
+                  "paragraph": [
+                    "Tämä on Oikumenen erillinen lisälupa, ei muutettu Creative Commons -lisenssi. CC BY-NC 4.0 on edelleen käytettävissä omilla ehdoillaan. Lisälupa ei rajoita lain, aiemmin myönnetyn luvan tai muun lisenssin sallimaa käyttöä eikä ulota ehtoja itsenäisesti luotuihin tuotoksiin, joiden käyttö ei edellytä tätä lupaa. Yksittäisen aineiston muut oikeudet ja lisenssit säilyvät. Pakottavaa lakia noudatetaan."
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -334,6 +435,26 @@ export const legal = {
           "links": []
         },
         {
+          "heading": "Website technical code",
+          "paragraphs": [
+            "The expressly identified original technical source files of this website are available under the Mozilla Public License 2.0 (MPL-2.0), including for commercial use. The additional commercial permission for editorial material does not apply to this code. The source code and exact licence scope are freely available through the links below."
+          ],
+          "links": [
+            {
+              "label": "Technical source code",
+              "url": "https://github.com/oikumene-works/website/tree/preview/integrated-site"
+            },
+            {
+              "label": "Licence scope and excluded material",
+              "url": "https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md"
+            },
+            {
+              "label": "Mozilla Public License 2.0",
+              "url": "https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/MPL-2.0.txt"
+            }
+          ]
+        },
+        {
           "heading": "The freely available original",
           "paragraphs": [
             "Our guiding principle is that people should be able to benefit from material freely while preserving awareness of its free availability. If material or an adaptation is offered for payment, we aim for customers to be told clearly before purchase who produced the original and where it is available free of charge. Binding terms are set by the specific licence for the material."
@@ -356,6 +477,88 @@ export const legal = {
             {
               "label": "Contact",
               "url": "/en/feedback/"
+            }
+          ]
+        },
+        {
+          "id": "commercial-use-1-0",
+          "heading": "Oikumene Commercial Use Additional Permission 1.0",
+          "paragraphs": [
+            "The terms of the separate additional permission are set out below. This permission applies only to material expressly designated as covered by both it and CC BY-NC 4.0. No material has yet been so designated in this preview. This text does not itself grant rights in undesignated material."
+          ],
+          "clauses": [
+            {
+              "heading": "1. Scope.",
+              "blocks": [
+                {
+                  "paragraph": [
+                    "This additional permission applies only to material expressly designated by its rights holder as covered by both the ",
+                    {
+                      "label": "CC BY-NC 4.0 licence",
+                      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+                    },
+                    " and this additional permission. It covers only copyright and similar rights that the rights holder is authorised to license. Third-party material and the Oikumene name and identifiers are excluded unless expressly stated otherwise. This does not prohibit appropriate source attribution."
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "2. Grant.",
+              "blocks": [
+                {
+                  "paragraph": [
+                    "The rights holder grants directly to each user of material covered by this additional permission a royalty-free, worldwide, non-exclusive, non-sublicensable licence to reproduce, distribute, make available to the public and adapt the material, and to use and share adaptations, including for commercial purposes. The grant covers the same copyright and similar rights as the CC BY-NC 4.0 licence for that material, without its noncommercial restriction. The other applicable terms of CC BY-NC 4.0 apply as independent terms of this additional permission, including attribution, licence notices, indication of modifications, disclaimers and limitations of liability. References to the licence in that context refer to this separate permission; the reservation of royalties for commercial use does not apply to the extent such royalties may lawfully be waived. When sharing the material, identify both permissions and include their terms or links to them."
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "3. Paid offers.",
+              "blocks": [
+                {
+                  "paragraph": [
+                    "If, relying on this additional permission, you offer the material, an adaptation, or a product or service containing either for payment (for example a book, collection or instruction in which the material forms part of the offered content), inform the customer clearly and conspicuously before they commit to the purchase:"
+                  ]
+                },
+                {
+                  "items": [
+                    [
+                      "which material originates from Oikumene;"
+                    ],
+                    [
+                      "that the original Oikumene material is available free of charge;"
+                    ],
+                    [
+                      "where the original material is available free of charge (a direct link or address)."
+                    ]
+                  ]
+                },
+                {
+                  "paragraph": [
+                    "The information must not be supplied only in material available after purchase. Do not represent an adaptation as the unchanged original or misleadingly imply endorsement by Oikumene. This permission imposes no price ceiling, minimum original contribution, or obligation to make the seller's own adaptations or other work available free of charge. Professional or internal use alone does not trigger the disclosure requirement for paid offers. This does not remove the applicable attribution requirements when sharing the material."
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "4. Duration.",
+              "blocks": [
+                {
+                  "paragraph": [
+                    "This additional permission lasts for the term of the licensed rights and is irrevocable while its conditions are complied with. Failure to comply automatically terminates the rights under this additional permission. They are reinstated from the date the violation is cured if cured within 30 days of its discovery, or by express reinstatement by the rights holder. This does not waive potential remedies for previous violations. Termination of this additional permission does not itself terminate rights granted under CC BY-NC 4.0 or another independent permission."
+                  ]
+                }
+              ]
+            },
+            {
+              "heading": "5. Other rights.",
+              "blocks": [
+                {
+                  "paragraph": [
+                    "This is Oikumene's independent additional permission, not a modified Creative Commons licence. CC BY-NC 4.0 remains available on its own terms. The additional permission does not restrict uses permitted by law, an earlier grant or another licence, or impose conditions on independently created outputs whose use does not require this permission. Other rights and licences for individual material remain unaffected. Mandatory law applies."
+                  ]
+                }
+              ]
             }
           ]
         }

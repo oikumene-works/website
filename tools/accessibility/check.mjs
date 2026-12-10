@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Development-only browser checks. Run after building the repository's public/.
 // Reports are evidence of tested states, not a WCAG conformance certificate.
 import assert from 'node:assert/strict';

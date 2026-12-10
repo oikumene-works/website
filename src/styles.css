@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MPL-2.0 */
 :root{color-scheme:light;--bg:#f7f6f1;--paper:#fff;--ink:#233332;--muted:#536361;--accent:#245e57;--accent-dark:#17453f;--border:#ccd6ce;--hint:#e9efe9;--width:72rem}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}

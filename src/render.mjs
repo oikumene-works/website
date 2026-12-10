@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Static renderer; directory, project data and page shell are independent.
 export function renderSite(site,projects,brand,css,language,headers){
  const out={};
@@ -9,7 +10,7 @@ export function renderSite(site,projects,brand,css,language,headers){
  const navKeys=['home','about','feedback'];
  const projectPath=(c,id)=>c.projectBase+id+'/';
  const brandLink=(url,label)=>`<a href="${t(url)}" class="brand"><img class="brand-mark" src="${t(brand.markUrl)}" width="36" height="36" alt="" decoding="async"><span>${t(label)}</span></a>`;
- const head=(lang,title,otherPath=null)=>`<!doctype html>\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">\n<title>${t(title)} | Oikumene</title>\n<link rel="stylesheet" href="/assets/site.css">\n<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">\n${otherPath?`<link rel="alternate" hreflang="${lang==='fi'?'en':'fi'}" href="${t(otherPath)}">\n`:''}<script defer src="/assets/language.js"></script>\n</head>\n`;
+ const head=(lang,title,otherPath=null)=>`<!doctype html>\n<!-- Technical template source: MPL-2.0. Source: https://github.com/oikumene-works/website/tree/preview/integrated-site ; scope: https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md . Editorial content and brand are separately governed. -->\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">\n<title>${t(title)} | Oikumene</title>\n<link rel="stylesheet" href="/assets/site.css">\n<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">\n${otherPath?`<link rel="alternate" hreflang="${lang==='fi'?'en':'fi'}" href="${t(otherPath)}">\n`:''}<script defer src="/assets/language.js"></script>\n</head>\n`;
  function shell(c,key,title,body,id=null){
   const other=site[c.locale==='fi'?'en':'fi'],path=id?projectPath(c,id):c.paths[key],otherPath=id?projectPath(other,id):other.paths[key];
   const choice=`<nav class="language-choice" aria-label="${t(c.langLabel)}">${['fi','en'].map(l=>link(l===c.locale?path:otherPath,l.toUpperCase(),`lang="${l}" hreflang="${l}" aria-label="${l==='fi'?'FI – Suomi':'EN – English'}" data-language-choice="${l}"${l===c.locale?' aria-current="true"':''}`)).join('<span aria-hidden="true">/</span>')}</nav>`;
@@ -27,7 +28,9 @@ export function renderSite(site,projects,brand,css,language,headers){
   const folder=(id,label,body,cls='')=>`<details id="${id}" class="folder ${cls}"><summary><svg class="folder-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="folder-closed" d="M3 6h7l2 2h9v12H3z"/><path class="folder-open" d="M3 19V6h7l2 2h9v3M3 19l4-8h15l-3 8z"/></svg><span>${t(label)}</span></summary><div class="folder-body">${body}</div></details>`;
   return `<h1 class="visually-hidden">${t(c.home.heading)}</h1><div class="home-directory">${folder('reflection-heading',c.home.reflection,rows('reflection'),'top-folder')}${folder('projects-heading',c.home.projects,folder('software-heading',c.home.software,rows('software'))+folder('tools-heading',c.home.tools,rows('tools')),'top-folder')}</div>`;
  }
- function sections(ss){return ss.map(s=>`<section><h2>${t(s.heading)}</h2>${s.paragraphs.map(x=>p(x)).join('')}${s.reference?`<p class="principles-reference">${link(s.reference.href,s.reference.label)}</p>`:''}${s.links?.length?`<ul>${s.links.map(x=>`<li>${link(x.url,x.label)}</li>`).join('')}</ul>`:''}</section>`).join('');}
+ const inlineText=segments=>segments.map(x=>typeof x==='string'?t(x):link(x.url,x.label)).join('');
+ function clause(c){return '<h3>'+t(c.heading)+'</h3>'+c.blocks.map(b=>b.paragraph?'<p>'+inlineText(b.paragraph)+'</p>':'<ul>'+b.items.map(i=>'<li>'+inlineText(i)+'</li>').join('')+'</ul>').join('');}
+ function sections(ss){return ss.map(s=>'<section'+(s.id?' id="'+t(s.id)+'"':'')+'><h2>'+t(s.heading)+'</h2>'+s.paragraphs.map(x=>p(x)).join('')+(s.reference?'<p class="principles-reference">'+link(s.reference.href,s.reference.label)+'</p>':'')+(s.links?.length?'<ul>'+s.links.map(x=>'<li>'+link(x.url,x.label)+'</li>').join('')+'</ul>':'')+(s.clauses??[]).map(clause).join('')+'</section>').join('');}
  function about(c){const d=c.about;return `<h1>${t(d.heading)}</h1>${d.lead?p(d.lead):''}${sections(d.sections)}`;}
  function agape(c){const d=c.agape;return `<h1>${t(d.heading)}</h1>${d.paragraphs.map(s=>p(s)).join('')}<h2>${t(d.sourcesHeading)}</h2>${p(d.sources)}`;}
  function project(c,q){
