@@ -8,15 +8,16 @@
 
 Apply this objective to all website decisions, including technical architecture, content structure, visual identity and publishing practices. Avoid unnecessary lock-in as well as speculative complexity; do not implement future features solely in anticipation of possible needs.
 
-**Initial home page:** the project directory will be directly accessible on the home page. Keep the directory reusable and separate from the home page itself, keep project data separate from page layout, give projects stable URLs, and centralize navigation for both languages. Future search and filtering, if needed, belong to the directory rather than the home page. The directory can then be moved to a dedicated navigation entry without rewriting project contents or breaking project URLs.
+**Third design preview, 28 November 2026:** two initially closed, independently expandable home folders: For Reflection and Research, then Projects (Software; Tools and Solutions). All eight entries are included, with stable existing URLs, separate data and native HTML disclosures. The revised Finnish About text and Agape page are included; their English translations and the project summaries are editorial drafts. The feedback form is postponed until needed; the verified contact@oikumene.works address is displayed as a mailto link. No production or DNS changes.
+## Integrated public-information preview — 10 December 2026
 
-These are accepted planning decisions, not a claim that the project directory has already been implemented. The technical preview remains unchanged.
+The third design preview and legal-information draft are integrated in this review branch. The eight project entries, original routes, approved Finnish principles, A2+ and native folders remain intact. About, Contact, Privacy and Rights and licences are available in both languages, with links in the footer. The English and project descriptions remain drafts; no final removal of Ewoc has been authorised. The separate commercial-use permission and MPL-2.0 choices are recorded in the main legal document, but are not yet operative notices for identified files or works.
 
 ## Scope
 
-- Bilingual static landing, home, about, feedback-preview, privacy-preview and 404 pages.
-- Independent FI and EN copy in a shared source structure (`src/content.mjs`); the wording is a working draft, not an accepted editorial decision. The description follows the existing CBE README. No questionnaire, user answer data, scoring or historical profiles are included.
-- Feedback controls are intentionally disabled. There is no form action, script, analytics, mail delivery, or storage. The proposed feedback address has not been tested. Do not enable collection before server-side validation, abuse protection, delivery and privacy tests pass.
+- Bilingual static landing, two-folder home, about, Agape, email-only contact, updated privacy, rights and licences, eight detail pages and 404 page.
+- Independent FI and EN copy in a shared source structure (`src/content.mjs`); the Finnish About page is approved for this review; other copy remains draft. Project metadata and zero/one/many localized actions live in `src/projects.mjs`; the reusable directory and other page renderers live in `src/render.mjs`. No questionnaire, user answer data, scoring or historical profiles are included. Project metadata fields and action links are optional; no compulsory generic action link is rendered.
+- No feedback form, API, analytics, mail delivery or server-side storage. A single same-origin script chooses the language at the root and remembers explicit choices in browser localStorage, with English fallback. Language links and native folder disclosures work without JavaScript. The public contact address contact@oikumene.works was verified by the operator on 27 November 2026 (see main-branch docs/LEGAL_AND_COMPLIANCE.md). The separate CBE launch requirement is not changed.
 - Every HTML page is `noindex, nofollow`; `robots.txt` disallows crawling, and Cloudflare Static Assets `_headers` sets preview safety headers. These do not make a preview URL private. Never include secrets or real feedback in a public preview.
 
 ## Local development
@@ -47,16 +48,18 @@ Initial Workers Builds settings (repository root, main branch):
 - Deploy command: `npx --yes cf@1.0.0-rc.2 deploy ./public`
 - Preview command: `npx --yes cf@1.0.0-rc.2 previews deploy ./public`
 
-The pinned Cloudflare CLI release candidate supports direct deployment of an already built directory as an assets-only Worker. See [Cloudflare CLI documentation](https://developers.cloudflare.com/cf/projects/) and [programmatic configuration](https://developers.cloudflare.com/cf/projects/cloudflare-config/). The initial deployment must target the Oikumene account and workers.dev only. The CLI configuration has been prepared, but its actual cloud build, deployment, HTTP routing, and headers have not yet been verified. The preview is publicly reachable if deployed, not private; retain noindex, nofollow and disabled feedback.
+The pinned Cloudflare CLI release candidate supports direct deployment of an already built directory as an assets-only Worker. See [Cloudflare CLI documentation](https://developers.cloudflare.com/cf/projects/) and [programmatic configuration](https://developers.cloudflare.com/cf/projects/cloudflare-config/). The initial deployment must target the Oikumene account and workers.dev only. The CLI configuration has been prepared, but its actual cloud build, deployment, HTTP routing, and headers have not yet been verified. The preview is publicly reachable if deployed, not private; retain noindex and nofollow.
 
 Do not add a second CLI configuration in parallel. Keep the DNS zone pending until the migration checks are complete. Do not modify Dynadot nameservers or Tuta DNS as part of this deployment. Do not enable Cloudflare Email Routing.
 
 ## Launch gates
 
 - Editorial review of both languages and actual project scope.
-- Tested feedback API and verified Tuta recipient; no accounts or automatic transmission of player answers.
+- Verified feedback email recipient, delivery and mailto link, updated privacy notice; no feedback API required for the website's first launch.
 - Verified preview deployment, headers and link tests, accessibility testing and complete privacy information.
 - Authoritative DNS comparison and controlled nameserver migration; incoming and outgoing Tuta mail tests.
 - Production release explicitly gated after these checks.
 
-License of this new website repository remains to be confirmed before public release. The separate CBE project's original material is CC0 1.0 as documented in that repository; no third-party material or original pilot source has been copied here.
+MPL-2.0 has been selected for eligible original website technical code; provenance, exact file-level scope and notices still need implementation. General editorial reuse terms are separate and do not alter existing project licences. The separate CBE project's original material is CC0 1.0 as documented in that repository; no third-party material or original pilot source has been copied here.
+
+Read [LEGAL_AND_COMPLIANCE.md](docs/LEGAL_AND_COMPLIANCE.md) and [SITE_INTEGRATION.md](docs/SITE_INTEGRATION.md) before launch. The language preference is an existing localStorage feature; the updated privacy notice describes its actual persistence. Review proportionality and the Finnish terminal-storage rules before release. There is no new tracking or form. Do not treat this preview as a production release.
