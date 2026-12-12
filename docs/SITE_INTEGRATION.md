@@ -121,3 +121,5 @@ The launch switch has been prepared and remains off. No custom domain, DNS, acce
 ## Agape and the guiding principles — 12 December 2026
 
 The operator approved including both Agape pages in the first release. At the end of the guiding principles, the Finnish and English About pages now pair the existing Luke 6:31–35 reference with “Mitä agape tarkoittaa?” and “What does agape mean?” respectively. The links stack when space is limited. The Agape texts and sources, main navigation and site-wide footer remain unchanged.
+
+The Finnish [Luuk. 6:31–35](https://www.raamattu.fi/raamattu/KR92/LUK.6.31-35) link now opens the same 1992 Finnish translation (KR92) on Raamattu.fi. The English link still points to the NRSVue on Biblia.

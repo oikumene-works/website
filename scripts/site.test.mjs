@@ -145,7 +145,7 @@ test('both language versions link to Luke and Agape together at the end of the p
   const about=await read(fileFor(c.paths.about));
   const agape=(await read(fileFor(c.paths.agape))).replaceAll('&#39;',"'");
   const luke=c.locale==='fi'
-   ?'<a href="https://www.bible.com/fi/bible/330/LUK.6.31-35.FB92">Luuk. 6:31–35</a>'
+   ?'<a href="https://www.raamattu.fi/raamattu/KR92/LUK.6.31-35">Luuk. 6:31–35</a>'
    :'<a href="https://biblia.com/bible/nrsvue/luke/6/31-35">Luke 6:31–35</a>';
   const question=c.locale==='fi'?'Mitä agape tarkoittaa?':'What does agape mean?';
   const local='<a href="'+c.paths.agape+'">'+question+'</a>';
