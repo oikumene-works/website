@@ -218,7 +218,7 @@ test('privacy page starts with a plain-language summary and avoids duplicate con
   const start=page.indexOf('<h2>'+title+'</h2>');
   const end=page.indexOf('</section>',start);
   const contact=page.slice(start,end);
-  assert.equal((contact.match(/mailto:contact@oikumene\\.works/g)||[]).length,1,c.locale+' controller email appears once');
+  assert.equal((contact.match(/mailto:contact@oikumene\.works/g)||[]).length,1,c.locale+' controller email appears once');
   assert.ok(page.includes(expected[c.locale].heading),c.locale+' summary heading');
   for(const item of expected[c.locale].items)assert.ok(page.includes(item),c.locale+' summary item: '+item);
   assert.ok(page.includes(expected[c.locale].clarification),c.locale+' technical-data clarification');
