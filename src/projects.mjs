@@ -122,16 +122,18 @@ export const projects = [
     "area": "software",
     "fi": {
       "name": "Visual Routines",
-      "description": "Maksuton avoimen lähdekoodin Android-sovellus arjen rutiinien luomiseen ja seuraamiseen askel kerrallaan.",
+      "description": "Maksuton avoimen lähdekoodin Android-sovellus, joka opastaa arjen rutiineissa askel kerrallaan.",
       "detail": [
-        "Rutiinit tallennetaan laitteelle. Sovellus tarjoaa rauhallisen näkymän meneillään olevaan askeleeseen."
+        "Voit luoda omia rutiineja ja liittää haluamiisi askeliin kuvan. Sovellus näyttää yhden askeleen kerrallaan. Jos tekeminen keskeytyy, voit jatkaa siitä, mihin jäit.",
+        "Rutiinisi tallentuvat omalle laitteellesi. Sovellus toimii ilman käyttäjätiliä ja verkkoyhteyttä."
       ]
     },
     "en": {
       "name": "Visual Routines",
-      "description": "A free, open-source Android app for creating and following everyday routines one step at a time.",
+      "description": "A free, open-source Android app that guides you through everyday routines one step at a time.",
       "detail": [
-        "Routines are stored on the device. The app offers a calm view of the current step."
+        "You can create your own routines and add a picture to any step. The app shows one step at a time. If you’re interrupted, you can pick up where you left off.",
+        "Your routines are stored on your device. The app works offline and requires no account."
       ]
     },
     "actions": [

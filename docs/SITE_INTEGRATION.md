@@ -73,3 +73,7 @@ The operator confirmed all eight projects for the first release, including Ewoc.
 ## Ewoc — 12 December 2026
 
 The bilingual preview now explains how the rider's own bicycle fits the indoor trainer (harjoitusvastus) and specifies FTMS support for both device types. The Android app and separate desktop editor are distinguished on the project pages. Both distribution and source links are unchanged.
+
+## Visual Routines — 12 December 2026
+
+The operator approved both language versions. The introduction refers to everyday routines. The detail pages explain how to add pictures to individual steps, resume an interrupted routine and use the app offline without an account. The links to F-Droid and GitHub remain unchanged.
