@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // Static renderer; directory, project data and page shell are independent.
-export function renderSite(site,projects,brand,css,language,headers){
+export function renderSite(site,projects,brand,css,language,headers,{indexable=false}={}){
+ if(typeof indexable!=='boolean')throw new TypeError('indexable must be a boolean');
  const out={};
  const t=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
  // Suggest word breaks in visible headings even without a Finnish dictionary.
@@ -15,7 +16,7 @@ export function renderSite(site,projects,brand,css,language,headers){
  const navKeys=['home','about','feedback'];
  const projectPath=(c,id)=>c.projectBase+id+'/';
  const brandLink=(url,label)=>`<a href="${t(url)}" class="brand"><img class="brand-mark" src="${t(brand.markUrl)}" width="36" height="36" alt="" decoding="async"><span>${t(label)}</span></a>`;
- const head=(lang,title,otherPath=null)=>`<!doctype html>\n<!-- Technical template source: MPL-2.0. Source: https://github.com/oikumene-works/website/tree/preview/integrated-site ; scope: https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md . Editorial content and brand are separately governed. -->\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">\n<title>${t(title)} | Oikumene</title>\n<link rel="stylesheet" href="/assets/site.css">\n<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">\n${otherPath?`<link rel="alternate" hreflang="${lang==='fi'?'en':'fi'}" href="${t(otherPath)}">\n`:''}<script defer src="/assets/language.js"></script>\n</head>\n`;
+ const head=(lang,title,otherPath=null,canIndex=indexable)=>`<!doctype html>\n<!-- Technical template source: MPL-2.0. Source: https://github.com/oikumene-works/website/tree/preview/integrated-site ; scope: https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md . Editorial content and brand are separately governed. -->\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n${canIndex?'':'<meta name="robots" content="noindex, nofollow">\n'}<meta name="referrer" content="no-referrer">\n<title>${t(title)} | Oikumene</title>\n<link rel="stylesheet" href="/assets/site.css">\n<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">\n${otherPath?`<link rel="alternate" hreflang="${lang==='fi'?'en':'fi'}" href="${t(otherPath)}">\n`:''}<script defer src="/assets/language.js"></script>\n</head>\n`;
  function shell(c,key,title,body,id=null){
   const other=site[c.locale==='fi'?'en':'fi'],path=id?projectPath(c,id):c.paths[key],otherPath=id?projectPath(other,id):other.paths[key];
   const choice=`<nav class="language-choice" aria-label="${t(c.langLabel)}">${['fi','en'].map(l=>link(l===c.locale?path:otherPath,l.toUpperCase(),`lang="${l}" hreflang="${l}" aria-label="${l==='fi'?'FI – Suomi':'EN – English'}" data-language-choice="${l}"${l===c.locale?' aria-current="true"':''}`)).join('<span aria-hidden="true">/</span>')}</nav>`;
@@ -54,10 +55,13 @@ export function renderSite(site,projects,brand,css,language,headers){
   for(const key of keys)out[c.paths[key].slice(1)+'index.html']=shell(c,key,c[key].heading,bodies[key]());
   for(const q of projects)out[projectPath(c,q.id).slice(1)+'index.html']=shell(c,'project',q[c.locale].name,project(c,q),q.id);
  }
- function simple(title,body){return head('en',title)+`<body><div class="preview"><span lang="fi">Suunnitteluesikatselu</span> / Design preview</div><header><div class="wrap header-row">${brandLink('/',site.en.brand)}</div></header><main id="content" class="wrap"><div class="prose"><h1>${t(title)}</h1>${body}</div></main><footer><div class="wrap"><ul class="footer-links"><li><a href="/fi/yksityisyys/" lang="fi">Tietosuoja</a></li><li><a href="/en/privacy/" lang="en">Privacy</a></li></ul></div></footer></body></html>\n`;}
+ function simple(title,body,canIndex=indexable){return head('en',title,null,canIndex)+`<body><div class="preview"><span lang="fi">Suunnitteluesikatselu</span> / Design preview</div><header><div class="wrap header-row">${brandLink('/',site.en.brand)}</div></header><main id="content" class="wrap"><div class="prose"><h1>${t(title)}</h1>${body}</div></main><footer><div class="wrap"><ul class="footer-links"><li><a href="/fi/yksityisyys/" lang="fi">Tietosuoja</a></li><li><a href="/en/privacy/" lang="en">Privacy</a></li></ul></div></footer></body></html>\n`;}
  const langLinks=`<div class="language-links">${link('/fi/','Suomi','class="primary" lang="fi" hreflang="fi" data-language-choice="fi"')}${link('/en/','English','class="primary" lang="en" hreflang="en" data-language-choice="en"')}</div>`;
  out['index.html']=simple('Oikumene',`<p class="lead"><span lang="fi">Valitse kieli.</span> Choose your language.</p>${langLinks}`);
- out['404.html']=simple('404',`<p><span lang="fi">Sivua ei löytynyt.</span> Page not found.</p>${langLinks}`);
- out['assets/site.css']=css;out['assets/language.js']=language;out[brand.markPath]=brand.markSvg;out[brand.faviconPath]=brand.faviconSvg;out['robots.txt']='User-agent: *\nDisallow: /\n';out['_headers']=headers;
+ out['404.html']=simple('404',`<p><span lang="fi">Sivua ei löytynyt.</span> Page not found.</p>${langLinks}`,false);
+ out['assets/site.css']=css;out['assets/language.js']=language;out[brand.markPath]=brand.markSvg;out[brand.faviconPath]=brand.faviconSvg;
+ // Crawlers need to fetch preview pages to read the indexing restriction.
+ out['robots.txt']='User-agent: *\nAllow: /\n';
+ out['_headers']=indexable?headers.replace(/^[ \t]*X-Robots-Tag:[^\n]*\n?/gim,''):headers;
  return out;
 }

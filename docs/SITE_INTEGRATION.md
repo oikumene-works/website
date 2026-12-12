@@ -101,3 +101,11 @@ The operator approved both language versions and a link to the official DataExpl
 The operator approved both language versions. The project pages explain the division of work between the person and the assistant, illustrate missing address details in a backup and describe the limits of the starter kit's validation. The starter guide, repository links and CC BY 4.0 scope are unchanged.
 
 All eight project descriptions have now been reviewed and approved in Finnish and English. This completes the project copy review. The site remains a preview.
+
+## Search visibility — 12 December 2026
+
+The operator approved normal search indexing for the published site and exclusion of previews from search results. The default build still generates a preview with noindex in both HTML and response headers. The public robots.txt now allows fetching the pages so crawlers can see that instruction. A blanket crawl block can leave a URL visible in results without its content. See [Google's noindex guidance](https://developers.google.com/search/docs/crawling-indexing/block-indexing) and [Cloudflare Worker Previews](https://developers.cloudflare.com/workers/previews/).
+
+The renderer's explicit indexing option omits the indexing restrictions on regular pages, preserves the other headers and keeps noindex on the 404 page. Tests exercise that option in memory only. At launch check the deployed domain's actual headers, HTML and robots.txt independently of the preview.
+
+The existing named preview is still publicly readable by URL. Retention and access after launch remain open. No change to Cloudflare settings, custom domains or production deployment.

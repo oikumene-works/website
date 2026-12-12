@@ -58,10 +58,28 @@ test('email-only preview, no form, no external scripts and no indexing',async()=
  for(const f of await findHtml()){const h=await readFile(f,'utf8');assert.match(h,/name="robots" content="noindex, nofollow"/);assert.doesNotMatch(h,/<form\b|<fieldset\b|<textarea\b|\/api\/feedback|feedback@oikumene\.works/i);for(const m of h.matchAll(/href="(mailto:[^"]+)"/g))assert.equal(m[1],'mailto:contact@oikumene.works');assert.deepEqual(h.match(/<script\b[^>]*>/gi),['<script defer src="/assets/language.js">']);}
  for(const c of Object.values(site)){const h=await read(fileFor(c.paths.feedback));assert.match(h,/class="feedback-address"><a href="mailto:contact@oikumene\.works">contact@oikumene\.works<\/a>/);assert.ok(h.includes(c.paths.privacy));}
 });
-test('security headers remain staged; only same-origin script permitted',async()=>{
- assert.equal(await read('robots.txt'),'User-agent: *\nDisallow: /\n');
+test('crawlers can read preview noindex and security headers remain staged',async()=>{
+ assert.equal(await read('robots.txt'),'User-agent: *\nAllow: /\n');
  const h=await read('_headers');
  for(const s of ["X-Robots-Tag: noindex, nofollow","X-Content-Type-Options: nosniff","default-src 'none'","script-src 'self'","form-action 'none'","frame-ancestors 'none'"])assert.ok(h.includes(s));
+});
+test('only an explicit indexing opt-in removes both exclusions, with 404 still excluded',async()=>{
+ const args=[site,projects,brand,await read('assets/site.css'),await read('assets/language.js'),await read('_headers')];
+ const preview=renderSite(...args);
+ const indexed=renderSite(...args,{indexable:true});
+ assert.throws(()=>renderSite(...args,{indexable:'false'}),TypeError);
+ const robots='<meta name="robots" content="noindex, nofollow">\n';
+ for(const [path,data] of Object.entries(preview)){
+  assert.equal(await read(path),data,path+' default build');
+  if(path==='_headers'){
+   assert.doesNotMatch(indexed[path],/X-Robots-Tag/i);
+   assert.equal(indexed[path],data.replace('  X-Robots-Tag: noindex, nofollow\n',''));
+  }else if(path.endsWith('.html')&&path!=='404.html'){
+   assert.equal(indexed[path],data.replace(robots,''),path);
+   assert.doesNotMatch(indexed[path],/<meta name="robots"/i,path);
+  }else assert.equal(indexed[path],data,path);
+ }
+ assert.ok(indexed['404.html'].includes(robots));
 });
 test('every page uses the unchanged centralized brand and cache-versioned favicon',async()=>{
  const version=svg=>createHash('sha256').update(svg).digest('hex').slice(0,12);
