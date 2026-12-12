@@ -65,9 +65,14 @@ footer{border-top:1px solid var(--border);padding-block:1.6rem;background:var(--
 .footer-links{margin-top:.5rem}
 @media(max-width:420px){.top-folder>.folder-body{padding-left:.75rem}.folder-body>.folder>.folder-body{padding-left:.65rem}.folder>summary{gap:.55rem}}
 
-/* Quiet source reference, without introductory wording. */
-.principles-reference{font-size:.87rem;color:var(--muted)}
-.principles-reference a{color:inherit}
+/* Keep the references together when space permits, including at larger text sizes. */
+.principles-reference{font-size:.87rem;color:var(--muted);container-type:inline-size}
+.principles-reference a{color:inherit;display:block;width:fit-content;max-width:100%;min-height:24px}
+.principles-reference span{display:none}
+@container (min-width:21em){
+ .principles-reference a{display:inline-block}
+ .principles-reference span{display:inline;margin-inline:.6em}
+}
 
 /* Public information links: a compact footer that wraps at narrow widths. */
 .footer-links{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;list-style:none;padding:0;margin:.5rem 0 0}

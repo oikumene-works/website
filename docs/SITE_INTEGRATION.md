@@ -117,3 +117,7 @@ The operator decided to keep the named preview at https://preview-integrated-sit
 At launch, once both public home pages work, change previewMode from prelaunch to development in src/render.mjs on the preview branch. Rebuild and verify the banner on the named preview. Finnish and English drafts link to https://oikumene.works/fi/ and https://oikumene.works/en/ respectively, including when a draft page has no published counterpart. The language chooser and error page offer both destinations. Production has no preview banner.
 
 The launch switch has been prepared and remains off. No custom domain, DNS, access or production deployment changes.
+
+## Agape and the guiding principles — 12 December 2026
+
+The operator approved including both Agape pages in the first release. At the end of the guiding principles, the Finnish and English About pages now pair the existing Luke 6:31–35 reference with “Mitä agape tarkoittaa?” and “What does agape mean?” respectively. The links stack when space is limited. The Agape texts and sources, main navigation and site-wide footer remain unchanged.

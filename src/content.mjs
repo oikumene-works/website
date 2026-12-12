@@ -50,10 +50,16 @@ export const site = {
             "Tutkimiseen tarkoitettu tieto pyritään esittämään mahdollisimman uskollisesti lähteilleen. Aineiston lähteet, tulkinnat ja olennaiset epävarmuudet pyritään tuomaan näkyviin.",
             "Johtopäätösten tekeminen jätetään lukijalle itselleen aina, kun se suinkin on mahdollista."
           ],
-          "reference": {
-            "label": "Luuk. 6:31–35",
-            "href": "https://www.bible.com/fi/bible/330/LUK.6.31-35.FB92"
-          }
+          "references": [
+            {
+              "label": "Luuk. 6:31–35",
+              "href": "https://www.bible.com/fi/bible/330/LUK.6.31-35.FB92"
+            },
+            {
+              "label": "Mitä agape tarkoittaa?",
+              "page": "agape"
+            }
+          ]
         },
         {
           "heading": "Projektit",
@@ -122,10 +128,16 @@ export const site = {
             "We aim to present information intended for research as faithfully as possible to its sources. We seek to make sources, interpretations and significant uncertainties visible.",
             "Drawing conclusions is left to readers themselves whenever possible."
           ],
-          "reference": {
-            "label": "Luke 6:31–35",
-            "href": "https://biblia.com/bible/nrsvue/luke/6/31-35"
-          }
+          "references": [
+            {
+              "label": "Luke 6:31–35",
+              "href": "https://biblia.com/bible/nrsvue/luke/6/31-35"
+            },
+            {
+              "label": "What does agape mean?",
+              "page": "agape"
+            }
+          ]
         },
         {
           "heading": "Projects",

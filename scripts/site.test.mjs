@@ -132,11 +132,29 @@ test('reflection leads with the available guide and shows the pilot status in bo
   assert.ok(pilot.includes('CC0 1.0') && !home.includes('CC0 1.0'));
  }
 });
-test('approved Finnish About wording, bare scripture reference, preserved Agape page and new visible name',async()=>{
+test('approved Finnish About wording and name of the Christian perspectives project',async()=>{
  const about=await read(fileFor(site.fi.paths.about)),home=await read(fileFor(site.fi.paths.home));
  for(const section of site.fi.about.sections){for(const s of section.paragraphs){assert.ok(about.includes('<p>'+s+'</p>'),s);assert.ok(!home.includes(s),s);}}
  assert.ok(about.includes('Tutkimiseen tarkoitettu tieto pyritään esittämään mahdollisimman uskollisesti lähteilleen.'));assert.doesNotMatch(about,/perustaltaan kristillinen|mahdollisimman puhdasta tietoa/);
- for(const c of Object.values(site)){const h=await read(fileFor(c.paths.about)),g=await read(fileFor(c.paths.agape));const ref=c.about.sections[0].reference;assert.equal(ref.label,c.locale==='fi'?'Luuk. 6:31–35':'Luke 6:31–35');assert.ok(h.includes('<p class="principles-reference"><a href="'+ref.href+'">'+ref.label+'</a></p>'));assert.ok(!h.includes('href="'+c.paths.agape+'"'));assert.ok(g.includes(c.agape.paragraphs[0]));assert.ok(g.includes(c.agape.sources));const q=projects.find(q=>q.id==='christian-belief-explorer');assert.equal(q[c.locale].name,c.locale==='fi'?'Tutki kristillisiä näkemyksiä':'Explore Christian Perspectives');}
+ const q=projects.find(q=>q.id==='christian-belief-explorer');
+ assert.equal(q.fi.name,'Tutki kristillisiä näkemyksiä');
+ assert.equal(q.en.name,'Explore Christian Perspectives');
+});
+test('both language versions link to Luke and Agape together at the end of the principles',async()=>{
+ for(const c of Object.values(site)){
+  const about=await read(fileFor(c.paths.about));
+  const agape=(await read(fileFor(c.paths.agape))).replaceAll('&#39;',"'");
+  const luke=c.locale==='fi'
+   ?'<a href="https://www.bible.com/fi/bible/330/LUK.6.31-35.FB92">Luuk. 6:31–35</a>'
+   :'<a href="https://biblia.com/bible/nrsvue/luke/6/31-35">Luke 6:31–35</a>';
+  const question=c.locale==='fi'?'Mitä agape tarkoittaa?':'What does agape mean?';
+  const local='<a href="'+c.paths.agape+'">'+question+'</a>';
+  const refs='<p class="principles-reference">'+luke+'<span aria-hidden="true">·</span>'+local+'</p>';
+  assert.ok(about.split('</section>')[0].endsWith(refs),c.locale);
+  assert.equal(about.split(local).length,2);
+  for(const paragraph of c.agape.paragraphs)assert.ok(agape.includes('<p>'+paragraph+'</p>'));
+  assert.ok(agape.includes(c.agape.sources));
+ }
 });
 test('zero, one and multiple actions and optional metadata; no generic compulsory action',async()=>{
  for(const c of Object.values(site)){
