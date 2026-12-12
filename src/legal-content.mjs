@@ -81,7 +81,7 @@ export const legal = {
         {
           "heading": "Sivuston toimittaminen ja suojaaminen",
           "paragraphs": [
-            "Sivusto toimii Cloudflaren palvelussa. Verkkopyyntöjen yhteydessä käsitellään niiden toimittamiseen ja turvallisuuteen tarvittavia teknisiä tietoja, kuten IP-osoitteita ja pyydettyjä resursseja. Käsittely perustuu oikeutettuun etuun (EU:n yleinen tietosuoja-asetus, 6 artiklan 1 kohdan f alakohta): sivuston pitäminen käytettävissä ja turvallisena."
+            "Sivusto toimii Cloudflaren palvelussa. Verkkopyyntöjen yhteydessä käsitellään sivun toimittamiseen ja suojaamiseen tarvittavia teknisiä tietoja. Käsittely perustuu oikeutettuun etuun (EU:n yleinen tietosuoja-asetus, 6 artiklan 1 kohdan f alakohta): sivuston pitäminen käytettävissä ja turvallisena."
           ],
           "links": []
         },
@@ -89,7 +89,7 @@ export const legal = {
           "heading": "Evästeet, kielivalinta ja käyttömäärät",
           "paragraphs": [
             "Cloudflare voi käyttää turvallisuustoimintoihinsa liittyviä evästeitä esimerkiksi turvatarkistuksen yhteydessä.",
-            "Kun avaat sivuston juuriosoitteen, aloituskieli valitaan selaimen kieliasetusten perusteella. Voit vaihtaa kieltä milloin tahansa kielilinkeistä, myös ilman JavaScriptiä. Sivusto ei tallenna kielivalintaa selaimeen. Aiemman esikatselun tallentama kielivalinta poistetaan mahdollisuuksien mukaan esikatseluosoitteessa.",
+            "Kun avaat sivuston juuriosoitteen, aloituskieli valitaan selaimen kieliasetusten perusteella. Voit vaihtaa kieltä milloin tahansa kielilinkeistä, myös ilman JavaScriptiä. Esikatseluosoitteessa poistetaan mahdollisuuksien mukaan aiemman version tallentama kielivalinta.",
             "Tavoitteena on käyttää varsinaisen verkkotunnuksen käyttöönoton jälkeen vain palvelun valmiita koontitilastoja sivuston kokonaiskäyttömäärän arvioimiseksi. Mahdollinen tilastointi ja sen perusteet kuvataan tässä ennen käyttöönottoa. Esikatselussa ei ole otettu käyttöön erillistä kävijäseurantaa."
           ],
           "links": [
@@ -142,8 +142,7 @@ export const legal = {
         {
           "heading": "Oikeutesi",
           "paragraphs": [
-            "Sinulla on tietosuoja-asetuksen edellytysten mukaisesti oikeus tarkastaa tietosi, pyytää niiden oikaisua tai poistamista, pyytää käsittelyn rajoittamista ja vastustaa oikeutettuun etuun perustuvaa käsittelyä. Voit käyttää oikeuksiasi ottamalla yhteyttä osoitteeseen contact@oikumene.works. Sinulla on myös oikeus tehdä valitus tietosuojavaltuutetun toimistolle.",
-            "Sähköpostin lähettäminen on vapaaehtoista. Emme tee yksinomaan automaattiseen käsittelyyn perustuvia henkilöä koskevia oikeusvaikutteisia tai vastaavasti merkittäviä päätöksiä."
+            "Sinulla on tietosuoja-asetuksen edellytysten mukaisesti oikeus tarkastaa tietosi, pyytää niiden oikaisua tai poistamista, pyytää käsittelyn rajoittamista ja vastustaa oikeutettuun etuun perustuvaa käsittelyä. Voit käyttää oikeuksiasi ottamalla yhteyttä osoitteeseen contact@oikumene.works. Sinulla on myös oikeus tehdä valitus tietosuojavaltuutetun toimistolle."
           ],
           "links": [
             {
@@ -378,7 +377,7 @@ export const legal = {
         {
           "heading": "Delivering and protecting the website",
           "paragraphs": [
-            "The website is hosted by Cloudflare. Technical information, such as IP addresses and requested resources, is processed to deliver and secure web requests. The legal basis is legitimate interests under Article 6(1)(f) of the EU General Data Protection Regulation: keeping the website available and secure."
+            "The website is hosted by Cloudflare. Technical information in web requests is processed as needed to deliver and protect the site. The legal basis is legitimate interests under Article 6(1)(f) of the EU General Data Protection Regulation: keeping the website available and secure."
           ],
           "links": []
         },
@@ -386,7 +385,7 @@ export const legal = {
           "heading": "Cookies, language preference and usage totals",
           "paragraphs": [
             "Cloudflare may use security-related cookies, for example during a security challenge.",
-            "When you open the root address of the website, the initial language is selected according to your browser's language settings. You can switch languages at any time using the language links, including without JavaScript. The website does not save your language choice in the browser. At preview addresses, the preference saved by an earlier preview is removed where possible.",
+            "When you open the root address of the website, the initial language is selected according to your browser's language settings. You can switch languages at any time using the language links, including without JavaScript. At preview addresses, the preference saved by an earlier version is removed where possible.",
             "Once the custom domain is active, we intend to use only existing aggregate service statistics to estimate overall usage. Any such measurement and its basis will be described here before use. No separate visitor tracking has been enabled in the preview."
           ],
           "links": [
@@ -439,8 +438,7 @@ export const legal = {
         {
           "heading": "Your rights",
           "paragraphs": [
-            "Subject to the conditions of the GDPR, you have the right to access your data, request rectification or erasure, request restriction, and object to processing based on legitimate interests. Contact contact@oikumene.works to exercise your rights. You also have the right to lodge a complaint with the Finnish Office of the Data Protection Ombudsman.",
-            "Emailing us is voluntary. We do not make decisions about individuals that are based solely on automated processing and produce legal or similarly significant effects."
+            "Subject to the conditions of the GDPR, you have the right to access your data, request rectification or erasure, request restriction, and object to processing based on legitimate interests. Contact contact@oikumene.works to exercise your rights. You also have the right to lodge a complaint with the Finnish Office of the Data Protection Ombudsman."
           ],
           "links": [
             {
