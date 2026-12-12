@@ -173,3 +173,17 @@ test('scoped licensing notices and additional permission anchors are present',as
  }
  for(const file of await findHtml())assert.match(await readFile(file,'utf8'),/<!-- Technical template source: MPL-2\.0\./);
 });
+
+test('About describes independence without naming the maintainer; privacy identifies the controller',async()=>{
+ const expected={
+  fi:'Oikumene Works on itsenäinen, yksityishenkilön ylläpitämä hanke. Se ei toimi minkään kirkkokunnan tai muun ulkopuolisen toimijan nimissä.',
+  en:'Oikumene Works is an independent project maintained by a private individual. It does not act on behalf of any denomination or other external organisation.'
+ };
+ for(const c of Object.values(site)){
+  const about=await read(fileFor(c.paths.about));
+  const privacy=await read(fileFor(c.paths.privacy));
+  assert.ok(about.includes(expected[c.locale]),c.locale+' About wording');
+  assert.ok(!about.includes('Jyri Wennström'),c.locale+' About should not name the maintainer');
+  assert.ok(privacy.includes('Jyri Wennström'),c.locale+' privacy notice identifies the controller');
+ }
+});

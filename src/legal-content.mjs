@@ -20,7 +20,7 @@ export const legal = {
         {
           "heading": "Ylläpitäjä",
           "paragraphs": [
-            "Oikumene Works on Jyri Wennströmin ylläpitämä itsenäinen hanke. Se ei edusta kirkkoa, kirkkokuntaa tai muuta ulkopuolista toimijaa.",
+            "Oikumene Works on itsenäinen, yksityishenkilön ylläpitämä hanke. Se ei toimi minkään kirkkokunnan tai muun ulkopuolisen toimijan nimissä.",
             "Sivusto on maksuton ja ei-kaupallinen."
           ],
           "links": []
@@ -303,7 +303,7 @@ export const legal = {
         {
           "heading": "Who maintains the site",
           "paragraphs": [
-            "Oikumene Works is an independent project maintained by Jyri Wennström. It does not represent a church, denomination or other external organisation.",
+            "Oikumene Works is an independent project maintained by a private individual. It does not act on behalf of any denomination or other external organisation.",
             "The website is free of charge and non-commercial."
           ],
           "links": []
