@@ -133,3 +133,11 @@ The operator approved using “Oikumene” alone above the four existing footer 
 The operator approved four edits in both languages for production and the development preview after launch. The privacy notice covers both versions and related email, specifies where the old language preference is removed and describes the plan to use existing aggregate statistics. The introduction to the additional permission still states that no material has been designated. Its five clauses are unchanged.
 
 The prelaunch preview retains its current wording. No statistics collection or use was activated. Check the actual aggregate figures available after domain activation and describe their use and basis before using them.
+
+## Saatiin tehtyä tähän asti 12.12.2026
+
+**Resume with the technical release build.** Start from the approved [bilingual content revision](https://github.com/oikumene-works/website/commit/1367201082ba08b67f3fe20a080e781193a1f6bf) on `preview/integrated-site`. Prepare stable source and licence links for the distributed revision on both rights pages and in the HTML comments. Build and test production separately from the named preview, including its indexing rules, before changing DNS.
+
+The content review is complete for all eight projects and the information pages in Finnish and English. The launch footer and four approved wording changes per language are staged for production and the later development preview. The current [preview](https://preview-integrated-site-website.oikumene.workers.dev/fi/) remains in prelaunch mode. All 21 tests and the [browser checks](https://github.com/oikumene-works/website/actions/runs/48964623819) passed. All 30 preview pages and five assets matched the expected files.
+
+The eight mail-related records matched in Dynadot and Cloudflare. The zone is still pending. Recheck before any nameserver change. Domain activation, HTTPS, two-way Tuta mail tests, final browser and privacy checks, and explicit release approval remain ahead. Switch the preview banner only after both published home pages work.
