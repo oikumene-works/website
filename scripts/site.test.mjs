@@ -63,7 +63,7 @@ test('crawlers can read preview noindex and security headers remain staged',asyn
  const h=await read('_headers');
  for(const s of ["X-Robots-Tag: noindex, nofollow","X-Content-Type-Options: nosniff","default-src 'none'","script-src 'self'","form-action 'none'","frame-ancestors 'none'"])assert.ok(h.includes(s));
 });
-test('banners, footers and indexing match each launch stage',async()=>{
+test('banners, footers, public notices and indexing match each launch stage',async()=>{
  const args=[site,projects,brand,await read('assets/site.css'),await read('assets/language.js'),await read('_headers')];
  const preview=renderSite(...args,{mode:'prelaunch'});
  const development=renderSite(...args,{mode:'development'});
@@ -94,6 +94,18 @@ test('banners, footers and indexing match each launch stage',async()=>{
     const notice='<p>'+c.prelaunchFooter+'</p>';
     assert.ok(body.includes('<footer><div class="wrap">'+notice),path);
     body=body.replace(notice,'<p>Oikumene</p>');
+    // Both post-launch modes use the same four approved edits per language.
+    for(const [key,count] of [['privacy',3],['rights',1]]){
+     if(path!==fileFor(c.paths[key]))continue;
+     const page=c[key];
+     const blocks=[page.lead,...page.sections.flatMap(section=>section.paragraphs)];
+     const changes=blocks.flat().filter(part=>part.afterLaunch);
+     assert.equal(changes.length,count,path);
+     for(const {prelaunch,afterLaunch} of changes){
+      assert.equal(body.split(prelaunch).length,2,path+' prelaunch wording');
+      body=body.replace(prelaunch,afterLaunch);
+     }
+    }
     for(const html of [development[path],indexed[path]]){
      const footer=html.match(/<footer>.*?<\/footer>/s)?.[0];
      assert.ok(footer?.includes('<p>Oikumene</p>'),path);
@@ -261,7 +273,7 @@ test('scoped licensing notices and additional permission anchors are present',as
   assert.equal(terms.clauses.length,5);
   assert.equal(terms.clauses[2].blocks.find(b=>b.items).items.length,3);
   assert.match(rights,c.locale==='fi'?/30 päivän kuluessa siitä, kun luvansaaja sai rikkomuksesta tiedon/:/within 30 days of the licensee becoming aware of the violation/);
-  assert.ok(terms.paragraphs.some(p=>p.includes(c.locale==='fi'?'ei ole vielä merkitty':'has yet been so designated')));
+  assert.ok(rights.includes(c.locale==='fi'?'ei ole vielä merkitty':'has yet been so designated'));
  }
  for(const file of await findHtml())assert.match(await readFile(file,'utf8'),/<!-- Technical template source: MPL-2\.0\./);
 });

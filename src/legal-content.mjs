@@ -49,7 +49,13 @@ export const legal = {
     },
     "privacy": {
       "heading": "Tietosuoja",
-      "lead": "Tämä kuvaus koskee Oikumene Worksin nykyistä teknistä esikatselua ja siihen liittyviä sähköpostiyhteydenottoja. Yksittäisillä projekteilla ja ulkopuolisilla palveluilla voi olla omat tietosuojakäytäntönsä.",
+      "lead": [
+        {
+          "prelaunch": "Tämä kuvaus koskee Oikumene Worksin nykyistä teknistä esikatselua ja siihen liittyviä sähköpostiyhteydenottoja.",
+          "afterLaunch": "Tämä kuvaus koskee Oikumene Worksin verkkosivustoa, sen kehitysversiota ja niihin liittyviä sähköpostiyhteydenottoja."
+        },
+        " Yksittäisillä projekteilla ja ulkopuolisilla palveluilla voi olla omat tietosuojakäytäntönsä."
+      ],
       "sections": [
         {
           "heading": "Rekisterinpitäjä",
@@ -91,8 +97,19 @@ export const legal = {
           "paragraphs": [
             "Sivustoa suojaava Cloudflare voi tarvittaessa tallentaa selaimeesi turvallisuusevästeen (cf_clearance). Sen avulla Cloudflare voi tunnistaa jo läpäistyn turvallisuustarkistuksen, jotta tarkistusta ei tarvitse toistaa jokaisella sivunavauksella.",
             "Turvallisuustarkistuksen voimassaoloajaksi on asetettu 30 minuuttia. Eväste voi päivittyä sivuston käytön aikana. Oikumene Works ei käytä evästettä kävijäseurantaan.",
-            "Kun avaat sivuston juuriosoitteen, aloituskieli valitaan selaimen kieliasetusten perusteella. Voit vaihtaa kieltä milloin tahansa kielilinkeistä, myös ilman JavaScriptiä. Esikatseluosoitteessa poistetaan mahdollisuuksien mukaan aiemman version tallentama kielivalinta.",
-            "Tavoitteena on käyttää varsinaisen verkkotunnuksen käyttöönoton jälkeen vain palvelun valmiita koontitilastoja sivuston kokonaiskäyttömäärän arvioimiseksi. Mahdollinen tilastointi ja sen perusteet kuvataan tässä ennen käyttöönottoa. Esikatselussa ei ole otettu käyttöön erillistä kävijäseurantaa."
+            [
+              "Kun avaat sivuston juuriosoitteen, aloituskieli valitaan selaimen kieliasetusten perusteella. Voit vaihtaa kieltä milloin tahansa kielilinkeistä, myös ilman JavaScriptiä. ",
+              {
+                "prelaunch": "Esikatseluosoitteessa poistetaan mahdollisuuksien mukaan aiemman version tallentama kielivalinta.",
+                "afterLaunch": "Kehitysversio poistaa mahdollisuuksien mukaan selaimeen aiemmin tallennetun kielivalinnan."
+              }
+            ],
+            [
+              {
+                "prelaunch": "Tavoitteena on käyttää varsinaisen verkkotunnuksen käyttöönoton jälkeen vain palvelun valmiita koontitilastoja sivuston kokonaiskäyttömäärän arvioimiseksi. Mahdollinen tilastointi ja sen perusteet kuvataan tässä ennen käyttöönottoa. Esikatselussa ei ole otettu käyttöön erillistä kävijäseurantaa.",
+                "afterLaunch": "Oikumene ei käytä erillistä kävijäseurantaa. Tarkoituksena on arvioida sivuston kokonaiskäyttöä vain Cloudflaren valmiiden koontitilastojen avulla. Tilastojen käyttö ja sen perusteet kuvataan tässä ennen käyttöönottoa."
+              }
+            ]
           ],
           "links": [
             {
@@ -230,7 +247,14 @@ export const legal = {
           "id": "commercial-use-1-0",
           "heading": "Oikumenen kaupallisen käytön lisälupa 1.0",
           "paragraphs": [
-            "Alla ovat erillisen lisäluvan ehdot. Aineiston käyttöoikeus perustuu tähän lisälupaan vain, jos aineisto on nimenomaisesti merkitty sen ja CC BY-NC 4.0 -lisenssin piiriin. Tässä esikatselussa tällaista aineistoa ei ole vielä merkitty. Tämä teksti ei itsessään myönnä oikeuksia merkitsemättömään aineistoon."
+            [
+              "Alla ovat erillisen lisäluvan ehdot. Aineiston käyttöoikeus perustuu tähän lisälupaan vain, jos aineisto on nimenomaisesti merkitty sen ja CC BY-NC 4.0 -lisenssin piiriin. ",
+              {
+                "prelaunch": "Tässä esikatselussa tällaista aineistoa ei ole vielä merkitty.",
+                "afterLaunch": "Tällaista aineistoa ei ole vielä merkitty."
+              },
+              " Tämä teksti ei itsessään myönnä oikeuksia merkitsemättömään aineistoon."
+            ]
           ],
           "clauses": [
             {
@@ -361,7 +385,13 @@ export const legal = {
     },
     "privacy": {
       "heading": "Privacy",
-      "lead": "This notice covers the current Oikumene Works technical preview and related email correspondence. Individual projects and linked external services may have their own privacy practices.",
+      "lead": [
+        {
+          "prelaunch": "This notice covers the current Oikumene Works technical preview and related email correspondence.",
+          "afterLaunch": "This notice covers the Oikumene Works website, its development version and related email correspondence."
+        },
+        " Individual projects and linked external services may have their own privacy practices."
+      ],
       "sections": [
         {
           "heading": "Controller",
@@ -403,8 +433,19 @@ export const legal = {
           "paragraphs": [
             "Cloudflare protects this site and may store a security cookie (cf_clearance) in your browser when needed. This lets Cloudflare recognise that you have already passed a security check so you do not have to repeat it every time you open a page.",
             "The validity period for the security check is set to 30 minutes. The cookie may be updated as you use the site. Oikumene Works does not use this cookie to track visitors.",
-            "When you open the root address of the website, the initial language is selected according to your browser's language settings. You can switch languages at any time using the language links, including without JavaScript. At preview addresses, the preference saved by an earlier version is removed where possible.",
-            "Once the custom domain is active, we intend to use only existing aggregate service statistics to estimate overall usage. Any such measurement and its basis will be described here before use. No separate visitor tracking has been enabled in the preview."
+            [
+              "When you open the root address of the website, the initial language is selected according to your browser's language settings. You can switch languages at any time using the language links, including without JavaScript. ",
+              {
+                "prelaunch": "At preview addresses, the preference saved by an earlier version is removed where possible.",
+                "afterLaunch": "Where possible, the development version removes the language preference saved in your browser by an earlier version."
+              }
+            ],
+            [
+              {
+                "prelaunch": "Once the custom domain is active, we intend to use only existing aggregate service statistics to estimate overall usage. Any such measurement and its basis will be described here before use. No separate visitor tracking has been enabled in the preview.",
+                "afterLaunch": "Oikumene does not use separate visitor tracking. We intend to estimate overall website usage using only Cloudflare’s existing aggregate statistics. We will describe how and on what basis we use these statistics here before we begin doing so."
+              }
+            ]
           ],
           "links": [
             {
@@ -542,7 +583,14 @@ export const legal = {
           "id": "commercial-use-1-0",
           "heading": "Oikumene Commercial Use Additional Permission 1.0",
           "paragraphs": [
-            "The terms of the separate additional permission are set out below. This permission applies only to material expressly designated as covered by both it and CC BY-NC 4.0. No material has yet been so designated in this preview. This text does not itself grant rights in undesignated material."
+            [
+              "The terms of the separate additional permission are set out below. This permission applies only to material expressly designated as covered by both it and CC BY-NC 4.0. ",
+              {
+                "prelaunch": "No material has yet been so designated in this preview.",
+                "afterLaunch": "No material has yet been so designated."
+              },
+              " This text does not itself grant rights in undesignated material."
+            ]
           ],
           "clauses": [
             {

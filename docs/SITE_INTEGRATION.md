@@ -127,3 +127,9 @@ The Finnish [Luuk. 6:31–35](https://www.raamattu.fi/raamattu/KR92/LUK.6.31-35)
 ## Footer at launch — 12 December 2026
 
 The operator approved using “Oikumene” alone above the four existing footer links on all 28 Finnish and English pages in production and in the development preview after launch. Only the prelaunch preview retains the current development notice. The language chooser and error page keep their bilingual privacy links.
+
+## Privacy and rights wording at launch — 12 December 2026
+
+The operator approved four edits in both languages for production and the development preview after launch. The privacy notice covers both versions and related email, specifies where the old language preference is removed and describes the plan to use existing aggregate statistics. The introduction to the additional permission still states that no material has been designated. Its five clauses are unchanged.
+
+The prelaunch preview retains its current wording. No statistics collection or use was activated. Check the actual aggregate figures available after domain activation and describe their use and basis before using them.

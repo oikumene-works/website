@@ -52,9 +52,16 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   const folder=(id,label,body,cls='')=>`<details id="${id}" class="folder ${cls}"><summary><svg class="folder-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="folder-closed" d="M3 6h7l2 2h9v12H3z"/><path class="folder-open" d="M3 19V6h7l2 2h9v3M3 19l4-8h15l-3 8z"/></svg><span>${t(label)}</span></summary><div class="folder-body">${body}</div></details>`;
   return `<h1 class="visually-hidden">${t(c.home.heading)}</h1><div class="home-directory">${folder('reflection-heading',c.home.reflection,rows('reflection'),'top-folder')}${folder('projects-heading',c.home.projects,folder('software-heading',c.home.software,rows('software'))+folder('tools-heading',c.home.tools,rows('tools')),'top-folder')}</div>`;
  }
- const inlineText=segments=>segments.map(x=>typeof x==='string'?t(x):link(x.url,x.label)).join('');
+ function inlineText(value){
+  if(typeof value==='string')return t(value);
+  return value.map(part=>{
+   if(typeof part==='string')return t(part);
+   if('prelaunch' in part)return t(mode==='prelaunch'?part.prelaunch:part.afterLaunch);
+   return link(part.url,part.label);
+  }).join('');
+ }
  function clause(c){return '<h3>'+t(c.heading)+'</h3>'+c.blocks.map(b=>b.paragraph?'<p>'+inlineText(b.paragraph)+'</p>':'<ul>'+b.items.map(i=>'<li>'+inlineText(i)+'</li>').join('')+'</ul>').join('');}
- const paragraph=x=>Array.isArray(x)?'<p>'+x.map(y=>typeof y==='string'?t(y):link(y.url,y.label)).join('')+'</p>':p(x);
+ const paragraph=x=>'<p>'+inlineText(x)+'</p>';
  function references(refs,paths){
   if(!refs?.length)return '';
   const links=refs.map(r=>link(r.href??paths[r.page],r.label));
@@ -68,7 +75,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   return `<h1>${heading(d.name)}</h1>${d.description?p(d.description,'lead'):''}${actions(q,c,'project-detail-actions')}${(d.detail??[]).map(s=>p(s)).join('')}${m.length?`<section class="project-details"><h2>${t(q.area==='reflection'?(c.locale==='fi'?'Lisätietoja':'Further information'):c.projectDetails)}</h2><dl>${m.map(x=>`<dt>${t(x.label)}</dt><dd>${x.href?link(x.href,x.value):t(x.value)}</dd>`).join('')}</dl></section>`:''}<p class="back-link">${link(c.paths.home+'#entry-'+q.id,c.home.back)}</p>`;
  }
  function feedback(c){const d=c.feedback;return `<h1>${t(d.heading)}</h1>${p(d.lead,'lead')}<p class="feedback-address">${link("mailto:"+d.address,d.address)}</p>${sections(d.sections,c.paths)}`;}
- function info(c,d){return `<h1>${t(d.heading)}</h1>${p(d.lead,'lead')}${sections(d.sections,c.paths)}`;}
+ function info(c,d){return `<h1>${t(d.heading)}</h1><p class="lead">${inlineText(d.lead)}</p>${sections(d.sections,c.paths)}`;}
  for(const c of Object.values(site)){
   const bodies={home:()=>directory(c),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),rights:()=>info(c,c.rights)};
   for(const key of keys)out[c.paths[key].slice(1)+'index.html']=shell(c,key,c[key].heading,bodies[key]());
