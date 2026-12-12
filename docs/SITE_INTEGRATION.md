@@ -77,3 +77,9 @@ The bilingual preview now explains how the rider's own bicycle fits the indoor t
 ## Visual Routines — 12 December 2026
 
 The operator approved both language versions. The introduction refers to everyday routines. The detail pages explain how to add pictures to individual steps, resume an interrupted routine and use the app offline without an account. The links to F-Droid and GitHub remain unchanged.
+
+## Reflow with enlarged text — 12 December 2026
+
+At 390 CSS px with 150% root text size, the Finnish Deep Research Prompt Builder and privacy pages overflowed by 32 and 37 px respectively. Allow long words to wrap, provide discretionary breaks in the two reported headings and keep the language buttons within their container. The copy and links are unchanged.
+
+Browser checks now combine 320 and 390 CSS px with 125%, 150% and 200% root text size on every selected page. In local Chromium the full run went from 29 layout failures to zero across 302 checks on 30 pages. These are simulations. Native zoom, phones and screen readers were not tested in this pass.

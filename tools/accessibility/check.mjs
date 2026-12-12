@@ -221,6 +221,14 @@ try {
       if(home(route))await expand(page);
       await geometry(page,route,'320px');
       // These are reflow and text-resize simulations, not native browser zoom.
+      // Keep the folders expanded and exercise narrow widths and large text together.
+      for(const width of [320,390]){
+        await page.setViewportSize({...narrow,width});
+        for(const percent of [125,150,200]){
+          await page.evaluate(size=>{document.documentElement.style.fontSize=size+'%';},percent);
+          await geometry(page,route,`${width}px-text${percent}`);
+        }
+      }
       await load(page,origin,route,normal);
       await page.addStyleTag({content:'html { font-size: 200% !important; }'});
       if(home(route))await expand(page);

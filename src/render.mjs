@@ -3,6 +3,11 @@
 export function renderSite(site,projects,brand,css,language,headers){
  const out={};
  const t=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+ // Suggest word breaks in visible headings even without a Finnish dictionary.
+ // Keep titles, links and the editorial source free of soft hyphens.
+ const breaks=new Map(['Syvä-tutkimus-ohjeen','muodos-taja','Sähkö-posti-yhteyden-otot']
+   .map(word=>[word.replaceAll('-',''),word.replaceAll('-','&shy;')]));
+ const heading=s=>t(s).replace(/\p{L}+/gu,word=>breaks.get(word)??word);
  const p=(s,cls='')=>`<p${cls?` class="${cls}"`:''}>${t(s)}</p>`;
  const link=(url,label,attrs='')=>`<a href="${t(url)}"${attrs?' '+attrs:''}>${t(label)}</a>`;
  const keys=['home','about','feedback','privacy','agape','rights'];
@@ -35,12 +40,12 @@ export function renderSite(site,projects,brand,css,language,headers){
  const inlineText=segments=>segments.map(x=>typeof x==='string'?t(x):link(x.url,x.label)).join('');
  function clause(c){return '<h3>'+t(c.heading)+'</h3>'+c.blocks.map(b=>b.paragraph?'<p>'+inlineText(b.paragraph)+'</p>':'<ul>'+b.items.map(i=>'<li>'+inlineText(i)+'</li>').join('')+'</ul>').join('');}
  const paragraph=x=>Array.isArray(x)?'<p>'+x.map(y=>typeof y==='string'?t(y):link(y.url,y.label)).join('')+'</p>':p(x);
- function sections(ss){return ss.map(s=>'<section'+(s.id?' id="'+t(s.id)+'"':'')+'><h2>'+t(s.heading)+'</h2>'+(s.items?.length?'<ul>'+s.items.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+s.paragraphs.map(paragraph).join('')+(s.reference?'<p class="principles-reference">'+link(s.reference.href,s.reference.label)+'</p>':'')+(s.links?.length?'<ul>'+s.links.map(x=>'<li>'+link(x.url,x.label)+'</li>').join('')+'</ul>':'')+(s.clauses??[]).map(clause).join('')+'</section>').join('');}
+ function sections(ss){return ss.map(s=>'<section'+(s.id?' id="'+t(s.id)+'"':'')+'><h2>'+heading(s.heading)+'</h2>'+(s.items?.length?'<ul>'+s.items.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+s.paragraphs.map(paragraph).join('')+(s.reference?'<p class="principles-reference">'+link(s.reference.href,s.reference.label)+'</p>':'')+(s.links?.length?'<ul>'+s.links.map(x=>'<li>'+link(x.url,x.label)+'</li>').join('')+'</ul>':'')+(s.clauses??[]).map(clause).join('')+'</section>').join('');}
  function about(c){const d=c.about;return `<h1>${t(d.heading)}</h1>${d.lead?p(d.lead):''}${sections(d.sections)}`;}
  function agape(c){const d=c.agape;return `<h1>${t(d.heading)}</h1>${d.paragraphs.map(s=>p(s)).join('')}<h2>${t(d.sourcesHeading)}</h2>${p(d.sources)}`;}
  function project(c,q){
   const d=q[c.locale],m=d.metadata??[];
-  return `<h1>${t(d.name)}</h1>${d.description?p(d.description,'lead'):''}${actions(q,c,'project-detail-actions')}${(d.detail??[]).map(s=>p(s)).join('')}${m.length?`<section class="project-details"><h2>${t(q.area==='reflection'?(c.locale==='fi'?'Lisätietoja':'Further information'):c.projectDetails)}</h2><dl>${m.map(x=>`<dt>${t(x.label)}</dt><dd>${x.href?link(x.href,x.value):t(x.value)}</dd>`).join('')}</dl></section>`:''}<p class="back-link">${link(c.paths.home+'#entry-'+q.id,c.home.back)}</p>`;
+  return `<h1>${heading(d.name)}</h1>${d.description?p(d.description,'lead'):''}${actions(q,c,'project-detail-actions')}${(d.detail??[]).map(s=>p(s)).join('')}${m.length?`<section class="project-details"><h2>${t(q.area==='reflection'?(c.locale==='fi'?'Lisätietoja':'Further information'):c.projectDetails)}</h2><dl>${m.map(x=>`<dt>${t(x.label)}</dt><dd>${x.href?link(x.href,x.value):t(x.value)}</dd>`).join('')}</dl></section>`:''}<p class="back-link">${link(c.paths.home+'#entry-'+q.id,c.home.back)}</p>`;
  }
  function feedback(c){const d=c.feedback;return `<h1>${t(d.heading)}</h1>${p(d.lead,'lead')}<p class="feedback-address">${link("mailto:"+d.address,d.address)}</p>${sections(d.sections)}`;}
  function info(d){return `<h1>${t(d.heading)}</h1>${p(d.lead,'lead')}${sections(d.sections)}`;}
