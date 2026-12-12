@@ -142,7 +142,7 @@ test('public information is integrated in both languages',async()=>{
   }
   const priv=await read(fileFor(c.paths.privacy));
   for(const s of ['Jyri Wennström','contact@oikumene.works','Cloudflare','Tutao GmbH'])assert.ok(priv.includes(s),s);
-  assert.ok(priv.includes(c.locale==='fi'?'ei tallenna kielivalintaa selaimeen':'does not save your language choice in the browser'));
+  assert.ok(priv.includes(c.locale==='fi'?'Ei tallenna kielivalintaa selaimeen.':'It does not save your language choice in your browser.'));
   assert.doesNotMatch(priv,/localStorage|oikumene\.language/);
   const rights=await read(fileFor(c.paths.rights));assert.ok(rights.includes(c.paths.feedback));
   const contact=await read(fileFor(c.paths.feedback));assert.ok(contact.includes('mailto:contact@oikumene.works'));
