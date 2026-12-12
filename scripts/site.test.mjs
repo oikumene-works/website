@@ -225,3 +225,20 @@ test('privacy page starts with a plain-language summary and avoids duplicate con
   assert.doesNotMatch(page,c.locale==='fi'?/Sivustolla ei ole käyttäjätilejä, kyselyvastauksia tallentavaa palvelua tai toimivaa palautelomaketta/:/The website has no user accounts, service storing questionnaire answers, or working feedback form/);
  }
 });
+
+test('privacy summary is ordered before its clarification and replaces repeated negatives',async()=>{
+ for(const c of Object.values(site)){
+  const page=await read(fileFor(c.paths.privacy));
+  const summary=page.indexOf(c.locale==='fi'?'Lyhyesti: mitä tämä sivusto ei tee':'In short: what this website does not do');
+  const list=page.indexOf('<ul>',summary);
+  const close=page.indexOf('</ul>',list);
+  const clarification=page.indexOf(c.locale==='fi'?'Tämä ei tarkoita, ettei sivuston käytöstä käsiteltäisi teknisiä tietoja.':'This does not mean that no technical information is processed when the site is used.',summary);
+  assert.ok(summary>=0&&list>summary&&close>list&&clarification>close,c.locale+' summary list precedes clarification');
+  const technical=page.slice(page.indexOf(c.locale==='fi'?'<h2>Sivuston toimittaminen':'<h2>Delivering and protecting'),page.indexOf(c.locale==='fi'?'<h2>Evästeet':'<h2>Cookies'));
+  assert.doesNotMatch(technical,c.locale==='fi'?/Ei edellytä rekisteröitymistä|Sivustolla ei ole käyttäjätilejä/:/does not require registration|has no user accounts/);
+  const cookies=page.slice(page.indexOf(c.locale==='fi'?'<h2>Evästeet':'<h2>Cookies'),page.indexOf(c.locale==='fi'?'<h2>Sähköpostiyhteydenotot':'<h2>Email correspondence'));
+  assert.doesNotMatch(cookies,c.locale==='fi'?/ei tallenna kielivalintaa selaimeen/:/does not save your language choice in the browser/);
+  const rights=page.slice(page.indexOf(c.locale==='fi'?'<h2>Oikeutesi':'<h2>Your rights'));
+  assert.doesNotMatch(rights,c.locale==='fi'?/rekisteröitymistä|automaattiseen käsittelyyn perustuvia/:/require registration|automated processing/);
+ }
+});
