@@ -28,7 +28,7 @@ export const site = {
       "rights": "/fi/kayttooikeudet/"
     },
     "projectBase": "/fi/projektit/",
-    "footer": "Oikumene · Sivusto on kehitteillä.",
+    "prelaunchFooter": "Oikumene · Sivusto on kehitteillä.",
     "home": {
       "heading": "Etusivu",
       "back": "Takaisin etusivulle",
@@ -106,7 +106,7 @@ export const site = {
       "rights": "/en/rights/"
     },
     "projectBase": "/en/projects/",
-    "footer": "Oikumene · The site is under development.",
+    "prelaunchFooter": "Oikumene · The site is under development.",
     "home": {
       "heading": "Home",
       "back": "Back to home",

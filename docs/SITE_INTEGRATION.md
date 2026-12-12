@@ -123,3 +123,7 @@ The launch switch has been prepared and remains off. No custom domain, DNS, acce
 The operator approved including both Agape pages in the first release. At the end of the guiding principles, the Finnish and English About pages now pair the existing Luke 6:31–35 reference with “Mitä agape tarkoittaa?” and “What does agape mean?” respectively. The links stack when space is limited. The Agape texts and sources, main navigation and site-wide footer remain unchanged.
 
 The Finnish [Luuk. 6:31–35](https://www.raamattu.fi/raamattu/KR92/LUK.6.31-35) link now opens the same 1992 Finnish translation (KR92) on Raamattu.fi. The English link still points to the NRSVue on Biblia.
+
+## Footer at launch — 12 December 2026
+
+The operator approved using “Oikumene” alone above the four existing footer links on all 28 Finnish and English pages in production and in the development preview after launch. Only the prelaunch preview retains the current development notice. The language chooser and error page keep their bilingual privacy links.

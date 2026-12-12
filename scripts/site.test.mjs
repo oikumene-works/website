@@ -63,7 +63,7 @@ test('crawlers can read preview noindex and security headers remain staged',asyn
  const h=await read('_headers');
  for(const s of ["X-Robots-Tag: noindex, nofollow","X-Content-Type-Options: nosniff","default-src 'none'","script-src 'self'","form-action 'none'","frame-ancestors 'none'"])assert.ok(h.includes(s));
 });
-test('only the development preview links to the live site and only production permits indexing',async()=>{
+test('banners, footers and indexing match each launch stage',async()=>{
  const args=[site,projects,brand,await read('assets/site.css'),await read('assets/language.js'),await read('_headers')];
  const preview=renderSite(...args,{mode:'prelaunch'});
  const development=renderSite(...args,{mode:'development'});
@@ -88,7 +88,19 @@ test('only the development preview links to the live site and only production pe
    for(const [lang,message] of Object.entries(messages)){
     assert.equal(bars[0].includes(message),path.startsWith(lang+'/')||!path.includes('/'),path+' '+lang);
    }
-   const body=data.replace(banner,'');
+   let body=data.replace(banner,'');
+   const c=site[path.split('/')[0]];
+   if(c){
+    const notice='<p>'+c.prelaunchFooter+'</p>';
+    assert.ok(body.includes('<footer><div class="wrap">'+notice),path);
+    body=body.replace(notice,'<p>Oikumene</p>');
+    for(const html of [development[path],indexed[path]]){
+     const footer=html.match(/<footer>.*?<\/footer>/s)?.[0];
+     assert.ok(footer?.includes('<p>Oikumene</p>'),path);
+     const links=[...footer.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+     assert.deepEqual(links,[c.paths.about,c.paths.privacy,c.paths.rights,c.paths.feedback],path);
+    }
+   }
    assert.equal(development[path].replace(banner,''),body,path);
    assert.equal(indexed[path],path==='404.html'?body:body.replace(robots,''),path);
    assert.doesNotMatch(indexed[path],/class="preview"/,path);
