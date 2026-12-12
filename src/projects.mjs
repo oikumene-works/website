@@ -197,7 +197,7 @@ export const projects = [
       "name": "TASI",
       "description": "Työkaluja ja ohjeita TASI-mittalaitteiden liittämiseen tietokoneeseen. Projekti keskittyy tällä hetkellä nelikanavaiseen TA612C-lämpömittariin.",
       "detail": [
-        "Linuxissa voit tallentaa kaikkien neljän kanavan lämpötilat mittauksen aikana CSV-tiedostoon tai siirtää mittarin muistiin tallennetut tulokset tietokoneelle.",
+        "Linuxissa testatulla Python-skriptillä voit tallentaa kaikkien neljän kanavan lämpötilat mittauksen aikana CSV-tiedostoon tai siirtää mittarin muistiin tallennetut tulokset tietokoneelle.",
         "Aineisto sisältää myös tutkimustuloksia mittarin käyttämästä tiedonsiirtoprotokollasta.",
         "DataExplorerin versio 4.0.8 sisältää TA612C-liitännäisen."
       ]
@@ -206,7 +206,7 @@ export const projects = [
       "name": "TASI",
       "description": "Tools and guides for connecting TASI measurement devices to a computer. The project currently focuses on the TA612C four-channel thermometer.",
       "detail": [
-        "On Linux, you can log temperatures from all four channels to a CSV file during measurement or download readings stored in the thermometer’s memory.",
+        "With the Python script, tested on Linux, you can log temperatures from all four channels to a CSV file during measurement or download readings stored in the thermometer’s memory.",
         "The material also includes research findings on the thermometer’s communication protocol.",
         "DataExplorer 4.0.8 includes the TA612C plugin."
       ]

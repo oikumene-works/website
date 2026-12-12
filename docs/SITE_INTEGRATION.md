@@ -94,4 +94,4 @@ The operator approved both language versions. The home pages introduce the two c
 
 ## TASI — 12 December 2026
 
-The operator approved both language versions and a link to the official DataExplorer download page alongside the existing GitHub link. The project pages describe live CSV logging, retrieval of saved measurements and protocol research. Linux is the documented platform for the Python tool. Operation with the physical meter on other platforms remains unverified in this review.
+The operator approved both language versions and a link to the official DataExplorer download page alongside the existing GitHub link. The project pages describe live CSV logging, retrieval of saved measurements and protocol research. The approved clarification names Linux as the platform on which the Python script was tested. Operation with the physical meter on other platforms remains unverified in this review.
