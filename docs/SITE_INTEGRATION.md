@@ -95,3 +95,9 @@ The operator approved both language versions. The home pages introduce the two c
 ## TASI — 12 December 2026
 
 The operator approved both language versions and a link to the official DataExplorer download page alongside the existing GitHub link. The project pages describe live CSV logging, retrieval of saved measurements and protocol research. The approved clarification names Linux as the platform on which the Python script was tested. Operation with the physical meter on other platforms remains unverified in this review.
+
+## App Testing Notes and project review closeout — 12 December 2026
+
+The operator approved both language versions. The project pages explain the division of work between the person and the assistant, illustrate missing address details in a backup and describe the limits of the starter kit's validation. The starter guide, repository links and CC BY 4.0 scope are unchanged.
+
+All eight project descriptions have now been reviewed and approved in Finnish and English. This completes the project copy review. The site remains a preview.

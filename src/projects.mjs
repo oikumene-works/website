@@ -239,9 +239,11 @@ export const projects = [
     "id": "app-testing-notes",
     "fi": {
       "name": "App Testing Notes",
-      "description": "Ohjeita, menetelmiä ja käytännön esimerkkejä Android-sovellusten testaamisesta tekoälyn kanssa.",
+      "description": "Ohjeita ja käytännön esimerkkejä Android-sovellusten testaamiseen yhdessä tekoälyavustajan kanssa.",
       "detail": [
-        "Aineisto perustuu ihmisen ja Codexin yhteistyössä tehtyihin sovellustesteihin. Aloituspakettia ei ole vielä varmennettu uusilla käyttäjillä tai muilla avustajilla."
+        "Valitset sovelluksen ja kerrot, mitä haluat selvittää. Tekoälyavustaja ehdottaa testiä ja hoitaa sovitut tekniset työvaiheet. Osallistut itse silloin, kun tarvitaan omia havaintojasi tai toimiasi.",
+        "Eräässä esimerkkitestissä varmuuskopiosta löytyivät kaikki viisi testiä varten luotua yhteystietoa. Kahdesta puuttui kuitenkin osa osoitteesta.",
+        "Esimerkit perustuvat Codexin kanssa Linuxissa tehtyihin testeihin. Aloituspakettia ei ole vielä kokeiltu uusien käyttäjien kanssa eikä sen toimivuutta ole varmennettu muilla tekoälyavustajilla tai käyttöjärjestelmillä."
       ],
       "metadata": [
         {
@@ -253,9 +255,11 @@ export const projects = [
     },
     "en": {
       "name": "App Testing Notes",
-      "description": "Guides, methods and practical examples of testing Android apps with AI.",
+      "description": "Guides and practical examples of testing Android apps together with an AI assistant.",
       "detail": [
-        "The material is based on app tests carried out by a person in collaboration with Codex. The starter kit has not yet been validated with newcomers or other assistants."
+        "You choose an app and explain what you want to find out. The AI assistant proposes a test and handles the agreed technical work. You take part when your own observations or actions are needed.",
+        "In one example, a backup contained all five contacts created for the test. Parts of two addresses were missing, however.",
+        "The examples come from tests conducted with Codex on Linux. The starter kit has not yet been tried by newcomers or validated with other AI assistants or operating systems."
       ],
       "metadata": [
         {
