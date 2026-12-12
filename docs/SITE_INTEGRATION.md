@@ -41,3 +41,7 @@ The operator approved removing their personal name from the About maintainer par
 ## Contact page review — 12 December 2026
 
 The operator reviewed the Finnish contact/feedback page and reported no observations or requested changes. Accepted as-is for the current review; no wording or behavior changed. The page remains email-only and has no working form or data submission. This is an operator's visual/content review, not a technical or accessibility certification. The accessibility workflow for this revision completed successfully (run 48904764401). The Cloudflare preview build for the same revision completed successfully (1fb6af68-b59f-4bac-aab9-5e80f570e09c). No public content, DNS, mail or production settings changed.
+
+## Rights page lead — approved 12 December 2026
+
+The operator approved separating the general aim from the professional/commercial-use point. Finnish wording is exactly: “Oikumenen tavoitteena on, että maksuttomista aineistoista on hyötyä. Myös ammatillisessa ja kaupallisessa toiminnassa.” English rendering: “Oikumene aims to make its free resources useful. This includes professional and commercial use.” The full legal terms below remain unchanged. Both rendered pages updated from the source data; a test checks both lead paragraphs. This stylistic split does not grant commercial rights or alter any material-specific licence. No other wording, legal terms, DNS, production or project scope changed.

@@ -142,7 +142,7 @@ export const legal = {
     },
     "rights": {
       "heading": "Käyttöoikeudet",
-      "lead": "Oikumenen tavoitteena on, että maksuttomista aineistoista on hyötyä myös ammatillisessa ja kaupallisessa toiminnassa.",
+      "lead": "Oikumenen tavoitteena on, että maksuttomista aineistoista on hyötyä. Myös ammatillisessa ja kaupallisessa toiminnassa.",
       "sections": [
         {
           "heading": "Aineistokohtaiset lisenssit",
@@ -425,7 +425,7 @@ export const legal = {
     },
     "rights": {
       "heading": "Rights and licences",
-      "lead": "Oikumene aims to make its free resources useful in professional and commercial activities as well as in private life.",
+      "lead": "Oikumene aims to make its free resources useful. This includes professional and commercial use.",
       "sections": [
         {
           "heading": "Licences for individual resources",

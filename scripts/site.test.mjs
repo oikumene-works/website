@@ -187,3 +187,14 @@ test('About describes independence without naming the maintainer; privacy identi
   assert.ok(privacy.includes('Jyri Wennström'),c.locale+' privacy notice identifies the controller');
  }
 });
+
+test('rights page states the general aim before naming professional and commercial use',async()=>{
+ const expected={
+  fi:'Oikumenen tavoitteena on, että maksuttomista aineistoista on hyötyä. Myös ammatillisessa ja kaupallisessa toiminnassa.',
+  en:'Oikumene aims to make its free resources useful. This includes professional and commercial use.'
+ };
+ for(const c of Object.values(site)){
+  const page=await read(fileFor(c.paths.rights));
+  assert.ok(page.includes('<p class="lead">'+expected[c.locale]+'</p>'),c.locale+' rights lead');
+ }
+});
