@@ -1,0 +1,328 @@
+// Stable entry IDs, area placement and optional localized metadata/action lists.
+export const projects = [
+  {
+    "id": "deep-research-guide",
+    "fi": {
+      "name": "Syvätutkimusohjeen muodostaja",
+      "description": "Muodosta ohje tekoälylle yksittäisen väitteen lähdekriittiseen tutkimiseen.",
+      "detail": [
+        "Kirjoita tutkittava väite ja kopioi työkalun muodostama ohje valitsemasi tekoälyn keskusteluun. Voit itse määrittää, millä kielellä haluat tutkimusvastauksen.",
+        "Nykyisen työkalun rinnalle suunnitellaan menetelmää avoimien tutkimuskysymysten käsittelyyn."
+      ]
+    },
+    "en": {
+      "name": "Deep Research Prompt Builder",
+      "description": "Create a prompt for an AI to investigate a specific claim and critically assess the sources.",
+      "detail": [
+        "Enter the claim you want to investigate and copy the generated prompt into a conversation with the AI of your choice. The tool is in Finnish, but you can specify the language of the research response.",
+        "A method for investigating open-ended research questions is also being planned."
+      ]
+    },
+    "actions": [
+      {
+        "fi": {
+          "href": "https://wennström.fi/syvatutkimus/",
+          "label": "Avaa nykyinen väitteen tutkimisohje"
+        },
+        "en": {
+          "href": "https://wennström.fi/syvatutkimus/",
+          "label": "Open the current claim research guide (Finnish)"
+        }
+      }
+    ],
+    "area": "reflection"
+  },
+  {
+    "id": "christian-belief-explorer",
+    "fi": {
+      "name": "Tutki kristillisiä näkemyksiä",
+      "description": "Joidenkin kristillisen uskon yksittäisiin kysymyksiin liittyvien näkemysten vertailuun ja itsenäiseen tutkimiseen.",
+      "detail": [
+        "Kysymyksiin ja lähteisiin perustuva kokeellinen hanke. Ensimmäinen pilotti käsittelee Raamattua ja sen tulkinnan auktoriteettia."
+      ],
+      "metadata": [
+        {
+          "label": "Kehitysvaihe",
+          "value": "Kehitteillä",
+          "showOnHome": true
+        },
+        {
+          "label": "Käyttöoikeudet",
+          "value": "CC0 1.0 (projektin alkuperäinen aineisto)",
+          "href": "https://github.com/oikumene-works/christian-belief-explorer/blob/main/LICENSE"
+        }
+      ]
+    },
+    "en": {
+      "name": "Explore Christian Perspectives",
+      "description": "For comparing and independently exploring some perspectives on specific questions of Christian faith.",
+      "detail": [
+        "An experimental project based on questions and sources. The first pilot explores the Bible and interpretive authority."
+      ],
+      "metadata": [
+        {
+          "label": "Development stage",
+          "value": "In development",
+          "showOnHome": true
+        },
+        {
+          "label": "License",
+          "value": "CC0 1.0 (original project material)",
+          "href": "https://github.com/oikumene-works/christian-belief-explorer/blob/main/LICENSE"
+        }
+      ]
+    },
+    "actions": [],
+    "area": "reflection"
+  },
+  {
+    "id": "ewoc",
+    "area": "software",
+    "fi": {
+      "name": "Ewoc",
+      "description": "Maksuton Android-sovellus ohjattuihin sisäpyöräilyharjoituksiin.",
+      "detail": [
+        "Voit harjoitella Ewocin avulla kuntopyörällä tai omalla polkupyörälläsi, joka on kiinnitetty harjoitusvastukseen. Kuntopyörän tai harjoitusvastuksen on tuettava Bluetoothin FTMS-standardia.",
+        "Voit käyttää valmiita harjoituksia tai suunnitella omia Android-sovelluksessa tai erillisellä tietokoneohjelmalla. Harjoitustiedostot tallennetaan paikallisesti."
+      ]
+    },
+    "en": {
+      "name": "Ewoc",
+      "description": "A free Android app for structured indoor cycling workouts.",
+      "detail": [
+        "You can use Ewoc with an exercise bike or with your own bicycle mounted on an indoor trainer. The exercise bike or trainer must support Bluetooth FTMS.",
+        "You can use existing workouts or create your own in the Android app or with the separate desktop editor. Workout files are stored locally."
+      ]
+    },
+    "actions": [
+      {
+        "fi": {
+          "href": "https://f-droid.org/packages/io.github.ewoc2026.ewoc/",
+          "label": "Avaa F-Droidissa"
+        },
+        "en": {
+          "href": "https://f-droid.org/packages/io.github.ewoc2026.ewoc/",
+          "label": "Open in F-Droid"
+        }
+      },
+      {
+        "fi": {
+          "href": "https://github.com/Ewoc2026/ewoc",
+          "label": "Lähdekoodi GitHubissa"
+        },
+        "en": {
+          "href": "https://github.com/Ewoc2026/ewoc",
+          "label": "Source code on GitHub"
+        }
+      }
+    ]
+  },
+  {
+    "id": "visual-routines",
+    "area": "software",
+    "fi": {
+      "name": "Visual Routines",
+      "description": "Maksuton avoimen lähdekoodin Android-sovellus, joka opastaa arjen rutiineissa askel kerrallaan.",
+      "detail": [
+        "Voit luoda omia rutiineja ja liittää haluamiisi askeliin kuvan. Sovellus näyttää yhden askeleen kerrallaan. Jos tekeminen keskeytyy, voit jatkaa siitä, mihin jäit.",
+        "Rutiinisi tallentuvat omalle laitteellesi. Sovellus toimii ilman käyttäjätiliä ja verkkoyhteyttä."
+      ]
+    },
+    "en": {
+      "name": "Visual Routines",
+      "description": "A free, open-source Android app that guides you through everyday routines one step at a time.",
+      "detail": [
+        "You can create your own routines and add a picture to any step. The app shows one step at a time. If you’re interrupted, you can pick up where you left off.",
+        "Your routines are stored on your device. The app works offline and requires no account."
+      ]
+    },
+    "actions": [
+      {
+        "fi": {
+          "href": "https://f-droid.org/packages/io.github.ewoc2026.visualroutines/",
+          "label": "Avaa F-Droidissa"
+        },
+        "en": {
+          "href": "https://f-droid.org/packages/io.github.ewoc2026.visualroutines/",
+          "label": "Open in F-Droid"
+        }
+      },
+      {
+        "fi": {
+          "href": "https://github.com/oikumene-works/visual-routines",
+          "label": "Lähdekoodi GitHubissa"
+        },
+        "en": {
+          "href": "https://github.com/oikumene-works/visual-routines",
+          "label": "Source code on GitHub"
+        }
+      }
+    ]
+  },
+  {
+    "id": "android-test-helpers",
+    "area": "tools",
+    "fi": {
+      "name": "Android Test Helpers",
+      "description": "Kaksi komentorivityökalua Android-sovellusten testaajille. Toinen auttaa dokumentoimaan käyttöliittymän ongelmia ja toinen tarkistamaan verkkoliikenteen tallenteita.",
+      "detail": [
+        "Oletetaan, että sovelluksen painike katoaa näkyvistä, kun suurennat tekstiä. Ensimmäisellä työkalulla voit tallentaa yhdellä komennolla kuvakaappauksen, käyttöliittymän rakenteen ja laitteen tekstikokoasetuksen.",
+        "Entä jos sovellus sai palvelimelta vastauksen, mutta verkkoliikenteen tallenne on tyhjä? Toisella työkalulla voit verrata tallennetta sovelluksen ja palvelimen tietoihin samasta HTTP-yhteydestä."
+      ]
+    },
+    "en": {
+      "name": "Android Test Helpers",
+      "description": "Two command-line tools for Android app testers. One helps document user interface issues and the other helps check network traffic recordings.",
+      "detail": [
+        "Suppose a button disappears when you increase the text size. With the first tool, you can save a screenshot, the UI hierarchy and the device’s font scale with a single command.",
+        "What if the app received a response from the server, but the network recording is empty? The second tool lets you compare the recording with information from both the app and the server about the same HTTP connection."
+      ]
+    },
+    "actions": [
+      {
+        "fi": {
+          "href": "https://github.com/oikumene-works/android-test-helpers",
+          "label": "Avaa aineisto GitHubissa"
+        },
+        "en": {
+          "href": "https://github.com/oikumene-works/android-test-helpers",
+          "label": "Open the material on GitHub"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tasi",
+    "fi": {
+      "name": "TASI",
+      "description": "Työkaluja ja ohjeita TASI-mittalaitteiden liittämiseen tietokoneeseen. Projekti keskittyy tällä hetkellä nelikanavaiseen TA612C-lämpömittariin.",
+      "detail": [
+        "Linuxissa testatulla Python-skriptillä voit tallentaa kaikkien neljän kanavan lämpötilat mittauksen aikana CSV-tiedostoon tai siirtää mittarin muistiin tallennetut tulokset tietokoneelle.",
+        "Aineisto sisältää myös tutkimustuloksia mittarin käyttämästä tiedonsiirtoprotokollasta.",
+        "DataExplorerin versio 4.0.8 sisältää TA612C-liitännäisen."
+      ]
+    },
+    "en": {
+      "name": "TASI",
+      "description": "Tools and guides for connecting TASI measurement devices to a computer. The project currently focuses on the TA612C four-channel thermometer.",
+      "detail": [
+        "With the Python script, tested on Linux, you can log temperatures from all four channels to a CSV file during measurement or download readings stored in the thermometer’s memory.",
+        "The material also includes research findings on the thermometer’s communication protocol.",
+        "DataExplorer 4.0.8 includes the TA612C plugin."
+      ]
+    },
+    "actions": [
+      {
+        "fi": {
+          "href": "https://www.nongnu.org/dataexplorer/download.html",
+          "label": "Lataa DataExplorer"
+        },
+        "en": {
+          "href": "https://www.nongnu.org/dataexplorer/download.html",
+          "label": "Download DataExplorer"
+        }
+      },
+      {
+        "fi": {
+          "href": "https://github.com/oikumene-works/tasi",
+          "label": "Avaa aineisto GitHubissa"
+        },
+        "en": {
+          "href": "https://github.com/oikumene-works/tasi",
+          "label": "Open the material on GitHub"
+        }
+      }
+    ],
+    "area": "tools"
+  },
+  {
+    "id": "app-testing-notes",
+    "fi": {
+      "name": "App Testing Notes",
+      "description": "Ohjeita ja käytännön esimerkkejä Android-sovellusten testaamiseen yhdessä tekoälyavustajan kanssa.",
+      "detail": [
+        "Valitset sovelluksen ja kerrot, mitä haluat selvittää. Tekoälyavustaja ehdottaa testiä ja hoitaa sovitut tekniset työvaiheet. Osallistut itse silloin, kun tarvitaan omia havaintojasi tai toimiasi.",
+        "Eräässä esimerkkitestissä varmuuskopiosta löytyivät kaikki viisi testiä varten luotua yhteystietoa. Kahdesta puuttui kuitenkin osa osoitteesta.",
+        "Esimerkit perustuvat Codexin kanssa Linuxissa tehtyihin testeihin. Aloituspakettia ei ole vielä kokeiltu uusien käyttäjien kanssa eikä sen toimivuutta ole varmennettu muilla tekoälyavustajilla tai käyttöjärjestelmillä."
+      ],
+      "metadata": [
+        {
+          "label": "Käyttöoikeudet",
+          "value": "CC BY 4.0 (alkuperäinen dokumentaatio ja tekstipohjat)",
+          "href": "https://github.com/oikumene-works/app-testing-notes/blob/main/LICENSE"
+        }
+      ]
+    },
+    "en": {
+      "name": "App Testing Notes",
+      "description": "Guides and practical examples of testing Android apps together with an AI assistant.",
+      "detail": [
+        "You choose an app and explain what you want to find out. The AI assistant proposes a test and handles the agreed technical work. You take part when your own observations or actions are needed.",
+        "In one example, a backup contained all five contacts created for the test. Parts of two addresses were missing, however.",
+        "The examples come from tests conducted with Codex on Linux. The starter kit has not yet been tried by newcomers or validated with other AI assistants or operating systems."
+      ],
+      "metadata": [
+        {
+          "label": "License",
+          "value": "CC BY 4.0 (original documentation and text templates)",
+          "href": "https://github.com/oikumene-works/app-testing-notes/blob/main/LICENSE"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "fi": {
+          "href": "https://github.com/oikumene-works/app-testing-notes/blob/main/starter/README.md",
+          "label": "Lue aloitusohje"
+        },
+        "en": {
+          "href": "https://github.com/oikumene-works/app-testing-notes/blob/main/starter/README.md",
+          "label": "Read the starter guide"
+        }
+      },
+      {
+        "fi": {
+          "href": "https://github.com/oikumene-works/app-testing-notes",
+          "label": "Avaa aineisto GitHubissa"
+        },
+        "en": {
+          "href": "https://github.com/oikumene-works/app-testing-notes",
+          "label": "Open the material on GitHub"
+        }
+      }
+    ],
+    "area": "tools"
+  },
+  {
+    "id": "flip-the-phone",
+    "area": "tools",
+    "fi": {
+      "name": "Flip the Phone",
+      "description": "Ratkaisu kehitettiin henkilölle, jolle kosketusnäytön käyttö oli hankalaa. ChatGPT-puhekeskustelu alkaa, kun puhelin käännetään näyttö ylöspäin, ja päättyy, kun se käännetään näyttö alaspäin.",
+      "detail": [
+        "Kokeellinen ratkaisu toimii Android-puhelimella, kun näyttö on päällä ja lukitus avattu. Keskustelun päättäminen puhelinta kääntämällä edellyttää, että ChatGPT:n taustakeskustelut on poistettu käytöstä.",
+        "Asennus ja ylläpito voivat vaatia avustajan."
+      ]
+    },
+    "en": {
+      "name": "Flip the Phone",
+      "description": "This setup was developed for someone who found touchscreens difficult to use. Turning the phone face up starts a ChatGPT voice conversation. Turning it face down ends it.",
+      "detail": [
+        "This experimental setup works on an Android phone with the screen on and the phone unlocked. For the face-down gesture to end the conversation, Background Conversations must be turned off in ChatGPT.",
+        "Installation and maintenance may require assistance."
+      ]
+    },
+    "actions": [
+      {
+        "fi": {
+          "href": "https://github.com/oikumene-works/android-flip-voice",
+          "label": "Avaa aineisto GitHubissa"
+        },
+        "en": {
+          "href": "https://github.com/oikumene-works/android-flip-voice",
+          "label": "Open the material on GitHub"
+        }
+      }
+    ]
+  }
+];

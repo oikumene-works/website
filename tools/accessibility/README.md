@@ -1,0 +1,35 @@
+# Accessibility checks (development only)
+
+This is the initial automation-first baseline for the integrated site preview, approved by the operator on 10 December 2026. Target WCAG 2.2 AA; no routine maintainer TalkBack navigation. Do not equate any test pass with conformance.
+
+## Run
+
+From the repository root:
+
+```sh
+npm test
+npm --prefix tools/accessibility ci --ignore-scripts
+cd tools/accessibility
+./node_modules/.bin/playwright install --with-deps chromium
+npm run test:full
+```
+
+The dependency lock is confined to this development directory. It was prepared from exact version manifests and tarball integrity values from the npm registry (Playwright 1.64.1, axe integration 4.14.1 and their dependencies); the first npm ci run must confirm it. No test assets are built into public/. The existing Cloudflare build stays dependency-free.
+
+The GitHub workflow runs on relevant pushes to main and preview branches; docs-only changes do not trigger it. Compare generated HTML against the previous commit for content-only edits. Run targeted scans and layout checks on the affected pages; fall back to all pages when the previous commit/affected pages are not known, a route is removed, or shared code changes. Shared changes and manually requested pre-release runs include additional narrow scans and text-spacing checks. The workflow_dispatch option becomes available after the workflow is on the default branch. There is no new required status/deployment gate yet. Measure actual overhead before further optimization.
+
+## Evidence and limits
+
+- Discover HTML from public/ (including the root and 404). Block external network requests. Scan relevant WCAG-tagged axe rules, without suppressing failures; record incomplete items for review. Test normal and expanded home states in both languages when in scope.
+- Check reflow at 320 CSS px and simulate 200% root text size at desktop width. Also test both 320 and 390 CSS px with 125%, 150% and 200% root text size, expanding the home folders. Full mode adds text-spacing overrides. Report horizontal overflow and simple clipping proxies and capture screenshots of layout failures. These checks do not cover native browser zoom or a complete visual assessment.
+- Home keyboard checks cover skip link, focus indication, Enter/Space activation, tab order into nested disclosure, and accessibility snapshots of closed/open states. Real screen reader pronunciation and announcements are unverified. Focus styling and geometry checks are proxies, not proof of meaningful visible focus everywhere.
+- Local HTTP test server serves generated files, not actual Cloudflare headers/TLS, and permits test injection; root scan blocks the language redirect script to inspect the neutral page. Language behaviour has existing unit tests; actual live browser language/storage and production headers need separate verification. No test contacts or third-party sites are used.
+- Reports and failure screenshots are stored only under results/ and as short-lived GitHub test artifacts. Inspect violations, incomplete checks, and any unexpected failures before deciding on fixes. A failed setup is not a successful accessibility test.
+
+First implementation: source prepared; actual install, initial CI results and duration must be verified before treating the baseline as operational. No release, no formal conformance claim, no production changes.
+
+## First observed run — 10 December 2026
+
+[Run 48473994028](https://github.com/oikumene-works/website/actions/runs/48473994028) installed the locked dependencies and Chromium successfully, passed the existing build tests, and completed the full browser scan in 34.578 seconds (30 routes, 62 axe scans, 122 layout checks, 0 layout issues, 0 execution errors, 0 incomplete axe findings). The failing result was 58 repeated rule findings of label-content-name-mismatch on the shared language selector across states. The initial visible labels FI/EN were overridden by accessible names Suomi/English. The shared renderer is updated to use FI – Suomi and EN – English accessible names, preserving visible labels and language tags. Added a browser check of the actual accessible names; no rules suppressed. Updated artifact upload from v5 to v6 after checking its Node 24 action manifest. The correction's new CI run must confirm the result. Browser-test success is not a full accessibility assessment. The first run duration supports keeping the current simple targeted/full split without further optimization.
+
+Language behavior update (10 December 2026): persistent preference removed with operator approval. Unit tests check explicit routes, browser-language fallback/order, absence of storage access on ordinary hosts and targeted preview-only cleanup, including blocked storage. Local Chromium checks now exercise root routing, repeat visits, FI/EN links and no-JavaScript navigation. These do not replace actual deployed storage, headers and security checks.

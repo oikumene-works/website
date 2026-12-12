@@ -1,0 +1,265 @@
+// SPDX-License-Identifier: MPL-2.0
+// Development-only browser checks. Run after building the repository's public/.
+// Reports are evidence of tested states, not a WCAG conformance certificate.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createServer } from 'node:http';
+import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
+import { dirname, join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+
+const repo = fileURLToPath(new URL('../../', import.meta.url));
+const root = join(repo, 'public');
+const output = join(repo, 'tools/accessibility/results');
+const began = Date.now();
+const args = process.argv.slice(2);
+const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22a','wcag22aa'];
+const normal = {width:1280,height:800};
+const narrow = {width:320,height:800};
+const report = {revision:process.env.GITHUB_SHA ?? null,started:new Date().toISOString(),mode:'full',routes:[],scans:[],layouts:[],keyboard:[],notes:[],errors:[]};
+const assets = new Map(), routes = new Set();
+
+async function inventory(dir) {
+  for (const entry of await readdir(dir,{withFileTypes:true})) {
+    const path = join(dir,entry.name);
+    if(entry.isDirectory()) await inventory(path);
+    else if(entry.isFile()){
+      const rel = relative(root,path).split(sep).join('/');
+      const bytes = await readFile(path);
+      assets.set('/'+rel,bytes);
+      if(rel.endsWith('.html')){
+        const route = rel==='index.html'?'/':rel.endsWith('/index.html')?'/'+rel.slice(0,-'index.html'.length):'/'+rel;
+        assets.set(route,bytes);
+        routes.add(route);
+      }
+    }
+  }
+}
+
+function scope(all) {
+  if(args.includes('--full')) return {mode:'full',routes:all,reason:'explicit full run'};
+  const idx=args.indexOf('--base');
+  const base=idx>=0?args[idx+1]:'';
+  if(!/^[a-f0-9]{40}$/i.test(base)||/^0+$/.test(base)) return {mode:'full',routes:all,reason:'no usable comparison base'};
+  try{
+    const names=execFileSync('git',['diff','--name-only',base,'--'],{cwd:repo,encoding:'utf8'}).trim().split('\n').filter(Boolean);
+    const newFiles=execFileSync('git',['ls-files','--others','--exclude-standard','public'],{cwd:repo,encoding:'utf8'}).trim().split('\n').filter(Boolean);
+    const paths=[...new Set([...names,...newFiles])];
+    const contentOnly=paths.every(p=>/^src\/(?:content|legal-content|projects)\.mjs$/.test(p)||/^public\/.*\.html$/.test(p)||p.startsWith('docs/')||p==='README.md');
+    if(!contentOnly) return {mode:'full',routes:all,reason:'shared code, assets or test configuration changed'};
+    const changed=paths.filter(p=>p.startsWith('public/')&&p.endsWith('.html')).map(p=>p==='public/index.html'?'/':p.endsWith('/index.html')?'/'+p.slice(7,-'index.html'.length):'/'+p.slice(7));
+    const selected=all.filter(p=>changed.includes(p));
+    if(!selected.length||changed.some(p=>!routes.has(p))) return {mode:'full',routes:all,reason:'no precise changed-page set or removed route'};
+    return {mode:'changed',routes:selected,reason:'content-only change; affected generated pages'};
+  }catch(e){return {mode:'full',routes:all,reason:'comparison unavailable: '+e.message};}
+}
+
+const typeFor = path => path.endsWith('.css')?'text/css; charset=utf-8':path.endsWith('.js')?'text/javascript; charset=utf-8':path.endsWith('.svg')?'image/svg+xml':path.endsWith('.html')||path.endsWith('/')?'text/html; charset=utf-8':'application/octet-stream';
+let browser,server;
+const problems = (route,state,error) => report.errors.push({route,state,message:String(error?.message??error)});
+const scan = async(page,route,state)=>{
+  const result=await new AxeBuilder({page}).withTags(tags).analyze();
+  report.scans.push({route,state,violations:result.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:result.incomplete.map(v=>({id:v.id,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),passes:result.passes.length});
+};
+const home = route => route==='/fi/'||route==='/en/';
+async function load(page,origin,route,viewport){
+  await page.setViewportSize(viewport);
+  const response=await page.goto(origin+route,{waitUntil:'load'});
+  assert.ok(response?.ok(),'page did not return HTTP success: '+route);
+  if(route==='/') assert.equal(new URL(page.url()).pathname,'/','neutral language landing should remain for this scan');
+  assert.equal(await page.locator('h1').count(),1,'one main heading');
+  assert.equal(await page.getByRole('main').count(),1,'one main landmark');
+  if(/^\/(fi|en)\//.test(route)) {
+    const choices=page.locator('.language-choice');
+    assert.equal(await choices.getByRole('link',{name:'FI – Suomi',exact:true}).count(),1,'Finnish language link name includes its visible label');
+    assert.equal(await choices.getByRole('link',{name:'EN – English',exact:true}).count(),1,'English language link name includes its visible label');
+  }
+  await page.evaluate(()=>document.fonts.ready);
+}
+async function expand(page){
+  for(const item of await page.locator('details').all()){
+    if(!await item.evaluate(el=>el.open)) await item.locator(':scope > summary').click();
+  }
+}
+async function geometry(page,route,state) {
+  const values=await page.evaluate(()=>{
+    const width=document.documentElement.clientWidth;
+    const viewportOverflow=Math.max(0,document.documentElement.scrollWidth-width);
+    const outside=[...document.querySelectorAll('main a, main p, main h1, main h2, main h3, main summary, header a, footer a')].filter(el=>!el.classList.contains('visually-hidden')&&el.getClientRects().length).flatMap(el=>{
+      const r=el.getBoundingClientRect();
+      return r.width>0&&(r.right>width+1||r.left< -1)?[{tag:el.tagName,text:el.innerText.slice(0,80),left:Math.round(r.left),right:Math.round(r.right)}]:[];
+    });
+    const clipped=[...document.querySelectorAll('main p, main h1, main h2, main h3, main a, main summary, header a, footer a')].filter(el=>!el.classList.contains('visually-hidden')&&el.getClientRects().length).flatMap(el=>{
+      const c=getComputedStyle(el);
+      return (['hidden','clip'].includes(c.overflowX)&&el.scrollWidth>el.clientWidth+1)||(['hidden','clip'].includes(c.overflowY)&&el.scrollHeight>el.clientHeight+1)?[{tag:el.tagName,text:el.innerText.slice(0,80)}]:[];
+    });
+    return {width,viewportOverflow,outside,clipped};
+  });
+  report.layouts.push({route,state,...values});
+  if(values.viewportOverflow>1||values.outside.length||values.clipped.length){
+    const filename=(route.replace(/[^a-z0-9]+/gi,'-')||'root')+'-'+state+'.png';
+    await page.screenshot({path:join(output,filename),fullPage:true});
+  }
+}
+async function keyboard(page,route) {
+  const record={route,steps:[],snapshots:{}};
+  report.keyboard.push(record);
+  const reflection=page.locator('#reflection-heading > summary');
+  const projects=page.locator('#projects-heading > summary');
+  const software=page.locator('#software-heading > summary');
+  const detail=page.locator('#entry-christian-belief-explorer a').first();
+  const focusIs=async locator=>assert.ok(await locator.evaluate(el=>document.activeElement===el),'unexpected keyboard focus: '+await page.evaluate(()=>document.activeElement?.outerHTML.slice(0,200)));
+  const visibleFocus=async locator=>assert.ok(await locator.evaluate(el=>{const s=getComputedStyle(el);return el.matches(':focus-visible')&&((s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>0)||s.boxShadow!=='none');}),'no detectable keyboard focus styling');
+  record.snapshots.closed=await page.locator('main').ariaSnapshot();
+  assert.equal(await page.locator('details[open]').count(),0);
+  assert.equal(await page.getByRole('link',{name:await detail.textContent(),exact:true}).count(),0,'closed folder contents exposed to role locator');
+  await page.keyboard.press('Tab');
+  await focusIs(page.locator('.skip'));
+  await visibleFocus(page.locator('.skip'));
+  record.steps.push('skip link reached and visibly focused');
+  await page.keyboard.press('Enter');
+  assert.equal(new URL(page.url()).hash,'#content');
+  await page.keyboard.press('Tab');
+  await focusIs(reflection);
+  await visibleFocus(reflection);
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#reflection-heading').evaluate(el=>el.open),true);
+  assert.ok(await detail.isVisible());
+  assert.equal(await page.getByRole('link',{name:await detail.textContent(),exact:true}).count(),1);
+  record.snapshots.open=await page.locator('main').ariaSnapshot();
+  record.steps.push('skip reaches content; Enter opens folder; links exposed');
+  await page.keyboard.press('Space');
+  assert.equal(await page.locator('#reflection-heading').evaluate(el=>el.open),false);
+  await focusIs(reflection);
+  await page.keyboard.press('Tab');
+  await focusIs(projects);
+  await page.keyboard.press('Space');
+  assert.equal(await page.locator('#projects-heading').evaluate(el=>el.open),true);
+  await page.keyboard.press('Tab');
+  await focusIs(software);
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#software-heading').evaluate(el=>el.open),true);
+  record.steps.push('Space closes/opens; nested folder reached by Tab');
+}
+
+async function verifyLanguage(browser,origin){
+  const c=await browser.newContext({locale:'en-GB',viewport:normal});
+  try {
+    await c.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+    const page=await c.newPage();page.setDefaultTimeout(5000);
+    await page.goto(origin+'/');await page.waitForURL(origin+'/en/');
+    assert.equal(await page.evaluate(()=>localStorage.length),0,'fresh root creates no saved preference');
+    await page.getByRole('link',{name:'FI – Suomi',exact:true}).click();
+    await page.waitForURL(origin+'/fi/');
+    assert.equal(await page.evaluate(()=>localStorage.length),0,'language link creates no saved preference');
+    await page.goto(origin+'/fi/tietoa/');assert.equal(new URL(page.url()).pathname,'/fi/tietoa/');
+    await page.goto(origin+'/');await page.waitForURL(origin+'/en/');
+    assert.equal(await page.evaluate(()=>localStorage.length),0,'repeat visit follows browser language without new storage');
+    await page.evaluate(()=>localStorage.setItem('oikumene.language','fi'));
+    await page.goto(origin+'/');await page.waitForURL(origin+'/en/');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('oikumene.language')),'fi','ordinary host neither uses nor changes obsolete value');
+    await page.evaluate(()=>localStorage.clear());
+    await page.goto(origin+'/fi/');
+    assert.equal(new URL(page.url()).pathname,'/fi/');
+    report.language={status:'pass',scope:'local Chromium, no persistent preference, repeat and explicit routes'};
+  } finally {await c.close();}
+  const noJs=await browser.newContext({javaScriptEnabled:false,locale:'fi-FI',viewport:normal});
+  try{
+    await noJs.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+    const page=await noJs.newPage();page.setDefaultTimeout(5000);
+    await page.goto(origin+'/');assert.equal(new URL(page.url()).pathname,'/');
+    await page.getByRole('link',{name:'Suomi',exact:true}).click();await page.waitForURL(origin+'/fi/');
+    await page.getByRole('link',{name:'EN – English',exact:true}).click();await page.waitForURL(origin+'/en/');
+    report.language.noJavaScript='pass';
+  }finally{await noJs.close();}
+}
+
+try {
+  await mkdir(output,{recursive:true});
+  await inventory(root);
+  assert.ok(routes.size>0,'build public/ before testing');
+  const selection=scope([...routes].sort());
+  Object.assign(report,selection);
+  console.log('Accessibility scope: '+selection.mode+' ('+selection.routes.length+'/'+routes.size+' pages): '+selection.reason);
+  server=createServer((req,res)=>{
+    const path=new URL(req.url,'http://127.0.0.1').pathname;
+    const bytes=assets.get(path);
+    if(!bytes){res.writeHead(404);res.end('Not found');return;}
+    res.writeHead(200,{'Content-Type':typeFor(path),'Cache-Control':'no-store'});
+    res.end(bytes);
+  });
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+  const origin='http://127.0.0.1:'+server.address().port;
+  browser=await chromium.launch();
+  if(selection.mode==='full'||selection.routes.some(r=>r==='/'||home(r))){
+    try{await verifyLanguage(browser,origin);}catch(e){problems('/','language routing and storage',e);}
+  }
+  const context=await browser.newContext({viewport:normal,locale:'en-GB',bypassCSP:true});
+  // No external requests; the static test server deliberately does not emulate
+  // production response headers, TLS, caching or provider security challenges.
+  await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  const page=await context.newPage();
+  page.setDefaultTimeout(5000);
+  for(const route of selection.routes){
+    const block=route==='/';
+    const languageScript='**/assets/language.js';
+    if(block)await page.route(languageScript,r=>r.abort());
+    try{
+      await load(page,origin,route,normal);
+      await scan(page,route,'default');
+      await geometry(page,route,'default');
+      if(home(route)){
+        try{await keyboard(page,route);}catch(e){problems(route,'keyboard',e);}
+        await load(page,origin,route,normal);
+        await expand(page);
+        await scan(page,route,'expanded');
+        await geometry(page,route,'expanded');
+      }
+      await load(page,origin,route,narrow);
+      if(home(route))await expand(page);
+      await geometry(page,route,'320px');
+      // These are reflow and text-resize simulations, not native browser zoom.
+      // Keep the folders expanded and exercise narrow widths and large text together.
+      for(const width of [320,390]){
+        await page.setViewportSize({...narrow,width});
+        for(const percent of [125,150,200]){
+          await page.evaluate(size=>{document.documentElement.style.fontSize=size+'%';},percent);
+          await geometry(page,route,`${width}px-text${percent}`);
+        }
+      }
+      await load(page,origin,route,normal);
+      await page.addStyleTag({content:'html { font-size: 200% !important; }'});
+      if(home(route))await expand(page);
+      await geometry(page,route,'text200');
+      if(selection.mode==='full'){
+        await load(page,origin,route,narrow);
+        if(home(route))await expand(page);
+        await scan(page,route,'narrow');
+        await load(page,origin,route,normal);
+        await page.addStyleTag({content:'* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; } p { margin-bottom: 2em !important; }'});
+        if(home(route))await expand(page);
+        await geometry(page,route,'text-spacing');
+      }
+    }catch(e){problems(route,'browser checks',e);}
+    finally{if(block)await page.unroute(languageScript);}
+  }
+  await context.close();
+}catch(e){problems(null,'setup',e);}
+finally{
+  await browser?.close();
+  if(server)await new Promise(resolve=>server.close(resolve));
+  report.elapsedSeconds=(Date.now()-began)/1000;
+  report.notes.push('Automated rule checks and layout proxies only; not a screen reader speech test, native zoom or full WCAG evaluation. Incomplete axe items require human review. Live headers and storage behaviour are separate checks.');
+  const violations=report.scans.reduce((sum,s)=>sum+s.violations.length,0);
+  const incomplete=report.scans.reduce((sum,s)=>sum+s.incomplete.length,0);
+  const layoutIssues=report.layouts.filter(x=>x.viewportOverflow>1||x.outside.length||x.clipped.length).length;
+  report.summary={violations,incomplete,layoutIssues,errors:report.errors.length};
+  await writeFile(join(output,'report.json'),JSON.stringify(report,null,2)+'\n');
+  console.log(JSON.stringify({mode:report.mode,routes:report.routes.length,scans:report.scans.length,layouts:report.layouts.length,elapsedSeconds:report.elapsedSeconds,...report.summary},null,2));
+  for(const s of report.scans)for(const v of s.violations)console.error(s.route+' '+s.state+' '+v.id+' '+JSON.stringify(v.nodes.map(n=>n.target)));
+  for(const x of report.layouts)if(x.viewportOverflow>1||x.outside.length||x.clipped.length)console.error(x.route+' '+x.state+' '+JSON.stringify(x));
+  for(const e of report.errors)console.error(JSON.stringify(e));
+  if(violations||layoutIssues||report.errors.length||!report.scans.length)process.exitCode=1;
+}

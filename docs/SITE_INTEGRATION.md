@@ -1,0 +1,143 @@
+# Integrated website preview — 2026-12-10
+
+Scope: step 1, combine the latest website design and prepared public-information pages. Based on design v3 5caa8a1512c7d007d2459937fa29be4a8a37cf91 and legal draft 31df843e92a2aaaec14bb45b64de54cefdb18914, preserving the legal record from main 9ba18089490829d61d1b44bb5a6c09d75cfbef51. This is a separate preview branch; no production cutover, DNS change or new licence grant. Preserve existing project licences.
+
+- Keep native closed-by-default folders, eight entries, stable routes, A2+ and accepted About principles/reference. English translations and project summaries remain drafts. Ewoc remains listed pending an explicit scope decision.
+- Add the agreed AI explanation, material-correction policy, accessibility aim and maintainer identity to About; integrate Contact, Privacy and Rights in both languages. Contact remains email-only. Footer links to the four information pages; existing about/contact header navigation remains. Landing and 404 have bilingual privacy links.
+- Privacy notice corrected to describe the actual v3 language preference (one explicit fi/en localStorage value, no fixed expiry, no separate transmission or tracking). The earlier browser observation concerned the script-free scaffold and must not be used as evidence for this version. No change to existing language storage or script behaviour. Assess persistence under section 205 and [Traficom's guidance](https://www.kyberturvallisuuskeskus.fi/fi/viestintaverkkojen-ja-palveluiden-saantely/evasteiden-kaytto-verkkosivustoilla-ja-sovelluksissa) before launch; determine whether a shorter lifetime or expressly requested remembering control is warranted. No blanket cookie exemption asserted.
+- Rights page remains explanatory. MPL-2.0 file notices and the supplementary editorial permission are a separate step, requiring provenance and explicit scope; the operative draft remains in main's legal record. Tuta's Article 28 issue, Cloudflare account-specific arrangements, final mark checks and applicable publication duties remain unresolved.
+- Generated 30 HTML pages from the integrated pure renderer; verified 474 local href/src occurrences, one H1, noindex, no forms/extra scripts, four footer links on localized routes, language pairs and original directory/about invariants in the tool's JS isolate. Full Node tests are updated but have not yet been executed locally (GitHub DNS blocked in local environment). Cloudflare branch preview build uses npm test; check logs for this exact revision, and separately verify live output and browser behavior. Accessibility automation and assistive-technology coverage are not implemented by this integration.
+
+Next: validate preview, review remaining editorial copy, add accessibility automation, implement scoped licensing and resolve open launch blockers. Keep agreed production gate and noindex. No other projects changed.
+
+## Language choice — approved 10 December 2026
+
+The operator approved removing persistent language choice after the section 18 legal review on main (54429d130702deb7bd2c114d3dee6291e26f3b5f). The root uses the browser language order with English fallback; explicit FI/EN URLs remain authoritative, and links work without JavaScript. No saved choice is read or written. Only the obsolete key is removed where possible on workers.dev preview origins; other storage is untouched, and normal custom-domain visits do not access localStorage for language selection. Both privacy notices and unit/browser tests have been updated together. The test runner checks repeat visits, language switching, explicit paths and a no-JavaScript context. Preview cleanup is covered in the isolated unit test; actual preview/production behavior and headers remain to be checked. No DNS, deployment settings, production release or other project changes. Historical statements above describe the earlier version.
+
+## Technical closeout — 10 December 2026
+
+- Browser tests for 8f9c5620459b678d2819adf08e85cfd17d4e955f completed successfully: GitHub run 48493720429, 30 routes, 62 axe scans, 122 layout checks, 31.35 s, zero violations, incomplete items, layout issues, execution errors or GitHub warnings. The corresponding Cloudflare build a32572a7-9f48-44fc-ab84-99d6f80a6b17 succeeded; deployment 1beaa427-6ef3-4b42-b8ce-5b2dfd80602d is the fixed live target for the first public-preview audit. No page/asset bytes are changed by the present commit.
+- The obsolete main Worker default workers.dev route returned 404 after disabling it (preview URLs retained); main configuration now sets workersDev false. Deleted five obsolete Cloudflare named previews (legal-public-information, preview/structure-v3, preview/structure-v2, preview/home-directory and brand/a2plus). Readback showed only preview/integrated-site; all GitHub source branches/PR history remain. Do not equate this with proof that every historical immutable version URL is inaccessible; review the preview exposure at final custom-domain release. No DNS or mail changes.
+- Merge latest main 16fc5d1bf2f0d4963beb6c341dc5d6e78ad9d59c into this draft review branch, retaining the integrated renderer, generated site and new code. Main has only the updated legal record and workers.dev flag since the original integration parent. The full current legal record is carried over unchanged.
+- A separate development-only public preview audit checks HTTP responses and deployed bytes, actual Chromium navigation/storage and outgoing links. It initially checks the fixed deployment named above and is triggered only by changes to its own script/workflow; later it can be manually dispatched with the actual origin when available on main. This is not a continuous external monitor, and reachability does not establish linked content's legal rights or accuracy. First run pending. Preserve normal accessibility CI; neither this test nor the prior local tests are a formal WCAG conformance claim.
+- Final production preparation still requires explicit operator release decision, final locale/content review, handling remaining focused trademark/name checks, current source links suitable for production, final privacy wording without preview qualifiers, actual final-domain data flows/TLS, DNS and mail checks. No editorial grants or existing project licences changed.
+
+## Technical closeout results — 10 December 2026
+
+**Review candidate, not release authorization.** Current tested revision afe671846f2c4210d591a13c393e288574e5e6d1; active URL https://preview-integrated-site-website.oikumene.workers.dev/fi/. The candidate's generated site bytes are unchanged since 8f9c5620459b678d2819adf08e85cfd17d4e955f (the approved no-persistent-language revision). Latest preview Cloudflare build 11136852-4672-4fcf-95e8-94ca2e4c042e succeeded; source comparison confirms the subsequent changes were configuration, test and documentation only.
+
+- Public HTTPS audit [48495917598](https://github.com/oikumene-works/website/actions/runs/48495917598), testing the fixed deployment https://1beaa427-website.oikumene.workers.dev, succeeded: 30/30 HTML routes (including actual missing-path 404) and 5/5 other assets matched the expected bytes; 26/26 unique external HTTP(S) links returned successful status; all four fresh Chromium configurations passed (en-GB, fi-FI, de-DE fallback, FI with JavaScript disabled). This checks reachability, not the content or legal status of linked resources.
+- Actual HTML responses had the expected CSP (including no form submission, no framing and only same-origin scripts), no-referrer, nosniff, DENY and permissions restrictions. The initial audit [48495565090](https://github.com/oikumene-works/website/actions/runs/48495565090) failed only its redundant nofollow HTTP-header expectation. Downloaded its JSON artifact and verified all 30 responses had X-Robots-Tag: noindex. Cloudflare explicitly documents this automatic header for workers.dev previews (https://developers.cloudflare.com/workers/previews/custom-domains/). Both noindex and nofollow remain in HTML; robots.txt was byte-identical. Corrected the preview-specific test to require noindex in the HTTP response and both in the HTML, without weakening security checks. The corrected run had zero errors and review items. The current audit is a pre-release test; adjust indexing assertions when the operator explicitly decides on public indexing.
+- The first audit recorded no Set-Cookie names on the tested responses and no local/session storage keys, IndexedDB databases, caches or cookies in the normal-use browser snapshots. No external request origins were observed during the tested navigation. Legacy key cleanup was verified with synthetic keys; no saved preference was used, and unrelated keys were retained. No actual visitor data or cookie values collected. Final domain and security challenge behaviour remain to be checked; these observations do not prove zero Cloudflare data processing.
+- Full accessibility CI [48495917600](https://github.com/oikumene-works/website/actions/runs/48495917600) succeeded: 30 routes, 62 axe scans, 122 layout checks, 37.166 s, zero violations, incomplete items, layout issues, execution errors or GitHub warnings. No full WCAG/assistive-technology conformance claim; further human/content review still appropriate.
+- Retired default workers.dev route and five named obsolete previews verified after subsequent deployment: Cloudflare reports workers.dev disabled, preview URLs enabled, only preview/integrated-site in named preview inventory; actual retired URLs returned HTTP 404. GitHub history and branches retained. Historical immutable version/deployment URLs not exhaustively verified; decide preview exposure at final launch. Custom zone remains pending. No changes to DNS, mail or custom domain.
+- Attempted to exclude docs-only changes from Cloudflare builds using read-only trigger lookup before changing settings; both trigger lookups returned 404 despite earlier historical build metadata. No changes made to trigger settings. Defer this optimization; no need to delay launch for it.
+
+Remaining decision/review: operator's content/scope review of both language versions; confirm standard self-serve Cloudflare terms if no override, and decide proportionate residual name/mark risk (EU trademark and figurative checks and association names remain incomplete despite previous search attempts; no concrete conflict identified). Do not obtain new paid registry/API services merely for this review. Prepare stable source links, final privacy wording and agreed indexing/preview policy for production; plan and verify DNS/TLS/mail and final-domain behavior, then ask for explicit launch authorization. Preserve noindex and the disabled default route until the release decision.
+
+## About page wording — approved 12 December 2026
+
+The operator approved removing their personal name from the About maintainer paragraph while retaining the controller's full name in both privacy notices. Finnish: “Oikumene Works on itsenäinen, yksityishenkilön ylläpitämä hanke. Se ei toimi minkään kirkkokunnan tai muun ulkopuolisen toimijan nimissä.” English: “Oikumene Works is an independent project maintained by a private individual. It does not act on behalf of any denomination or other external organisation.” This avoids using “church/kirkko” to mean a denomination and describes organisational independence without a theological claim. Both generated About pages updated; privacy notices remain unchanged. Unit test added to protect the split. No other content, licence, privacy processing, DNS, production or project scope changed.
+## Contact page review — 12 December 2026
+
+The operator reviewed the Finnish contact/feedback page and reported no observations or requested changes. Accepted as-is for the current review; no wording or behavior changed. The page remains email-only and has no working form or data submission. This is an operator's visual/content review, not a technical or accessibility certification. The accessibility workflow for this revision completed successfully (run 48904764401). The Cloudflare preview build for the same revision completed successfully (1fb6af68-b59f-4bac-aab9-5e80f570e09c). No public content, DNS, mail or production settings changed.
+
+## Rights page lead — approved 12 December 2026
+
+The operator approved separating the general aim from the professional/commercial-use point. Finnish wording is exactly: “Oikumenen tavoitteena on, että maksuttomista aineistoista on hyötyä. Myös ammatillisessa ja kaupallisessa toiminnassa.” English rendering: “Oikumene aims to make its free resources useful. This includes professional and commercial use.” The full legal terms below remain unchanged. Both rendered pages updated from the source data; a test checks both lead paragraphs. This stylistic split does not grant commercial rights or alter any material-specific licence. No other wording, legal terms, DNS, production or project scope changed.
+
+## Privacy page plain-language summary — approved 12 December 2026
+
+The operator approved the exact Finnish five-item “Lyhyesti: mitä tämä sivusto ei tee” list and its clarification that service providers still process technical information (including IP addresses and requested pages) to deliver and protect the site. Added directly after the controller section. English translation added in parallel. The controller's contact sentence now contains one inline mailto link rather than repeating the address as a separate list item. Lower sections retain technical/legal detail without repeating the summary: the technical delivery section explains actual request data and legitimate interest; the cookie section explains possible Cloudflare security cookies, browser-language routing and planned aggregate usage totals; the rights section retains voluntary email and no significant solely automated decisions. No claim that no personal data is processed. Added tests for both languages, list content and single controller email link. No new analytics, Search Console verification, DNS, production or project changes.
+
+The final ordering/repetition pass moved the explanatory technical-data paragraph below the five-item list, removed repeated language-storage and automated-decision statements from later sections, and shortened the detailed delivery paragraph so the summary carries the concrete examples while the section explains purpose and legal basis. A test protects this order and the removal of duplicate negatives.
+
+The test now also asserts the list-before-clarification order and verifies that registration, language-storage and automated-decision statements are not repeated in the later technical, cookie and rights sections.
+
+## Cloudflare security cookie — 12 December 2026
+
+The bilingual privacy notices describe possible cf_clearance use and renewal. The oikumene.works Challenge Passage setting is 1,800 seconds. This describes the security check, without promising deletion at a fixed time. The summary already excludes advertising and analytics cookies. Bot Fight Mode and JavaScript Detections remain off. No banner or configuration change.
+
+- [ ] Once the production domain is active, check ordinary browsing in a clean browser and any security challenge encountered. Inspect Set-Cookie, actual browser expiry and renewal, other storage and purposes. Compare both notices with observed behaviour and reassess necessity and consent before launch. Record any unobserved challenge path as untested.
+
+## Bilingual content review — approved 12 December 2026
+
+The operator approved seven clarifications. Both privacy notices now explain automated security checks after the unchanged five-item summary, limit the retention criterion to data processed on Oikumene's behalf, describe the technical information and reply address needed, and qualify the EU adequacy decision by DPF coverage. The separate right-to-object section is retained.
+
+The Finnish additional permission now states the continuing attribution duty when sharing material. In both languages the 30-day cure period begins when the licensee becomes aware of the violation. This clarifies clause 4 without designating any material or changing other licences. English About now includes errors discovered internally as well as reported errors. Both Contact pages remain unchanged.
+
+## First release scope and reflection entries — 12 December 2026
+
+The operator confirmed all eight projects for the first release, including Ewoc. The approved Finnish and English descriptions put the available Deep Research Prompt Builder first and distinguish the planned work on open-ended questions. The Christian perspectives pilot now shows its development stage on both the home and detail pages. The original routes, action links and licence information remain unchanged. Software and Tools copy is still under review.
+
+## Ewoc — 12 December 2026
+
+The bilingual preview now explains how the rider's own bicycle fits the indoor trainer (harjoitusvastus) and specifies FTMS support for both device types. The Android app and separate desktop editor are distinguished on the project pages. Both distribution and source links are unchanged.
+
+## Visual Routines — 12 December 2026
+
+The operator approved both language versions. The introduction refers to everyday routines. The detail pages explain how to add pictures to individual steps, resume an interrupted routine and use the app offline without an account. The links to F-Droid and GitHub remain unchanged.
+
+## Reflow with enlarged text — 12 December 2026
+
+At 390 CSS px with 150% root text size, the Finnish Deep Research Prompt Builder and privacy pages overflowed by 32 and 37 px respectively. Allow long words to wrap, provide discretionary breaks in the two reported headings and keep the language buttons within their container. The copy and links are unchanged.
+
+Browser checks now combine 320 and 390 CSS px with 125%, 150% and 200% root text size on every selected page. In local Chromium the full run went from 29 layout failures to zero across 302 checks on 30 pages. These are simulations. Native zoom, phones and screen readers were not tested in this pass.
+
+## Flip the Phone — 12 December 2026
+
+The operator approved both language versions. The home and project pages introduce the original need and describe the two gestures. The detail pages explain the conditions for the experimental Android setup, including the need to turn off Background Conversations for the face-down gesture to end a conversation. Installation and maintenance may require assistance.
+
+## Android Test Helpers — 12 December 2026
+
+The operator approved both language versions. The home pages introduce the two command-line tools. The project pages add one example per tool, covering a button that disappears at a larger text size and an empty network recording despite a successful HTTP response.
+
+## TASI — 12 December 2026
+
+The operator approved both language versions and a link to the official DataExplorer download page alongside the existing GitHub link. The project pages describe live CSV logging, retrieval of saved measurements and protocol research. The approved clarification names Linux as the platform on which the Python script was tested. Operation with the physical meter on other platforms remains unverified in this review.
+
+## App Testing Notes and project review closeout — 12 December 2026
+
+The operator approved both language versions. The project pages explain the division of work between the person and the assistant, illustrate missing address details in a backup and describe the limits of the starter kit's validation. The starter guide, repository links and CC BY 4.0 scope are unchanged.
+
+All eight project descriptions have now been reviewed and approved in Finnish and English. This completes the project copy review. The site remains a preview.
+
+## Search visibility — 12 December 2026
+
+The operator approved normal search indexing for the published site and exclusion of previews from search results. The default build still generates a preview with noindex in both HTML and response headers. The public robots.txt now allows fetching the pages so crawlers can see that instruction. A blanket crawl block can leave a URL visible in results without its content. See [Google's noindex guidance](https://developers.google.com/search/docs/crawling-indexing/block-indexing) and [Cloudflare Worker Previews](https://developers.cloudflare.com/workers/previews/).
+
+The renderer's explicit indexing option omits the indexing restrictions on regular pages, preserves the other headers and keeps noindex on the 404 page. Tests exercise that option in memory only. At launch check the deployed domain's actual headers, HTML and robots.txt independently of the preview.
+
+The existing named preview is still publicly readable by URL. Retention and access after launch remain open. No change to Cloudflare settings, custom domains or production deployment.
+
+## Preview after launch — 12 December 2026
+
+The operator decided to keep the named preview at https://preview-integrated-site-website.oikumene.workers.dev/ for testing and review after launch. It remains readable by anyone with the URL and excluded from indexing by the site's directives.
+
+At launch, once both public home pages work, change previewMode from prelaunch to development in src/render.mjs on the preview branch. Rebuild and verify the banner on the named preview. Finnish and English drafts link to https://oikumene.works/fi/ and https://oikumene.works/en/ respectively, including when a draft page has no published counterpart. The language chooser and error page offer both destinations. Production has no preview banner.
+
+The launch switch has been prepared and remains off. No custom domain, DNS, access or production deployment changes.
+
+## Agape and the guiding principles — 12 December 2026
+
+The operator approved including both Agape pages in the first release. At the end of the guiding principles, the Finnish and English About pages now pair the existing Luke 6:31–35 reference with “Mitä agape tarkoittaa?” and “What does agape mean?” respectively. The links stack when space is limited. The Agape texts and sources, main navigation and site-wide footer remain unchanged.
+
+The Finnish [Luuk. 6:31–35](https://www.raamattu.fi/raamattu/KR92/LUK.6.31-35) link now opens the same 1992 Finnish translation (KR92) on Raamattu.fi. The English link still points to the NRSVue on Biblia.
+
+## Footer at launch — 12 December 2026
+
+The operator approved using “Oikumene” alone above the four existing footer links on all 28 Finnish and English pages in production and in the development preview after launch. Only the prelaunch preview retains the current development notice. The language chooser and error page keep their bilingual privacy links.
+
+## Privacy and rights wording at launch — 12 December 2026
+
+The operator approved four edits in both languages for production and the development preview after launch. The privacy notice covers both versions and related email, specifies where the old language preference is removed and describes the plan to use existing aggregate statistics. The introduction to the additional permission still states that no material has been designated. Its five clauses are unchanged.
+
+The prelaunch preview retains its current wording. No statistics collection or use was activated. Check the actual aggregate figures available after domain activation and describe their use and basis before using them.
+
+## Saatiin tehtyä tähän asti 12.12.2026
+
+**Resume with the technical release build.** Start from the approved [bilingual content revision](https://github.com/oikumene-works/website/commit/1367201082ba08b67f3fe20a080e781193a1f6bf) on `preview/integrated-site`. Prepare stable source and licence links for the distributed revision on both rights pages and in the HTML comments. Build and test production separately from the named preview, including its indexing rules, before changing DNS.
+
+The content review is complete for all eight projects and the information pages in Finnish and English. The launch footer and four approved wording changes per language are staged for production and the later development preview. The current [preview](https://preview-integrated-site-website.oikumene.workers.dev/fi/) remains in prelaunch mode. All 21 tests and the [browser checks](https://github.com/oikumene-works/website/actions/runs/48964623819) passed. All 30 preview pages and five assets matched the expected files.
+
+The eight mail-related records matched in Dynadot and Cloudflare. The zone is still pending. Recheck before any nameserver change. Domain activation, HTTPS, two-way Tuta mail tests, final browser and privacy checks, and explicit release approval remain ahead. Switch the preview banner only after both published home pages work.

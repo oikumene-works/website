@@ -1,0 +1,28 @@
+# Licence scope — Oikumene Works website
+
+This is a scoped licence notice, not a licence for the whole repository. It implements the operator's 3 December 2026 choice for eligible original technical code. To the extent Oikumene can grant the relevant rights, the technical source files listed below are available under the unmodified [Mozilla Public License Version 2.0](MPL-2.0.txt). See the [official Mozilla text](https://www.mozilla.org/en-US/MPL/2.0/) and [FAQ](https://www.mozilla.org/en-US/MPL/2.0/FAQ/). The standard licence text is copied verbatim from the SPDX licence-list-data text file (blob ee6256cdb62a765749a71aae3abea32884301cd1); no custom condition is attached to MPL.
+
+## Covered source
+
+- `src/render.mjs`, `src/styles.css`, `src/language.js`
+- `scripts/build.mjs`, `scripts/site.test.mjs`
+- `cloudflare.config.ts`, `.github/workflows/accessibility.yml`, `tools/accessibility/check.mjs`, `tools/accessibility/live-preview-check.mjs`, `.github/workflows/public-preview-audit.yml`
+
+These files carry SPDX-License-Identifier: MPL-2.0. The following original technical configuration files, where comments are impractical or unnecessary, are also identified by this notice: `package.json`, `tools/accessibility/package.json`, `.gitignore`, `tools/accessibility/.gitignore`, `src/preview-headers.txt`. This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with a covered file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+Generated `public/assets/site.css`, `public/assets/language.js` and `public/_headers` are copies of covered sources. Covered technical portions of the generated HTML derive from the renderer. The preferred source form is available in this repository; HTML comments and the bilingual rights pages identify where to find it. The generated robots directive is not a claim of exclusive rights in trivial configuration. Before production, replace the preview branch source links with a maintained public source location and verify source availability for the distributed revision. Preserve covered notices when distributing new revisions.
+
+## Not covered by this notice
+
+- `src/content.mjs`, `src/legal-content.mjs`, `src/projects.mjs`, their editorial output, the site's explanatory prose, research material and separate project contents. Editorial examples quoted in tests or identifiers used in templates are not a grant over the corresponding original works.
+- `src/brand.mjs` (mixed technical and logo design material), SVG marks, favicon, name and other brand material. Exclusion is not a claim of registered trade mark or copyright in every element.
+- General documentation, legal record, dependency lock, third-party material, packages and services. Dependency licences remain their own; in particular Playwright is Apache-2.0, axe packages MPL-2.0, as recorded in the lock. The packages are development-only, not part of public/.
+- All separately licensed projects and rights already granted elsewhere. No project licence is replaced, and MPL code is not subject to the separate commercial disclosure condition.
+
+## Provenance and limitations
+
+Reviewed the integrated preview tree at ab7aaffc94ccaca057db6c598767da2a19945b0d, development history (initial scaffold, subsequent same-maintainer design/implementation commits and accessibility additions), actual technical source and dependency declarations. The code appears to be original project-specific implementation with standard interfaces and no identified imported third-party implementation files in this scope. The repository history records one maintainer identity, not proof of copyright ownership or human authorship. Grant only rights the operator may lawfully grant; AI-assisted output may not qualify for protection and third-party rights are not cleared by this notice. No independent exhaustive similarity or legal review has been performed. New contributions and assets need scope/provenance checks before inclusion.
+
+## Editorial permission
+
+The bilingual rights pages contain the prepared Oikumene Commercial Use Additional Permission 1.0, with stable `#commercial-use-1-0` anchors. This is a separate permission alongside CC BY-NC 4.0 for individually designated works, not a blanket grant. No editorial work is designated by this revision. The current research guide is linked externally and is not relicensed here; CBE and other projects retain existing terms. Candidate original editorial works must be identified, provenance and rights checked, and marked individually with rights holder, direct original URL, CC licence link and additional-permission link. The approved disclosure principle and full draft terms are in section 12 of [the legal record](../docs/LEGAL_AND_COMPLIANCE.md). The enforceability of the additional permission has not been independently established, and the legal draft's duration/cure mechanism remains a prepared technical detail.
