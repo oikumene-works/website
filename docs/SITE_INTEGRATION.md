@@ -83,3 +83,7 @@ The operator approved both language versions. The introduction refers to everyda
 At 390 CSS px with 150% root text size, the Finnish Deep Research Prompt Builder and privacy pages overflowed by 32 and 37 px respectively. Allow long words to wrap, provide discretionary breaks in the two reported headings and keep the language buttons within their container. The copy and links are unchanged.
 
 Browser checks now combine 320 and 390 CSS px with 125%, 150% and 200% root text size on every selected page. In local Chromium the full run went from 29 layout failures to zero across 302 checks on 30 pages. These are simulations. Native zoom, phones and screen readers were not tested in this pass.
+
+## Flip the Phone — 12 December 2026
+
+The operator approved both language versions. The home and project pages introduce the original need and describe the two gestures. The detail pages explain the conditions for the experimental Android setup, including the need to turn off Background Conversations for the face-down gesture to end a conversation. Installation and maintenance may require assistance.

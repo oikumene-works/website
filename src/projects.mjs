@@ -272,16 +272,18 @@ export const projects = [
     "area": "tools",
     "fi": {
       "name": "Flip the Phone",
-      "description": "Android-puhelimen kääntämiseen perustuva tapa aloittaa ja lopettaa ChatGPT-puhekeskustelu.",
+      "description": "Ratkaisu kehitettiin henkilölle, jolle kosketusnäytön käyttö oli hankalaa. ChatGPT-puhekeskustelu alkaa, kun puhelin käännetään näyttö ylöspäin, ja päättyy, kun se käännetään näyttö alaspäin.",
       "detail": [
-        "Kokeellinen ratkaisu toimii näytön ollessa päällä ja lukituksen avattuna. Asennus ja ylläpito voivat vaatia avustajan."
+        "Kokeellinen ratkaisu toimii Android-puhelimella, kun näyttö on päällä ja lukitus avattu. Keskustelun päättäminen puhelinta kääntämällä edellyttää, että ChatGPT:n taustakeskustelut on poistettu käytöstä.",
+        "Asennus ja ylläpito voivat vaatia avustajan."
       ]
     },
     "en": {
       "name": "Flip the Phone",
-      "description": "An Android setup for starting and ending ChatGPT voice conversations by turning the phone.",
+      "description": "This setup was developed for someone who found touchscreens difficult to use. Turning the phone face up starts a ChatGPT voice conversation. Turning it face down ends it.",
       "detail": [
-        "The working draft requires an awake display and an unlocked phone. Installation and maintenance may require assistance."
+        "This experimental setup works on an Android phone with the screen on and the phone unlocked. For the face-down gesture to end the conversation, Background Conversations must be turned off in ChatGPT.",
+        "Installation and maintenance may require assistance."
       ]
     },
     "actions": [
