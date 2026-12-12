@@ -195,19 +195,33 @@ export const projects = [
     "id": "tasi",
     "fi": {
       "name": "TASI",
-      "description": "Avointa protokollatutkimusta, ohjelmistotyökaluja ja integraatioita valituille TASI-mittalaitteille.",
+      "description": "Työkaluja ja ohjeita TASI-mittalaitteiden liittämiseen tietokoneeseen. Projekti keskittyy tällä hetkellä nelikanavaiseen TA612C-lämpömittariin.",
       "detail": [
-        "TA612C-nelikanavaiselle lämpömittarille kehitettyjä työkaluja ja USB/sarjaprotokollan tutkimusta. DataExplorer 4.0.8 sisältää TA612C-liitännäisen."
+        "Linuxissa voit tallentaa kaikkien neljän kanavan lämpötilat mittauksen aikana CSV-tiedostoon tai siirtää mittarin muistiin tallennetut tulokset tietokoneelle.",
+        "Aineisto sisältää myös tutkimustuloksia mittarin käyttämästä tiedonsiirtoprotokollasta.",
+        "DataExplorerin versio 4.0.8 sisältää TA612C-liitännäisen."
       ]
     },
     "en": {
       "name": "TASI",
-      "description": "Open protocol research, software tools and integrations for selected TASI measurement devices.",
+      "description": "Tools and guides for connecting TASI measurement devices to a computer. The project currently focuses on the TA612C four-channel thermometer.",
       "detail": [
-        "Tools and USB/serial protocol research for the TA612C four-channel thermometer. DataExplorer 4.0.8 includes the TA612C plugin."
+        "On Linux, you can log temperatures from all four channels to a CSV file during measurement or download readings stored in the thermometer’s memory.",
+        "The material also includes research findings on the thermometer’s communication protocol.",
+        "DataExplorer 4.0.8 includes the TA612C plugin."
       ]
     },
     "actions": [
+      {
+        "fi": {
+          "href": "https://www.nongnu.org/dataexplorer/download.html",
+          "label": "Lataa DataExplorer"
+        },
+        "en": {
+          "href": "https://www.nongnu.org/dataexplorer/download.html",
+          "label": "Download DataExplorer"
+        }
+      },
       {
         "fi": {
           "href": "https://github.com/oikumene-works/tasi",

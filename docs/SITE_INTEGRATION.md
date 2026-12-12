@@ -91,3 +91,7 @@ The operator approved both language versions. The home and project pages introdu
 ## Android Test Helpers — 12 December 2026
 
 The operator approved both language versions. The home pages introduce the two command-line tools. The project pages add one example per tool, covering a button that disappears at a larger text size and an empty network recording despite a successful HTTP response.
+
+## TASI — 12 December 2026
+
+The operator approved both language versions and a link to the official DataExplorer download page alongside the existing GitHub link. The project pages describe live CSV logging, retrieval of saved measurements and protocol research. Linux is the documented platform for the Python tool. Operation with the physical meter on other platforms remains unverified in this review.
