@@ -226,6 +226,22 @@ test('privacy page starts with a plain-language summary and avoids duplicate con
  }
 });
 
+test('privacy notices explain the right to object separately before the other rights',async()=>{
+ for(const c of Object.values(site)){
+  const page=await read(fileFor(c.paths.privacy));
+  const fi=c.locale==='fi';
+  const heading=fi?'Oikeus vastustaa käsittelyä':'Right to object';
+  const other=fi?'Oikeutesi':'Your rights';
+  const sections=page.split('<section>').map(s=>s.split('</section>')[0]);
+  const index=sections.findIndex(s=>s.startsWith('<h2>'+heading+'</h2>'));
+  assert.ok(index>0,c.locale+' separate objection section');
+  assert.match(sections[index],fi?/oikeutetun edun.*milloin tahansa.*omaan tilanteeseesi/:/legitimate interests.*at any time.*your particular situation/);
+  assert.ok(sections[index].includes('href="mailto:contact@oikumene.works"'));
+  assert.ok(sections[index+1].startsWith('<h2>'+other+'</h2>'));
+  assert.doesNotMatch(sections[index+1],fi?/vastustaa/:/object to/);
+ }
+});
+
 test('privacy summary is ordered before its clarification and replaces repeated negatives',async()=>{
  for(const c of Object.values(site)){
   const page=await read(fileFor(c.paths.privacy));

@@ -141,9 +141,23 @@ export const legal = {
           ]
         },
         {
+          "heading": "Oikeus vastustaa käsittelyä",
+          "paragraphs": [
+            [
+              "Kun käsittelemme henkilötietojasi oikeutetun edun perusteella, voit milloin tahansa vastustaa käsittelyä omaan tilanteeseesi liittyvällä perusteella. Voit tehdä sen lähettämällä sähköpostia osoitteeseen ",
+              {
+                "label": "contact@oikumene.works",
+                "url": "mailto:contact@oikumene.works"
+              },
+              "."
+            ]
+          ],
+          "links": []
+        },
+        {
           "heading": "Oikeutesi",
           "paragraphs": [
-            "Sinulla on tietosuoja-asetuksen edellytysten mukaisesti oikeus tarkastaa tietosi, pyytää niiden oikaisua tai poistamista, pyytää käsittelyn rajoittamista ja vastustaa oikeutettuun etuun perustuvaa käsittelyä. Voit käyttää oikeuksiasi ottamalla yhteyttä osoitteeseen contact@oikumene.works. Sinulla on myös oikeus tehdä valitus tietosuojavaltuutetun toimistolle."
+            "Sinulla on tietosuoja-asetuksen edellytysten mukaisesti oikeus tarkastaa tietosi, pyytää niiden oikaisua tai poistamista ja pyytää käsittelyn rajoittamista. Voit käyttää oikeuksiasi ottamalla yhteyttä osoitteeseen contact@oikumene.works. Sinulla on myös oikeus tehdä valitus tietosuojavaltuutetun toimistolle."
           ],
           "links": [
             {
@@ -438,9 +452,23 @@ export const legal = {
           ]
         },
         {
+          "heading": "Right to object",
+          "paragraphs": [
+            [
+              "When we process your personal data on the basis of legitimate interests, you can object at any time on grounds relating to your particular situation. To do so, email ",
+              {
+                "label": "contact@oikumene.works",
+                "url": "mailto:contact@oikumene.works"
+              },
+              "."
+            ]
+          ],
+          "links": []
+        },
+        {
           "heading": "Your rights",
           "paragraphs": [
-            "Subject to the conditions of the GDPR, you have the right to access your data, request rectification or erasure, request restriction, and object to processing based on legitimate interests. Contact contact@oikumene.works to exercise your rights. You also have the right to lodge a complaint with the Finnish Office of the Data Protection Ombudsman."
+            "Subject to the conditions of the GDPR, you have the right to access your data, request rectification or erasure, and request restriction. Contact contact@oikumene.works to exercise your rights. You also have the right to lodge a complaint with the Finnish Office of the Data Protection Ombudsman."
           ],
           "links": [
             {
