@@ -109,3 +109,11 @@ The operator approved normal search indexing for the published site and exclusio
 The renderer's explicit indexing option omits the indexing restrictions on regular pages, preserves the other headers and keeps noindex on the 404 page. Tests exercise that option in memory only. At launch check the deployed domain's actual headers, HTML and robots.txt independently of the preview.
 
 The existing named preview is still publicly readable by URL. Retention and access after launch remain open. No change to Cloudflare settings, custom domains or production deployment.
+
+## Preview after launch — 12 December 2026
+
+The operator decided to keep the named preview at https://preview-integrated-site-website.oikumene.workers.dev/ for testing and review after launch. It remains readable by anyone with the URL and excluded from indexing by the site's directives.
+
+At launch, once both public home pages work, change previewMode from prelaunch to development in src/render.mjs on the preview branch. Rebuild and verify the banner on the named preview. Finnish and English drafts link to https://oikumene.works/fi/ and https://oikumene.works/en/ respectively, including when a draft page has no published counterpart. The language chooser and error page offer both destinations. Production has no preview banner.
+
+The launch switch has been prepared and remains off. No custom domain, DNS, access or production deployment changes.

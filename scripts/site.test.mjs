@@ -9,7 +9,7 @@ import { runInNewContext } from 'node:vm';
 import { site } from '../src/content.mjs';
 import { projects } from '../src/projects.mjs';
 import { brand } from '../src/brand.mjs';
-import { renderSite } from '../src/render.mjs';
+import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
 const keys=['home','about','feedback','privacy','agape','rights'];
@@ -63,23 +63,43 @@ test('crawlers can read preview noindex and security headers remain staged',asyn
  const h=await read('_headers');
  for(const s of ["X-Robots-Tag: noindex, nofollow","X-Content-Type-Options: nosniff","default-src 'none'","script-src 'self'","form-action 'none'","frame-ancestors 'none'"])assert.ok(h.includes(s));
 });
-test('only an explicit indexing opt-in removes both exclusions, with 404 still excluded',async()=>{
+test('only the development preview links to the live site and only production permits indexing',async()=>{
  const args=[site,projects,brand,await read('assets/site.css'),await read('assets/language.js'),await read('_headers')];
- const preview=renderSite(...args);
- const indexed=renderSite(...args,{indexable:true});
- assert.throws(()=>renderSite(...args,{indexable:'false'}),TypeError);
+ const preview=renderSite(...args,{mode:'prelaunch'});
+ const development=renderSite(...args,{mode:'development'});
+ const indexed=renderSite(...args,{mode:'production'});
+ assert.throws(()=>renderSite(...args,{mode:'unexpected'}),TypeError);
+ const messages={
+  fi:'Kehitysversio · <a href="https://oikumene.works/fi/">Siirry julkaistulle sivustolle</a>',
+  en:'Development version · <a href="https://oikumene.works/en/">Go to the published site</a>'
+ };
+ const banner=/<div class="preview">.*?<\/div>/g;
  const robots='<meta name="robots" content="noindex, nofollow">\n';
  for(const [path,data] of Object.entries(preview)){
-  assert.equal(await read(path),data,path+' default build');
+  if(!path.endsWith('.html'))assert.equal(development[path],data,path);
   if(path==='_headers'){
    assert.doesNotMatch(indexed[path],/X-Robots-Tag/i);
    assert.equal(indexed[path],data.replace('  X-Robots-Tag: noindex, nofollow\n',''));
-  }else if(path.endsWith('.html')&&path!=='404.html'){
-   assert.equal(indexed[path],data.replace(robots,''),path);
-   assert.doesNotMatch(indexed[path],/<meta name="robots"/i,path);
+  }else if(path.endsWith('.html')){
+   assert.equal(data.match(banner)?.length,1,path);
+   assert.ok(data.includes(robots)&&!data.includes('https://oikumene.works/'),path);
+   const bars=development[path].match(banner);
+   assert.equal(bars?.length,1,path);
+   for(const [lang,message] of Object.entries(messages)){
+    assert.equal(bars[0].includes(message),path.startsWith(lang+'/')||!path.includes('/'),path+' '+lang);
+   }
+   const body=data.replace(banner,'');
+   assert.equal(development[path].replace(banner,''),body,path);
+   assert.equal(indexed[path],path==='404.html'?body:body.replace(robots,''),path);
+   assert.doesNotMatch(indexed[path],/class="preview"/,path);
+   if(path!=='404.html')assert.doesNotMatch(indexed[path],/<meta name="robots"/i,path);
   }else assert.equal(indexed[path],data,path);
  }
  assert.ok(indexed['404.html'].includes(robots));
+ // The tracked build is always a preview, with the banner selected at launch.
+ assert.ok(['prelaunch','development'].includes(previewMode));
+ const built=previewMode==='development'?development:preview;
+ for(const [path,data] of Object.entries(built))assert.equal(await read(path),data,path+' preview build');
 });
 test('every page uses the unchanged centralized brand and cache-versioned favicon',async()=>{
  const version=svg=>createHash('sha256').update(svg).digest('hex').slice(0,12);
