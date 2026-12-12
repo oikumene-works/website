@@ -53,3 +53,9 @@ The operator approved the exact Finnish five-item “Lyhyesti: mitä tämä sivu
 The final ordering/repetition pass moved the explanatory technical-data paragraph below the five-item list, removed repeated language-storage and automated-decision statements from later sections, and shortened the detailed delivery paragraph so the summary carries the concrete examples while the section explains purpose and legal basis. A test protects this order and the removal of duplicate negatives.
 
 The test now also asserts the list-before-clarification order and verifies that registration, language-storage and automated-decision statements are not repeated in the later technical, cookie and rights sections.
+
+## Cloudflare security cookie — 12 December 2026
+
+The bilingual privacy notices describe possible cf_clearance use and renewal. The oikumene.works Challenge Passage setting is 1,800 seconds. This describes the security check, without promising deletion at a fixed time. The summary already excludes advertising and analytics cookies. Bot Fight Mode and JavaScript Detections remain off. No banner or configuration change.
+
+- [ ] Once the production domain is active, check ordinary browsing in a clean browser and any security challenge encountered. Inspect Set-Cookie, actual browser expiry and renewal, other storage and purposes. Compare both notices with observed behaviour and reassess necessity and consent before launch. Record any unobserved challenge path as untested.

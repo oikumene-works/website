@@ -88,7 +88,8 @@ export const legal = {
         {
           "heading": "Evästeet, kielivalinta ja käyttömäärät",
           "paragraphs": [
-            "Cloudflare voi käyttää turvallisuustoimintoihinsa liittyviä evästeitä esimerkiksi turvatarkistuksen yhteydessä.",
+            "Sivustoa suojaava Cloudflare voi tarvittaessa tallentaa selaimeesi turvallisuusevästeen (cf_clearance). Sen avulla Cloudflare voi tunnistaa jo läpäistyn turvallisuustarkistuksen, jotta tarkistusta ei tarvitse toistaa jokaisella sivunavauksella.",
+            "Turvallisuustarkistuksen voimassaoloajaksi on asetettu 30 minuuttia. Eväste voi päivittyä sivuston käytön aikana. Oikumene Works ei käytä evästettä kävijäseurantaan.",
             "Kun avaat sivuston juuriosoitteen, aloituskieli valitaan selaimen kieliasetusten perusteella. Voit vaihtaa kieltä milloin tahansa kielilinkeistä, myös ilman JavaScriptiä. Esikatseluosoitteessa poistetaan mahdollisuuksien mukaan aiemman version tallentama kielivalinta.",
             "Tavoitteena on käyttää varsinaisen verkkotunnuksen käyttöönoton jälkeen vain palvelun valmiita koontitilastoja sivuston kokonaiskäyttömäärän arvioimiseksi. Mahdollinen tilastointi ja sen perusteet kuvataan tässä ennen käyttöönottoa. Esikatselussa ei ole otettu käyttöön erillistä kävijäseurantaa."
           ],
@@ -384,7 +385,8 @@ export const legal = {
         {
           "heading": "Cookies, language preference and usage totals",
           "paragraphs": [
-            "Cloudflare may use security-related cookies, for example during a security challenge.",
+            "Cloudflare protects this site and may store a security cookie (cf_clearance) in your browser when needed. This lets Cloudflare recognise that you have already passed a security check so you do not have to repeat it every time you open a page.",
+            "The validity period for the security check is set to 30 minutes. The cookie may be updated as you use the site. Oikumene Works does not use this cookie to track visitors.",
             "When you open the root address of the website, the initial language is selected according to your browser's language settings. You can switch languages at any time using the language links, including without JavaScript. At preview addresses, the preference saved by an earlier version is removed where possible.",
             "Once the custom domain is active, we intend to use only existing aggregate service statistics to estimate overall usage. Any such measurement and its basis will be described here before use. No separate visitor tracking has been enabled in the preview."
           ],

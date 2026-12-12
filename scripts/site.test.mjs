@@ -237,6 +237,8 @@ test('privacy summary is ordered before its clarification and replaces repeated 
   const technical=page.slice(page.indexOf(c.locale==='fi'?'<h2>Sivuston toimittaminen':'<h2>Delivering and protecting'),page.indexOf(c.locale==='fi'?'<h2>Evästeet':'<h2>Cookies'));
   assert.doesNotMatch(technical,c.locale==='fi'?/Ei edellytä rekisteröitymistä|Sivustolla ei ole käyttäjätilejä/:/does not require registration|has no user accounts/);
   const cookies=page.slice(page.indexOf(c.locale==='fi'?'<h2>Evästeet':'<h2>Cookies'),page.indexOf(c.locale==='fi'?'<h2>Sähköpostiyhteydenotot':'<h2>Email correspondence'));
+  assert.match(cookies,/cf_clearance/);
+  assert.match(cookies,c.locale==='fi'?/voimassaoloajaksi on asetettu 30 minuuttia/:/validity period for the security check is set to 30 minutes/);
   assert.doesNotMatch(cookies,c.locale==='fi'?/ei tallenna kielivalintaa selaimeen/:/does not save your language choice in the browser/);
   const rights=page.slice(page.indexOf(c.locale==='fi'?'<h2>Oikeutesi':'<h2>Your rights'));
   assert.doesNotMatch(rights,c.locale==='fi'?/rekisteröitymistä|automaattiseen käsittelyyn perustuvia/:/require registration|automated processing/);
