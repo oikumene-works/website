@@ -198,3 +198,30 @@ test('rights page states the general aim before naming professional and commerci
   assert.ok(page.includes('<p class="lead">'+expected[c.locale]+'</p>'),c.locale+' rights lead');
  }
 });
+
+test('privacy page starts with a plain-language summary and avoids duplicate controller contact',async()=>{
+ const expected={
+  fi:{
+   heading:'<h2>Lyhyesti: mitä tämä sivusto ei tee</h2>',
+   items:['Ei edellytä rekisteröitymistä eikä luo käyttäjätilejä.','Ei sisällä kyselyitä tai toimivaa palautelomaketta eikä tallenna käyttäjien kyselyvastauksia.','Ei käytä mainos- tai analytiikkaevästeitä eikä omaa seurantaskriptiä.','Ei tallenna kielivalintaa selaimeen.','Ei muodosta kävijöistä käyttäjäprofiileja eikä tee heitä koskevia automaattisia päätöksiä.'],
+   clarification:'Tämä ei tarkoita, ettei sivuston käytöstä käsiteltäisi teknisiä tietoja.'
+  },
+  en:{
+   heading:'<h2>In short: what this website does not do</h2>',
+   items:['It does not require registration or create user accounts.','It does not include questionnaires or a working feedback form, or store visitors&#39; questionnaire answers.','It does not use advertising or analytics cookies or its own tracking script.','It does not save your language choice in your browser.','It does not build visitor profiles or make automated decisions about visitors.'],
+   clarification:'This does not mean that no technical information is processed when the site is used.'
+  }
+ };
+ for(const c of Object.values(site)){
+  const page=await read(fileFor(c.paths.privacy));
+  const title=c.locale==='fi'?'Rekisterinpitäjä':'Controller';
+  const start=page.indexOf('<h2>'+title+'</h2>');
+  const end=page.indexOf('</section>',start);
+  const contact=page.slice(start,end);
+  assert.equal((contact.match(/mailto:contact@oikumene\\.works/g)||[]).length,1,c.locale+' controller email appears once');
+  assert.ok(page.includes(expected[c.locale].heading),c.locale+' summary heading');
+  for(const item of expected[c.locale].items)assert.ok(page.includes(item),c.locale+' summary item: '+item);
+  assert.ok(page.includes(expected[c.locale].clarification),c.locale+' technical-data clarification');
+  assert.doesNotMatch(page,c.locale==='fi'?/Sivustolla ei ole käyttäjätilejä, kyselyvastauksia tallentavaa palvelua tai toimivaa palautelomaketta/:/The website has no user accounts, service storing questionnaire answers, or working feedback form/);
+ }
+});

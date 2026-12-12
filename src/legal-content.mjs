@@ -54,27 +54,41 @@ export const legal = {
         {
           "heading": "Rekisterinpitäjä",
           "paragraphs": [
-            "Jyri Wennström, Suomi. Tietosuoja-asioissa ja muissa yhteydenotoissa: contact@oikumene.works."
+            [
+              "Rekisterinpitäjä on Jyri Wennström (Suomi). Tietosuoja-asioissa ja muissa yhteydenotoissa voit käyttää sähköpostiosoitetta ",
+              {
+                "label": "contact@oikumene.works",
+                "url": "mailto:contact@oikumene.works"
+              },
+              "."
+            ]
           ],
-          "links": [
-            {
-              "label": "contact@oikumene.works",
-              "url": "mailto:contact@oikumene.works"
-            }
+          "links": []
+        },
+        {
+          "heading": "Lyhyesti: mitä tämä sivusto ei tee",
+          "items": [
+            "Ei edellytä rekisteröitymistä eikä luo käyttäjätilejä.",
+            "Ei sisällä kyselyitä tai toimivaa palautelomaketta eikä tallenna käyttäjien kyselyvastauksia.",
+            "Ei käytä mainos- tai analytiikkaevästeitä eikä omaa seurantaskriptiä.",
+            "Ei tallenna kielivalintaa selaimeen.",
+            "Ei muodosta kävijöistä käyttäjäprofiileja eikä tee heitä koskevia automaattisia päätöksiä."
+          ],
+          "paragraphs": [
+            "Tämä ei tarkoita, ettei sivuston käytöstä käsiteltäisi teknisiä tietoja. Palveluntarjoaja käsittelee esimerkiksi IP-osoitteita ja pyydettyjä sivuja sivuston toimittamiseksi ja suojaamiseksi. Näistä kerrotaan tarkemmin alla."
           ]
         },
         {
           "heading": "Sivuston toimittaminen ja suojaaminen",
           "paragraphs": [
-            "Sivusto toimii Cloudflaren palvelussa. Verkkopyyntöjen yhteydessä käsitellään niiden toimittamiseen ja turvallisuuteen tarvittavia teknisiä tietoja, kuten IP-osoitteita ja pyydettyjä resursseja. Käsittely perustuu oikeutettuun etuun (EU:n yleinen tietosuoja-asetus, 6 artiklan 1 kohdan f alakohta): sivuston pitäminen käytettävissä ja turvallisena.",
-            "Verkkopyyntöjen tekniset tiedot ovat tarpeen sivun toimittamiseksi. Sivustolla ei ole käyttäjätilejä, kyselyvastauksia tallentavaa palvelua tai toimivaa palautelomaketta."
+            "Sivusto toimii Cloudflaren palvelussa. Verkkopyyntöjen yhteydessä käsitellään niiden toimittamiseen ja turvallisuuteen tarvittavia teknisiä tietoja, kuten IP-osoitteita ja pyydettyjä resursseja. Käsittely perustuu oikeutettuun etuun (EU:n yleinen tietosuoja-asetus, 6 artiklan 1 kohdan f alakohta): sivuston pitäminen käytettävissä ja turvallisena."
           ],
           "links": []
         },
         {
           "heading": "Evästeet, kielivalinta ja käyttömäärät",
           "paragraphs": [
-            "Sivusto ei lisää analytiikka- tai mainosevästeitä eikä käytä omaa seurantaskriptiä. Cloudflare voi käyttää turvallisuustoimintoihinsa liittyviä evästeitä esimerkiksi turvatarkistuksen yhteydessä.",
+            "Cloudflare voi käyttää turvallisuustoimintoihinsa liittyviä evästeitä esimerkiksi turvatarkistuksen yhteydessä.",
             "Kun avaat sivuston juuriosoitteen, aloituskieli valitaan selaimen kieliasetusten perusteella. Voit vaihtaa kieltä milloin tahansa kielilinkeistä, myös ilman JavaScriptiä. Sivusto ei tallenna kielivalintaa selaimeen. Aiemman esikatselun tallentama kielivalinta poistetaan mahdollisuuksien mukaan esikatseluosoitteessa.",
             "Tavoitteena on käyttää varsinaisen verkkotunnuksen käyttöönoton jälkeen vain palvelun valmiita koontitilastoja sivuston kokonaiskäyttömäärän arvioimiseksi. Mahdollinen tilastointi ja sen perusteet kuvataan tässä ennen käyttöönottoa. Esikatselussa ei ole otettu käyttöön erillistä kävijäseurantaa."
           ],
@@ -129,7 +143,7 @@ export const legal = {
           "heading": "Oikeutesi",
           "paragraphs": [
             "Sinulla on tietosuoja-asetuksen edellytysten mukaisesti oikeus tarkastaa tietosi, pyytää niiden oikaisua tai poistamista, pyytää käsittelyn rajoittamista ja vastustaa oikeutettuun etuun perustuvaa käsittelyä. Voit käyttää oikeuksiasi ottamalla yhteyttä osoitteeseen contact@oikumene.works. Sinulla on myös oikeus tehdä valitus tietosuojavaltuutetun toimistolle.",
-            "Sivuston käyttö ei edellytä rekisteröitymistä tai sähköpostin lähettämistä. Emme tee yksinomaan automaattiseen käsittelyyn perustuvia henkilöä koskevia oikeusvaikutteisia tai vastaavasti merkittäviä päätöksiä."
+            "Sähköpostin lähettäminen on vapaaehtoista. Emme tee yksinomaan automaattiseen käsittelyyn perustuvia henkilöä koskevia oikeusvaikutteisia tai vastaavasti merkittäviä päätöksiä."
           ],
           "links": [
             {
@@ -337,27 +351,41 @@ export const legal = {
         {
           "heading": "Controller",
           "paragraphs": [
-            "Jyri Wennström, Finland. Privacy requests and other enquiries: contact@oikumene.works."
+            [
+              "The data controller is Jyri Wennström (Finland). For privacy matters and other enquiries, use ",
+              {
+                "label": "contact@oikumene.works",
+                "url": "mailto:contact@oikumene.works"
+              },
+              "."
+            ]
           ],
-          "links": [
-            {
-              "label": "contact@oikumene.works",
-              "url": "mailto:contact@oikumene.works"
-            }
+          "links": []
+        },
+        {
+          "heading": "In short: what this website does not do",
+          "items": [
+            "It does not require registration or create user accounts.",
+            "It does not include questionnaires or a working feedback form, or store visitors' questionnaire answers.",
+            "It does not use advertising or analytics cookies or its own tracking script.",
+            "It does not save your language choice in your browser.",
+            "It does not build visitor profiles or make automated decisions about visitors."
+          ],
+          "paragraphs": [
+            "This does not mean that no technical information is processed when the site is used. The service provider processes, for example, IP addresses and requested pages to deliver and protect the site. More detail is provided below."
           ]
         },
         {
           "heading": "Delivering and protecting the website",
           "paragraphs": [
-            "The website is hosted by Cloudflare. Technical information, such as IP addresses and requested resources, is processed to deliver and secure web requests. The legal basis is legitimate interests under Article 6(1)(f) of the EU General Data Protection Regulation: keeping the website available and secure.",
-            "Technical information in web requests is necessary to deliver the page. The website has no user accounts, service storing questionnaire answers, or working feedback form."
+            "The website is hosted by Cloudflare. Technical information, such as IP addresses and requested resources, is processed to deliver and secure web requests. The legal basis is legitimate interests under Article 6(1)(f) of the EU General Data Protection Regulation: keeping the website available and secure."
           ],
           "links": []
         },
         {
           "heading": "Cookies, language preference and usage totals",
           "paragraphs": [
-            "The website does not add analytics or advertising cookies or use its own tracking script. Cloudflare may use security-related cookies, for example during a security challenge.",
+            "Cloudflare may use security-related cookies, for example during a security challenge.",
             "When you open the root address of the website, the initial language is selected according to your browser's language settings. You can switch languages at any time using the language links, including without JavaScript. The website does not save your language choice in the browser. At preview addresses, the preference saved by an earlier preview is removed where possible.",
             "Once the custom domain is active, we intend to use only existing aggregate service statistics to estimate overall usage. Any such measurement and its basis will be described here before use. No separate visitor tracking has been enabled in the preview."
           ],
@@ -412,7 +440,7 @@ export const legal = {
           "heading": "Your rights",
           "paragraphs": [
             "Subject to the conditions of the GDPR, you have the right to access your data, request rectification or erasure, request restriction, and object to processing based on legitimate interests. Contact contact@oikumene.works to exercise your rights. You also have the right to lodge a complaint with the Finnish Office of the Data Protection Ombudsman.",
-            "Using the website does not require registration or sending an email. We do not make solely automated decisions about individuals that produce legal or similarly significant effects."
+            "Emailing us is voluntary. We do not make decisions about individuals that are based solely on automated processing and produce legal or similarly significant effects."
           ],
           "links": [
             {

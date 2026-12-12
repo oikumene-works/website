@@ -30,7 +30,8 @@ export function renderSite(site,projects,brand,css,language,headers){
  }
  const inlineText=segments=>segments.map(x=>typeof x==='string'?t(x):link(x.url,x.label)).join('');
  function clause(c){return '<h3>'+t(c.heading)+'</h3>'+c.blocks.map(b=>b.paragraph?'<p>'+inlineText(b.paragraph)+'</p>':'<ul>'+b.items.map(i=>'<li>'+inlineText(i)+'</li>').join('')+'</ul>').join('');}
- function sections(ss){return ss.map(s=>'<section'+(s.id?' id="'+t(s.id)+'"':'')+'><h2>'+t(s.heading)+'</h2>'+s.paragraphs.map(x=>p(x)).join('')+(s.reference?'<p class="principles-reference">'+link(s.reference.href,s.reference.label)+'</p>':'')+(s.links?.length?'<ul>'+s.links.map(x=>'<li>'+link(x.url,x.label)+'</li>').join('')+'</ul>':'')+(s.clauses??[]).map(clause).join('')+'</section>').join('');}
+ const paragraph=x=>Array.isArray(x)?'<p>'+x.map(y=>typeof y==='string'?t(y):link(y.url,y.label)).join('')+'</p>':p(x);
+ function sections(ss){return ss.map(s=>'<section'+(s.id?' id="'+t(s.id)+'"':'')+'><h2>'+t(s.heading)+'</h2>'+s.paragraphs.map(paragraph).join('')+(s.items?.length?'<ul>'+s.items.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+(s.reference?'<p class="principles-reference">'+link(s.reference.href,s.reference.label)+'</p>':'')+(s.links?.length?'<ul>'+s.links.map(x=>'<li>'+link(x.url,x.label)+'</li>').join('')+'</ul>':'')+(s.clauses??[]).map(clause).join('')+'</section>').join('');}
  function about(c){const d=c.about;return `<h1>${t(d.heading)}</h1>${d.lead?p(d.lead):''}${sections(d.sections)}`;}
  function agape(c){const d=c.agape;return `<h1>${t(d.heading)}</h1>${d.paragraphs.map(s=>p(s)).join('')}<h2>${t(d.sourcesHeading)}</h2>${p(d.sources)}`;}
  function project(c,q){
