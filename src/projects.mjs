@@ -164,11 +164,19 @@ export const projects = [
     "area": "tools",
     "fi": {
       "name": "Android Test Helpers",
-      "description": "Kaksi komentorivityökalua Android-sovellusten testihavaintojen tallentamiseen ja verkkotallenteen kattavuuden arviointiin."
+      "description": "Kaksi komentorivityökalua Android-sovellusten testaajille. Toinen auttaa dokumentoimaan käyttöliittymän ongelmia ja toinen tarkistamaan verkkoliikenteen tallenteita.",
+      "detail": [
+        "Oletetaan, että sovelluksen painike katoaa näkyvistä, kun suurennat tekstiä. Ensimmäisellä työkalulla voit tallentaa yhdellä komennolla kuvakaappauksen, käyttöliittymän rakenteen ja laitteen tekstikokoasetuksen.",
+        "Entä jos sovellus sai palvelimelta vastauksen, mutta verkkoliikenteen tallenne on tyhjä? Toisella työkalulla voit verrata tallennetta sovelluksen ja palvelimen tietoihin samasta HTTP-yhteydestä."
+      ]
     },
     "en": {
       "name": "Android Test Helpers",
-      "description": "Two command-line helpers for capturing Android test evidence and checking network recording coverage."
+      "description": "Two command-line tools for Android app testers. One helps document user interface issues and the other helps check network traffic recordings.",
+      "detail": [
+        "Suppose a button disappears when you increase the text size. With the first tool, you can save a screenshot, the UI hierarchy and the device’s font scale with a single command.",
+        "What if the app received a response from the server, but the network recording is empty? The second tool lets you compare the recording with information from both the app and the server about the same HTTP connection."
+      ]
     },
     "actions": [
       {

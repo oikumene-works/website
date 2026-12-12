@@ -87,3 +87,7 @@ Browser checks now combine 320 and 390 CSS px with 125%, 150% and 200% root text
 ## Flip the Phone — 12 December 2026
 
 The operator approved both language versions. The home and project pages introduce the original need and describe the two gestures. The detail pages explain the conditions for the experimental Android setup, including the need to turn off Background Conversations for the face-down gesture to end a conversation. Installation and maintenance may require assistance.
+
+## Android Test Helpers — 12 December 2026
+
+The operator approved both language versions. The home pages introduce the two command-line tools. The project pages add one example per tool, covering a button that disappears at a larger text size and an empty network recording despite a successful HTTP response.
