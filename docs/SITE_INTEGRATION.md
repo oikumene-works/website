@@ -59,3 +59,9 @@ The test now also asserts the list-before-clarification order and verifies that 
 The bilingual privacy notices describe possible cf_clearance use and renewal. The oikumene.works Challenge Passage setting is 1,800 seconds. This describes the security check, without promising deletion at a fixed time. The summary already excludes advertising and analytics cookies. Bot Fight Mode and JavaScript Detections remain off. No banner or configuration change.
 
 - [ ] Once the production domain is active, check ordinary browsing in a clean browser and any security challenge encountered. Inspect Set-Cookie, actual browser expiry and renewal, other storage and purposes. Compare both notices with observed behaviour and reassess necessity and consent before launch. Record any unobserved challenge path as untested.
+
+## Bilingual content review — approved 12 December 2026
+
+The operator approved seven clarifications. Both privacy notices now explain automated security checks after the unchanged five-item summary, limit the retention criterion to data processed on Oikumene's behalf, describe the technical information and reply address needed, and qualify the EU adequacy decision by DPF coverage. The separate right-to-object section is retained.
+
+The Finnish additional permission now states the continuing attribution duty when sharing material. In both languages the 30-day cure period begins when the licensee becomes aware of the violation. This clarifies clause 4 without designating any material or changing other licences. English About now includes errors discovered internally as well as reported errors. Both Contact pages remain unchanged.

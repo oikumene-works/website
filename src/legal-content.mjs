@@ -75,13 +75,14 @@ export const legal = {
             "Ei muodosta kävijöistä käyttäjäprofiileja eikä tee heitä koskevia automaattisia päätöksiä."
           ],
           "paragraphs": [
-            "Tämä ei tarkoita, ettei sivuston käytöstä käsiteltäisi teknisiä tietoja. Palveluntarjoaja käsittelee esimerkiksi IP-osoitteita ja pyydettyjä sivuja sivuston toimittamiseksi ja suojaamiseksi. Näistä kerrotaan tarkemmin alla."
+            "Tämä ei tarkoita, ettei sivuston käytöstä käsiteltäisi teknisiä tietoja. Palveluntarjoaja käsittelee esimerkiksi IP-osoitteita ja pyydettyjä sivuja sivuston toimittamiseksi ja suojaamiseksi. Cloudflare voi esimerkiksi tarkistaa verkkopyynnön automaattisesti ja tarvittaessa estää sen sivuston suojaamiseksi. Näistä kerrotaan tarkemmin alla."
           ]
         },
         {
           "heading": "Sivuston toimittaminen ja suojaaminen",
           "paragraphs": [
-            "Sivusto toimii Cloudflaren palvelussa. Verkkopyyntöjen yhteydessä käsitellään sivun toimittamiseen ja suojaamiseen tarvittavia teknisiä tietoja. Käsittely perustuu oikeutettuun etuun (EU:n yleinen tietosuoja-asetus, 6 artiklan 1 kohdan f alakohta): sivuston pitäminen käytettävissä ja turvallisena."
+            "Sivusto toimii Cloudflaren palvelussa. Verkkopyyntöjen yhteydessä käsitellään sivun toimittamiseen ja suojaamiseen tarvittavia teknisiä tietoja. Käsittely perustuu oikeutettuun etuun (EU:n yleinen tietosuoja-asetus, 6 artiklan 1 kohdan f alakohta): sivuston pitäminen käytettävissä ja turvallisena.",
+            "Tavallinen vierailu ei edellytä tietojen antamista lain tai sopimuksen perusteella. Sivua ei kuitenkaan voida toimittaa ilman verkkoyhteyden edellyttämiä teknisiä tietoja. Sähköpostiin vastaamista varten tarvitsemme vastausosoitteen."
           ],
           "links": []
         },
@@ -110,7 +111,7 @@ export const legal = {
         {
           "heading": "Tietojen säilyttäminen",
           "paragraphs": [
-            "Oikumene ei ylläpidä omaa kävijäkohtaista tietokantaa. Cloudflaren julkaistun käsittelysopimuksen säilytyskriteerin mukaan henkilötietojen käsittely päättyy, kun sopimus päättyy tai käsittelyä ei enää tarvita sen velvoitteiden hoitamiseen, sen mukaan kumpi tapahtuu ensin. Tarkka säilytysaika riippuu palvelusta ja tiedoista; meillä ei ole varmennettua yhtä lokitietojen säilytysaikaa.",
+            "Oikumene ei ylläpidä omaa kävijäkohtaista tietokantaa. Cloudflaren sopimuksen mukaan se säilyttää Oikumenen lukuun käsittelemiään henkilötietoja siihen asti, kun sopimus päättyy tai tietoja ei enää tarvita sopimusvelvoitteiden hoitamiseen, sen mukaan kumpi tapahtuu ensin. Tarkka säilytysaika riippuu palvelusta ja tiedoista; meillä ei ole varmennettua yhtä lokitietojen säilytysaikaa.",
             "Tavalliset sähköpostiyhteydenotot poistetaan tarpeettomiksi tultuaan, normaalisti viimeistään kolmen kuukauden kuluessa asian käsittelyn päättymisestä. Perustellusta syystä, kuten lakisääteisen velvoitteen tai oikeusvaateen vuoksi, tietoja voidaan säilyttää tarvittavan ajan. Kehitysehdotuksia voidaan säilyttää ilman henkilötietoja."
           ],
           "links": []
@@ -119,7 +120,7 @@ export const legal = {
           "heading": "Palveluntarjoajat ja kansainväliset tiedonsiirrot",
           "paragraphs": [
             "Sivuston tekninen palveluntarjoaja on Cloudflare, Inc. Sähköpostipalvelun tarjoaa Tutao GmbH (Tuta), jonka mukaan sen tallennuskeskukset sijaitsevat Saksassa. Tarpeellisia tietoja voidaan luovuttaa myös toimivaltaiselle viranomaiselle, jos laki sitä edellyttää.",
-            "Cloudflaren maailmanlaajuinen palvelu voi käsitellä tietoja ETA-alueen ulkopuolella, muun muassa Yhdysvalloissa. Cloudflare kuuluu EU:n ja Yhdysvaltojen tietosuojakehykseen (DPF); sen julkaistu käsittelysopimus sisältää myös EU:n mallisopimuslausekkeet soveltuviin siirtoihin. Sopimus ja sertifiointitiedot ovat alla olevissa lähteissä. Lisätietoja siirroista ja suojatoimista voi pyytää rekisterinpitäjältä."
+            "Cloudflaren maailmanlaajuinen palvelu voi käsitellä tietoja ETA-alueen ulkopuolella, muun muassa Yhdysvalloissa. Euroopan komission tietosuojan riittävyyspäätös kattaa Cloudflare, Inc:lle tehtävät siirrot siltä osin kuin ne kuuluvat EU:n ja Yhdysvaltojen tietosuojakehyksen piiriin. Cloudflare kuuluu tähän kehykseen (DPF), ja sen julkaistu käsittelysopimus sisältää myös EU:n mallisopimuslausekkeet soveltuviin siirtoihin. Sopimus ja sertifiointitiedot ovat alla olevissa lähteissä. Lisätietoja siirroista ja suojatoimista voi pyytää rekisterinpitäjältä."
           ],
           "links": [
             {
@@ -280,7 +281,7 @@ export const legal = {
                 },
                 {
                   "paragraph": [
-                    "Tietoa ei saa jättää pelkästään oston jälkeen saatavaan aineistoon. Muunnelmaa ei saa esittää muuttamattomana alkuperäisenä eikä Oikumenen hyväksyntää saa antaa harhaanjohtavasti ymmärtää. Lupa ei aseta hintarajaa, vaadi myyjän omaa lisäpanosta tai edellytä hänen omien muunnelmiensa tai muun työnsä tarjoamista maksutta. Aineiston käyttäminen ammatillisessa tai sisäisessä työssä ei yksinään laukaise maksullista tarjousta koskevaa ilmoitusvelvollisuutta. Tämä ei estä CC-lisenssin mukaisen lähdeviitteen edellyttämistä jaettaessa aineistoa."
+                    "Tietoa ei saa jättää pelkästään oston jälkeen saatavaan aineistoon. Muunnelmaa ei saa esittää muuttamattomana alkuperäisenä eikä Oikumenen hyväksyntää saa antaa harhaanjohtavasti ymmärtää. Lupa ei aseta hintarajaa, vaadi myyjän omaa lisäpanosta tai edellytä hänen omien muunnelmiensa tai muun työnsä tarjoamista maksutta. Aineiston käyttäminen ammatillisessa tai sisäisessä työssä ei yksinään laukaise maksullista tarjousta koskevaa ilmoitusvelvollisuutta. Aineistoa jaettaessa on silti noudatettava sovellettavia lähteen ilmoittamista koskevia ehtoja."
                   ]
                 }
               ]
@@ -290,7 +291,7 @@ export const legal = {
               "blocks": [
                 {
                   "paragraph": [
-                    "Lisälupa on voimassa luvan kattamien oikeuksien suoja-ajan ja on peruuttamaton ehtoja noudatettaessa. Ehtojen rikkominen päättää lisäluvan nojalla saadut oikeudet automaattisesti. Ne palautuvat rikkomuksen korjaamispäivästä, jos rikkomus korjataan 30 päivän kuluessa sen havaitsemisesta, tai oikeudenhaltijan nimenomaisesti palauttaessa luvan. Tämä ei poista mahdollisia aiempaan rikkomukseen liittyviä oikeussuojakeinoja. Lisäluvan päättyminen ei itsessään päätä CC BY-NC 4.0:n tai muun erillisen luvan nojalla saatuja oikeuksia."
+                    "Lisälupa on voimassa luvan kattamien oikeuksien suoja-ajan ja on peruuttamaton ehtoja noudatettaessa. Ehtojen rikkominen päättää lisäluvan nojalla saadut oikeudet automaattisesti. Ne palautuvat rikkomuksen korjaamispäivästä, jos rikkomus korjataan 30 päivän kuluessa siitä, kun luvansaaja sai rikkomuksesta tiedon, tai oikeudenhaltijan nimenomaisesti palauttaessa luvan. Tämä ei poista mahdollisia aiempaan rikkomukseen liittyviä oikeussuojakeinoja. Lisäluvan päättyminen ei itsessään päätä CC BY-NC 4.0:n tai muun erillisen luvan nojalla saatuja oikeuksia."
                   ]
                 }
               ]
@@ -323,7 +324,7 @@ export const legal = {
         {
           "heading": "Corrections and accessibility",
           "paragraphs": [
-            "We do not promise that our work is error-free, but we take reported errors seriously and correct them openly. Material corrections are described alongside the affected content. Software fixes are described in the project's release history.",
+            "We do not promise that our work is error-free, but we take any errors we find or hear about seriously and correct them openly. Material corrections are described alongside the affected content. Software fixes are described in the project's release history.",
             "We aim for WCAG 2.2 AA accessibility in website development. This is a development goal, not a claim of verified conformance."
           ],
           "links": []
@@ -386,13 +387,14 @@ export const legal = {
             "It does not build visitor profiles or make automated decisions about visitors."
           ],
           "paragraphs": [
-            "This does not mean that no technical information is processed when the site is used. The service provider processes, for example, IP addresses and requested pages to deliver and protect the site. More detail is provided below."
+            "This does not mean that no technical information is processed when the site is used. The service provider processes, for example, IP addresses and requested pages to deliver and protect the site. For example, Cloudflare may automatically check a web request and block it if necessary to protect the site. More detail is provided below."
           ]
         },
         {
           "heading": "Delivering and protecting the website",
           "paragraphs": [
-            "The website is hosted by Cloudflare. Technical information in web requests is processed as needed to deliver and protect the site. The legal basis is legitimate interests under Article 6(1)(f) of the EU General Data Protection Regulation: keeping the website available and secure."
+            "The website is hosted by Cloudflare. Technical information in web requests is processed as needed to deliver and protect the site. The legal basis is legitimate interests under Article 6(1)(f) of the EU General Data Protection Regulation: keeping the website available and secure.",
+            "You have no legal or contractual obligation to provide personal data for an ordinary visit. We need technical information about the connection to deliver the page and a reply address to answer an email."
           ],
           "links": []
         },
@@ -421,7 +423,7 @@ export const legal = {
         {
           "heading": "Retention",
           "paragraphs": [
-            "Oikumene does not maintain its own visitor-level database. Under Cloudflare's published data processing addendum, the retention criterion is the earlier of the agreement ending or the processing no longer being necessary to fulfil its obligations. Exact retention varies by service and data; a single retention period for log data has not been verified.",
+            "Oikumene does not maintain its own visitor-level database. Under its agreement, Cloudflare retains personal data it processes on Oikumene’s behalf until the agreement ends or the data is no longer needed to fulfil contractual obligations, whichever comes first. Exact retention varies by service and data; a single retention period for log data has not been verified.",
             "Ordinary email correspondence is deleted when no longer needed, normally no later than three months after the matter is closed. Data may be retained for a justified period when necessary, for example to meet a legal obligation or handle a legal claim. Development suggestions may be kept without personal data."
           ],
           "links": []
@@ -430,7 +432,7 @@ export const legal = {
           "heading": "Service providers and international transfers",
           "paragraphs": [
             "The website's technical service provider is Cloudflare, Inc. Email is provided by Tutao GmbH (Tuta), which states that its storage centres are in Germany. Necessary information may also be disclosed to competent authorities where required by law.",
-            "Cloudflare's global service may process data outside the EEA, including in the United States. Cloudflare participates in the EU–US Data Privacy Framework (DPF); its published data processing addendum also provides EU standard contractual clauses for applicable transfers. See the agreement and certification information below. Further information about transfers and safeguards can be requested from the controller."
+            "Cloudflare's global service may process data outside the EEA, including in the United States. The European Commission’s adequacy decision covers transfers to Cloudflare, Inc. that fall within the scope of the EU–US Data Privacy Framework (DPF). Cloudflare participates in the DPF, and its published data processing addendum also provides EU standard contractual clauses for applicable transfers. See the agreement and certification information below. Further information about transfers and safeguards can be requested from the controller."
           ],
           "links": [
             {
@@ -601,7 +603,7 @@ export const legal = {
               "blocks": [
                 {
                   "paragraph": [
-                    "This additional permission lasts for the term of the licensed rights and is irrevocable while its conditions are complied with. Failure to comply automatically terminates the rights under this additional permission. They are reinstated from the date the violation is cured if cured within 30 days of its discovery, or by express reinstatement by the rights holder. This does not waive potential remedies for previous violations. Termination of this additional permission does not itself terminate rights granted under CC BY-NC 4.0 or another independent permission."
+                    "This additional permission lasts for the term of the licensed rights and is irrevocable while its conditions are complied with. Failure to comply automatically terminates the rights under this additional permission. They are reinstated from the date the violation is cured if cured within 30 days of the licensee becoming aware of the violation, or by express reinstatement by the rights holder. This does not waive potential remedies for previous violations. Termination of this additional permission does not itself terminate rights granted under CC BY-NC 4.0 or another independent permission."
                   ]
                 }
               ]

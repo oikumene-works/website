@@ -169,6 +169,7 @@ test('scoped licensing notices and additional permission anchors are present',as
   const terms=c.rights.sections.find(s=>s.id==='commercial-use-1-0');
   assert.equal(terms.clauses.length,5);
   assert.equal(terms.clauses[2].blocks.find(b=>b.items).items.length,3);
+  assert.match(rights,c.locale==='fi'?/30 päivän kuluessa siitä, kun luvansaaja sai rikkomuksesta tiedon/:/within 30 days of the licensee becoming aware of the violation/);
   assert.ok(terms.paragraphs.some(p=>p.includes(c.locale==='fi'?'ei ole vielä merkitty':'has yet been so designated')));
  }
  for(const file of await findHtml())assert.match(await readFile(file,'utf8'),/<!-- Technical template source: MPL-2\.0\./);
@@ -223,6 +224,18 @@ test('privacy page starts with a plain-language summary and avoids duplicate con
   for(const item of expected[c.locale].items)assert.ok(page.includes(item),c.locale+' summary item: '+item);
   assert.ok(page.includes(expected[c.locale].clarification),c.locale+' technical-data clarification');
   assert.doesNotMatch(page,c.locale==='fi'?/Sivustolla ei ole käyttäjätilejä, kyselyvastauksia tallentavaa palvelua tai toimivaa palautelomaketta/:/The website has no user accounts, service storing questionnaire answers, or working feedback form/);
+ }
+});
+
+test('privacy notices qualify technical checks, retention and international transfers in both languages',async()=>{
+ for(const c of Object.values(site)){
+  const page=await read(fileFor(c.paths.privacy));
+  const fi=c.locale==='fi';
+  assert.match(page,fi?/Cloudflare voi esimerkiksi tarkistaa verkkopyynnön automaattisesti/:/Cloudflare may automatically check a web request/);
+  assert.match(page,fi?/ilman verkkoyhteyden edellyttämiä teknisiä tietoja/:/technical information about the connection to deliver the page/);
+  assert.match(page,fi?/tarvitsemme vastausosoitteen/:/a reply address to answer an email/);
+  assert.match(page,fi?/Oikumenen lukuun käsittelemiään henkilötietoja/:/personal data it processes on Oikumene’s behalf/);
+  assert.match(page,fi?/riittävyyspäätös kattaa.*siltä osin kuin/:/adequacy decision covers.*that fall within the scope/);
  }
 });
 
