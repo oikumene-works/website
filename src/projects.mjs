@@ -1,62 +1,21 @@
-// Stable entry IDs, area placement and optional localized metadata/action lists; descriptions are preview drafts.
+// Stable entry IDs, area placement and optional localized metadata/action lists.
 export const projects = [
-  {
-    "id": "christian-belief-explorer",
-    "fi": {
-      "name": "Tutki kristillisiä näkemyksiä",
-      "description": "Joidenkin kristillisen uskon yksittäisiin kysymyksiin liittyvien näkemysten vertailuun ja itsenäiseen tutkimiseen.",
-      "detail": [
-        "Kysymyksiin ja lähteisiin perustuva kokeellinen hanke. Ensimmäinen pilotti käsittelee Raamattua ja sen tulkinnan auktoriteettia. Varsinainen sovellus on kehitteillä."
-      ],
-      "metadata": [
-        {
-          "label": "Kehitysvaihe",
-          "value": "Kehitteillä – ei valmis sovellus"
-        },
-        {
-          "label": "Käyttöoikeudet",
-          "value": "CC0 1.0 (projektin alkuperäinen aineisto)",
-          "href": "https://github.com/oikumene-works/christian-belief-explorer/blob/main/LICENSE"
-        }
-      ]
-    },
-    "en": {
-      "name": "Explore Christian Perspectives",
-      "description": "For comparing and independently exploring some perspectives on specific questions of Christian faith.",
-      "detail": [
-        "An experimental project based on questions and sources. The first pilot concerns the Bible and interpretive authority. The application is still in development."
-      ],
-      "metadata": [
-        {
-          "label": "Development stage",
-          "value": "In development – not a finished application"
-        },
-        {
-          "label": "License",
-          "value": "CC0 1.0 (original project material)",
-          "href": "https://github.com/oikumene-works/christian-belief-explorer/blob/main/LICENSE"
-        }
-      ]
-    },
-    "actions": [],
-    "area": "reflection"
-  },
   {
     "id": "deep-research-guide",
     "fi": {
       "name": "Syvätutkimusohjeen muodostaja",
-      "description": "Suunnitteilla: työkalu, joka laatii tekoälylle ohjeen antamasi kysymyksen tai väitteen perusteelliseen tutkimiseen.",
+      "description": "Muodosta ohje tekoälylle yksittäisen väitteen lähdekriittiseen tutkimiseen.",
       "detail": [
-        "Työkalu ei itse käynnistä tekoälyä, vaan antaa sinulle valmiin ohjeen, jonka voit kopioida valitsemasi tekoälyn keskusteluun.",
-        "Nykyinen v0.7-ohje on tarkoitettu yhden väitteen lähdekriittiseen tutkimiseen. Sen rinnalle suunnitellaan menetelmää avoimien tutkimuskysymysten käsittelyyn. Nykyinen ohje on käytettävissä yllä olevasta linkistä."
+        "Kirjoita tutkittava väite ja kopioi työkalun muodostama ohje valitsemasi tekoälyn keskusteluun. Voit itse määrittää, millä kielellä haluat tutkimusvastauksen.",
+        "Nykyisen työkalun rinnalle suunnitellaan menetelmää avoimien tutkimuskysymysten käsittelyyn."
       ]
     },
     "en": {
       "name": "Deep Research Prompt Builder",
-      "description": "Planned: a tool that prepares instructions for an AI to investigate your question or claim in depth.",
+      "description": "Create a prompt for an AI to investigate a specific claim and critically assess the sources.",
       "detail": [
-        "The tool does not start an AI conversation itself. Instead, it gives you ready-to-use instructions that you can copy into a chat with the AI of your choice.",
-        "The current v0.7 guide is intended for source-critical investigation of a single claim. A method for open research questions is planned alongside it. The current guide is available via the link above."
+        "Enter the claim you want to investigate and copy the generated prompt into a conversation with the AI of your choice. The tool is in Finnish, but you can specify the language of the research response.",
+        "A method for investigating open-ended research questions is also being planned."
       ]
     },
     "actions": [
@@ -71,6 +30,49 @@ export const projects = [
         }
       }
     ],
+    "area": "reflection"
+  },
+  {
+    "id": "christian-belief-explorer",
+    "fi": {
+      "name": "Tutki kristillisiä näkemyksiä",
+      "description": "Joidenkin kristillisen uskon yksittäisiin kysymyksiin liittyvien näkemysten vertailuun ja itsenäiseen tutkimiseen.",
+      "detail": [
+        "Kysymyksiin ja lähteisiin perustuva kokeellinen hanke. Ensimmäinen pilotti käsittelee Raamattua ja sen tulkinnan auktoriteettia."
+      ],
+      "metadata": [
+        {
+          "label": "Kehitysvaihe",
+          "value": "Kehitteillä",
+          "showOnHome": true
+        },
+        {
+          "label": "Käyttöoikeudet",
+          "value": "CC0 1.0 (projektin alkuperäinen aineisto)",
+          "href": "https://github.com/oikumene-works/christian-belief-explorer/blob/main/LICENSE"
+        }
+      ]
+    },
+    "en": {
+      "name": "Explore Christian Perspectives",
+      "description": "For comparing and independently exploring some perspectives on specific questions of Christian faith.",
+      "detail": [
+        "An experimental project based on questions and sources. The first pilot explores the Bible and interpretive authority."
+      ],
+      "metadata": [
+        {
+          "label": "Development stage",
+          "value": "In development",
+          "showOnHome": true
+        },
+        {
+          "label": "License",
+          "value": "CC0 1.0 (original project material)",
+          "href": "https://github.com/oikumene-works/christian-belief-explorer/blob/main/LICENSE"
+        }
+      ]
+    },
+    "actions": [],
     "area": "reflection"
   },
   {

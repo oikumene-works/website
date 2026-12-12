@@ -65,3 +65,7 @@ The bilingual privacy notices describe possible cf_clearance use and renewal. Th
 The operator approved seven clarifications. Both privacy notices now explain automated security checks after the unchanged five-item summary, limit the retention criterion to data processed on Oikumene's behalf, describe the technical information and reply address needed, and qualify the EU adequacy decision by DPF coverage. The separate right-to-object section is retained.
 
 The Finnish additional permission now states the continuing attribution duty when sharing material. In both languages the 30-day cure period begins when the licensee becomes aware of the violation. This clarifies clause 4 without designating any material or changing other licences. English About now includes errors discovered internally as well as reported errors. Both Contact pages remain unchanged.
+
+## First release scope and reflection entries — 12 December 2026
+
+The operator confirmed all eight projects for the first release, including Ewoc. The approved Finnish and English descriptions put the available Deep Research Prompt Builder first and distinguish the planned work on open-ended questions. The Christian perspectives pilot now shows its development stage on both the home and detail pages. The original routes, action links and licence information remain unchanged. Software and Tools copy is still under review.

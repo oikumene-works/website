@@ -24,7 +24,11 @@ export function renderSite(site,projects,brand,css,language,headers){
  }
  // Native, independent disclosure elements; no JavaScript needed to expand them.
  function directory(c){
-  const rows=area=>`<ul class="project-list">${projects.filter(q=>(q.area??'software')===area).map(q=>{const d=q[c.locale];return `<li id="entry-${t(q.id)}"><h3>${link(projectPath(c,q.id),d.name)}</h3>${d.description?p(d.description):''}${actions(q,c)}</li>`;}).join('')}</ul>`;
+  const rows=area=>`<ul class="project-list">${projects.filter(q=>(q.area??'software')===area).map(q=>{
+   const d=q[c.locale];
+   const notes=(d.metadata??[]).filter(x=>x.showOnHome).map(x=>`<p><em>${t(x.value)}</em></p>`).join('');
+   return `<li id="entry-${t(q.id)}"><h3>${link(projectPath(c,q.id),d.name)}</h3>${d.description?p(d.description):''}${notes}${actions(q,c)}</li>`;
+  }).join('')}</ul>`;
   const folder=(id,label,body,cls='')=>`<details id="${id}" class="folder ${cls}"><summary><svg class="folder-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="folder-closed" d="M3 6h7l2 2h9v12H3z"/><path class="folder-open" d="M3 19V6h7l2 2h9v3M3 19l4-8h15l-3 8z"/></svg><span>${t(label)}</span></summary><div class="folder-body">${body}</div></details>`;
   return `<h1 class="visually-hidden">${t(c.home.heading)}</h1><div class="home-directory">${folder('reflection-heading',c.home.reflection,rows('reflection'),'top-folder')}${folder('projects-heading',c.home.projects,folder('software-heading',c.home.software,rows('software'))+folder('tools-heading',c.home.tools,rows('tools')),'top-folder')}</div>`;
  }

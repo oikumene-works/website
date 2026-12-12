@@ -65,11 +65,27 @@ test('every page uses the unchanged centralized brand and cache-versioned favico
  for(const f of await findHtml()){const h=await readFile(f,'utf8');assert.equal((h.match(/class="brand-mark"/g)||[]).length,1,f);assert.equal((h.match(/rel="icon"/g)||[]).length,1,f);assert.ok(h.includes(brand.markUrl),f);assert.ok(h.includes(brand.faviconUrl),f);}
 });
 test('home folders are initially closed, independent and ordered; all eight entries are in the agreed area',async()=>{
- const expected={reflection:['christian-belief-explorer','deep-research-guide'],software:['ewoc','visual-routines'],tools:['android-test-helpers','tasi','app-testing-notes','flip-the-phone']};
+ const expected={reflection:['deep-research-guide','christian-belief-explorer'],software:['ewoc','visual-routines'],tools:['android-test-helpers','tasi','app-testing-notes','flip-the-phone']};
  for(const [area,ids] of Object.entries(expected))assert.deepEqual(projects.filter(q=>q.area===area).map(q=>q.id),ids);
  assert.equal(projects.length,8);
  for(const c of Object.values(site)){const h=await read(fileFor(c.paths.home));assert.deepEqual([...h.matchAll(/<details id="([^"]+)" class="folder[^"\n]*">/g)].map(m=>m[1]),['reflection-heading','projects-heading','software-heading','tools-heading']);assert.equal((h.match(/<details\b/g)||[]).length,4);assert.doesNotMatch(h,/<details\b[^>]*\bopen(?:[=\s>])/);assert.equal((h.match(/<li id="entry-/g)||[]).length,8);for(const q of projects)assert.ok(h.includes('id="entry-'+q.id+'"'));for(const name of ['reflection','projects','software','tools'])assert.ok(h.includes('<span>'+c.home[name]+'</span>'));assert.doesNotMatch(h,/home-intro|<h1>Oikumene<\/h1>/);assert.match(h,/<footer>[\s\S]*?class="footer-links"/);}
  assert.equal(site.fi.home.reflection,'Pohdintaan ja tutkimiseen');assert.equal(site.en.home.reflection,'For Reflection and Research');
+});
+test('reflection leads with the available guide and shows the pilot status in both languages',async()=>{
+ for(const c of Object.values(site)){
+  const home=await read(fileFor(c.paths.home));
+  const guide=await read(fileFor(pathFor(c,'deep-research-guide')));
+  const pilot=await read(fileFor(pathFor(c,'christian-belief-explorer')));
+  const first=home.indexOf('id="entry-deep-research-guide"');
+  const second=home.indexOf('id="entry-christian-belief-explorer"');
+  assert.ok(first>=0 && second>first);
+  const lead=c.locale==='fi'?'Muodosta ohje tekoälylle yksittäisen väitteen lähdekriittiseen tutkimiseen.':'Create a prompt for an AI to investigate a specific claim and critically assess the sources.';
+  const status=c.locale==='fi'?'Kehitteillä':'In development';
+  assert.ok(home.slice(first,second).includes(lead) && guide.includes(lead));
+  assert.ok(home.slice(second,home.indexOf('</li>',second)).includes(status));
+  assert.ok(pilot.includes('<dd>'+status+'</dd>'));
+  assert.ok(pilot.includes('CC0 1.0') && !home.includes('CC0 1.0'));
+ }
 });
 test('approved Finnish About wording, bare scripture reference, preserved Agape page and new visible name',async()=>{
  const about=await read(fileFor(site.fi.paths.about)),home=await read(fileFor(site.fi.paths.home));
