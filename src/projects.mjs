@@ -80,16 +80,18 @@ export const projects = [
     "area": "software",
     "fi": {
       "name": "Ewoc",
-      "description": "Maksuton sisäpyöräilysovellus Androidille ja työpöydän harjoituseditori.",
+      "description": "Maksuton Android-sovellus ohjattuihin sisäpyöräilyharjoituksiin.",
       "detail": [
-        "Ohjattuja harjoituksia FTMS-yhteensopivilla harjoitusvastuksilla. Harjoitustiedostot ovat paikallisia."
+        "Voit harjoitella Ewocin avulla kuntopyörällä tai omalla polkupyörälläsi, joka on kiinnitetty harjoitusvastukseen. Kuntopyörän tai harjoitusvastuksen on tuettava Bluetoothin FTMS-standardia.",
+        "Voit käyttää valmiita harjoituksia tai suunnitella omia Android-sovelluksessa tai erillisellä tietokoneohjelmalla. Harjoitustiedostot tallennetaan paikallisesti."
       ]
     },
     "en": {
       "name": "Ewoc",
-      "description": "A free indoor cycling app for Android and a desktop workout editor.",
+      "description": "A free Android app for structured indoor cycling workouts.",
       "detail": [
-        "Structured workouts with FTMS-compatible trainers. Workout files are stored locally."
+        "You can use Ewoc with an exercise bike or with your own bicycle mounted on an indoor trainer. The exercise bike or trainer must support Bluetooth FTMS.",
+        "You can use existing workouts or create your own in the Android app or with the separate desktop editor. Workout files are stored locally."
       ]
     },
     "actions": [

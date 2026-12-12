@@ -69,3 +69,7 @@ The Finnish additional permission now states the continuing attribution duty whe
 ## First release scope and reflection entries — 12 December 2026
 
 The operator confirmed all eight projects for the first release, including Ewoc. The approved Finnish and English descriptions put the available Deep Research Prompt Builder first and distinguish the planned work on open-ended questions. The Christian perspectives pilot now shows its development stage on both the home and detail pages. The original routes, action links and licence information remain unchanged. Software and Tools copy is still under review.
+
+## Ewoc — 12 December 2026
+
+The bilingual preview now explains how the rider's own bicycle fits the indoor trainer (harjoitusvastus) and specifies FTMS support for both device types. The Android app and separate desktop editor are distinguished on the project pages. Both distribution and source links are unchanged.
