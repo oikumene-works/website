@@ -12,7 +12,7 @@ import { brand } from '../src/brand.mjs';
 import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
-const keys=['home','about','feedback','privacy','agape','rights'];
+const keys=['home','about','feedback','privacy','agape','luke','rights'];
 async function findHtml(dir=out){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())files.push(...await findHtml(p));else if(p.endsWith('.html'))files.push(p);}return files;}
 const pathFor=(c,id)=>c.projectBase+id+'/';
 const fileFor=path=>path.slice(1)+'index.html';
@@ -169,8 +169,8 @@ test('both language versions link to Luke and Agape together at the end of the p
   const about=await read(fileFor(c.paths.about));
   const agape=(await read(fileFor(c.paths.agape))).replaceAll('&#39;',"'");
   const luke=c.locale==='fi'
-   ?'<a href="https://www.raamattu.fi/raamattu/KR92/LUK.6.31-35">Luuk. 6:31–35</a>'
-   :'<a href="https://biblia.com/bible/nrsvue/luke/6/31-35">Luke 6:31–35</a>';
+   ?'<a href="/fi/tietoa/luuk-6-37/">Luuk. 6:37</a>'
+   :'<a href="/en/about/luke-6-37/">Luke 6:37</a>';
   const question=c.locale==='fi'?'Mitä agape tarkoittaa?':'What does agape mean?';
   const local='<a href="'+c.paths.agape+'">'+question+'</a>';
   const refs='<p class="principles-reference">'+luke+'<span aria-hidden="true">·</span>'+local+'</p>';
@@ -178,6 +178,24 @@ test('both language versions link to Luke and Agape together at the end of the p
   assert.equal(about.split(local).length,2);
   for(const paragraph of c.agape.paragraphs)assert.ok(agape.includes('<p>'+paragraph+'</p>'));
   assert.ok(agape.includes(c.agape.sources));
+ }
+});
+test('Luke 6:37 stands alone with two optional disclosures and distinct translation credits',async()=>{
+ for(const c of Object.values(site)){
+  const h=await read(fileFor(c.paths.luke));
+  const [reading,original,note,...rest]=h.split('<details');
+  assert.equal(rest.length,0);
+  assert.doesNotMatch(h,/<details\b[^>]*\b(open|name)\b/);
+  assert.ok(reading.includes(c.locale==='fi'?'<em>Tämän luen itselleni.</em>':'<em>I read this to myself.</em>'));
+  const verse=reading.match(/<blockquote>(.*?)<\/blockquote>/)[1];
+  assert.equal((verse.match(/<p>/g)||[]).length,3);
+  assert.ok(verse.endsWith(c.locale==='fi'?'<p>Vapauttakaa, niin teidät vapautetaan.</p>':'<p>Forgive, and you will be forgiven.</p>'));
+  assert.ok(reading.includes(c.locale==='fi'?'Suomennos kreikasta, Oikumene.':'© 2022 Robert Adam Boyd.'));
+  assert.ok(original.includes('lang="grc"')&&original.includes('lang="grc-Latn"'));
+  assert.ok(original.includes('ἀπολύετε, καὶ ἀπολυθήσεσθε·')&&original.includes('apolyete, kai apolythēsesthe·'));
+  assert.ok(original.includes('© 2010 Society of Biblical Literature and Logos Bible Software'));
+  assert.ok(note.includes(c.luke.note)&&!reading.includes(c.luke.note));
+  assert.equal(h.split('href="https://creativecommons.org/licenses/by/4.0/"').length-1,c.locale==='fi'?1:2);
  }
 });
 test('zero, one and multiple actions and optional metadata; no generic compulsory action',async()=>{

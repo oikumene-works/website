@@ -74,6 +74,16 @@ footer{border-top:1px solid var(--border);padding-block:1.6rem;background:var(--
  .principles-reference span{display:inline;margin-inline:.6em}
 }
 
+/* Keep the reading and its credit visible with both disclosures closed. */
+.reading blockquote{margin:1.75rem 0 1.25rem;font-size:1.125rem;text-wrap:pretty}
+.reading .source{font-size:.9rem;color:var(--muted)}
+.reading .folder{border-top:1px solid var(--border)}
+.reading .folder:first-of-type{margin-top:2rem}
+.reading .folder:last-child{border-bottom:1px solid var(--border)}
+.reading summary+p{margin-top:.5rem}
+.reading [lang="grc"]{font:1.25rem/1.65 Georgia,"Times New Roman",serif}
+.reading .transliteration-label{font-weight:600;margin-bottom:.3rem}
+
 /* Public information links: a compact footer that wraps at narrow widths. */
 .footer-links{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;list-style:none;padding:0;margin:.5rem 0 0}
 .footer-nav .footer-links a[aria-current="page"]{font-weight:680}

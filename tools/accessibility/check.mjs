@@ -210,15 +210,18 @@ try {
       await load(page,origin,route,normal);
       await scan(page,route,'default');
       await geometry(page,route,'default');
+      const disclosures=await page.locator('details').count()>0;
       if(home(route)){
         try{await keyboard(page,route);}catch(e){problems(route,'keyboard',e);}
         await load(page,origin,route,normal);
+      }
+      if(disclosures){
         await expand(page);
         await scan(page,route,'expanded');
         await geometry(page,route,'expanded');
       }
       await load(page,origin,route,narrow);
-      if(home(route))await expand(page);
+      if(disclosures)await expand(page);
       await geometry(page,route,'320px');
       // These are reflow and text-resize simulations, not native browser zoom.
       // Keep the folders expanded and exercise narrow widths and large text together.
@@ -231,15 +234,15 @@ try {
       }
       await load(page,origin,route,normal);
       await page.addStyleTag({content:'html { font-size: 200% !important; }'});
-      if(home(route))await expand(page);
+      if(disclosures)await expand(page);
       await geometry(page,route,'text200');
       if(selection.mode==='full'){
         await load(page,origin,route,narrow);
-        if(home(route))await expand(page);
+        if(disclosures)await expand(page);
         await scan(page,route,'narrow');
         await load(page,origin,route,normal);
         await page.addStyleTag({content:'* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; } p { margin-bottom: 2em !important; }'});
-        if(home(route))await expand(page);
+        if(disclosures)await expand(page);
         await geometry(page,route,'text-spacing');
       }
     }catch(e){problems(route,'browser checks',e);}

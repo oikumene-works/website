@@ -1,5 +1,26 @@
 import { legal } from './legal-content.mjs';
 
+// Luke 6:37, SBLGNT. Omit the apparatus marker, retaining the edition's
+// punctuation. In the transliteration ē represents η, y represents υ.
+const ccBy = { label: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' };
+const lukeGreek = {
+  lines: [
+    'Καὶ μὴ κρίνετε, καὶ οὐ μὴ κριθῆτε·',
+    'καὶ μὴ καταδικάζετε, καὶ οὐ μὴ καταδικασθῆτε.',
+    'ἀπολύετε, καὶ ἀπολυθήσεσθε·'
+  ],
+  latin: [
+    'Kai mē krinete, kai ou mē krithēte·',
+    'kai mē katadikazete, kai ou mē katadikasthēte.',
+    'apolyete, kai apolythēsesthe·'
+  ],
+  credit: [
+    {label: 'The Greek New Testament: SBL Edition', url: 'https://ebible.org/grcsbl/LUK06.htm#V37'},
+    ' (Michael W. Holmes). © 2010 Society of Biblical Literature and Logos Bible Software. ',
+    ccBy
+  ]
+};
+
 // v3 design and accepted principles, with public-information pages integrated.
 export const site = {
   "fi": {
@@ -25,6 +46,7 @@ export const site = {
       "feedback": "/fi/palaute/",
       "privacy": "/fi/yksityisyys/",
       "agape": "/fi/tietoa/agape/",
+      "luke": "/fi/tietoa/luuk-6-37/",
       "rights": "/fi/kayttooikeudet/"
     },
     "projectBase": "/fi/projektit/",
@@ -52,8 +74,8 @@ export const site = {
           ],
           "references": [
             {
-              "label": "Luuk. 6:31–35",
-              "href": "https://www.raamattu.fi/raamattu/KR92/LUK.6.31-35"
+              "label": "Luuk. 6:37",
+              "page": "luke"
             },
             {
               "label": "Mitä agape tarkoittaa?",
@@ -68,6 +90,22 @@ export const site = {
           ]
         }
       ]
+    },
+    "luke": {
+      "heading": "Luuk. 6:37",
+      "intro": "Tämän luen itselleni.",
+      "lines": [
+        "Älkää tuomitko, niin teitä ei varmasti tuomita.",
+        "Älkää langettako tuomiota, niin teille ei varmasti langeteta tuomiota.",
+        "Vapauttakaa, niin teidät vapautetaan."
+      ],
+      "credit": "Suomennos kreikasta, Oikumene.",
+      "greek": lukeGreek,
+      "greekHeading": "Kreikankielinen teksti ja translitterointi",
+      "latinHeading": "Translitterointi",
+      "sourceNote": "Tekstikriittiset merkinnät on jätetty pois. Oikumene on translitteroinut tekstin.",
+      "noteHeading": "Käännöksestä",
+      "note": "Viimeisen lauseen voi kääntää myös ”Antakaa anteeksi, niin teille annetaan anteeksi.”"
     },
     "agape": {
       "heading": "Agape",
@@ -103,6 +141,7 @@ export const site = {
       "feedback": "/en/feedback/",
       "privacy": "/en/privacy/",
       "agape": "/en/about/agape/",
+      "luke": "/en/about/luke-6-37/",
       "rights": "/en/rights/"
     },
     "projectBase": "/en/projects/",
@@ -130,8 +169,8 @@ export const site = {
           ],
           "references": [
             {
-              "label": "Luke 6:31–35",
-              "href": "https://biblia.com/bible/nrsvue/luke/6/31-35"
+              "label": "Luke 6:37",
+              "page": "luke"
             },
             {
               "label": "What does agape mean?",
@@ -146,6 +185,26 @@ export const site = {
           ]
         }
       ]
+    },
+    "luke": {
+      "heading": "Luke 6:37",
+      "intro": "I read this to myself.",
+      "lines": [
+        "Do not judge, and you will certainly not be judged.",
+        "Do not condemn, and you will certainly not be condemned.",
+        "Forgive, and you will be forgiven."
+      ],
+      "credit": [
+        {"label": "The Text-Critical English New Testament (TCENT)", "url": "https://ebible.org/engtcent/LUK06.htm#V37"},
+        " © 2022 Robert Adam Boyd. ",
+        ccBy
+      ],
+      "greek": lukeGreek,
+      "greekHeading": "Greek text and transliteration",
+      "latinHeading": "Transliteration",
+      "sourceNote": "Textual notes omitted. Transliteration and alternative translation by Oikumene.",
+      "noteHeading": "About the translation",
+      "note": "The last sentence can also be translated “Release, and you will be released.”"
     },
     "agape": {
       "heading": "Agape",

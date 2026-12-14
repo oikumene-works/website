@@ -14,7 +14,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  const heading=s=>t(s).replace(/\p{L}+/gu,word=>breaks.get(word)??word);
  const p=(s,cls='')=>`<p${cls?` class="${cls}"`:''}>${t(s)}</p>`;
  const link=(url,label,attrs='')=>`<a href="${t(url)}"${attrs?' '+attrs:''}>${t(label)}</a>`;
- const keys=['home','about','feedback','privacy','agape','rights'];
+ const keys=['home','about','feedback','privacy','agape','luke','rights'];
  const footerKeys=['about','privacy','rights','feedback'];
  const navKeys=['home','about','feedback'];
  const projectPath=(c,id)=>c.projectBase+id+'/';
@@ -70,6 +70,17 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  function sections(ss,paths){return ss.map(s=>'<section'+(s.id?' id="'+t(s.id)+'"':'')+'><h2>'+heading(s.heading)+'</h2>'+(s.items?.length?'<ul>'+s.items.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+s.paragraphs.map(paragraph).join('')+references(s.references,paths)+(s.links?.length?'<ul>'+s.links.map(x=>'<li>'+link(x.url,x.label)+'</li>').join('')+'</ul>':'')+(s.clauses??[]).map(clause).join('')+'</section>').join('');}
  function about(c){const d=c.about;return `<h1>${t(d.heading)}</h1>${d.lead?p(d.lead):''}${sections(d.sections,c.paths)}`;}
  function agape(c){const d=c.agape;return `<h1>${t(d.heading)}</h1>${d.paragraphs.map(s=>p(s)).join('')}<h2>${t(d.sourcesHeading)}</h2>${p(d.sources)}`;}
+ function luke(c){
+  const d=c.luke;
+  const details=(title,body)=>`<details class="folder"><summary><span>${t(title)}</span></summary>${body}</details>`;
+  const lines=(lang,rows)=>`<p lang="${lang}">${rows.map(t).join('<br>')}</p>`;
+  const original=lines('grc',d.greek.lines)
+   +`<p class="transliteration-label">${t(d.latinHeading)}</p>`+lines('grc-Latn',d.greek.latin)
+   +`<p class="source"><span lang="en">${inlineText(d.greek.credit)}</span> ${t(d.sourceNote)}</p>`;
+  return `<div class="reading"><h1>${t(d.heading)}</h1><p><em>${t(d.intro)}</em></p>`
+   +`<blockquote>${d.lines.map(s=>p(s)).join('')}</blockquote><p class="source">${inlineText(d.credit)}</p>`
+   +details(d.greekHeading,original)+details(d.noteHeading,p(d.note))+'</div>';
+ }
  function project(c,q){
   const d=q[c.locale],m=d.metadata??[];
   return `<h1>${heading(d.name)}</h1>${d.description?p(d.description,'lead'):''}${actions(q,c,'project-detail-actions')}${(d.detail??[]).map(s=>p(s)).join('')}${m.length?`<section class="project-details"><h2>${t(q.area==='reflection'?(c.locale==='fi'?'Lisätietoja':'Further information'):c.projectDetails)}</h2><dl>${m.map(x=>`<dt>${t(x.label)}</dt><dd>${x.href?link(x.href,x.value):t(x.value)}</dd>`).join('')}</dl></section>`:''}<p class="back-link">${link(c.paths.home+'#entry-'+q.id,c.home.back)}</p>`;
@@ -77,7 +88,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  function feedback(c){const d=c.feedback;return `<h1>${t(d.heading)}</h1>${p(d.lead,'lead')}<p class="feedback-address">${link("mailto:"+d.address,d.address)}</p>${sections(d.sections,c.paths)}`;}
  function info(c,d){return `<h1>${t(d.heading)}</h1><p class="lead">${inlineText(d.lead)}</p>${sections(d.sections,c.paths)}`;}
  for(const c of Object.values(site)){
-  const bodies={home:()=>directory(c),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),rights:()=>info(c,c.rights)};
+  const bodies={home:()=>directory(c),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),luke:()=>luke(c),rights:()=>info(c,c.rights)};
   for(const key of keys)out[c.paths[key].slice(1)+'index.html']=shell(c,key,c[key].heading,bodies[key]());
   for(const q of projects)out[projectPath(c,q.id).slice(1)+'index.html']=shell(c,'project',q[c.locale].name,project(c,q),q.id);
  }
