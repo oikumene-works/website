@@ -75,7 +75,7 @@ export const legal = {
           "heading": "Lyhyesti: mitä tämä sivusto ei tee",
           "items": [
             "Ei edellytä rekisteröitymistä eikä luo käyttäjätilejä.",
-            "Ei sisällä kyselyitä tai toimivaa palautelomaketta eikä tallenna käyttäjien kyselyvastauksia.",
+            "Ei kerää eikä tallenna vastauksiasi. Esimerkkikysymysten valinnat näkyvät vain omassa selaimessasi. Sivustolla ei ole toimivaa palautelomaketta.",
             "Ei käytä mainos- tai analytiikkaevästeitä eikä omaa seurantaskriptiä.",
             "Ei tallenna kielivalintaa selaimeen.",
             "Ei muodosta kävijöistä käyttäjäprofiileja eikä tee heitä koskevia automaattisia päätöksiä."
@@ -411,7 +411,7 @@ export const legal = {
           "heading": "In short: what this website does not do",
           "items": [
             "It does not require registration or create user accounts.",
-            "It does not include questionnaires or a working feedback form, or store visitors' questionnaire answers.",
+            "It does not collect or save your answers. Your choices in the sample questions appear only in your browser. The website has no working feedback form.",
             "It does not use advertising or analytics cookies or its own tracking script.",
             "It does not save your language choice in your browser.",
             "It does not build visitor profiles or make automated decisions about visitors."

@@ -4,17 +4,17 @@ This is a scoped licence notice, not a licence for the whole repository. It impl
 
 ## Covered source
 
-- `src/render.mjs`, `src/styles.css`, `src/language.js`
+- `src/render.mjs`, `src/styles.css`, `src/language.js`, `src/perspectives.js`
 - `scripts/build.mjs`, `scripts/site.test.mjs`
 - `cloudflare.config.ts`, `.github/workflows/accessibility.yml`, `tools/accessibility/check.mjs`, `tools/accessibility/live-preview-check.mjs`, `.github/workflows/public-preview-audit.yml`
 
 These files carry SPDX-License-Identifier: MPL-2.0. The following original technical configuration files, where comments are impractical or unnecessary, are also identified by this notice: `package.json`, `tools/accessibility/package.json`, `.gitignore`, `tools/accessibility/.gitignore`, `src/preview-headers.txt`. This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with a covered file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-Generated `public/assets/site.css`, `public/assets/language.js` and `public/_headers` are copies of covered sources. Covered technical portions of the generated HTML derive from the renderer. The preferred source form is available in this repository; HTML comments and the bilingual rights pages identify where to find it. The generated robots directive is not a claim of exclusive rights in trivial configuration. Before production, replace the preview branch source links with a maintained public source location and verify source availability for the distributed revision. Preserve covered notices when distributing new revisions.
+Generated `public/assets/site.css`, `public/assets/language.js`, `public/assets/perspectives.js` and `public/_headers` are copies of covered sources. Covered technical portions of the generated HTML derive from the renderer. The preferred source form is available in this repository; HTML comments and the bilingual rights pages identify where to find it. The generated robots directive is not a claim of exclusive rights in trivial configuration. Before production, replace the preview branch source links with a maintained public source location and verify source availability for the distributed revision. Preserve covered notices when distributing new revisions.
 
 ## Not covered by this notice
 
-- `src/content.mjs`, `src/legal-content.mjs`, `src/projects.mjs`, their editorial output, the site's explanatory prose, research material and separate project contents. Editorial examples quoted in tests or identifiers used in templates are not a grant over the corresponding original works.
+- `src/content.mjs`, `src/legal-content.mjs`, `src/projects.mjs`, `src/perspectives.mjs`, their editorial output, the site's explanatory prose, research material and separate project contents. Editorial examples quoted in tests or identifiers used in templates are not a grant over the corresponding original works.
 - `src/brand.mjs` (mixed technical and logo design material), SVG marks, favicon, name and other brand material. Exclusion is not a claim of registered trade mark or copyright in every element.
 - General documentation, legal record, dependency lock, third-party material, packages and services. Dependency licences remain their own; in particular Playwright is Apache-2.0, axe packages MPL-2.0, as recorded in the lock. The packages are development-only, not part of public/.
 - All separately licensed projects and rights already granted elsewhere. No project licence is replaced, and MPL code is not subject to the separate commercial disclosure condition.

@@ -107,3 +107,36 @@ footer{border-top:1px solid var(--border);padding-block:1.6rem;background:var(--
 /* Public information links: a compact footer that wraps at narrow widths. */
 .footer-links{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;list-style:none;padding:0;margin:.5rem 0 0}
 .footer-nav .footer-links a[aria-current="page"]{font-weight:680}
+
+/* Independent, keyboard-operable disclosures for the two CBE examples. */
+.perspectives .questions{margin:2rem 0 1rem}
+.perspectives .topic>summary{padding-block:1.15rem;gap:1rem}
+.topic>summary h2{flex:1;min-width:0;font:inherit;letter-spacing:-.01em;margin:0}
+.topic[open]>summary{color:var(--accent-dark)}
+.perspectives .aside{font-size:.92em;color:var(--muted)}
+.scenario{padding-block:.3rem 1.6rem;line-height:1.6}
+.scenario .prompt{font-size:1.075em;font-weight:600;margin-bottom:.75rem}
+.answers{margin-top:1.25rem}
+.answer+.answer{margin-top:.6rem}
+.answer>summary{scroll-margin-block-start:1rem;display:flex;align-items:center;gap:.55rem 1rem;list-style:none;padding:.75rem 1rem;border:1px solid #728982;border-radius:.32rem;background:var(--paper);color:var(--accent-dark);cursor:pointer;font-weight:600;line-height:1.45}
+.answer>summary::-webkit-details-marker{display:none}
+.answer>summary:focus-visible{outline:3px solid #a64c0c;outline-offset:3px}
+.answer>summary:hover{background:var(--hint);border-color:var(--accent)}
+.answer>summary span:first-child{flex:1;min-width:0}
+.answer:not([open])>summary::after{content:"";flex:none;width:.43rem;height:.43rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:.25rem}
+.answer:not([open])>summary .change{display:none}
+.answer[open]>summary{background:var(--hint);border-color:var(--accent);flex-wrap:wrap}
+.answer[open]>summary span:first-child{flex-basis:13rem}
+.answer .change{font-size:.9em;font-weight:500;text-decoration:underline;text-underline-offset:.2em}
+.fold-choices .answers:has(>.answer[open])>.answer:not([open]){display:none}
+.fold-choices .answers>.answer[open]{margin-top:0}
+.follow-up h3,.comparison h3{margin:1.7rem 0 .45rem;font-size:1.22em;line-height:1.35}
+.comparison .reading-back{margin-top:1rem}
+.comparison .voice{border-top:1px solid var(--border);padding:1.05rem 0}
+.voice h4{margin:0 0 .6rem;font:500 1.43rem/1.35 Georgia,"Times New Roman",serif}
+.voice h4 span{font:400 .9rem/1.45 system-ui,sans-serif;color:var(--muted);white-space:normal;display:inline-block;margin-left:.45rem;max-width:100%}
+.voice p{margin:0 0 .65rem}
+.voice .relation{color:var(--accent-dark);border-left:2px solid var(--accent);padding-left:.95rem}
+.voice .reference{font-size:.9em;margin:0}
+.question-contact{margin-top:2rem}
+.question-contact p{margin:.25rem 0 0}

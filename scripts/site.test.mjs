@@ -12,7 +12,7 @@ import { brand } from '../src/brand.mjs';
 import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
-const keys=['home','about','feedback','privacy','agape','luke','rights'];
+const keys=['home','about','feedback','privacy','agape','luke','perspectives','rights'];
 async function findHtml(dir=out){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())files.push(...await findHtml(p));else if(p.endsWith('.html'))files.push(p);}return files;}
 const pathFor=(c,id)=>c.projectBase+id+'/';
 const fileFor=path=>path.slice(1)+'index.html';
@@ -55,7 +55,11 @@ test('local links and assets resolve, every paired language page points to its c
  }
 });
 test('email-only preview, no form, no external scripts and no indexing',async()=>{
- for(const f of await findHtml()){const h=await readFile(f,'utf8');assert.match(h,/name="robots" content="noindex, nofollow"/);assert.doesNotMatch(h,/<form\b|<fieldset\b|<textarea\b|\/api\/feedback|feedback@oikumene\.works/i);for(const m of h.matchAll(/href="(mailto:[^"]+)"/g))assert.equal(m[1],'mailto:contact@oikumene.works');assert.deepEqual(h.match(/<script\b[^>]*>/gi),['<script defer src="/assets/language.js">']);}
+ for(const f of await findHtml()){const h=await readFile(f,'utf8');assert.match(h,/name="robots" content="noindex, nofollow"/);assert.doesNotMatch(h,/<form\b|<fieldset\b|<textarea\b|\/api\/feedback|feedback@oikumene\.works/i);for(const m of h.matchAll(/href="(mailto:[^"]+)"/g))assert.equal(m[1],'mailto:contact@oikumene.works');
+  const scripts=['<script defer src="/assets/language.js">'];
+  if(Object.values(site).some(c=>f===join(out,fileFor(c.paths.perspectives))))scripts.push('<script defer src="/assets/perspectives.js">');
+  assert.deepEqual(h.match(/<script\b[^>]*>/gi),scripts,f);
+ }
  for(const c of Object.values(site)){const h=await read(fileFor(c.paths.feedback));assert.match(h,/class="feedback-address"><a href="mailto:contact@oikumene\.works">contact@oikumene\.works<\/a>/);assert.ok(h.includes(c.paths.privacy));}
 });
 test('crawlers can read preview noindex and security headers remain staged',async()=>{
@@ -65,9 +69,10 @@ test('crawlers can read preview noindex and security headers remain staged',asyn
 });
 test('banners, footers, public notices and indexing match each launch stage',async()=>{
  const args=[site,projects,brand,await read('assets/site.css'),await read('assets/language.js'),await read('_headers')];
- const preview=renderSite(...args,{mode:'prelaunch'});
- const development=renderSite(...args,{mode:'development'});
- const indexed=renderSite(...args,{mode:'production'});
+ const perspectivesScript=await read('assets/perspectives.js');
+ const preview=renderSite(...args,{mode:'prelaunch',perspectivesScript});
+ const development=renderSite(...args,{mode:'development',perspectivesScript});
+ const indexed=renderSite(...args,{mode:'production',perspectivesScript});
  assert.throws(()=>renderSite(...args,{mode:'unexpected'}),TypeError);
  const messages={
   fi:'Kehitysversio · <a href="https://oikumene.works/fi/">Siirry julkaistulle sivustolle</a>',
@@ -163,6 +168,39 @@ test('approved Finnish About wording and name of the Christian perspectives proj
  const q=projects.find(q=>q.id==='christian-belief-explorer');
  assert.equal(q.fi.name,'Tutki kristillisiä näkemyksiä');
  assert.equal(q.en.name,'Explore Christian Perspectives');
+});
+test('two independent CBE questions, one optional follow-up and complete source comparisons',async()=>{
+ for(const c of Object.values(site)){
+  const d=c.perspectives,html=await read(fileFor(c.paths.perspectives));
+  assert.equal(d.heading,projects.find(q=>q.id==='christian-belief-explorer')[c.locale].name);
+  assert.ok(html.includes('href="'+c.paths.feedback+'">'+d.contact+'</a>'));
+  assert.ok(html.includes(d.privacy));
+  assert.doesNotMatch(html,/\bundefined\b|\bnull\b|<input\b|\son[a-z]+="/i);
+  assert.equal((html.match(/class="folder top-folder topic"/g)||[]).length,2);
+  assert.equal((html.match(/class="follow-up"/g)||[]).length,1);
+  assert.equal((html.match(/class="comparison"/g)||[]).length,11);
+  assert.doesNotMatch(html,/<details\b[^>]*\bopen\b/);
+  const a=d.conscience,b=d.agreement;
+  assert.deepEqual(Object.keys(a.answers),['yes','no','unsettled']);
+  assert.deepEqual(Object.keys(b.answers),['decisive','preference','none','unsettled','missing']);
+  assert.deepEqual(Object.keys(b.followUp.answers),['yes','no','unsettled','missing']);
+  for(const [step,count] of [[a,3],[b,8]]){
+   assert.equal(new Set(step.voices.map(v=>v.name)).size,3);
+   for(const v of step.voices){
+    assert.equal(new URL(v.href).protocol,'https:');
+    assert.equal(html.split('href="'+v.href+'" hreflang="en" rel="noreferrer"').length-1,count);
+    for(const key of Object.keys(step.answers))assert.ok(v[['unsettled','missing'].includes(key)?'limit':key]);
+   }
+  }
+  for(const step of [a,b,b.followUp]){
+   for(const [key,text] of Object.entries(step.readings)){
+    assert.ok(step.answers[key]);
+    assert.ok(html.includes('<p class="reading-back">'+text+'</p>'));
+   }
+  }
+ }
+ const enhancement=await read('assets/perspectives.js');
+ assert.doesNotMatch(enhancement,/\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|cookie|history|location|innerHTML)\b/);
 });
 test('both language versions link to Luke and Agape together at the end of the principles',async()=>{
  for(const c of Object.values(site)){
@@ -294,9 +332,9 @@ test('scoped licensing notices and additional permission anchors are present',as
  const notice=await readFile(join(root,'LICENSES','MPL-2.0.txt'),'utf8');
  assert.match(notice,/^Mozilla Public License Version 2\.0/);
  assert.match(notice,/Exhibit A - Source Code Form License Notice/);
- for(const path of ['src/render.mjs','src/styles.css','src/language.js','scripts/build.mjs','scripts/site.test.mjs','cloudflare.config.ts','.github/workflows/accessibility.yml','tools/accessibility/check.mjs'])assert.match(await readFile(join(root,path),'utf8'),/SPDX-License-Identifier: MPL-2\.0/);
- for(const path of ['src/brand.mjs','src/content.mjs','src/legal-content.mjs','src/projects.mjs'])assert.doesNotMatch(await readFile(join(root,path),'utf8'),/^\/\/ SPDX-License-Identifier: MPL-2\.0/m);
- for(const [generated,source] of [['assets/site.css','src/styles.css'],['assets/language.js','src/language.js']])assert.equal(await read(generated),await readFile(join(root,source),'utf8'));
+ for(const path of ['src/render.mjs','src/styles.css','src/language.js','src/perspectives.js','scripts/build.mjs','scripts/site.test.mjs','cloudflare.config.ts','.github/workflows/accessibility.yml','tools/accessibility/check.mjs'])assert.match(await readFile(join(root,path),'utf8'),/SPDX-License-Identifier: MPL-2\.0/);
+ for(const path of ['src/brand.mjs','src/content.mjs','src/legal-content.mjs','src/perspectives.mjs','src/projects.mjs'])assert.doesNotMatch(await readFile(join(root,path),'utf8'),/^\/\/ SPDX-License-Identifier: MPL-2\.0/m);
+ for(const [generated,source] of [['assets/site.css','src/styles.css'],['assets/language.js','src/language.js'],['assets/perspectives.js','src/perspectives.js']])assert.equal(await read(generated),await readFile(join(root,source),'utf8'));
  for(const c of Object.values(site)){
   const rights=await read(fileFor(c.paths.rights));
   assert.equal((rights.match(/id="commercial-use-1-0"/g)||[]).length,1);
@@ -341,12 +379,12 @@ test('privacy page starts with a plain-language summary and avoids duplicate con
  const expected={
   fi:{
    heading:'<h2>Lyhyesti: mitä tämä sivusto ei tee</h2>',
-   items:['Ei edellytä rekisteröitymistä eikä luo käyttäjätilejä.','Ei sisällä kyselyitä tai toimivaa palautelomaketta eikä tallenna käyttäjien kyselyvastauksia.','Ei käytä mainos- tai analytiikkaevästeitä eikä omaa seurantaskriptiä.','Ei tallenna kielivalintaa selaimeen.','Ei muodosta kävijöistä käyttäjäprofiileja eikä tee heitä koskevia automaattisia päätöksiä.'],
+   items:['Ei edellytä rekisteröitymistä eikä luo käyttäjätilejä.','Ei kerää eikä tallenna vastauksiasi. Esimerkkikysymysten valinnat näkyvät vain omassa selaimessasi. Sivustolla ei ole toimivaa palautelomaketta.','Ei käytä mainos- tai analytiikkaevästeitä eikä omaa seurantaskriptiä.','Ei tallenna kielivalintaa selaimeen.','Ei muodosta kävijöistä käyttäjäprofiileja eikä tee heitä koskevia automaattisia päätöksiä.'],
    clarification:'Tämä ei tarkoita, ettei sivuston käytöstä käsiteltäisi teknisiä tietoja.'
   },
   en:{
    heading:'<h2>In short: what this website does not do</h2>',
-   items:['It does not require registration or create user accounts.','It does not include questionnaires or a working feedback form, or store visitors&#39; questionnaire answers.','It does not use advertising or analytics cookies or its own tracking script.','It does not save your language choice in your browser.','It does not build visitor profiles or make automated decisions about visitors.'],
+   items:['It does not require registration or create user accounts.','It does not collect or save your answers. Your choices in the sample questions appear only in your browser. The website has no working feedback form.','It does not use advertising or analytics cookies or its own tracking script.','It does not save your language choice in your browser.','It does not build visitor profiles or make automated decisions about visitors.'],
    clarification:'This does not mean that no technical information is processed when the site is used.'
   }
  };

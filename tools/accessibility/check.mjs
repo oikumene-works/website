@@ -79,15 +79,99 @@ async function load(page,origin,route,viewport){
   await page.evaluate(()=>document.fonts.ready);
 }
 async function expand(page){
-  for(const item of await page.locator('details').all()){
+  // A named answer group has mutually exclusive branches. Exercise each
+  // separately below and keep one long result per question open for reflow.
+  for(const item of await page.locator('details:not(.answer)').all()){
     if(!await item.evaluate(el=>el.open)) await item.locator(':scope > summary').click();
   }
+  if(await page.locator('.perspectives').count()){
+    for(const [group,answer] of [['conscience','no'],['agreement','preference'],['follow','missing']]){
+      await page.locator(`[name="${group}"][data-choice="${answer}"] > summary`).click();
+    }
+    assert.equal(await page.locator('.comparison:visible').count(),2);
+  }
+}
+async function checkQuestions(page,route){
+  const record={route,steps:[]};
+  report.keyboard.push(record);
+  const requests=[];
+  const observed=r=>requests.push(r.url());
+  const state=()=>page.evaluate(()=>[location.href,history.length,localStorage.length,sessionStorage.length,document.cookie]);
+  const before=await state();
+  const choice=(name,value)=>page.locator(`[name="${name}"][data-choice="${value}"] > summary`);
+  async function toggle(item,key){
+    await item.focus();
+    await item.press(key);
+    assert.ok(await item.evaluate(el=>document.activeElement===el && el.matches(':focus-visible') && getComputedStyle(el).outlineStyle!=='none'),'keyboard focus lost');
+  }
+  async function exercise(name,values){
+    for(const value of values){
+      const summary=choice(name,value);
+      await toggle(summary,'Enter');
+      const label=name+'-'+value;
+      if(value==='preference'){
+        assert.equal(await page.locator('.follow-up:visible').count(),1);
+        assert.equal(await page.locator('.voice:visible').count(),0);
+        await scan(page,route,label);
+        await exercise('follow',['yes','no','unsettled','missing']);
+      }else{
+        assert.equal(await page.locator('.follow-up:visible').count(),name==='follow'?1:0);
+        assert.equal(await page.locator('.comparison:visible').count(),1);
+        assert.equal(await page.locator('.voice:visible').count(),3);
+        assert.equal(await page.locator('.reference a:visible').count(),3);
+        assert.ok(await page.locator('.reading-back:visible').innerText());
+        await geometry(page,route,label);
+        await scan(page,route,label);
+      }
+      await toggle(summary,'Space');
+      assert.equal(await page.locator('.comparison:visible').count(),0);
+      assert.equal(await page.locator(`[name="${name}"] > summary:visible`).count(),values.length);
+      record.steps.push(label+' opened with Enter and closed with Space');
+    }
+  }
+  page.on('request',observed);
+  try{
+    assert.equal(await page.locator('details[open]').count(),0);
+    for(const [name,values] of [['conscience',['yes','no','unsettled']],['agreement',['decisive','preference','none','unsettled','missing']]]){
+      const topic=page.locator('#'+name+' > summary');
+      await toggle(topic,'Enter');
+      assert.equal(await page.locator('.voice:visible').count(),0);
+      await page.keyboard.press('Tab');
+      assert.ok(await choice(name,values[0]).evaluate(el=>el===document.activeElement));
+      await exercise(name,values);
+      await toggle(topic,'Space');
+    }
+    // Changing the main choice must discard a previously opened follow-up.
+    await toggle(page.locator('#agreement > summary'),'Enter');
+    const main=choice('agreement','preference');
+    await toggle(main,'Enter');
+    await toggle(choice('follow','yes'),'Enter');
+    await toggle(main,'Space');
+    await page.locator('[name="follow"][open]').waitFor({state:'detached'});
+    await toggle(main,'Enter');
+    assert.equal(await page.locator('.comparison:visible').count(),0);
+    assert.equal(await page.locator('[name="follow"] > summary:visible').count(),4);
+    await toggle(main,'Space');
+    await page.setViewportSize({width:320,height:556});
+    const last=choice('agreement','missing');
+    await last.evaluate(el=>el.scrollIntoView({block:'center'}));
+    await last.click();
+    await page.waitForFunction(()=>{
+      const el=document.querySelector('[name="agreement"][open] > summary');
+      if(!el)return false;
+      const r=el.getBoundingClientRect();
+      return r.top>=0&&r.bottom<=innerHeight;
+    });
+    record.steps.push('follow-up reset and last answer kept in view at 320px');
+    assert.deepEqual(await state(),before,'answer choices changed URL, history or browser storage');
+    assert.deepEqual(requests,[],'answer choices should not make requests');
+  }finally{page.off('request',observed);}
 }
 async function geometry(page,route,state) {
   const values=await page.evaluate(()=>{
     const width=document.documentElement.clientWidth;
     const viewportOverflow=Math.max(0,document.documentElement.scrollWidth-width);
-    const visible=[...document.querySelectorAll('main a, main p, main h1, main h2, main h3, main summary, main dt, main dd, header a, footer a')].filter(el=>!el.classList.contains('visually-hidden')&&el.getClientRects().length);
+    const visible=[...document.querySelectorAll('main a, main p, main h1, main h2, main h3, main h4, main summary, main dt, main dd, header a, footer a')].filter(el=>!el.classList.contains('visually-hidden')&&el.getClientRects().length);
     const outside=visible.flatMap(el=>{
       const r=el.getBoundingClientRect();
       return r.width>0&&(r.right>width+1||r.left< -1)?[{tag:el.tagName,text:el.innerText.slice(0,80),left:Math.round(r.left),right:Math.round(r.right)}]:[];
@@ -212,6 +296,10 @@ try {
       await scan(page,route,'default');
       await geometry(page,route,'default');
       const disclosures=await page.locator('details').count()>0;
+      if(await page.locator('.perspectives').count()){
+        try{await checkQuestions(page,route);}catch(e){problems(route,'question choices',e);}
+        await load(page,origin,route,normal);
+      }
       if(home(route)){
         try{await keyboard(page,route);}catch(e){problems(route,'keyboard',e);}
         await load(page,origin,route,normal);

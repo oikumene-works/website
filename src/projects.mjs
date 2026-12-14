@@ -1,4 +1,6 @@
 // Stable entry IDs, area placement and optional localized metadata/action lists.
+import { perspectives } from './perspectives.mjs';
+
 export const projects = [
   {
     "id": "deep-research-guide",
@@ -72,7 +74,10 @@ export const projects = [
         }
       ]
     },
-    "actions": [],
+    "actions": [{
+      "fi": {"label": perspectives.fi.action, "href": perspectives.fi.path},
+      "en": {"label": perspectives.en.action, "href": perspectives.en.path}
+    }],
     "area": "reflection"
   },
   {
