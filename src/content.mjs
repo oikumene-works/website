@@ -2,22 +2,48 @@ import { legal } from './legal-content.mjs';
 
 // Luke 6:37, SBLGNT. Omit the apparatus marker, retaining the edition's
 // punctuation. In the transliteration ē represents η, y represents υ.
-const ccBy = { label: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' };
+// Keep each expression, its transliteration and both glosses together.
+// The two particles in οὐ μὴ form a single emphatic negative.
+const word = (greek, latin, fi, en) => ({ greek, latin, fi, en });
 const lukeGreek = {
-  lines: [
-    'Καὶ μὴ κρίνετε, καὶ οὐ μὴ κριθῆτε·',
-    'καὶ μὴ καταδικάζετε, καὶ οὐ μὴ καταδικασθῆτε.',
-    'ἀπολύετε, καὶ ἀπολυθήσεσθε·'
-  ],
-  latin: [
-    'Kai mē krinete, kai ou mē krithēte·',
-    'kai mē katadikazete, kai ou mē katadikasthēte.',
-    'apolyete, kai apolythēsesthe·'
+  sentences: [
+    [
+      [
+        word('Καὶ', 'Kai', 'Ja', 'And'),
+        word('μὴ', 'mē', 'älkää', 'do not'),
+        word('κρίνετε,', 'krinete,', 'tuomitko,', 'judge,')
+      ],
+      [
+        word('καὶ', 'kai', 'niin', 'and'),
+        word('οὐ μὴ', 'ou mē', 'ei varmasti', 'by no means'),
+        word('κριθῆτε·', 'krithēte·', 'teitä tuomita.', 'will you be judged.')
+      ]
+    ],
+    [
+      [
+        word('καὶ', 'kai', 'Ja', 'And'),
+        word('μὴ', 'mē', 'älkää', 'do not'),
+        word('καταδικάζετε,', 'katadikazete,', 'langettako tuomiota,', 'condemn,')
+      ],
+      [
+        word('καὶ', 'kai', 'niin', 'and'),
+        word('οὐ μὴ', 'ou mē', 'ei varmasti', 'by no means'),
+        word('καταδικασθῆτε.', 'katadikasthēte.', 'teille langeteta tuomiota.', 'will you be condemned.')
+      ]
+    ],
+    [
+      [
+        word('ἀπολύετε,', 'apolyete,', 'Vapauttakaa,', 'Release,'),
+        word('καὶ', 'kai', 'niin', 'and'),
+        word('ἀπολυθήσεσθε·', 'apolythēsesthe·', 'teidät vapautetaan.', 'you will be released.')
+      ]
+    ]
   ],
   credit: [
     {label: 'The Greek New Testament: SBL Edition', url: 'https://ebible.org/grcsbl/LUK06.htm#V37'},
     ' (Michael W. Holmes). © 2010 Society of Biblical Literature and Logos Bible Software. ',
-    ccBy
+    {label: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/'},
+    '.'
   ]
 };
 
@@ -93,7 +119,7 @@ export const site = {
     },
     "luke": {
       "heading": "Luuk. 6:37",
-      "intro": "Tämän luen itselleni.",
+      "intro": "Itselleni:",
       "lines": [
         "Älkää tuomitko, niin teitä ei varmasti tuomita.",
         "Älkää langettako tuomiota, niin teille ei varmasti langeteta tuomiota.",
@@ -101,9 +127,8 @@ export const site = {
       ],
       "credit": "Suomennos kreikasta, Oikumene.",
       "greek": lukeGreek,
-      "greekHeading": "Kreikankielinen teksti ja translitterointi",
-      "latinHeading": "Translitterointi",
-      "sourceNote": "Tekstikriittiset merkinnät on jätetty pois. Oikumene on translitteroinut tekstin.",
+      "greekHeading": "Kreikka, translitterointi ja suomenkieliset vastineet",
+      "sourceNote": "Tekstikriittiset merkinnät on jätetty pois. Translitterointi ja suomenkieliset vastineet ovat Oikumenen.",
       "noteHeading": "Käännöksestä",
       "note": "Viimeisen lauseen voi kääntää myös ”Antakaa anteeksi, niin teille annetaan anteeksi.”"
     },
@@ -188,23 +213,18 @@ export const site = {
     },
     "luke": {
       "heading": "Luke 6:37",
-      "intro": "I read this to myself.",
+      "intro": "Note to self:",
       "lines": [
-        "Do not judge, and you will certainly not be judged.",
-        "Do not condemn, and you will certainly not be condemned.",
-        "Forgive, and you will be forgiven."
+        "Do not judge, and by no means will you be judged.",
+        "Do not condemn, and by no means will you be condemned.",
+        "Release, and you will be released."
       ],
-      "credit": [
-        {"label": "The Text-Critical English New Testament (TCENT)", "url": "https://ebible.org/engtcent/LUK06.htm#V37"},
-        " © 2022 Robert Adam Boyd. ",
-        ccBy
-      ],
+      "credit": "Translated from the Greek by Oikumene.",
       "greek": lukeGreek,
-      "greekHeading": "Greek text and transliteration",
-      "latinHeading": "Transliteration",
-      "sourceNote": "Textual notes omitted. Transliteration and alternative translation by Oikumene.",
+      "greekHeading": "Greek text, transliteration and English equivalents",
+      "sourceNote": "Textual notes omitted. Transliteration and English equivalents by Oikumene.",
       "noteHeading": "About the translation",
-      "note": "The last sentence can also be translated “Release, and you will be released.”"
+      "note": "The last sentence can also be translated “Forgive, and you will be forgiven.”"
     },
     "agape": {
       "heading": "Agape",

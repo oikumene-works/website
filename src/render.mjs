@@ -73,12 +73,14 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  function luke(c){
   const d=c.luke;
   const details=(title,body)=>`<details class="folder"><summary><span>${t(title)}</span></summary>${body}</details>`;
-  const lines=(lang,rows)=>`<p lang="${lang}">${rows.map(t).join('<br>')}</p>`;
-  const original=lines('grc',d.greek.lines)
-   +`<p class="transliteration-label">${t(d.latinHeading)}</p>`+lines('grc-Latn',d.greek.latin)
+  // Keep the Greek, transliteration and local meaning adjacent in reading order.
+  const word=w=>`<div><dt lang="grc">${t(w.greek)}</dt><dd lang="grc-Latn">${t(w.latin)}</dd><dd>${t(w[c.locale])}</dd></div>`;
+  const clause=words=>`<dl>${words.map(word).join('')}</dl>`;
+  const sentence=clauses=>`<div class="gloss-line">${clauses.map(clause).join('')}</div>`;
+  const original=`<div class="interlinear">${d.greek.sentences.map(sentence).join('')}</div>`
    +`<p class="source"><span lang="en">${inlineText(d.greek.credit)}</span> ${t(d.sourceNote)}</p>`;
   return `<div class="reading"><h1>${t(d.heading)}</h1><p><em>${t(d.intro)}</em></p>`
-   +`<blockquote>${d.lines.map(s=>p(s)).join('')}</blockquote><p class="source">${inlineText(d.credit)}</p>`
+   +`<blockquote>${d.lines.map(s=>p(s)).join('')}</blockquote>`+p(d.credit,'source')
    +details(d.greekHeading,original)+details(d.noteHeading,p(d.note))+'</div>';
  }
  function project(c,q){

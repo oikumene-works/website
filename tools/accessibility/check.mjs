@@ -87,11 +87,12 @@ async function geometry(page,route,state) {
   const values=await page.evaluate(()=>{
     const width=document.documentElement.clientWidth;
     const viewportOverflow=Math.max(0,document.documentElement.scrollWidth-width);
-    const outside=[...document.querySelectorAll('main a, main p, main h1, main h2, main h3, main summary, header a, footer a')].filter(el=>!el.classList.contains('visually-hidden')&&el.getClientRects().length).flatMap(el=>{
+    const visible=[...document.querySelectorAll('main a, main p, main h1, main h2, main h3, main summary, main dt, main dd, header a, footer a')].filter(el=>!el.classList.contains('visually-hidden')&&el.getClientRects().length);
+    const outside=visible.flatMap(el=>{
       const r=el.getBoundingClientRect();
       return r.width>0&&(r.right>width+1||r.left< -1)?[{tag:el.tagName,text:el.innerText.slice(0,80),left:Math.round(r.left),right:Math.round(r.right)}]:[];
     });
-    const clipped=[...document.querySelectorAll('main p, main h1, main h2, main h3, main a, main summary, header a, footer a')].filter(el=>!el.classList.contains('visually-hidden')&&el.getClientRects().length).flatMap(el=>{
+    const clipped=visible.flatMap(el=>{
       const c=getComputedStyle(el);
       return (['hidden','clip'].includes(c.overflowX)&&el.scrollWidth>el.clientWidth+1)||(['hidden','clip'].includes(c.overflowY)&&el.scrollHeight>el.clientHeight+1)?[{tag:el.tagName,text:el.innerText.slice(0,80)}]:[];
     });
