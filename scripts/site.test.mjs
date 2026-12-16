@@ -14,14 +14,16 @@ const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
 const keys=['home','about','feedback','privacy','agape','perspectives','rights'];
 async function findHtml(dir=out){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())files.push(...await findHtml(p));else if(p.endsWith('.html'))files.push(p);}return files;}
+const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
+const localizedPaths=c=>[...keys.map(k=>c.paths[k]),...c.perspectives.topics.map(id=>questionPath(c,id)),...projects.map(q=>pathFor(c,q.id))];
 const pathFor=(c,id)=>c.projectBase+id+'/';
 const fileFor=path=>path.slice(1)+'index.html';
 const otherOf=c=>site[c.locale==='fi'?'en':'fi'];
 test('complete bilingual pages with one main heading and stable project routes',async()=>{
- assert.equal((await findHtml()).length,2+2*(keys.length+projects.length));
+ assert.equal((await findHtml()).length,2+2*(keys.length+projects.length+site.fi.perspectives.topics.length));
  assert.equal(new Set(projects.map(q=>q.id)).size,projects.length);
  for(const c of Object.values(site)){
-  const paths=[...keys.map(k=>c.paths[k]),...projects.map(q=>pathFor(c,q.id))];
+  const paths=localizedPaths(c);
   for(const path of paths){
    const h=await read(fileFor(path));assert.ok(h.includes('<html lang="'+c.locale+'">'));
    assert.equal((h.match(/<h1\b/g)||[]).length,1,path);
@@ -46,7 +48,7 @@ test('local links and assets resolve, every paired language page points to its c
  }
  for(const c of Object.values(site)){
   const other=otherOf(c);
-  const pairs=[...keys.map(k=>[c.paths[k],other.paths[k]]),...projects.map(q=>[pathFor(c,q.id),pathFor(other,q.id)])];
+  const pairs=[...keys.map(k=>[c.paths[k],other.paths[k]]),...c.perspectives.topics.map(id=>[questionPath(c,id),questionPath(other,id)]),...projects.map(q=>[pathFor(c,q.id),pathFor(other,q.id)])];
   for(const [here,there] of pairs){
    const h=await read(fileFor(here));
    assert.ok(h.includes('href="'+there+'"'),here);
@@ -57,7 +59,7 @@ test('local links and assets resolve, every paired language page points to its c
 test('email-only preview, no form, no external scripts and no indexing',async()=>{
  for(const f of await findHtml()){const h=await readFile(f,'utf8');assert.match(h,/name="robots" content="noindex, nofollow"/);assert.doesNotMatch(h,/<form\b|<fieldset\b|<textarea\b|\/api\/feedback|feedback@oikumene\.works/i);for(const m of h.matchAll(/href="(mailto:[^"]+)"/g))assert.equal(m[1],'mailto:contact@oikumene.works');
   const scripts=['<script defer src="/assets/language.js">'];
-  if(Object.values(site).some(c=>f===join(out,fileFor(c.paths.perspectives))))scripts.push('<script defer src="/assets/perspectives.js">');
+  if(Object.values(site).some(c=>c.perspectives.topics.some(id=>f===join(out,fileFor(questionPath(c,id))))))scripts.push('<script defer src="/assets/perspectives.js">');
   assert.deepEqual(h.match(/<script\b[^>]*>/gi),scripts,f);
  }
  for(const c of Object.values(site)){const h=await read(fileFor(c.paths.feedback));assert.match(h,/class="feedback-address"><a href="mailto:contact@oikumene\.works">contact@oikumene\.works<\/a>/);assert.ok(h.includes(c.paths.privacy));}
@@ -169,38 +171,71 @@ test('approved Finnish About wording and name of the Christian perspectives proj
  assert.equal(q.fi.name,'Tutki kristillisiä näkemyksiä');
  assert.equal(q.en.name,'Explore Christian Perspectives');
 });
-test('two independent CBE questions, one optional follow-up and complete source comparisons',async()=>{
+test('CBE indices lead to separate questions with all 11 outcomes and their sources',async()=>{
  for(const c of Object.values(site)){
-  const d=c.perspectives,html=await read(fileFor(c.paths.perspectives));
+  const d=c.perspectives,index=await read(fileFor(c.paths.perspectives));
   assert.equal(d.heading,projects.find(q=>q.id==='christian-belief-explorer')[c.locale].name);
-  assert.ok(html.includes('href="'+c.paths.feedback+'">'+d.contact+'</a>'));
-  assert.ok(html.includes(d.privacy));
-  assert.doesNotMatch(html,/\bundefined\b|\bnull\b|<input\b|\son[a-z]+="/i);
-  assert.equal((html.match(/class="folder top-folder topic"/g)||[]).length,2);
-  assert.equal((html.match(/class="follow-up"/g)||[]).length,1);
-  assert.equal((html.match(/class="comparison"/g)||[]).length,11);
-  assert.doesNotMatch(html,/<details\b[^>]*\bopen\b/);
+  assert.deepEqual(d.topics,['conscience','agreement']);
+  assert.ok(index.includes('href="'+c.paths.feedback+'">'+d.contact+'</a>'));
+  assert.ok(index.includes(d.privacy));
+  assert.doesNotMatch(index,/class="(?:comparison|answer|research)"|<details|perspectives\.js/);
   const a=d.conscience,b=d.agreement;
   assert.deepEqual(Object.keys(a.answers),['yes','no','unsettled']);
   assert.deepEqual(Object.keys(b.answers),['decisive','preference','none','unsettled','missing']);
+  assert.equal(b.followUp.when,'preference');
   assert.deepEqual(Object.keys(b.followUp.answers),['yes','no','unsettled','missing']);
-  for(const [step,count] of [[a,3],[b,8]]){
-   assert.equal(new Set(step.voices.map(v=>v.name)).size,3);
-   for(const v of step.voices){
+  for(const [id,count] of [['conscience',3],['agreement',8]]){
+   const q=d[id],path=questionPath(c,id);
+   const html=await read(fileFor(path));
+   assert.ok(index.includes('href="'+path+'">'+q.title+'</a>'));
+   assert.ok(html.includes('<h1>'+q.title+'</h1>'));
+   assert.ok(html.includes('href="'+d.path+'">'+d.all+'</a>'));
+   assert.ok(html.includes('href="'+c.paths.feedback+'">'+d.contact+'</a>'));
+   assert.ok(html.includes(d.privacy));
+   assert.ok(!html.includes((q===a?b:a).prompt));
+   assert.ok(html.includes('href="'+questionPath(c,q===a?'agreement':'conscience')+'"'));
+   assert.doesNotMatch(html,/\bundefined\b|\bnull\b|<input\b|\son[a-z]+="|<details\b[^>]*\bopen\b/i);
+   assert.equal((html.match(/class="follow-up"/g)||[]).length,q.followUp?1:0);
+   assert.equal((html.match(/class="comparison"/g)||[]).length,count);
+   assert.equal(new Set(q.voices.map(v=>v.name)).size,3);
+   for(const v of q.voices){
     assert.equal(new URL(v.href).protocol,'https:');
     assert.equal(html.split('href="'+v.href+'" hreflang="en" rel="noreferrer"').length-1,count);
-    for(const key of Object.keys(step.answers))assert.ok(v[['unsettled','missing'].includes(key)?'limit':key]);
+    for(const key of Object.keys(q.answers))assert.ok(v[['unsettled','missing'].includes(key)?'limit':key]);
    }
-  }
-  for(const step of [a,b,b.followUp]){
-   for(const [key,text] of Object.entries(step.readings)){
-    assert.ok(step.answers[key]);
-    assert.ok(html.includes('<p class="reading-back">'+text+'</p>'));
+   for(const step of [q,q.followUp].filter(Boolean)){
+    for(const [key,text] of Object.entries(step.readings)){
+     assert.ok(step.answers[key]);
+     assert.ok(html.includes('<p class="reading-back">'+text+'</p>'));
+    }
    }
   }
  }
+});
+test('a single plain-text research prompt uses the shared guide and the full question, never a personal result',async()=>{
+ for(const c of Object.values(site)){
+  const d=c.perspectives,guide=d.research;
+  for(const id of d.topics){
+   const q=d[id],html=await read(fileFor(questionPath(c,id)));
+   const sections=[...html.matchAll(/<pre translate="no">([^<]+)<\/pre>/g)];
+   assert.equal(sections.length,1);
+   const prompt=sections[0][1].replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&amp;','&');
+   assert.ok(prompt.startsWith(guide.start+'\n\n'+[q.title,q.situation,q.prompt,q.note,guide.instructions].join('\n\n')));
+   assert.ok(prompt.endsWith(guide.end));
+   assert.equal(prompt.includes(guide.condition),!!q.followUp);
+   assert.equal(prompt.includes(guide.followReview),!!q.followUp);
+   if(q.followUp)assert.ok(prompt.includes([guide.condition,q.answers[q.followUp.when],d.follow.toUpperCase(),q.followUp.prompt].join('\n\n')));
+   const options=[...Object.values(q.answers),...Object.values(q.followUp?.answers??{})];
+   assert.deepEqual(prompt.split('\n').filter(l=>l.startsWith('- ')),options.map(a=>'- '+a.replace(/\.?$/,'.')));
+   for(const part of [q,q.followUp].filter(Boolean))for(const text of Object.values(part.readings))assert.ok(!prompt.includes(text));
+   for(const v of q.voices)assert.ok(!prompt.includes(v.name)&&!prompt.includes(v.href));
+   assert.ok(prompt.includes(c.locale==='fi'?'Vastaa suomeksi.':'Respond in English.'));
+   assert.ok(html.includes('class="copy-prompt" hidden'));
+   assert.ok(html.includes('role="status"'));
+  }
+ }
  const enhancement=await read('assets/perspectives.js');
- assert.doesNotMatch(enhancement,/\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|cookie|history|location|innerHTML)\b/);
+ assert.doesNotMatch(enhancement,/\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|cookie|history|location|innerHTML|readText)\b/);
 });
 test('both About pages end the guiding principles with just the Agape link',async()=>{
  for(const c of Object.values(site)){
@@ -273,7 +308,7 @@ test('language selection: explicit URL, browser preference, no remembered choice
 
 test('public information is integrated in both languages',async()=>{
  for(const c of Object.values(site)){
-  const all=[...keys.map(k=>c.paths[k]),...projects.map(q=>pathFor(c,q.id))];
+  const all=localizedPaths(c);
   for(const path of all){
    const h=await read(fileFor(path));
    const footer=h.match(/<footer>[\s\S]*?<\/footer>/)?.[0];assert.ok(footer,path);
@@ -297,7 +332,7 @@ test('scoped licensing notices and additional permission anchors are present',as
  assert.match(notice,/^Mozilla Public License Version 2\.0/);
  assert.match(notice,/Exhibit A - Source Code Form License Notice/);
  for(const path of ['src/render.mjs','src/styles.css','src/language.js','src/perspectives.js','scripts/build.mjs','scripts/site.test.mjs','cloudflare.config.ts','.github/workflows/accessibility.yml','tools/accessibility/check.mjs'])assert.match(await readFile(join(root,path),'utf8'),/SPDX-License-Identifier: MPL-2\.0/);
- for(const path of ['src/brand.mjs','src/content.mjs','src/legal-content.mjs','src/perspectives.mjs','src/projects.mjs'])assert.doesNotMatch(await readFile(join(root,path),'utf8'),/^\/\/ SPDX-License-Identifier: MPL-2\.0/m);
+ for(const path of ['src/brand.mjs','src/content.mjs','src/legal-content.mjs','src/perspectives.mjs','src/research-prompts.mjs','src/projects.mjs'])assert.doesNotMatch(await readFile(join(root,path),'utf8'),/^\/\/ SPDX-License-Identifier: MPL-2\.0/m);
  for(const [generated,source] of [['assets/site.css','src/styles.css'],['assets/language.js','src/language.js'],['assets/perspectives.js','src/perspectives.js']])assert.equal(await read(generated),await readFile(join(root,source),'utf8'));
  for(const c of Object.values(site)){
   const rights=await read(fileFor(c.paths.rights));

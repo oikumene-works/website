@@ -1,6 +1,9 @@
 // Website preview of two independent Christian Belief Explorer exercises.
 // Adapted from the CBE prototypes at 831901e3c04d8a8d8ccda10fdc6787253fbb43d6.
 // Source texts are linked. The short descriptions and comparisons are editorial.
+import { researchPrompts } from './research-prompts.mjs';
+
+const topics = ['conscience', 'agreement'];
 const sources = {
   faith: 'https://www.newadvent.org/summa/3005.htm#article3',
   councils: 'https://www.biblestudytools.com/history/calvin-institutes-christianity/book4/chapter-9.html',
@@ -21,18 +24,24 @@ const openEn = {
 
 export const perspectives = {
   fi: {
+    topics,
     path: '/fi/nakemyksia/',
     heading: 'Tutki kristillisiä näkemyksiä',
     action: 'Kokeile kahta kysymystä',
-    intro: 'Valitse kysymys ja vastaus. Sen jälkeen voit verrata omaa näkemystäsi kolmen kristillisen ajattelijan teksteihin.',
+    intro: 'Valitse kysymys. Kun vastaat siihen, voit verrata näkemystäsi kolmen kristillisen ajattelijan teksteihin.',
+    all: 'Kaikki kysymykset',
+    previous: 'Edellinen kysymys',
+    next: 'Seuraava kysymys',
+    research: researchPrompts.fi,
     privacy: 'Sivusto ei tallenna eikä lähetä valintojasi.',
     change: 'Vaihda vastausta',
     follow: 'Jatkokysymys',
     compare: 'Kolme näkökulmaa',
-    editorial: 'Tiivistelmät ja vertailut ovat Oikumenen. Lähdetekstit ovat englanniksi.',
+    editorial: 'Tiivistelmät ja vertailut ovat Oikumenen. Lähdetekstit ovat englanniksi. Voit käyttää niiden lukemiseen selaimesi käännöstoimintoa.',
     contact: 'Anna palautetta kysymyksistä',
     feedback: 'Omaa vastaustasi ei tarvitse kertoa.',
     conscience: {
+      slug: 'omatunto',
       title: 'Voiko kirkon opetus sitoa omaatuntoa?',
       situation: 'Olet tutkinut erästä raamatunkohtaa huolellisesti ja olet edelleen sitä mieltä, että kirkkosi tulkitsee sen väärin.',
       prompt: 'Voiko joskus olla niin, että Jumala odottaa sinun hyväksyvän kirkkosi tulkinnan oikeaksi sillä perusteella, että kirkon tehtävänä on opettaa jäseniään?',
@@ -71,6 +80,7 @@ export const perspectives = {
       ]
     },
     agreement: {
+      slug: 'vakiintunut-tulkinta',
       title: 'Kuinka paljon vakiintunut tulkinta painaa?',
       situation: 'Eräälle raamatunkohdalle on useita uskottavia tulkintoja. Monet kristityt opettajat ovat sukupolvesta toiseen kannattaneet yhtä niistä.',
       prompt: 'Jos jätämme hetkeksi sivuun heidän esittämänsä perustelut, kuinka paljon painoarvoa heidän pitkäaikaisella yksimielisyydellään itsessään pitäisi olla?',
@@ -82,6 +92,7 @@ export const perspectives = {
         ...openFi
       },
       followUp: {
+        when: 'preference',
         prompt: 'Voisiko oma huolellinen Raamatun tutkimisesi joskus yksinään riittää tämän etusijan kumoamiseen, vaikka muut eivät yhtyisi tulkintaasi?',
         answers: {yes: 'Kyllä', no: 'Ei', ...openFi},
         readings: {
@@ -133,10 +144,15 @@ export const perspectives = {
     }
   },
   en: {
+    topics,
     path: '/en/perspectives/',
     heading: 'Explore Christian Perspectives',
     action: 'Try two questions',
-    intro: 'Choose a question and an answer. You can then compare your view with the writings of three Christian thinkers.',
+    intro: 'Choose a question. Once you answer it, you can compare your view with the writings of three Christian thinkers.',
+    all: 'All questions',
+    previous: 'Previous question',
+    next: 'Next question',
+    research: researchPrompts.en,
     privacy: 'This site does not save or send your choices.',
     change: 'Change answer',
     follow: 'Follow-up question',
@@ -145,6 +161,7 @@ export const perspectives = {
     contact: 'Give feedback on the questions',
     feedback: 'You don’t need to share your answer.',
     conscience: {
+      slug: 'conscience',
       title: 'Can church teaching bind the conscience?',
       situation: 'You have studied a Bible passage carefully and still think your church interprets it wrongly.',
       prompt: 'Could God ever expect you to accept your church’s interpretation as correct on the grounds that the church has a responsibility to teach its members?',
@@ -183,6 +200,7 @@ export const perspectives = {
       ]
     },
     agreement: {
+      slug: 'established-interpretation',
       title: 'How much weight does an established interpretation carry?',
       situation: 'A Bible passage has several plausible interpretations. Many Christian teachers have favoured one of them for generations.',
       prompt: 'Setting aside their reasons for a moment, how much weight should their long-standing agreement carry in its own right?',
@@ -194,6 +212,7 @@ export const perspectives = {
         ...openEn
       },
       followUp: {
+        when: 'preference',
         prompt: 'Could your own careful study of Scripture ever be enough to overturn that preference, even if others did not share your interpretation?',
         answers: {yes: 'Yes', no: 'No', ...openEn},
         readings: {

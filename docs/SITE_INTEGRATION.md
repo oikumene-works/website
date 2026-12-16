@@ -188,3 +188,18 @@ The maintainer found the extra exercise too involved for a first visit. The Finn
 The maintainer requested that the About pages retain only “Mitä agape tarkoittaa?” and “What does agape mean?” after the guiding principles. The Luke 6:37 links and their two standalone reading pages have been removed from the current build. The Finnish and English Agape pages and their sources are unchanged. The earlier verse, glosses and credits are preserved in [the previous revision](https://github.com/oikumene-works/website/commit/312574e17a84ccc2d3d9e4439ee4b07a233567d2).
 
 The prelaunch preview now contains 32 HTML pages. The release preparations recorded on 12 December remain pending. No change to production, DNS or indexing policy.
+
+## Individual question pages and research prompts — 17 December 2026
+
+The original [Finnish](https://preview-integrated-site-website.oikumene.workers.dev/fi/nakemyksia/) and [English](https://preview-integrated-site-website.oikumene.workers.dev/en/perspectives/) addresses now list both questions. Each page links back to the list and across to the other question. The language switch stays on the same question.
+
+- [Voiko kirkon opetus sitoa omaatuntoa?](https://preview-integrated-site-website.oikumene.workers.dev/fi/nakemyksia/omatunto/) and [Can church teaching bind the conscience?](https://preview-integrated-site-website.oikumene.workers.dev/en/perspectives/conscience/)
+- [Kuinka paljon vakiintunut tulkinta painaa?](https://preview-integrated-site-website.oikumene.workers.dev/fi/nakemyksia/vakiintunut-tulkinta/) and [How much weight does an established interpretation carry?](https://preview-integrated-site-website.oikumene.workers.dev/en/perspectives/established-interpretation/)
+
+The questions, answers and historical comparisons retain their wording. The Finnish note above the sources now also mentions browser translation. The separate reading exercise remains on hold.
+
+Maintain the general instructions in `src/research-prompts.mjs` once per language. The first Finnish prompt matches the wording used in the five trials. The English translation is a draft. At build time `src/render.mjs` takes the question and all options from `src/perspectives.mjs`. For the second question the prompt also explains when the follow-up applies and gives all of its options. The page and the prompt use the same `followUp.when` value.
+
+Readers can review or copy the text without answering. The button writes the displayed text to the clipboard only on request. If the browser denies the write, the page opens the text for manual copying. It is also readable without JavaScript. No choices or historical comparisons are copied. The site sends nothing to an AI service.
+
+Local checks passed on 36 HTML pages with 23 site tests, 106 axe scans and 392 layout checks. Separate browser checks exercised all 11 outcomes in each language with and without JavaScript, the links between questions and languages, and clipboard contents before and after a choice. The release preparations recorded on 12 December and the requirement for explicit release approval remain unchanged.

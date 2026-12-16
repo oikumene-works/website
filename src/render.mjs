@@ -17,6 +17,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  const keys=['home','about','feedback','privacy','agape','perspectives','rights'];
  const footerKeys=['about','privacy','rights','feedback'];
  const navKeys=['home','about','feedback'];
+ const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
  const projectPath=(c,id)=>c.projectBase+id+'/';
  const brandLink=(url,label)=>`<a href="${t(url)}" class="brand"><img class="brand-mark" src="${t(brand.markUrl)}" width="36" height="36" alt="" decoding="async"><span>${t(label)}</span></a>`;
  const head=(lang,title,otherPath=null,canIndex=indexable,withExamples=false)=>`<!doctype html>\n<!-- Technical template source: MPL-2.0. Source: https://github.com/oikumene-works/website/tree/preview/integrated-site ; scope: https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md . Editorial content and brand are separately governed. -->\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n${canIndex?'':'<meta name="robots" content="noindex, nofollow">\n'}<meta name="referrer" content="no-referrer">\n<title>${t(title)} | Oikumene</title>\n<link rel="stylesheet" href="/assets/site.css">\n<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">\n${otherPath?`<link rel="alternate" hreflang="${lang==='fi'?'en':'fi'}" href="${t(otherPath)}">\n`:''}<script defer src="/assets/language.js"></script>\n${withExamples?'<script defer src="/assets/perspectives.js"></script>\n':''}</head>\n`;
@@ -31,10 +32,11 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   return `<div class="preview">${text}</div>`;
  }
  function shell(c,key,title,body,id=null){
-  const other=site[c.locale==='fi'?'en':'fi'],path=id?projectPath(c,id):c.paths[key],otherPath=id?projectPath(other,id):other.paths[key];
+  const pathFor=locale=>key==='question'?questionPath(locale,id):id?projectPath(locale,id):locale.paths[key];
+  const path=pathFor(c),otherPath=pathFor(site[c.locale==='fi'?'en':'fi']);
   const footer=mode==='prelaunch'?c.prelaunchFooter:c.brand;
   const choice=`<nav class="language-choice" aria-label="${t(c.langLabel)}">${['fi','en'].map(l=>link(l===c.locale?path:otherPath,l.toUpperCase(),`lang="${l}" hreflang="${l}" aria-label="${l==='fi'?'FI – Suomi':'EN – English'}" data-language-choice="${l}"${l===c.locale?' aria-current="true"':''}`)).join('<span aria-hidden="true">/</span>')}</nav>`;
-  return head(c.locale,title,otherPath,indexable,key==='perspectives'&&!!perspectivesScript)+`<body>\n<a class="skip" href="#content">${t(c.skip)}</a>\n${banner(c)}\n<header><div class="wrap header-row">${brandLink(c.paths.home,c.brand)}<nav class="main-nav" aria-label="${t(c.navLabel)}"><ul class="nav-list">${navKeys.map(k=>`<li>${link(c.paths[k],c.nav[k],key===k&&!id?'aria-current="page"':'')}</li>`).join('')}</ul></nav>${choice}</div></header>\n<main id="content" class="wrap"><div class="prose">${body}</div></main>\n<footer><div class="wrap">${p(footer)}<nav aria-label="${t(c.footerNavLabel)}" class="footer-nav"><ul class="footer-links">${footerKeys.map(k=>`<li>${link(c.paths[k],c.nav[k],key===k&&!id?'aria-current="page"':'')}</li>`).join('')}</ul></nav></div></footer>\n</body></html>\n`;
+  return head(c.locale,title,otherPath,indexable,key==='question'&&!!perspectivesScript)+`<body>\n<a class="skip" href="#content">${t(c.skip)}</a>\n${banner(c)}\n<header><div class="wrap header-row">${brandLink(c.paths.home,c.brand)}<nav class="main-nav" aria-label="${t(c.navLabel)}"><ul class="nav-list">${navKeys.map(k=>`<li>${link(c.paths[k],c.nav[k],key===k&&!id?'aria-current="page"':'')}</li>`).join('')}</ul></nav>${choice}</div></header>\n<main id="content" class="wrap"><div class="prose">${body}</div></main>\n<footer><div class="wrap">${p(footer)}<nav aria-label="${t(c.footerNavLabel)}" class="footer-nav"><ul class="footer-links">${footerKeys.map(k=>`<li>${link(c.paths[k],c.nav[k],key===k&&!id?'aria-current="page"':'')}</li>`).join('')}</ul></nav></div></footer>\n</body></html>\n`;
  }
  // Actions may have different labels and destinations for each language. No
  // generic call to action, no empty wrapper, no compulsory external target.
@@ -70,36 +72,62 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  function sections(ss,paths){return ss.map(s=>'<section'+(s.id?' id="'+t(s.id)+'"':'')+'><h2>'+heading(s.heading)+'</h2>'+(s.items?.length?'<ul>'+s.items.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+s.paragraphs.map(paragraph).join('')+references(s.references,paths)+(s.links?.length?'<ul>'+s.links.map(x=>'<li>'+link(x.url,x.label)+'</li>').join('')+'</ul>':'')+(s.clauses??[]).map(clause).join('')+'</section>').join('');}
  function about(c){const d=c.about;return `<h1>${t(d.heading)}</h1>${d.lead?p(d.lead):''}${sections(d.sections,c.paths)}`;}
  function agape(c){const d=c.agape;return `<h1>${t(d.heading)}</h1>${d.paragraphs.map(s=>p(s)).join('')}<h2>${t(d.sourcesHeading)}</h2>${p(d.sources)}`;}
- // Each answer opens its own comparison. No answer is in a URL, form or script.
- // Separate disclosure groups let readers explore either question independently.
+ function contactLink(c){
+  const d=c.perspectives;
+  return `<div class="question-contact">${link(c.paths.feedback,d.contact)}${p(d.feedback,'aside')}</div>`;
+ }
  function perspectives(c){
   const d=c.perspectives;
-  const voice=(v,key,follow)=>'<section class="voice">'
-   +`<h4>${t(v.name)} <span>${t(v.period)}</span></h4>`
-   +p(v.text)+p(v.follow?.[follow]??v[key]??v.limit,'relation')
-   +`<p class="reference">${link(v.href,v.source,'hreflang="en" rel="noreferrer"')}</p></section>`;
-  function comparison(q,key,reading,follow){
-   return '<div class="comparison">'+p(reading,'reading-back')
-    +`<h3>${t(d.compare)}</h3>`+p(d.editorial,'aside')
-    +q.voices.map(v=>voice(v,key,follow)).join('')+'</div>';
+  const entries=d.topics.map(id=>`<li id="${t(id)}">${link(questionPath(c,id),d[id].title)}</li>`);
+  return `<div class="perspectives"><h1>${heading(d.heading)}</h1>`+p(d.intro,'lead')
+   +p(d.privacy,'aside')+`<ul class="topic-list">${entries.join('')}</ul>`+contactLink(c)+'</div>';
+ }
+ // Assemble the fixed, inspectable prompt before any reader has made a choice.
+ // No selected answer, comparison, profile or service-specific markup is used.
+ function research(d,q){
+  const r=d.research;
+  const list=answers=>Object.values(answers).map(a=>'- '+a+(/[.!?]$/.test(a)?'':'.')).join('\n');
+  const parts=[r.start,q.title,q.situation,q.prompt,q.note,r.instructions,list(q.answers)];
+  if(q.followUp){
+   const f=q.followUp;
+   parts.push(r.condition,q.answers[f.when],d.follow.toUpperCase(),f.prompt,list(f.answers),r.followReview);
   }
-  function options(group,q,step=q){
+  parts.push(r.end);
+  const text=parts.join('\n\n');
+  return `<section class="research"><h2>${t(r.heading)}</h2>`+p(r.intro)
+   +`<div class="copy-row"><button type="button" class="copy-prompt" hidden data-copied="${t(r.copied)}" data-manual="${t(r.manual)}">${t(r.copy)}</button>`
+   +'<span class="aside" role="status" aria-atomic="true"></span></div>'
+   +`<details class="folder"><summary><span>${t(r.show)}</span></summary><pre translate="no">${t(text)}</pre></details></section>`;
+ }
+ function question(c,id){
+  const d=c.perspectives,q=d[id];
+  function comparison(key,reading,follow){
+   const level=follow?3:2;
+   const voice=v=>'<section class="voice">'
+    +`<h${level+1}>${t(v.name)} <span>${t(v.period)}</span></h${level+1}>`
+    +p(v.text)+p(v.follow?.[follow]??v[key]??v.limit,'relation')
+    +`<p class="reference">${link(v.href,v.source,'hreflang="en" rel="noreferrer"')}</p></section>`;
+   return '<div class="comparison">'+p(reading,'reading-back')
+    +`<h${level}>${t(d.compare)}</h${level}>`+p(d.editorial,'aside')
+    +q.voices.map(voice).join('')+'</div>';
+  }
+  function options(group,step=q){
    const choices=Object.entries(step.answers).map(([key,label])=>{
-    const body=key==='preference'
-     ?`<div class="follow-up"><h3>${t(d.follow)}</h3>`+p(q.followUp.prompt,'prompt')+options('follow',q,q.followUp)+'</div>'
-     :comparison(q,step===q?key:'preference',step.readings[key],step===q?undefined:key);
-    return `<details class="answer" name="${group}" data-choice="${key}"><summary><span>${t(label)}</span><span class="change">${t(d.change)}</span></summary>${body}</details>`;
+    const body=key===step.followUp?.when
+     ?`<div class="follow-up"><h2>${t(d.follow)}</h2>`+p(q.followUp.prompt,'prompt')+options('follow',q.followUp)+'</div>'
+     :comparison(step===q?key:q.followUp.when,step.readings[key],step===q?undefined:key);
+    return `<details class="answer" name="${t(group)}" data-choice="${t(key)}"><summary><span>${t(label)}</span><span class="change">${t(d.change)}</span></summary>${body}</details>`;
    });
    return '<div class="answers">'+choices.join('\n')+'</div>';
   }
-  function question(id){
-   const q=d[id];
-   return `<details class="folder top-folder topic" id="${id}"><summary><h2>${t(q.title)}</h2></summary>`
-    +'<div class="scenario">'+p(q.situation)+p(q.prompt,'prompt')+p(q.note,'aside')+options(id,q)+'</div></details>';
-  }
-  return `<div class="perspectives"><h1>${heading(d.heading)}</h1>`+p(d.intro,'lead')
-   +p(d.privacy,'aside')+'<div class="questions">'+question('conscience')+question('agreement')+'</div>'
-   +`<div class="question-contact">${link(c.paths.feedback,d.contact)}${p(d.feedback,'aside')}</div></div>`;
+  const pos=d.topics.indexOf(id),prev=d.topics[pos-1],next=d.topics[pos+1];
+  return `<div class="perspectives question-page"><p class="question-back">${link(d.path,d.all)}</p><h1>${heading(q.title)}</h1>`
+   +`<div class="questions scenario" id="${t(id)}">`+p(q.situation)+p(q.prompt,'prompt')+p(q.note,'aside')
+   +options(id)+p(d.privacy,'aside')+'</div>'+research(d,q)
+   +`<nav class="other-questions" aria-label="${t(d.heading)}">`
+   +(prev?link(questionPath(c,prev),d.previous,'rel="prev"'):'')
+   +(next?link(questionPath(c,next),d.next,'rel="next"'):'')+'</nav>'
+   +contactLink(c)+'</div>';
  }
  function project(c,q){
   const d=q[c.locale],m=d.metadata??[];
@@ -110,6 +138,9 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  for(const c of Object.values(site)){
   const bodies={home:()=>directory(c),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),perspectives:()=>perspectives(c),rights:()=>info(c,c.rights)};
   for(const key of keys)out[c.paths[key].slice(1)+'index.html']=shell(c,key,c[key].heading,bodies[key]());
+  for(const id of c.perspectives.topics){
+   out[questionPath(c,id).slice(1)+'index.html']=shell(c,'question',c.perspectives[id].title,question(c,id),id);
+  }
   for(const q of projects)out[projectPath(c,q.id).slice(1)+'index.html']=shell(c,'project',q[c.locale].name,project(c,q),q.id);
  }
  function simple(title,body,canIndex=indexable){return head('en',title,null,canIndex)+`<body>${banner()}<header><div class="wrap header-row">${brandLink('/',site.en.brand)}</div></header><main id="content" class="wrap"><div class="prose"><h1>${t(title)}</h1>${body}</div></main><footer><div class="wrap"><ul class="footer-links"><li><a href="/fi/yksityisyys/" lang="fi">Tietosuoja</a></li><li><a href="/en/privacy/" lang="en">Privacy</a></li></ul></div></footer></body></html>\n`;}

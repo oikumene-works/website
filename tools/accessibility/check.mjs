@@ -84,11 +84,13 @@ async function expand(page){
   for(const item of await page.locator('details:not(.answer)').all()){
     if(!await item.evaluate(el=>el.open)) await item.locator(':scope > summary').click();
   }
-  if(await page.locator('.perspectives').count()){
-    for(const [group,answer] of [['conscience','no'],['agreement','preference'],['follow','missing']]){
+  if(await page.locator('.question-page').count()){
+    const topic=await page.locator('.questions').getAttribute('id');
+    const choices=topic==='agreement'?[['agreement','preference'],['follow','missing']]:[['conscience','no']];
+    for(const [group,answer] of choices){
       await page.locator(`[name="${group}"][data-choice="${answer}"] > summary`).click();
     }
-    assert.equal(await page.locator('.comparison:visible').count(),2);
+    assert.equal(await page.locator('.comparison:visible').count(),1);
   }
 }
 async function checkQuestions(page,route){
@@ -132,37 +134,65 @@ async function checkQuestions(page,route){
   page.on('request',observed);
   try{
     assert.equal(await page.locator('details[open]').count(),0);
-    for(const [name,values] of [['conscience',['yes','no','unsettled']],['agreement',['decisive','preference','none','unsettled','missing']]]){
-      const topic=page.locator('#'+name+' > summary');
-      await toggle(topic,'Enter');
-      assert.equal(await page.locator('.voice:visible').count(),0);
-      await page.keyboard.press('Tab');
-      assert.ok(await choice(name,values[0]).evaluate(el=>el===document.activeElement));
-      await exercise(name,values);
-      await toggle(topic,'Space');
+    const name=await page.locator('.questions').getAttribute('id');
+    const values=name==='conscience'?['yes','no','unsettled']:['decisive','preference','none','unsettled','missing'];
+    const copy=page.locator('.copy-prompt');
+    const status=page.locator('.research [role="status"]');
+    const text=await page.locator('.research pre').textContent();
+    assert.ok(text);
+    // Intercept writes in this isolated test page. Never touch the host clipboard.
+    await page.evaluate(()=>{
+      window.testWrites=[];
+      Object.defineProperty(navigator,'clipboard',{value:{
+        async writeText(text){window.testWrites.push(text);}
+      }});
+    });
+    await copy.press('Enter');
+    assert.equal(await status.textContent(),await copy.getAttribute('data-copied'));
+    assert.equal(await page.locator('details[open]').count(),0);
+    await page.locator('.question-back a').focus();
+    await page.keyboard.press('Tab');
+    assert.ok(await choice(name,values[0]).evaluate(el=>el===document.activeElement));
+    await exercise(name,values);
+    if(name==='agreement'){
+      // Changing the main choice must discard a previously opened follow-up.
+      const main=choice('agreement','preference');
+      await toggle(main,'Enter');
+      await toggle(choice('follow','yes'),'Enter');
+      await copy.press('Space');
+      await toggle(main,'Space');
+      await page.locator('[name="follow"][open]').waitFor({state:'detached'});
+      await toggle(main,'Enter');
+      assert.equal(await page.locator('.comparison:visible').count(),0);
+      assert.equal(await page.locator('[name="follow"] > summary:visible').count(),4);
+      await toggle(main,'Space');
+      record.steps.push('follow-up reset');
+    }else{
+      await toggle(choice(name,'yes'),'Enter');
+      await copy.press('Space');
+      await toggle(choice(name,'yes'),'Space');
     }
-    // Changing the main choice must discard a previously opened follow-up.
-    await toggle(page.locator('#agreement > summary'),'Enter');
-    const main=choice('agreement','preference');
-    await toggle(main,'Enter');
-    await toggle(choice('follow','yes'),'Enter');
-    await toggle(main,'Space');
-    await page.locator('[name="follow"][open]').waitFor({state:'detached'});
-    await toggle(main,'Enter');
-    assert.equal(await page.locator('.comparison:visible').count(),0);
-    assert.equal(await page.locator('[name="follow"] > summary:visible').count(),4);
-    await toggle(main,'Space');
+    assert.deepEqual(await page.evaluate(()=>window.testWrites),[text,text]);
     await page.setViewportSize({width:320,height:556});
-    const last=choice('agreement','missing');
+    const last=choice(name,values.at(-1));
     await last.evaluate(el=>el.scrollIntoView({block:'center'}));
     await last.click();
     await page.waitForFunction(()=>{
-      const el=document.querySelector('[name="agreement"][open] > summary');
+      const el=document.querySelector('.questions > .answers > .answer[open] > summary');
       if(!el)return false;
       const r=el.getBoundingClientRect();
       return r.top>=0&&r.bottom<=innerHeight;
     });
-    record.steps.push('follow-up reset and last answer kept in view at 320px');
+    record.steps.push('last answer kept in view at 320px');
+    await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('test denial');};});
+    await copy.click();
+    assert.equal(await status.textContent(),await copy.getAttribute('data-manual'));
+    assert.ok(await page.locator('.research pre').isVisible());
+    assert.equal(await page.evaluate(()=>window.getSelection().toString()),text);
+    assert.equal(await page.locator('.comparison:visible').count(),1);
+    await geometry(page,route,'manual-copy');
+    await scan(page,route,'manual-copy');
+    record.steps.push('keyboard copy before and after answering, complete manual fallback on denial');
     assert.deepEqual(await state(),before,'answer choices changed URL, history or browser storage');
     assert.deepEqual(requests,[],'answer choices should not make requests');
   }finally{page.off('request',observed);}
@@ -171,7 +201,7 @@ async function geometry(page,route,state) {
   const values=await page.evaluate(()=>{
     const width=document.documentElement.clientWidth;
     const viewportOverflow=Math.max(0,document.documentElement.scrollWidth-width);
-    const visible=[...document.querySelectorAll('main a, main p, main h1, main h2, main h3, main h4, main summary, main dt, main dd, header a, footer a')].filter(el=>!el.classList.contains('visually-hidden')&&el.getClientRects().length);
+    const visible=[...document.querySelectorAll('main a, main p, main h1, main h2, main h3, main h4, main summary, main dt, main dd, main button, main pre, header a, footer a')].filter(el=>!el.classList.contains('visually-hidden')&&el.getClientRects().length);
     const outside=visible.flatMap(el=>{
       const r=el.getBoundingClientRect();
       return r.width>0&&(r.right>width+1||r.left< -1)?[{tag:el.tagName,text:el.innerText.slice(0,80),left:Math.round(r.left),right:Math.round(r.right)}]:[];
@@ -296,7 +326,7 @@ try {
       await scan(page,route,'default');
       await geometry(page,route,'default');
       const disclosures=await page.locator('details').count()>0;
-      if(await page.locator('.perspectives').count()){
+      if(await page.locator('.question-page').count()){
         try{await checkQuestions(page,route);}catch(e){problems(route,'question choices',e);}
         await load(page,origin,route,normal);
       }

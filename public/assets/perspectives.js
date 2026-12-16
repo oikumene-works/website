@@ -18,4 +18,25 @@
     }
   }, true);
   questions.classList.add('fold-choices');
+
+  // Only copy the prebuilt text, on request. The disclosure is usable even
+  // without this script or clipboard access.
+  const research = document.querySelector('.research');
+  if (!research) return;
+  const button = research.querySelector('.copy-prompt');
+  const status = research.querySelector('[role="status"]');
+  const preview = research.querySelector('details');
+  const text = preview.querySelector('pre');
+  button.addEventListener('click', async () => {
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(text.textContent);
+      status.textContent = button.dataset.copied;
+    } catch {
+      preview.open = true;
+      status.textContent = button.dataset.manual;
+      window.getSelection()?.selectAllChildren(text);
+    }
+  });
+  button.hidden = false;
 })();
