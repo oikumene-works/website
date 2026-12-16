@@ -1,6 +1,6 @@
 # Oikumene Works website — technical scaffold 0.1.0
 
-**Pre-launch preview, 17 December 2026.** The two bilingual Christian Belief Explorer questions remain available for review. The separate AI reading exercise is on hold. The website repository is `oikumene-works/website`. The canonical CBE project remains at <https://github.com/oikumene-works/christian-belief-explorer>.
+**Pre-launch preview, 17 December 2026.** The two bilingual Christian Belief Explorer questions remain available for review. The separate AI reading exercise is on hold. Both About pages link only to Agape at the end of the guiding principles. The website repository is `oikumene-works/website`. The canonical CBE project remains at <https://github.com/oikumene-works/christian-belief-explorer>.
 
 ## Accepted site-wide design decisions — 25 November 2026
 
@@ -15,7 +15,7 @@ The third design preview and legal-information draft are integrated in this revi
 
 ## Scope
 
-- Bilingual static landing, two-folder home, about, Agape, Luke 6:37, two examples on one page per language, email-only contact, updated privacy, rights and licences, eight detail pages and 404 page.
+- Bilingual static landing, two-folder home, about, Agape, two examples on one page per language, email-only contact, updated privacy, rights and licences, eight detail pages and 404 page.
 - Independent FI and EN copy in a shared source structure (`src/content.mjs`); see [the review record](docs/SITE_INTEGRATION.md) for editorial decisions. Project metadata and zero/one/many localized actions live in `src/projects.mjs`; the reusable directory and other page renderers live in `src/render.mjs`. The two independent questions at `/fi/nakemyksia/` and `/en/perspectives/` use `src/perspectives.mjs` for texts, answer-specific comparisons and source links. All choices are native HTML disclosures. The site collects no responses and generates no scores or profiles. Project metadata fields and action links are optional; no compulsory generic action link is rendered.
 - No feedback form, API, analytics, mail delivery or server-side storage. A same-origin script chooses the language at the root from browser language settings, with English fallback; no language preference is saved. The old preview-only preference is removed on workers.dev where possible. Language links and disclosures work without JavaScript. Only the two example pages load an additional local script to keep the current control visible and clear a dependent choice when its parent is deselected. The public contact address contact@oikumene.works was verified by the operator on 27 November 2026 (see main-branch docs/LEGAL_AND_COMPLIANCE.md). The separate CBE launch requirement is not changed.
 - Preview is the default. Crawlers can fetch pages to read the `noindex, nofollow` directive in the HTML and the indexing restriction in the HTTP response. Anyone with the URL can still read the preview. Never include secrets or real feedback in it.

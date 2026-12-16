@@ -12,7 +12,7 @@ import { brand } from '../src/brand.mjs';
 import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
-const keys=['home','about','feedback','privacy','agape','luke','perspectives','rights'];
+const keys=['home','about','feedback','privacy','agape','perspectives','rights'];
 async function findHtml(dir=out){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())files.push(...await findHtml(p));else if(p.endsWith('.html'))files.push(p);}return files;}
 const pathFor=(c,id)=>c.projectBase+id+'/';
 const fileFor=path=>path.slice(1)+'index.html';
@@ -202,54 +202,18 @@ test('two independent CBE questions, one optional follow-up and complete source 
  const enhancement=await read('assets/perspectives.js');
  assert.doesNotMatch(enhancement,/\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|cookie|history|location|innerHTML)\b/);
 });
-test('both language versions link to Luke and Agape together at the end of the principles',async()=>{
+test('both About pages end the guiding principles with just the Agape link',async()=>{
  for(const c of Object.values(site)){
   const about=await read(fileFor(c.paths.about));
   const agape=(await read(fileFor(c.paths.agape))).replaceAll('&#39;',"'");
-  const luke=c.locale==='fi'
-   ?'<a href="/fi/tietoa/luuk-6-37/">Luuk. 6:37</a>'
-   :'<a href="/en/about/luke-6-37/">Luke 6:37</a>';
   const question=c.locale==='fi'?'Mitä agape tarkoittaa?':'What does agape mean?';
   const local='<a href="'+c.paths.agape+'">'+question+'</a>';
-  const refs='<p class="principles-reference">'+luke+'<span aria-hidden="true">·</span>'+local+'</p>';
+  const refs='<p class="principles-reference">'+local+'</p>';
   assert.ok(about.split('</section>')[0].endsWith(refs),c.locale);
   assert.equal(about.split(local).length,2);
+  assert.doesNotMatch(about,/Luuk\. 6:37|Luke 6:37|luuk-6-37|luke-6-37/);
   for(const paragraph of c.agape.paragraphs)assert.ok(agape.includes('<p>'+paragraph+'</p>'));
   assert.ok(agape.includes(c.agape.sources));
- }
-});
-test('Luke 6:37 uses Oikumene translations with optional Greek and a separate alternative',async()=>{
- for(const c of Object.values(site)){
-  const fi=c.locale==='fi';
-  const h=await read(fileFor(c.paths.luke));
-  const [reading,original,note,...rest]=h.split('<details');
-  assert.equal(rest.length,0);
-  assert.doesNotMatch(h,/<details\b[^>]*\b(open|name)\b/);
-  assert.ok(reading.includes(fi?'<em>Itselleni:</em>':'<em>Note to self:</em>'));
-  const verse=reading.match(/<blockquote>(.*?)<\/blockquote>/)[1];
-  assert.equal((verse.match(/<p>/g)||[]).length,3);
-  assert.ok(verse.endsWith(fi?'<p>Vapauttakaa, niin teidät vapautetaan.</p>':'<p>Release, and you will be released.</p>'));
-  assert.ok(reading.includes(fi?'Suomennos kreikasta, Oikumene.':'Translated from the Greek by Oikumene.'));
-  assert.doesNotMatch(h,/TCENT|Robert Adam Boyd/i);
-  assert.ok(original.includes('https://ebible.org/grcsbl/LUK06.htm#V37'));
-  assert.ok(original.includes('© 2010 Society of Biblical Literature and Logos Bible Software'));
-  const alternative=fi?'Antakaa anteeksi, niin teille annetaan anteeksi.':'Forgive, and you will be forgiven.';
-  assert.ok(note.includes(alternative)&&!reading.includes(alternative));
-  assert.equal(h.split('href="https://creativecommons.org/licenses/by/4.0/"').length-1,1);
- }
-});
-test('interlinear groups preserve the Greek and pair each unit with its local meaning',async()=>{
- for(const c of Object.values(site)){
-  const h=await read(fileFor(c.paths.luke));
-  const units=[...h.matchAll(/<dt lang="grc">([^<]+)<\/dt><dd lang="grc-Latn">([^<]+)<\/dd><dd>([^<]+)<\/dd>/g)];
-  assert.equal(units.length,15);
-  assert.equal(units.map(m=>m[1]).join(' '),'Καὶ μὴ κρίνετε, καὶ οὐ μὴ κριθῆτε· καὶ μὴ καταδικάζετε, καὶ οὐ μὴ καταδικασθῆτε. ἀπολύετε, καὶ ἀπολυθήσεσθε·');
-  assert.equal(units.map(m=>m[2]).join(' '),'Kai mē krinete, kai ou mē krithēte· kai mē katadikazete, kai ou mē katadikasthēte. apolyete, kai apolythēsesthe·');
-  const negative=c.locale==='fi'?'ei varmasti':'by no means';
-  assert.deepEqual(units.filter(m=>m[1]==='οὐ μὴ').map(m=>m[3]),[negative,negative]);
-  assert.deepEqual(units.slice(-3).map(m=>m[3]),c.locale==='fi'
-   ?['Vapauttakaa,','niin','teidät vapautetaan.']
-   :['Release,','and','you will be released.']);
  }
 });
 test('zero, one and multiple actions and optional metadata; no generic compulsory action',async()=>{

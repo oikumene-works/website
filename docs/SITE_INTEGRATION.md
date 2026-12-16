@@ -182,3 +182,9 @@ Local checks passed on 36 pages, including 25 site tests, 108 axe scans and 390 
 ## Reader exercises on hold — 17 December 2026
 
 The maintainer found the extra exercise too involved for a first visit. The Finnish and English pages, their entry links and the reader-specific code are removed from the current site. Keep both original CBE questions and their historical comparisons unchanged. The trial remains available for later consideration in [revision 2331112](https://github.com/oikumene-works/website/commit/23311125e6b6a3d1cb3f6389764b93d214b40082).
+
+## Agape alone after the guiding principles — 17 December 2026
+
+The maintainer requested that the About pages retain only “Mitä agape tarkoittaa?” and “What does agape mean?” after the guiding principles. The Luke 6:37 links and their two standalone reading pages have been removed from the current build. The Finnish and English Agape pages and their sources are unchanged. The earlier verse, glosses and credits are preserved in [the previous revision](https://github.com/oikumene-works/website/commit/312574e17a84ccc2d3d9e4439ee4b07a233567d2).
+
+The prelaunch preview now contains 32 HTML pages. The release preparations recorded on 12 December remain pending. No change to production, DNS or indexing policy.

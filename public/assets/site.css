@@ -74,36 +74,6 @@ footer{border-top:1px solid var(--border);padding-block:1.6rem;background:var(--
  .principles-reference span{display:inline;margin-inline:.6em}
 }
 
-/* Keep the reading and its credit visible with both disclosures closed. */
-.reading blockquote{margin:1.75rem 0 1.25rem;font-size:1.125rem;text-wrap:pretty}
-.reading .source{font-size:.9rem;color:var(--muted)}
-.reading .folder{border-top:1px solid var(--border)}
-.reading .folder:first-of-type{margin-top:2rem}
-.reading .folder:last-child{border-bottom:1px solid var(--border)}
-.reading summary+p{margin-top:.5rem}
-
-/* Wrap clauses first. Each term keeps its transliteration and gloss below it. */
-.interlinear{container-type:inline-size}
-.gloss-line,.gloss-line dl{display:flex;align-items:baseline;flex-wrap:wrap;gap:.85em clamp(.95em,3.5cqi,1.8em)}
-.gloss-line{padding:.9em 0}
-.gloss-line+.gloss-line{border-top:1px solid var(--border)}
-.gloss-line dl{margin:0;min-width:0;max-width:100%}
-.gloss-line dl>div{display:grid;grid-template-columns:minmax(0,1fr);gap:.14em;min-width:0;max-width:100%;line-height:1.36;break-inside:avoid}
-.gloss-line dt{font:1.27em/1.25 Georgia,"Times New Roman",serif}
-.gloss-line dd{margin:0}
-.gloss-line dd[lang]{font-style:italic;color:var(--muted)}
-.gloss-line dd:last-child{font-size:.94em;font-weight:550;color:var(--accent)}
-@container (max-width:36em){
- .gloss-line dl{flex-basis:100%;display:grid;grid-template-columns:minmax(0,max-content) minmax(0,max-content) minmax(0,1fr);column-gap:clamp(.65em,3.7cqi,1.25em)}
-}
-@container (max-width:22em){
- .gloss-line dl{column-gap:.65em}
- .gloss-line dt{font-size:1.15em}
-}
-@container (max-width:17em){
- .gloss-line dl{display:flex}
-}
-
 /* Public information links: a compact footer that wraps at narrow widths. */
 .footer-links{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;list-style:none;padding:0;margin:.5rem 0 0}
 .footer-nav .footer-links a[aria-current="page"]{font-weight:680}
