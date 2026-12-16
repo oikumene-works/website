@@ -12,7 +12,7 @@ import { brand } from '../src/brand.mjs';
 import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
-const keys=['home','about','feedback','privacy','agape','luke','perspectives','rights'];
+const keys=['home','about','feedback','privacy','agape','luke','perspectives','aiAnswers','rights'];
 async function findHtml(dir=out){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())files.push(...await findHtml(p));else if(p.endsWith('.html'))files.push(p);}return files;}
 const pathFor=(c,id)=>c.projectBase+id+'/';
 const fileFor=path=>path.slice(1)+'index.html';
@@ -202,6 +202,32 @@ test('two independent CBE questions, one optional follow-up and complete source 
  const enhancement=await read('assets/perspectives.js');
  assert.doesNotMatch(enhancement,/\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|cookie|history|location|innerHTML)\b/);
 });
+test('reader exercises use the original question, independent choices and a final source disclosure',async()=>{
+ for(const c of Object.values(site)){
+  const examples=await read(fileFor(c.paths.perspectives));
+  const page=await read(fileFor(c.paths.aiAnswers));
+  const q=c.perspectives.conscience,d=c.aiAnswers;
+  const entry='href="'+c.paths.aiAnswers+'"';
+  assert.equal(examples.split(entry).length,2);
+  assert.ok(examples.indexOf('id="conscience"')<examples.indexOf(entry));
+  assert.ok(examples.indexOf(entry)<examples.indexOf('id="agreement"'));
+  for(const s of [q.situation,q.prompt,q.note,c.perspectives.privacy])assert.ok(page.includes(s));
+  assert.ok(page.includes('href="'+c.paths.perspectives+'">'+d.back+'</a>'));
+  assert.doesNotMatch(page,/<details\b[^>]*\bopen\b|\schecked\b|\son[a-z]+="|\bundefined\b/i);
+  assert.equal((page.match(/<input\b/g)||[]).length,5);
+  for(const [name,count] of [['first',2],['second',3]]){
+   assert.ok(page.includes('role="radiogroup" aria-labelledby="'+name+'"'));
+   assert.equal(page.split('<input type="radio" name="'+name+'" autocomplete="off">').length-1,count);
+  }
+  const [start,first,second,key,...more]=page.split('<details class="folder">');
+  assert.equal(more.length,0);
+  assert.ok(start.includes(d.first.title)&&!start.includes(d.second.title));
+  assert.ok(first.includes(d.first.excerpt)&&first.includes(d.second.claim));
+  assert.ok(second.includes(d.second.excerpt));
+  assert.doesNotMatch(start+first+second,/ChatGPT|Mistral/);
+  for(const [,value] of d.key)assert.ok(key.includes(value));
+ }
+});
 test('both language versions link to Luke and Agape together at the end of the principles',async()=>{
  for(const c of Object.values(site)){
   const about=await read(fileFor(c.paths.about));
@@ -333,7 +359,7 @@ test('scoped licensing notices and additional permission anchors are present',as
  assert.match(notice,/^Mozilla Public License Version 2\.0/);
  assert.match(notice,/Exhibit A - Source Code Form License Notice/);
  for(const path of ['src/render.mjs','src/styles.css','src/language.js','src/perspectives.js','scripts/build.mjs','scripts/site.test.mjs','cloudflare.config.ts','.github/workflows/accessibility.yml','tools/accessibility/check.mjs'])assert.match(await readFile(join(root,path),'utf8'),/SPDX-License-Identifier: MPL-2\.0/);
- for(const path of ['src/brand.mjs','src/content.mjs','src/legal-content.mjs','src/perspectives.mjs','src/projects.mjs'])assert.doesNotMatch(await readFile(join(root,path),'utf8'),/^\/\/ SPDX-License-Identifier: MPL-2\.0/m);
+ for(const path of ['src/brand.mjs','src/content.mjs','src/legal-content.mjs','src/perspectives.mjs','src/ai-answers.mjs','src/projects.mjs'])assert.doesNotMatch(await readFile(join(root,path),'utf8'),/^\/\/ SPDX-License-Identifier: MPL-2\.0/m);
  for(const [generated,source] of [['assets/site.css','src/styles.css'],['assets/language.js','src/language.js'],['assets/perspectives.js','src/perspectives.js']])assert.equal(await read(generated),await readFile(join(root,source),'utf8'));
  for(const c of Object.values(site)){
   const rights=await read(fileFor(c.paths.rights));
