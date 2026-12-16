@@ -167,51 +167,11 @@ async function checkQuestions(page,route){
     assert.deepEqual(requests,[],'answer choices should not make requests');
   }finally{page.off('request',observed);}
 }
-async function checkReading(page,route){
-  const record={route,steps:[]};
-  report.keyboard.push(record);
-  const reading=page.locator('.ai-reading');
-  const sources=reading.locator('dl');
-  const groups=reading.getByRole('radiogroup');
-  const summaries=reading.locator('summary');
-  const requests=[];
-  const observe=request=>requests.push(request.url());
-  const state=()=>page.evaluate(()=>[location.href,history.length,localStorage.length,sessionStorage.length,document.cookie]);
-  const before=await state();
-  page.on('request',observe);
-  try{
-    assert.equal(await groups.count(),1);
-    assert.equal(await reading.locator('input:checked').count(),0);
-    for(let i=0;i<2;i++){
-      const inputs=groups.nth(i).getByRole('radio');
-      assert.equal(await inputs.count(),i===0?2:3);
-      await inputs.first().focus();
-      await page.keyboard.press('Space');
-      await page.keyboard.press('ArrowDown');
-      assert.ok(await inputs.nth(1).isChecked());
-      assert.equal(await reading.locator('input:checked').count(),i+1);
-      await page.keyboard.press('Tab');
-      assert.ok(await summaries.nth(i).evaluate(el=>el===document.activeElement&&el.matches(':focus-visible')));
-      assert.equal(await reading.locator('summary:visible').count(),i+1);
-      await page.keyboard.press(i===0?'Enter':'Space');
-      assert.equal(await reading.locator('summary:visible').count(),i+2);
-      assert.ok(await sources.isHidden());
-      await scan(page,route,'reading-'+(i+1));
-    }
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Enter');
-    assert.ok(await sources.isVisible());
-    assert.equal(await sources.locator('dd').count(),2);
-    assert.deepEqual(await state(),before,'reading changed URL, history or browser storage');
-    assert.deepEqual(requests,[],'reading choices or disclosures made requests');
-    record.steps.push('independent arrow-key choices, two readings and voluntary source disclosure');
-  }finally{page.off('request',observe);}
-}
 async function geometry(page,route,state) {
   const values=await page.evaluate(()=>{
     const width=document.documentElement.clientWidth;
     const viewportOverflow=Math.max(0,document.documentElement.scrollWidth-width);
-    const visible=[...document.querySelectorAll('main a, main p, main h1, main h2, main h3, main h4, main summary, main dt, main dd, main label, main input, header a, footer a')].filter(el=>!el.classList.contains('visually-hidden')&&el.getClientRects().length);
+    const visible=[...document.querySelectorAll('main a, main p, main h1, main h2, main h3, main h4, main summary, main dt, main dd, header a, footer a')].filter(el=>!el.classList.contains('visually-hidden')&&el.getClientRects().length);
     const outside=visible.flatMap(el=>{
       const r=el.getBoundingClientRect();
       return r.width>0&&(r.right>width+1||r.left< -1)?[{tag:el.tagName,text:el.innerText.slice(0,80),left:Math.round(r.left),right:Math.round(r.right)}]:[];
@@ -338,10 +298,6 @@ try {
       const disclosures=await page.locator('details').count()>0;
       if(await page.locator('.perspectives').count()){
         try{await checkQuestions(page,route);}catch(e){problems(route,'question choices',e);}
-        await load(page,origin,route,normal);
-      }
-      if(await page.locator('.ai-reading').count()){
-        try{await checkReading(page,route);}catch(e){problems(route,'reader exercises',e);}
         await load(page,origin,route,normal);
       }
       if(home(route)){

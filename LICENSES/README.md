@@ -14,7 +14,7 @@ Generated `public/assets/site.css`, `public/assets/language.js`, `public/assets/
 
 ## Not covered by this notice
 
-- `src/content.mjs`, `src/legal-content.mjs`, `src/projects.mjs`, `src/perspectives.mjs`, `src/ai-answers.mjs`, their editorial output, the site's explanatory prose, research material and separate project contents. Editorial examples quoted in tests or identifiers used in templates are not a grant over the corresponding original works.
+- `src/content.mjs`, `src/legal-content.mjs`, `src/projects.mjs`, `src/perspectives.mjs`, their editorial output, the site's explanatory prose, research material and separate project contents. Editorial examples quoted in tests or identifiers used in templates are not a grant over the corresponding original works.
 - `src/brand.mjs` (mixed technical and logo design material), SVG marks, favicon, name and other brand material. Exclusion is not a claim of registered trade mark or copyright in every element.
 - General documentation, legal record, dependency lock, third-party material, packages and services. Dependency licences remain their own; in particular Playwright is Apache-2.0, axe packages MPL-2.0, as recorded in the lock. The packages are development-only, not part of public/.
 - All separately licensed projects and rights already granted elsewhere. No project licence is replaced, and MPL code is not subject to the separate commercial disclosure condition.

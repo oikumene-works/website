@@ -14,7 +14,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  const heading=s=>t(s).replace(/\p{L}+/gu,word=>breaks.get(word)??word);
  const p=(s,cls='')=>`<p${cls?` class="${cls}"`:''}>${t(s)}</p>`;
  const link=(url,label,attrs='')=>`<a href="${t(url)}"${attrs?' '+attrs:''}>${t(label)}</a>`;
- const keys=['home','about','feedback','privacy','agape','luke','perspectives','aiAnswers','rights'];
+ const keys=['home','about','feedback','privacy','agape','luke','perspectives','rights'];
  const footerKeys=['about','privacy','rights','feedback'];
  const navKeys=['home','about','feedback'];
  const projectPath=(c,id)=>c.projectBase+id+'/';
@@ -83,7 +83,6 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
    +`<blockquote>${d.lines.map(s=>p(s)).join('')}</blockquote>`+p(d.credit,'source')
    +details(d.greekHeading,original)+details(d.noteHeading,p(d.note))+'</div>';
  }
- const situation=q=>p(q.situation)+p(q.prompt,'prompt')+p(q.note,'aside');
  // Each answer opens its own comparison. No answer is in a URL, form or script.
  // Separate disclosure groups let readers explore either question independently.
  function perspectives(c){
@@ -108,36 +107,12 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   }
   function question(id){
    const q=d[id];
-   const more=id==='conscience'?'<p class="try-reading">'+link(c.paths.aiAnswers,c.aiAnswers.link)+'</p>':'';
    return `<details class="folder top-folder topic" id="${id}"><summary><h2>${t(q.title)}</h2></summary>`
-    +'<div class="scenario">'+situation(q)+options(id,q)+more+'</div></details>';
+    +'<div class="scenario">'+p(q.situation)+p(q.prompt,'prompt')+p(q.note,'aside')+options(id,q)+'</div></details>';
   }
   return `<div class="perspectives"><h1>${heading(d.heading)}</h1>`+p(d.intro,'lead')
    +p(d.privacy,'aside')+'<div class="questions">'+question('conscience')+question('agreement')+'</div>'
    +`<div class="question-contact">${link(c.paths.feedback,d.contact)}${p(d.feedback,'aside')}</div></div>`;
- }
- // The reader can compare the excerpts without selecting anything. Native
- // disclosures keep the context and the source key in the same reading order.
- function aiAnswers(c){
-  const d=c.aiAnswers;
-  const quote=text=>'<blockquote>'+p(text)+'</blockquote>';
-  const reveal=(label,body)=>`<details class="folder"><summary><span>${t(label)}</span></summary>${body}</details>`;
-  function trial(name,step,next){
-   const labels=step.options.map(option=>
-    `<label><input type="radio" name="${name}" autocomplete="off"><span>${t(option)}</span></label>`
-   ).join('');
-   const reading=quote(step.excerpt)+`<h3>${t(d.commentLabel)}</h3>`+p(step.comment);
-   return `<h2 id="${name}">${heading(step.title)}</h2>`+p(step.situation)+p(step.source)
-    +(step.claim?quote(step.claim):'')
-    +`<div class="trial-options" role="radiogroup" aria-labelledby="${name}">${labels}</div>`
-    +reveal(step.reveal,reading+next);
-  }
-  const key='<dl>'+d.key.map(([label,source])=>`<dt>${t(label)}</dt><dd>${t(source)}</dd>`).join('')+'</dl>';
-  const origins=reveal(d.origins,key+p(d.method)+p(d.others,'aside'));
-  return `<div class="ai-reading"><h1>${heading(d.heading)}</h1>`+p(d.intro,'lead')
-   +'<div class="scenario">'+situation(c.perspectives.conscience)+'</div>'
-   +trial('first',d.first,trial('second',d.second,origins))
-   +p(c.perspectives.privacy,'aside')+`<p class="back-link">${link(c.paths.perspectives,d.back)}</p></div>`;
  }
  function project(c,q){
   const d=q[c.locale],m=d.metadata??[];
@@ -146,7 +121,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  function feedback(c){const d=c.feedback;return `<h1>${t(d.heading)}</h1>${p(d.lead,'lead')}<p class="feedback-address">${link("mailto:"+d.address,d.address)}</p>${sections(d.sections,c.paths)}`;}
  function info(c,d){return `<h1>${t(d.heading)}</h1><p class="lead">${inlineText(d.lead)}</p>${sections(d.sections,c.paths)}`;}
  for(const c of Object.values(site)){
-  const bodies={home:()=>directory(c),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),luke:()=>luke(c),perspectives:()=>perspectives(c),aiAnswers:()=>aiAnswers(c),rights:()=>info(c,c.rights)};
+  const bodies={home:()=>directory(c),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),luke:()=>luke(c),perspectives:()=>perspectives(c),rights:()=>info(c,c.rights)};
   for(const key of keys)out[c.paths[key].slice(1)+'index.html']=shell(c,key,c[key].heading,bodies[key]());
   for(const q of projects)out[projectPath(c,q.id).slice(1)+'index.html']=shell(c,'project',q[c.locale].name,project(c,q),q.id);
  }

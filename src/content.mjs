@@ -1,6 +1,5 @@
 import { legal } from './legal-content.mjs';
 import { perspectives } from './perspectives.mjs';
-import { aiAnswers } from './ai-answers.mjs';
 
 // Luke 6:37, SBLGNT. Omit the apparatus marker, retaining the edition's
 // punctuation. In the transliteration ē represents η, y represents υ.
@@ -54,7 +53,6 @@ export const site = {
   "fi": {
     "locale": "fi",
     "perspectives": perspectives.fi,
-    "aiAnswers": aiAnswers.fi,
     "language": "Suomi",
     "skip": "Siirry sisältöön",
     "preview": "Suunnitteluesikatselu · ei julkaistu palvelu",
@@ -78,7 +76,6 @@ export const site = {
       "agape": "/fi/tietoa/agape/",
       "luke": "/fi/tietoa/luuk-6-37/",
       "perspectives": perspectives.fi.path,
-      "aiAnswers": aiAnswers.fi.path,
       "rights": "/fi/kayttooikeudet/"
     },
     "projectBase": "/fi/projektit/",
@@ -152,7 +149,6 @@ export const site = {
   "en": {
     "locale": "en",
     "perspectives": perspectives.en,
-    "aiAnswers": aiAnswers.en,
     "language": "English",
     "skip": "Skip to content",
     "preview": "Design preview · not a launched service",
@@ -176,7 +172,6 @@ export const site = {
       "agape": "/en/about/agape/",
       "luke": "/en/about/luke-6-37/",
       "perspectives": perspectives.en.path,
-      "aiAnswers": aiAnswers.en.path,
       "rights": "/en/rights/"
     },
     "projectBase": "/en/projects/",
