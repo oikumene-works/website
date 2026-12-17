@@ -29,6 +29,26 @@ The GitHub workflow runs on relevant pushes to main and preview branches; docs-o
 
 Both local builds use the same routes. Content-only pushes select affected routes from the tracked preview for both sets of checks. A full run checks the entire selected output. The separate public-preview audit addresses a deployed site and has its own target and indexing assumptions.
 
+## Hosted checks
+
+The [public preview workflow](../../.github/workflows/public-preview-audit.yml) runs on changes to the audit or its workflow on `preview/integrated-site`. It only targets a website preview. It has read access and no deployment step. A concurrent site change can leave the named preview on an earlier build. Confirm the Cloudflare build for the intended content before relying on the result.
+
+To run it locally after the setup above, return to the repository root, run `npm run check:release` on the exact commit, then use
+
+```sh
+node tools/accessibility/live-preview-check.mjs https://preview-integrated-site-website.oikumene.workers.dev
+```
+
+The preview check compares `public/` with real HTTPS responses. It expects noindex in the header and both noindex and nofollow in the HTML. Reports include public link status, including anonymous checks of the three exact source links from the local production rights pages. Inspect redirects, access restrictions and timeouts separately. An HTTP success alone does not establish that a linked page or fragment has the intended content.
+
+Chromium uses fresh contexts, synthetic input and a substitute clipboard. It checks language navigation, both questions and the builder in each language, including manual text access without JavaScript. It checks for requests during interaction and inspects storage names and cookie metadata. See `results/live-preview.json` and review all flags even if the job succeeds. Browser extensions, other devices and security challenges outside the observed sessions remain untested.
+
+**Only after approved publication**, the separate manual command below checks `dist/` on the approved host. It expects normal pages to allow indexing and the missing-page response to retain noindex. See `results/live-production.json`. This check sends read-only requests and cannot publish or change routing.
+
+```sh
+node tools/accessibility/live-preview-check.mjs https://oikumene.works --production
+```
+
 ## First observed run — 10 December 2026
 
 [Run 48473994028](https://github.com/oikumene-works/website/actions/runs/48473994028) installed the locked dependencies and Chromium successfully, passed the existing build tests, and completed the full browser scan in 34.578 seconds (30 routes, 62 axe scans, 122 layout checks, 0 layout issues, 0 execution errors, 0 incomplete axe findings). The failing result was 58 repeated rule findings of label-content-name-mismatch on the shared language selector across states. The initial visible labels FI/EN were overridden by accessible names Suomi/English. The shared renderer is updated to use FI – Suomi and EN – English accessible names, preserving visible labels and language tags. Added a browser check of the actual accessible names; no rules suppressed. Updated artifact upload from v5 to v6 after checking its Node 24 action manifest. The correction's new CI run must confirm the result. Browser-test success is not a full accessibility assessment. The first run duration supports keeping the current simple targeted/full split without further optimization.
