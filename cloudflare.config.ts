@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Initial assets-only technical preview. No custom domains or server-side bindings.
 export default {
   worker: {

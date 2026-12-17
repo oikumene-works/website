@@ -1,0 +1,198 @@
+<!doctype html>
+<!-- Technical template source: MPL-2.0. Source: https://github.com/oikumene-works/website/tree/preview/integrated-site ; scope: https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md . Editorial content and brand are separately governed. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Deep Research Prompt Builder | Oikumene</title>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/prompt-builder.css">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=f534e4fbbacf">
+<link rel="alternate" hreflang="fi" href="/fi/tutkimusohje/">
+<script defer src="/assets/language.js"></script>
+<script defer src="/assets/prompt-builder.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="preview">Design preview · not a launched service</div>
+<header><div class="wrap header-row"><a href="/en/" class="brand"><img class="brand-mark" src="/assets/brand-mark.svg?v=31cc7c9ebfd3" width="36" height="36" alt="" decoding="async"><span>Oikumene</span></a><nav class="main-nav" aria-label="Main navigation"><ul class="nav-list"><li><a href="/en/">Home</a></li><li><a href="/en/about/">About</a></li><li><a href="/en/feedback/">Contact</a></li></ul></nav><nav class="language-choice" aria-label="Language"><a href="/fi/tutkimusohje/" lang="fi" hreflang="fi" aria-label="FI – Suomi" data-language-choice="fi">FI</a><span aria-hidden="true">/</span><a href="/en/research-prompt/" lang="en" hreflang="en" aria-label="EN – English" data-language-choice="en" aria-current="true">EN</a></nav></div></header>
+<main id="content" class="wrap builder-page"><div class="builder-container">
+<svg aria-hidden="true" width="0" height="0" class="icons" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.2"/><path d="M15.5 5V4.5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4.5M12 17h.01"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3a1 1 0 0 1 1-1h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM14 2v6h5M8.8 12H15M8.8 16H15"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 5v5h5m-4.5-.5a8.6 8.6 0 1 1 1.4 8"/></symbol>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="m5 14 10-11a1.7 1.7 0 0 1 2.4 0l3.5 3.5a1.7 1.7 0 0 1 0 2.4L10 19zm-1 1 5 5m-3-3-3 3M13 21h8"/></symbol>
+</svg>
+<div class="intro">
+ <div class="row heading-row">
+  <h1>Deep Research Prompt Builder</h1>
+  <button class="action plain" id="openGuide" aria-haspopup="dialog" data-interactive hidden><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>How to use it</button>
+ </div>
+ <p data-interactive hidden>Enter your own topic or try the example. You can see how each choice changes the prompt as you go.</p>
+ <p id="fallback">The interactive options need JavaScript. You can also copy the default prompt below by hand, replace the text in brackets with your topic and edit the prompt as you wish.</p>
+</div>
+<a class="skip" href="#paper" data-interactive hidden>Skip to the research prompt</a>
+<div class="builder" data-messages="{&quot;clear&quot;:&quot;Clear example&quot;,&quot;example&quot;:&quot;Use example&quot;,&quot;missing&quot;:&quot;[Topic or question missing]&quot;,&quot;empty&quot;:&quot;Topic missing&quot;,&quot;needTopic&quot;:&quot;Enter a topic or question to copy the prompt.&quot;,&quot;topic&quot;:&quot;Topic updated.&quot;,&quot;context&quot;:&quot;Background updated.&quot;,&quot;noContext&quot;:&quot;Background removed.&quot;,&quot;language&quot;:&quot;Response language updated.&quot;,&quot;show&quot;:&quot;View prompt&quot;,&quot;back&quot;:&quot;Back to options&quot;,&quot;words&quot;:&quot;words&quot;,&quot;copied&quot;:&quot;Research prompt copied to the clipboard.&quot;,&quot;reset&quot;:&quot;Default options restored. Your own text is unchanged.&quot;,&quot;initial&quot;:&quot;You can see the effect of your choices here.&quot;,&quot;newStart&quot;:&quot;New opening instructions&quot;,&quot;added&quot;:&quot;Added to the prompt&quot;,&quot;removed&quot;:&quot;Removed from the prompt&quot;,&quot;reminder&quot;:&quot;The prompt no longer asks for this. The AI may still do it on its own.&quot;,&quot;mode&quot;:&quot;The new opening instructions are highlighted in section 1.&quot;,&quot;addition&quot;:&quot;The new request is highlighted in section 6.&quot;,&quot;deletion&quot;:&quot;This request was removed from section 6. The others are unchanged.&quot;}">
+ <div class="settings" id="settings" tabindex="-1" data-interactive hidden>
+  <div class="question">
+   <div class="row"><label for="topic">What would you like to explore?</label><button class="link" id="sample">Clear example</button></div>
+   <textarea id="topic" rows="2" placeholder="A topic is enough to get started." required aria-describedby="problem" autocomplete="off">How did the collection of books in the New Testament take shape in different Christian communities?</textarea>
+   <p id="problem" class="problem" hidden>Enter a topic or question first. A topic alone is enough.</p>
+  </div>
+  <details id="extra">
+   <summary><span class="name">Background and language</span><span id="languageValue">English</span></summary>
+   <div class="fields">
+    <label for="context">Background and particular areas of interest <span class="small">(optional)</span></label>
+    <textarea id="context" rows="3" autocomplete="off" placeholder="What would you particularly like to understand?"></textarea>
+    <label for="language">What language would you like the response in?</label>
+    <input id="language" type="text" value="English" placeholder="English" autocomplete="off" aria-describedby="langHint">
+    <p class="small" id="langHint">If you leave this blank, the prompt will ask for a response in English.</p>
+   </div>
+  </details>
+  <details id="options" open>
+   <summary><span class="name">Customise the prompt</span></summary>
+   <fieldset id="starts"><legend>How would you like the research to begin?</legend><div class="choice">
+      <div class="pickrow">
+       <label class="pick"><input type="radio" id="clarify" name="start" value="clarify" autocomplete="off" checked><span>Help me narrow the topic if needed.</span></label>
+       <button class="why link" aria-label="Why? Help me narrow the topic if needed." aria-controls="why-clarify" aria-expanded="false">Why?</button>
+      </div>
+      <p class="reason" id="why-clarify" hidden>A topic can lead in many directions. If the AI would otherwise have to choose one for you, this asks it to suggest a few options first. If your question is already specific enough, research can begin straight away.</p>
+     </div>
+<div class="choice">
+      <div class="pickrow">
+       <label class="pick"><input type="radio" id="overview" name="start" value="overview" autocomplete="off"><span>Give me an overview first.</span></label>
+       <button class="why link" aria-label="Why? Give me an overview first." aria-controls="why-overview" aria-expanded="false">Why?</button>
+      </div>
+      <p class="reason" id="why-overview" hidden>An overview can help you find a question you could not yet put into words. You get a chance to choose a direction before the research goes further. This requires a service that lets you continue the conversation.</p>
+     </div>
+<div class="choice">
+      <div class="pickrow">
+       <label class="pick"><input type="radio" id="direct" name="start" value="direct" autocomplete="off"><span>Start the research straight away.</span></label>
+       <button class="why link" aria-label="Why? Start the research straight away." aria-controls="why-direct" aria-expanded="false">Why?</button>
+      </div>
+      <p class="reason" id="why-direct" hidden>This can be useful when you want a report from a single request. If the topic is broad, the AI will have to choose what to cover. The prompt asks it to explain those choices.</p>
+     </div></fieldset>
+   <fieldset id="wishes"><legend>Other requests</legend><div class="choice">
+      <div class="pickrow">
+       <label class="pick"><input type="checkbox" id="terms" name="terms" value="terms" autocomplete="off" checked><span>Explain any specialist terms you use.</span></label>
+       <button class="why link" aria-label="Why? Explain any specialist terms you use." aria-controls="why-terms" aria-expanded="false">Why?</button>
+      </div>
+      <p class="reason" id="why-terms" hidden>You may come across unfamiliar words. Even an everyday word can have a different meaning in a particular field.</p>
+     </div>
+<div class="choice">
+      <div class="pickrow">
+       <label class="pick"><input type="checkbox" id="further" name="further" value="further" autocomplete="off" checked><span>Suggest further questions at the end.</span></label>
+       <button class="why link" aria-label="Why? Suggest further questions at the end." aria-controls="why-further" aria-expanded="false">Why?</button>
+      </div>
+      <p class="reason" id="why-further" hidden>Research can reveal new ways to look at the original topic. Further questions can help you decide what, if anything, you would like to explore next.</p>
+     </div>
+<div class="choice">
+      <div class="pickrow">
+       <label class="pick"><input type="checkbox" id="search" name="search" value="search" autocomplete="off"><span>Suggest search terms I can use myself.</span></label>
+       <button class="why link" aria-label="Why? Suggest search terms I can use myself." aria-controls="why-search" aria-expanded="false">Why?</button>
+      </div>
+      <p class="reason" id="why-search" hidden>Your own searches may turn up sources the AI missed. Search terms in other languages may help you find original sources, for example.</p>
+     </div></fieldset>
+   <div class="row resetrow">
+    <button id="reset" class="link" aria-describedby="resetHint"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Restore default options</button>
+    <p class="small" id="resetHint">Your own text will stay in place.</p>
+   </div>
+  </details>
+  <details id="core">
+   <summary><span class="name">Why do some parts of the prompt stay the same?</span></summary>
+   <p>Every version includes these requests to help you assess what the AI bases its answer on.</p>
+   <ul><li><strong>Assessing sources.</strong> A source may give a good account of what a community believes, even if it cannot establish whether those beliefs are true.</li><li><strong>References you can check.</strong> A precise reference lets you read what the source says for yourself.</li><li><strong>Uncertainty.</strong> It helps to know what remains unclear and which materials the AI could not access.</li><li><strong>Distinguishing facts from interpretations.</strong> People can draw different conclusions from the same observations.</li><li><strong>Fair assessment.</strong> The same criteria apply to different views. The strength of the evidence for each may still vary considerably.</li></ul>
+   <p>Once you have copied the prompt, you can edit these parts too.</p>
+  </details>
+ </div>
+ <section class="paper" id="paper" aria-labelledby="paperTitle" tabindex="-1">
+  <div class="row paperTop">
+   <h2 id="paperTitle">Prompt for the AI</h2>
+   <div data-interactive hidden><button class="action primary" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy prompt</button></div>
+  </div>
+  <div id="paperInfo" data-interactive hidden><span><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg><span id="message">You can see the effect of your choices here.</span></span></div>
+  <div tabindex="0" id="promptText" translate="no" role="region" aria-label="Research prompt to copy">
+<h3>Starting points for the research</h3>
+<h4>Topic or question</h4><p data-field="topic">[Enter your topic or question here]</p>
+<h4 data-context hidden>Background and particular areas of interest</h4><p data-field="context" hidden></p>
+<h4>Language of the response</h4><p data-field="language">English</p>
+<h3>Aim</h3>
+<p>I want to explore this topic in depth and form my own view.</p>
+<p>I want to understand what is known, how we know it, what different interpretations and explanations have been put forward, and what we still do not know.</p>
+<p>I also want to learn about anything essential to understanding the subject that I may not have considered or known to ask about.</p>
+<h3 data-section="start">1. Formulating the research question and defining its scope</h3>
+<p data-option="clarify">If my topic or question is so broad that you would have to make choices on my behalf that would substantially affect the content of the research, help me narrow the scope first.</p>
+<p data-option="clarify">Suggest a few distinct directions for the research. Briefly explain what each could help me find out. Include perspectives that someone new to the subject might not think of.</p>
+<p data-option="clarify">Ask which direction I would like to take. Let me know that I can combine suggestions, propose another direction or ask for an overview first. In that case, wait for my reply before starting the research.</p>
+<p data-option="clarify">If I have already asked for a broad overview or defined the scope clearly enough, start the research straight away.</p>
+<p data-option="overview" hidden>Start with a short overview of the topic in plain language. Explain the key concepts and suggest a few different perspectives from which to explore the topic.</p>
+<p data-option="overview" hidden>Then ask what I would like to explore in more detail. Wait for my reply before starting the in-depth research.</p>
+<p data-option="direct" hidden>Start the research straight away without waiting for me to clarify anything. If the topic is very broad, first give a structured overview and focus the research on the most important questions.</p>
+<p data-option="direct" hidden>Explain how you defined the scope, why you chose these perspectives and what important aspects you left out.</p>
+<p>If I have given you only a topic, formulate the key questions needed to understand it. Take any clarifications I provide into account.</p>
+<p>Identify ambiguous concepts, implicit assumptions and problems with the way the question is framed. Assess whether there are sufficient grounds for the assumptions behind my question.</p>
+<p>Preserve the intent and scope of my original question and any wording that expresses uncertainty. Make your own significant interpretations and choices of scope clear.</p>
+<h3>2. Conducting the research</h3>
+<p>Choose research methods and sources suited to the subject.</p>
+<p>Explore the background, concepts, events and phenomena essential to understanding the subject, and the connections between them.</p>
+<p>Where relevant, distinguish observations, factual claims, interpretations, assumptions, value judgements and conclusions.</p>
+<p>Examine material that conflicts with your initial view as well. Consider whether your findings give you reason to revisit the framing of the question or the direction of your research.</p>
+<h3>3. Different views and explanations</h3>
+<p>If there are substantially different, well-reasoned views or competing explanations, present them in terms their knowledgeable advocates could recognise as their own.</p>
+<p>Examine the strongest arguments in their favour, the main objections and possible replies to those objections.</p>
+<p>Assess different views using consistent criteria. Give each view weight in proportion to the strength of the evidence supporting it.</p>
+<p>Explore the reasons for the main disagreements and identify observations that might help resolve them.</p>
+<h3>4. Sources and their assessment</h3>
+<p>Use primary sources and reliable scholarly research wherever possible. Draw on material published in other languages as well.</p>
+<p>Assess how suitable each source is for the specific point you use it to investigate.</p>
+<p>Trace important information back to its origins and assess whether the sources are independent of one another. Repetition of the same original information in several sources does not in itself confirm its accuracy.</p>
+<p>Read sources in context. Distinguish what they state directly from your own interpretations and inferences.</p>
+<p>Give precise references for key claims and, where possible, direct links to sources I can check.</p>
+<p>Do not invent sources, references, quotations or research findings.</p>
+<h3>5. Conclusions and uncertainties</h3>
+<p>Explain what conclusions the research supports and how strong the grounds for them are. Show how the sources lead to those conclusions.</p>
+<p>Identify significant uncertainties, conflicting information, gaps in the material and alternative explanations.</p>
+<p>Examine the extent to which the conclusions depend on initial assumptions, principles of interpretation or value judgements.</p>
+<p>Do not make assumptions about my beliefs, opinions or the results I might hope for.</p>
+<h3 data-section="presentation">6. Presenting the research</h3>
+<p>Start the research report itself with a short summary in plain language. Then present a thorough, clearly structured account of your research in my chosen language.</p>
+<p data-option="terms">Explain specialist terms in plain language the first time you use them.</p>
+<p>Conclude by identifying the important questions that remain open, the sources I can use to check the main findings and ways I could continue exploring the topic on my own.</p>
+<p data-option="further">At the end, suggest new questions worth exploring that came up during the research. Briefly explain what they could help me find out.</p>
+<p data-option="search" hidden>At the end, suggest search queries I can use to find more information on my own. Where useful, include queries in languages other than the language of the response.</p>
+<h3>7. Technical limitations</h3>
+<p>State which sources you were able to open and check yourself. Explain how any limits on access to information affect your findings.</p>
+<p>If you cannot check any sources, say so at the outset. In that case, break down the research question, draw up a research plan and suggest suitable types of sources for me to explore on my own.</p>
+<p>Do not claim to have examined sources you have not checked.</p>
+  </div>
+  <div class="row paperFoot" data-interactive hidden>
+   <span id="length"></span>
+   <button id="top" class="link">Top of prompt</button>
+   <button id="save" class="action plain" data-filename="Research-prompt.txt"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Save as .txt</button>
+  </div>
+ </section>
+</div>
+<p class="builder-note">Your browser builds the prompt. The tool does not store what you enter or send it to an AI service.</p>
+<div id="mobile" data-interactive hidden>
+ <button class="action secondary" id="jump">View prompt</button>
+ <button class="action primary" id="copyMobile"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy prompt</button>
+</div>
+<div role="status" id="toast" aria-atomic="true"></div>
+<div class="visually-hidden" id="announce" role="status" aria-atomic="true"></div>
+<dialog id="instructions" aria-labelledby="instructionsTitle">
+ <h2 id="instructionsTitle">How to use the prompt builder</h2>
+ <ol><li>Replace the example with your topic or question. If you like, add some background or choose a different language for the response.</li><li>The default options are enough to get started. As you change them, you can see how they affect the prompt. Select <strong>Why?</strong> to find out what an option is for.</li><li>Read the finished prompt. You can copy it to the clipboard or save it as a text file. Feel free to edit it, for example in your own text editor. If you do, copy the edited version when you are ready.</li><li>Start a new chat in an AI service of your choice. Before you paste the prompt, check that it contains only information you’re willing to share with the AI service. Click the message box and press <strong>Ctrl+V</strong> (<strong>⌘+V</strong> on a Mac). On a phone, touch and hold the message box, then select <strong>Paste</strong>.</li><li>When you are ready, send the message.</li></ol>
+ <p>AI services may respond to the same request in different ways. It is worth checking claims that matter to you against the original sources.</p>
+ <div class="actions"><button class="action primary" data-close>Close</button></div>
+</dialog>
+<dialog id="manual" aria-labelledby="manualTitle">
+ <h2 id="manualTitle">Copy the prompt manually</h2>
+ <p id="manualHint">Your browser did not allow automatic copying. Press <strong>Ctrl+C</strong> (<strong>⌘+C</strong> on a Mac) to copy the selected text. On a phone, touch and hold the text, then select <strong>Copy</strong>.</p>
+ <textarea readonly aria-label="Research prompt" aria-describedby="manualHint" id="plainText" translate="no"></textarea>
+ <div class="actions"><button class="action secondary" id="selectAll">Select all text</button><button class="action primary" data-close>Close</button></div>
+</dialog></div></main>
+<footer><div class="wrap"><p>Oikumene · The site is under development.</p><nav aria-label="Site information" class="footer-nav"><ul class="footer-links"><li><a href="/en/about/">About Oikumene</a></li><li><a href="/en/privacy/">Privacy</a></li><li><a href="/en/rights/">Rights and licences</a></li><li><a href="/en/feedback/">Contact</a></li></ul></nav></div></footer>
+</body></html>
