@@ -62,16 +62,16 @@ const problems = (route,state,error) => report.errors.push({route,state,message:
 const scan = async(page,route,state)=>{
   const result=await new AxeBuilder({page}).withTags(tags).analyze();
   report.scans.push({route,state,violations:result.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:result.incomplete.map(v=>({id:v.id,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),passes:result.passes.length});
-  await reviewBuilderContrast(page,route,state,result);
+  await reviewPromptContrast(page,route,state,result);
 };
 
-// A sticky toolbar and a separate scrolling prompt can cover text while axe
-// inspects off-screen content. Keep every original finding in the report, and
-// provide a second observation of each uncertain element in reading position.
-async function reviewBuilderContrast(page,route,state,result){
+// A scrolling prompt, text selection or sticky controls can leave contrast
+// unresolved. Keep the original findings and record the colours and visibility
+// of the affected text in reading position as a separate observation.
+async function reviewPromptContrast(page,route,state,result){
   const uncertain=result.incomplete.find(rule=>rule.id==='color-contrast');
-  if(!uncertain || !await page.locator('.builder.ready').count())return;
-  const original=await page.evaluate(()=>[window.scrollY, document.querySelector('#promptText').scrollTop]);
+  if(!uncertain || !await page.locator('.builder.ready, .research').count())return;
+  const original=await page.evaluate(()=>[window.scrollY, document.querySelector('#promptText')?.scrollTop]);
   try{
     for(const node of uncertain.nodes){
       if(node.target.length!==1 || typeof node.target[0]!=='string')continue;
@@ -106,7 +106,8 @@ async function reviewBuilderContrast(page,route,state,result){
     }
   }finally{
     await page.evaluate(([y,scroll])=>{
-      document.querySelector('#promptText').scrollTop=scroll;
+      const prompt=document.querySelector('#promptText');
+      if(prompt)prompt.scrollTop=scroll;
       window.scrollTo(0,y);
     },original);
   }
@@ -243,6 +244,7 @@ async function checkBuilder(page,route){
 async function checkQuestions(page,route){
   const record={route,steps:[]};
   report.keyboard.push(record);
+  const text=await page.locator('.research pre').textContent();
   const requests=[];
   const observed=r=>requests.push(r.url());
   const state=()=>page.evaluate(()=>[location.href,history.length,localStorage.length,sessionStorage.length,document.cookie]);
@@ -288,7 +290,6 @@ async function checkQuestions(page,route){
     const help=page.locator('.prompt-help > summary');
     const preview=page.locator('.prompt-text > summary');
     const steps=page.locator('.prompt-help li:visible');
-    const text=await page.locator('.research pre').textContent();
     assert.ok(text);
     assert.ok(await page.locator('.prompt-notice').isVisible());
     await toggle(help,'Enter');
@@ -337,6 +338,73 @@ async function checkQuestions(page,route){
       await toggle(choice(name,'yes'),'Space');
     }
     assert.deepEqual(await page.evaluate(()=>window.testWrites),[text,text]);
+    // The topic, explicit research requests and answer choices are distinct.
+    // Check text, additions and exclusions before and after a comparison.
+    const customise=page.locator('.prompt-custom > summary');
+    const input=page.locator('#own-request');
+    const slot=page.locator('.prompt-additions');
+    const count=page.locator('.request-count');
+    const prompt=()=>page.locator('.research pre').textContent();
+    const extras=page.locator('.prompt-option');
+    const sample='Åä Ω & <h1>example</h1>\n2 + 2 = 4?';
+    const checkCopy=async expected=>{
+      await copy.press('Enter');
+      assert.equal(await page.evaluate(()=>window.testWrites.at(-1)),expected);
+    };
+    assert.ok(!await input.isVisible());
+    await toggle(customise,'Enter');
+    await input.fill('   \n');
+    assert.equal(await prompt(),text);
+    assert.ok(!await count.isVisible());
+    assert.equal(await extras.count(),name==='agreement'?1:0);
+    let passage;
+    if(name==='agreement'){
+      const option=extras.locator('input');
+      const why=extras.locator('.request-why');
+      assert.ok(!await option.isChecked());
+      await toggle(why,'Enter');
+      assert.ok(await extras.locator('.request-reason').isVisible());
+      assert.equal(await prompt(),text);
+      await option.press('Space');
+      passage=await extras.locator('blockquote').textContent();
+      assert.ok(await extras.locator('.request-added').isVisible());
+      assert.ok((await slot.textContent()).endsWith('\n\n'+passage));
+      assert.ok(!(await prompt()).includes(await extras.locator('.request-reason').textContent()));
+      await checkCopy(await prompt());
+      await scan(page,route,'optional-comparison');
+      await toggle(why,'Space');
+    }
+    await input.fill(sample);
+    assert.equal(await status.textContent(),'');
+    const customised=await prompt();
+    const extraText=await slot.textContent();
+    assert.equal(customised.replace(extraText,''),text);
+    assert.ok(extraText.endsWith('\n\n'+sample));
+    if(passage)assert.ok(extraText.includes(passage+'\n\n'+sample));
+    assert.equal(await slot.locator('h1').count(),0);
+    await toggle(customise,'Space');
+    assert.ok(await count.isVisible());
+    assert.ok((await count.innerText()).startsWith(passage?'2':'1'));
+    await toggle(preview,'Enter');
+    assert.ok(await slot.isVisible());
+    await checkCopy(customised);
+    await toggle(choice(name,values[0]),'Enter');
+    assert.equal(await prompt(),customised);
+    await toggle(choice(name,values[0]),'Space');
+    await toggle(preview,'Space');
+    await toggle(customise,'Enter');
+    if(passage){
+      await extras.locator('input').press('Space');
+      assert.ok(await extras.locator('.request-removed').isVisible());
+      assert.ok(!(await prompt()).includes(passage));
+      assert.ok((await prompt()).includes(sample));
+    }
+    await input.fill('');
+    assert.equal(await prompt(),text);
+    assert.ok(!await count.isVisible());
+    await checkCopy(text);
+    await toggle(customise,'Space');
+    record.steps.push('explicit additions only, unchanged answer independence, literal text and reset');
     await page.setViewportSize({width:320,height:556});
     const last=choice(name,values.at(-1));
     await last.evaluate(el=>el.scrollIntoView({block:'center'}));
@@ -359,9 +427,29 @@ async function checkQuestions(page,route){
     await geometry(page,route,'manual-copy');
     await scan(page,route,'manual-copy');
     record.steps.push('keyboard copy before and after answering, complete manual fallback on denial');
+    await customise.click();
+    if(passage)await extras.locator('input').check();
+    await input.fill(sample);
+    await copy.click();
+    assert.equal(await page.evaluate(()=>window.getSelection().toString()),customised);
+    assert.ok(await page.locator('.comparison:visible').count()===1);
+    await geometry(page,route,'manual-copy-with-additions');
+    await scan(page,route,'manual-copy-with-additions');
+    record.steps.push('custom prompt available for manual copying at 320px');
     assert.deepEqual(await state(),before,'answer choices changed URL, history or browser storage');
-    assert.deepEqual(requests,[],'answer choices should not make requests');
+    assert.deepEqual(requests,[],'answers and prompt edits should not make requests');
   }finally{page.off('request',observed);}
+  const script='**/assets/perspectives.js';
+  await page.route(script,r=>r.abort());
+  try{
+    await page.reload();
+    assert.ok(!await page.locator('.prompt-custom').isVisible());
+    assert.ok(!await page.locator('.copy-prompt').isVisible());
+    await page.locator('.prompt-text > summary').press('Enter');
+    assert.ok(await page.locator('.research pre').isVisible());
+    assert.equal(await page.locator('.research pre').innerText(),text);
+    record.steps.push('unchanged manual prompt without the question script');
+  }finally{await page.unroute(script);}
 }
 async function geometry(page,route,state) {
   const values=await page.evaluate(()=>{

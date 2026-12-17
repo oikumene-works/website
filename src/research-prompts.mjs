@@ -7,7 +7,19 @@ export const researchPrompts = {
   fi: {
     anchor: 'tutkimusohje',
     heading: 'Tutkimusohje tekoälylle',
-    intro: 'Tutkimusohjeessa ovat mukana kysymys ja kaikki vastausvaihtoehdot. Omat valintasi jäävät pois.',
+    intro: 'Tutkimusohjeessa ovat mukana kysymys ja kaikki vastausvaihtoehdot. Oma vastauksesi ei tule mukaan.',
+    customise: {
+      title: 'Muokkaa tutkimusohjetta',
+      field: 'Mitä muuta haluaisit selvittää tästä kysymyksestä?',
+      optional: '(vapaaehtoinen)',
+      hint: 'Kirjoittamasi teksti tulee mukaan kopioitavaan ohjeeseen. Sivusto ei tallenna eikä lähetä sitä.',
+      why: 'Miksi?',
+      added: 'Ohjeeseen lisättiin',
+      removed: 'Ohjeesta poistettiin',
+      reminder: 'Pyyntö jää pois. Tekoäly voi silti käsitellä asiaa oma-aloitteisesti.',
+      one: '1 lisäys', many: 'lisäystä',
+      singleHeading: 'LISÄPYYNTÖ', pluralHeading: 'LISÄPYYNNÖT'
+    },
     editing: 'Voit tutustua ohjeeseen ennen kopiointia ja käyttää sitä sellaisenaan tai muokata sitä vapaasti esimerkiksi omassa tekstieditorissasi tai tekoälypalvelun viestikentässä.',
     copy: copyFi,
     show: showFi,
@@ -81,7 +93,19 @@ Kerro lopuksi, mitkä olennaiset kysymykset jäävät tutkimuksesi jälkeen avoi
   en: {
     anchor: 'research-prompt',
     heading: 'Research prompt for AI',
-    intro: 'The research prompt includes the question and all the answer options. Your selections are left out.',
+    intro: 'The research prompt includes the question and all the answer options. Your own answer is left out.',
+    customise: {
+      title: 'Customise the research prompt',
+      field: 'What else would you like to explore about this question?',
+      optional: '(optional)',
+      hint: 'What you write will be included in the prompt you copy. The website does not save or send it.',
+      why: 'Why?',
+      added: 'Added to the prompt',
+      removed: 'Removed from the prompt',
+      reminder: 'The prompt no longer asks for this. The AI may still address it on its own.',
+      one: '1 addition', many: 'additions',
+      singleHeading: 'ADDITIONAL REQUEST', pluralHeading: 'ADDITIONAL REQUESTS'
+    },
     editing: 'You can review the prompt before copying it. You can use it as is or edit it freely, for example in your own text editor or in the AI service’s message box.',
     copy: copyEn,
     show: showEn,

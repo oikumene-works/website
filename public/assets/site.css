@@ -123,6 +123,27 @@ footer{border-top:1px solid var(--border);padding-block:1.6rem;background:var(--
 .copy-prompt{border:1px solid var(--accent-dark);border-radius:.32rem;background:var(--accent-dark);color:var(--paper);font:inherit;font-weight:600;line-height:1.4;padding:.7rem 1rem;max-width:100%;overflow-wrap:anywhere;cursor:pointer}
 .copy-prompt:hover{background:#0f3833}
 .research summary{color:var(--accent-dark)}
+.prompt-custom{margin:.25rem 0 1rem;border-block:1px solid var(--border)}
+.prompt-custom>summary{gap:.65rem}
+.prompt-custom>summary .request-count{flex:0 1 auto;max-width:37%;font-size:.875em;font-weight:550;color:var(--muted)}
+.prompt-custom>label{margin-top:.55rem;line-height:1.45}
+.prompt-custom>label .aside{font-weight:400}
+.prompt-custom textarea{display:block;min-height:5rem;line-height:1.5;border-color:#789088;background:var(--paper)}
+#request-hint{margin:.5rem 0 1rem}
+.prompt-option{padding:.35rem 0 .58rem;border-bottom:1px solid var(--border)}
+.request-row{display:flex;flex-wrap:wrap;align-items:center;gap:.12rem .8rem}
+.request-row label{display:flex;flex:1 1 14rem;align-items:flex-start;gap:.75rem;min-width:0;margin:0;padding:.48rem 0;cursor:pointer;font-weight:500;line-height:1.5}
+.request-row input{width:1.2rem;height:1.2rem;flex:none;margin:.16rem 0 0 .12rem;padding:0;accent-color:var(--accent-dark);cursor:pointer}
+.request-why{background:none;border:0;color:var(--accent-dark);font:inherit;font-size:.925rem;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;min-height:2.4rem;padding:.25rem;margin-left:auto}
+.request-why:hover{text-decoration-thickness:2px}
+.request-reason{font-size:.96em;margin:.2rem 0 .68rem}
+.request-change{padding:.7rem 1rem;margin:.5rem 0 .35rem;line-height:1.5;color:var(--ink);background:var(--hint);border-left:3px solid var(--accent)}
+.request-change.removed{color:#633818;background:#fbf0df;border-color:#88511c}
+.request-change blockquote{margin:.35rem 0 0;white-space:pre-line}
+.request-change strong,.request-reminder{font-size:.925em}
+.request-reminder{margin:.62rem 0 0}
+.prompt-additions{background:var(--hint);color:var(--accent-dark);font-weight:550}
+@media(forced-colors:active){.prompt-additions{text-decoration:underline}}
 .prompt-help{margin-top:.45rem}
 .prompt-help ol{padding-inline-start:1.55em;margin:.2rem 0 1.15rem}
 .prompt-help li+li{margin-top:.65rem}

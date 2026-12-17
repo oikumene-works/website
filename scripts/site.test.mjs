@@ -60,9 +60,11 @@ test('email-only contact, no submitting forms, external scripts or indexing',asy
  for(const f of await findHtml()){const h=await readFile(f,'utf8');assert.match(h,/name="robots" content="noindex, nofollow"/);assert.doesNotMatch(h,/<form\b|\/api\/feedback|feedback@oikumene\.works/i);for(const m of h.matchAll(/href="(mailto:[^"]+)"/g))assert.equal(m[1],'mailto:contact@oikumene.works');
   const builder=Object.values(site).some(c=>f===join(out,fileFor(c.paths.builder)));
   assert.doesNotMatch(h,/wennström\.fi\/syvatutkimus|syvatutkimus\//i);
-  if(!builder)assert.doesNotMatch(h,/<fieldset\b|<textarea\b|<input\b/i,f);
+  const question=Object.values(site).some(c=>c.perspectives.topics.some(id=>f===join(out,fileFor(questionPath(c,id)))));
+  if(!builder&&!question)assert.doesNotMatch(h,/<fieldset\b|<textarea\b|<input\b/i,f);
+  if(question)assert.doesNotMatch(h.replace(/<details class="folder prompt-custom"[^>]*>[\s\S]*?<\/details>/,''),/<fieldset\b|<textarea\b|<input\b/i,f);
   const scripts=['<script defer src="/assets/language.js">'];
-  if(Object.values(site).some(c=>c.perspectives.topics.some(id=>f===join(out,fileFor(questionPath(c,id))))))scripts.push('<script defer src="/assets/perspectives.js">');
+  if(question)scripts.push('<script defer src="/assets/perspectives.js">');
   if(builder)scripts.push('<script defer src="/assets/prompt-builder.js">');
   assert.equal(h.includes('href="/assets/prompt-builder.css"'),builder);
   assert.deepEqual(h.match(/<script\b[^>]*>/gi),scripts,f);
@@ -203,7 +205,7 @@ test('CBE indices lead to separate questions with all 11 outcomes and their sour
    assert.ok(html.includes(d.privacy));
    assert.ok(!html.includes((q===a?b:a).prompt));
    assert.ok(html.includes('href="'+questionPath(c,q===a?'agreement':'conscience')+'"'));
-   assert.doesNotMatch(html,/\bundefined\b|\bnull\b|<input\b|\son[a-z]+="|<details\b[^>]*\bopen\b/i);
+   assert.doesNotMatch(html,/\bundefined\b|\bnull\b|\son[a-z]+="|<details\b[^>]*\bopen\b/i);
    assert.equal((html.match(/class="follow-up"/g)||[]).length,q.followUp?1:0);
    assert.equal((html.match(/class="comparison"/g)||[]).length,count);
    assert.equal(new Set(q.voices.map(v=>v.name)).size,3);
@@ -216,6 +218,37 @@ test('CBE indices lead to separate questions with all 11 outcomes and their sour
     for(const [key,text] of Object.entries(step.readings)){
      assert.ok(step.answers[key]);
      assert.ok(html.includes('<p class="reading-back">'+text+'</p>'));
+    }
+   }
+  }
+ }
+});
+// The only markup inside the copyable text is the initially empty insertion
+// point. Without any additions its text must equal the original prompt.
+function originalPrompt(html){
+ const sections=[...html.matchAll(/<pre translate="no">([^<]+)<mark class="prompt-additions"><\/mark>([^<]+)<\/pre>/g)];
+ assert.equal(sections.length,1);
+ assert.equal((html.match(/<pre\b/g)||[]).length,1);
+ return (sections[0][1]+sections[0][2]).replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&amp;','&');
+}
+test('only explicit research additions are offered in a closed disclosure, separate from answers',async()=>{
+ for(const c of Object.values(site)){
+  const d=c.perspectives,r=d.research;
+  for(const id of d.topics){
+   const html=await read(fileFor(questionPath(c,id)));
+   const prompt=originalPrompt(html);
+   const custom=html.match(/<details class="folder prompt-custom" hidden[^>]*>([\s\S]*?)<\/details>/)[1];
+   assert.ok(html.indexOf(custom)<html.indexOf('class="copy-prompt"'));
+   assert.ok(custom.includes(r.customise.title) && custom.includes(r.customise.field));
+   assert.match(custom,/<textarea id="own-request"[^>]+autocomplete="off"[^>]*><\/textarea>/);
+   const options=d[id].researchOptions??[];
+   assert.equal(options.length,id==='agreement'?1:0);
+   assert.equal((custom.match(/<input type="checkbox"/g)||[]).length,options.length);
+   assert.doesNotMatch(custom,/\bchecked\b|\bname="/);
+   for(const option of options){
+    for(const text of [option.label,option.why,option.text]){
+     assert.ok(custom.includes(text));
+     assert.ok(!prompt.includes(text));
     }
    }
   }
@@ -237,7 +270,7 @@ test('reader instructions and visible notes stay outside the copyable research p
    assert.ok(section.includes('class="copy-with-button" hidden'));
    assert.ok(section.includes('class="copy-by-hand">'));
    for(const shortcut of ['Ctrl+V','⌘+V',c.locale==='fi'?'Liitä':'Paste'])assert.ok(section.includes('<strong>'+shortcut+'</strong>'));
-   const prompt=section.match(/<pre translate="no">([^<]+)<\/pre>/)[1];
+   const prompt=originalPrompt(section);
    for(const line of [r.intro,r.editing,r.help.privacy,r.help.editor,r.help.steps.at(-1)])assert.ok(!prompt.includes(line));
    const after=section.split('</details>').at(-1);
    for(const note of r.notice)assert.ok(after.includes(note)&&!prompt.includes(note));
@@ -249,9 +282,7 @@ test('a single plain-text research prompt uses the shared guide and the full que
   const d=c.perspectives,guide=d.research;
   for(const id of d.topics){
    const q=d[id],html=await read(fileFor(questionPath(c,id)));
-   const sections=[...html.matchAll(/<pre translate="no">([^<]+)<\/pre>/g)];
-   assert.equal(sections.length,1);
-   const prompt=sections[0][1].replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&amp;','&');
+   const prompt=originalPrompt(html);
    assert.ok(prompt.startsWith(guide.start+'\n\n'+[q.title,q.situation,q.prompt,q.note,guide.instructions].join('\n\n')));
    assert.ok(prompt.endsWith(guide.end));
    assert.equal(prompt.includes(guide.condition),!!q.followUp);

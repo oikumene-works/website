@@ -81,6 +81,13 @@ export const perspectives = {
     },
     agreement: {
       slug: 'vakiintunut-tulkinta',
+      researchOptions: [{
+        label: 'Tutki myös yksimielisyyden syntytavan merkitystä.',
+        why: 'Samaan tulkintaan voidaan päätyä toisistaan riippumatta. Tulkinta voi myös välittyä opettajalta toiselle sukupolvien ajan.',
+        text: `Vertaile kahta muuten samanlaista tilannetta. Ensimmäisessä opettajat ovat päätyneet samaan tulkintaan toisistaan riippumatta. Toisessa myöhemmät opettajat ovat omaksuneet aikaisempien opettajien tulkinnan.
+
+Selvitä, vaikuttaako tämä ero eri näkemysten mukaan yksimielisyyden itsenäiseen painoarvoon ja millä perusteilla.`
+      }],
       title: 'Kuinka paljon vakiintunut tulkinta painaa?',
       situation: 'Eräälle raamatunkohdalle on useita uskottavia tulkintoja. Monet kristityt opettajat ovat sukupolvesta toiseen kannattaneet yhtä niistä.',
       prompt: 'Jos jätämme hetkeksi sivuun heidän esittämänsä perustelut, kuinka paljon painoarvoa heidän pitkäaikaisella yksimielisyydellään itsessään pitäisi olla?',
@@ -201,6 +208,13 @@ export const perspectives = {
     },
     agreement: {
       slug: 'established-interpretation',
+      researchOptions: [{
+        label: 'Explore whether it matters how the teachers came to agree.',
+        why: 'Teachers can arrive at the same interpretation independently. An interpretation can also be passed down from one teacher to another over generations.',
+        text: `Compare two situations that are otherwise the same. In the first, the teachers have arrived at the same interpretation independently of one another. In the second, later teachers have adopted the interpretation of earlier teachers.
+
+For each view, examine whether this difference affects the weight the teachers’ agreement carries in its own right. Explain the reasons given in each case.`
+      }],
       title: 'How much weight does an established interpretation carry?',
       situation: 'A Bible passage has several plausible interpretations. Many Christian teachers have favoured one of them for generations.',
       prompt: 'Setting aside their reasons for a moment, how much weight should their long-standing agreement carry in its own right?',

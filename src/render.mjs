@@ -91,23 +91,50 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
    +`<span class="copy-by-hand">${inlineText(help.manual)}</span> ${t(help.privacy)} ${t(help.editor)}</li>`
    +help.steps.map(step=>'<li>'+inlineText(step)+'</li>').join('')+'</ol></details>';
  }
- // Assemble the fixed, inspectable prompt before any reader has made a choice.
- // No selected answer, comparison, profile or service-specific markup is used.
+ // Only explicit research requests can extend the prompt. No answer or
+ // comparison is used, and the original prompt works without JavaScript.
+ function promptOptions(labels,options=[]){
+  const rows=options.map((option,i)=>{
+   const reason='request-reason-'+i;
+   return `<div class="prompt-option">
+    <div class="request-row">
+     <label><input type="checkbox" autocomplete="off"><span>${t(option.label)}</span></label>
+     <button type="button" class="request-why" aria-label="${t(labels.why+' '+option.label)}" aria-controls="${reason}" aria-expanded="false">${t(labels.why)}</button>
+    </div>
+    <p id="${reason}" class="request-reason" hidden>${t(option.why)}</p>
+    <div class="request-change" hidden>
+     <strong class="request-added">${t(labels.added)}</strong>
+     <strong class="request-removed" hidden>${t(labels.removed)}</strong>
+     <blockquote translate="no">${t(option.text)}</blockquote>
+     <p class="request-reminder" hidden>${t(labels.reminder)}</p>
+    </div>
+   </div>`;
+  }).join('');
+  return `<details class="folder prompt-custom" hidden data-one="${t(labels.one)}" data-many="${t(labels.many)}" data-single-heading="${t(labels.singleHeading)}" data-plural-heading="${t(labels.pluralHeading)}">
+   <summary><span>${t(labels.title)}</span><span class="request-count" hidden></span></summary>
+   ${rows}
+   <label for="own-request">${t(labels.field)} <span class="aside">${t(labels.optional)}</span></label>
+   <textarea id="own-request" rows="3" autocomplete="off" aria-describedby="request-hint"></textarea>
+   <p id="request-hint" class="aside">${t(labels.hint)}</p>
+  </details>`;
+ }
  function research(d,q){
   const r=d.research;
   const list=answers=>Object.values(answers).map(a=>'- '+a+(/[.!?]$/.test(a)?'':'.')).join('\n');
-  const parts=[r.start,q.title,q.situation,q.prompt,q.note,r.instructions,list(q.answers)];
+  const question=[r.start,q.title,q.situation,q.prompt,q.note].join('\n\n');
+  const parts=[r.instructions,list(q.answers)];
   if(q.followUp){
    const f=q.followUp;
    parts.push(r.condition,q.answers[f.when],d.follow.toUpperCase(),f.prompt,list(f.answers),r.followReview);
   }
   parts.push(r.end);
-  const text=parts.join('\n\n');
+  const text=t(question)+'<mark class="prompt-additions"></mark>\n\n'+t(parts.join('\n\n'));
   return `<section class="research" id="${t(r.anchor)}"><h2>${t(r.heading)}</h2>`+p(r.intro)+p(r.editing)
+   +promptOptions(r.customise,q.researchOptions)
    +`<div class="copy-row"><button type="button" class="copy-prompt" hidden data-copied="${t(r.copied)}" data-manual="${t(r.manual)}">${t(r.copy)}</button>`
    +'<span class="aside" role="status" aria-atomic="true"></span></div>'
    +promptHelp(r.help)
-   +`<details class="folder prompt-text"><summary><span>${t(r.show)}</span></summary><pre translate="no">${t(text)}</pre></details>`
+   +`<details class="folder prompt-text"><summary><span>${t(r.show)}</span></summary><pre translate="no">${text}</pre></details>`
    +'<div class="prompt-notice aside">'+r.notice.map(line=>p(line)).join('')+'</div></section>';
  }
  function question(c,id){
