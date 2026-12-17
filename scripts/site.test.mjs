@@ -12,7 +12,7 @@ import { brand } from '../src/brand.mjs';
 import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
-const keys=['home','about','feedback','privacy','agape','perspectives','rights'];
+const keys=['home','about','feedback','privacy','agape','builder','perspectives','rights'];
 async function findHtml(dir=out){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())files.push(...await findHtml(p));else if(p.endsWith('.html'))files.push(p);}return files;}
 const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
 const localizedPaths=c=>[...keys.map(k=>c.paths[k]),...c.perspectives.topics.map(id=>questionPath(c,id)),...projects.map(q=>pathFor(c,q.id))];
@@ -56,10 +56,15 @@ test('local links and assets resolve, every paired language page points to its c
   }
  }
 });
-test('email-only preview, no form, no external scripts and no indexing',async()=>{
- for(const f of await findHtml()){const h=await readFile(f,'utf8');assert.match(h,/name="robots" content="noindex, nofollow"/);assert.doesNotMatch(h,/<form\b|<fieldset\b|<textarea\b|\/api\/feedback|feedback@oikumene\.works/i);for(const m of h.matchAll(/href="(mailto:[^"]+)"/g))assert.equal(m[1],'mailto:contact@oikumene.works');
+test('email-only contact, no submitting forms, external scripts or indexing',async()=>{
+ for(const f of await findHtml()){const h=await readFile(f,'utf8');assert.match(h,/name="robots" content="noindex, nofollow"/);assert.doesNotMatch(h,/<form\b|\/api\/feedback|feedback@oikumene\.works/i);for(const m of h.matchAll(/href="(mailto:[^"]+)"/g))assert.equal(m[1],'mailto:contact@oikumene.works');
+  const builder=Object.values(site).some(c=>f===join(out,fileFor(c.paths.builder)));
+  assert.doesNotMatch(h,/wennström\.fi\/syvatutkimus|syvatutkimus\//i);
+  if(!builder)assert.doesNotMatch(h,/<fieldset\b|<textarea\b|<input\b/i,f);
   const scripts=['<script defer src="/assets/language.js">'];
   if(Object.values(site).some(c=>c.perspectives.topics.some(id=>f===join(out,fileFor(questionPath(c,id))))))scripts.push('<script defer src="/assets/perspectives.js">');
+  if(builder)scripts.push('<script defer src="/assets/prompt-builder.js">');
+  assert.equal(h.includes('href="/assets/prompt-builder.css"'),builder);
   assert.deepEqual(h.match(/<script\b[^>]*>/gi),scripts,f);
  }
  for(const c of Object.values(site)){const h=await read(fileFor(c.paths.feedback));assert.match(h,/class="feedback-address"><a href="mailto:contact@oikumene\.works">contact@oikumene\.works<\/a>/);assert.ok(h.includes(c.paths.privacy));}
@@ -71,10 +76,10 @@ test('crawlers can read preview noindex and security headers remain staged',asyn
 });
 test('banners, footers, public notices and indexing match each launch stage',async()=>{
  const args=[site,projects,brand,await read('assets/site.css'),await read('assets/language.js'),await read('_headers')];
- const perspectivesScript=await read('assets/perspectives.js');
- const preview=renderSite(...args,{mode:'prelaunch',perspectivesScript});
- const development=renderSite(...args,{mode:'development',perspectivesScript});
- const indexed=renderSite(...args,{mode:'production',perspectivesScript});
+ const scripts={perspectivesScript:await read('assets/perspectives.js'),builderScript:await read('assets/prompt-builder.js'),builderStyle:await read('assets/prompt-builder.css')};
+ const preview=renderSite(...args,{mode:'prelaunch',...scripts});
+ const development=renderSite(...args,{mode:'development',...scripts});
+ const indexed=renderSite(...args,{mode:'production',...scripts});
  assert.throws(()=>renderSite(...args,{mode:'unexpected'}),TypeError);
  const messages={
   fi:'Kehitysversio · <a href="https://oikumene.works/fi/">Siirry julkaistulle sivustolle</a>',
@@ -155,7 +160,11 @@ test('reflection leads with the available guide and shows the pilot status in bo
   const first=home.indexOf('id="entry-deep-research-guide"');
   const second=home.indexOf('id="entry-christian-belief-explorer"');
   assert.ok(first>=0 && second>first);
-  const lead=c.locale==='fi'?'Muodosta ohje tekoälylle yksittäisen väitteen lähdekriittiseen tutkimiseen.':'Create a prompt for an AI to investigate a specific claim and critically assess the sources.';
+  const lead=c.locale==='fi'?'Muodosta tekoälylle ohje sinua kiinnostavan aiheen tai kysymyksen tutkimiseen.':'Create a prompt for an AI to explore a topic or question that interests you.';
+  for(const entry of [home.slice(first,second),guide]){
+   assert.ok(entry.includes('<a href="'+c.paths.builder+'">'+c.builder.action+'</a>'));
+   assert.doesNotMatch(entry,/väitteen tutkimisohje|claim research guide|yksittäisen väitteen|specific claim|being planned/i);
+  }
   const status=c.locale==='fi'?'Kehitteillä':'In development';
   assert.ok(home.slice(first,second).includes(lead) && guide.includes(lead));
   assert.ok(home.slice(second,home.indexOf('</li>',second)).includes(status));
@@ -354,9 +363,9 @@ test('scoped licensing notices and additional permission anchors are present',as
  const notice=await readFile(join(root,'LICENSES','MPL-2.0.txt'),'utf8');
  assert.match(notice,/^Mozilla Public License Version 2\.0/);
  assert.match(notice,/Exhibit A - Source Code Form License Notice/);
- for(const path of ['src/render.mjs','src/styles.css','src/language.js','src/perspectives.js','scripts/build.mjs','scripts/site.test.mjs','cloudflare.config.ts','.github/workflows/accessibility.yml','tools/accessibility/check.mjs'])assert.match(await readFile(join(root,path),'utf8'),/SPDX-License-Identifier: MPL-2\.0/);
- for(const path of ['src/brand.mjs','src/content.mjs','src/legal-content.mjs','src/perspectives.mjs','src/research-prompts.mjs','src/projects.mjs'])assert.doesNotMatch(await readFile(join(root,path),'utf8'),/^\/\/ SPDX-License-Identifier: MPL-2\.0/m);
- for(const [generated,source] of [['assets/site.css','src/styles.css'],['assets/language.js','src/language.js'],['assets/perspectives.js','src/perspectives.js']])assert.equal(await read(generated),await readFile(join(root,source),'utf8'));
+ for(const path of ['src/render.mjs','src/styles.css','src/language.js','src/perspectives.js','src/prompt-builder.js','src/prompt-builder.css','src/render-builder.mjs','scripts/build.mjs','scripts/site.test.mjs','cloudflare.config.ts','.github/workflows/accessibility.yml','tools/accessibility/check.mjs'])assert.match(await readFile(join(root,path),'utf8'),/SPDX-License-Identifier: MPL-2\.0/);
+ for(const path of ['src/brand.mjs','src/content.mjs','src/legal-content.mjs','src/perspectives.mjs','src/research-prompts.mjs','src/prompt-builder.mjs','src/projects.mjs'])assert.doesNotMatch(await readFile(join(root,path),'utf8'),/^\/\/ SPDX-License-Identifier: MPL-2\.0/m);
+ for(const [generated,source] of [['assets/site.css','src/styles.css'],['assets/language.js','src/language.js'],['assets/perspectives.js','src/perspectives.js'],['assets/prompt-builder.css','src/prompt-builder.css'],['assets/prompt-builder.js','src/prompt-builder.js']])assert.equal(await read(generated),await readFile(join(root,source),'utf8'));
  for(const c of Object.values(site)){
   const rights=await read(fileFor(c.paths.rights));
   assert.equal((rights.match(/id="commercial-use-1-0"/g)||[]).length,1);
@@ -471,5 +480,41 @@ test('privacy summary is ordered before its clarification and replaces repeated 
   assert.doesNotMatch(cookies,c.locale==='fi'?/ei tallenna kielivalintaa selaimeen/:/does not save your language choice in the browser/);
   const rights=page.slice(page.indexOf(c.locale==='fi'?'<h2>Oikeutesi':'<h2>Your rights'));
   assert.doesNotMatch(rights,c.locale==='fi'?/rekisteröitymistä|automaattiseen käsittelyyn perustuvia/:/require registration|automated processing/);
+ }
+});
+
+test('general research prompts are bilingual, readable offline and separate from interactive guidance', async()=>{
+ const scripts=await read('assets/prompt-builder.js');
+ assert.doesNotMatch(scripts,/\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB|innerHTML|outerHTML|document\.cookie)\b/);
+ assert.match(scripts,/navigator\.clipboard\.writeText/);
+ assert.match(scripts,/new Blob\(\[textToCopy\]/);
+ for(const c of Object.values(site)){
+  const d=c.builder;
+  const h=await read(fileFor(c.paths.builder));
+  assert.equal(h.includes('id="fallback">'+d.fallback+'</p>'),true);
+  assert.match(h,/id="settings"[^>]+data-interactive hidden/);
+  assert.match(h,/id="options" open/);
+  assert.equal((h.match(/type="radio"/g)??[]).length,3);
+  assert.equal((h.match(/type="checkbox"/g)??[]).length,3);
+  assert.equal((h.match(/class="why link"/g)??[]).length,6);
+  assert.equal((h.match(/<h3\b/g)??[]).length,9);
+  assert.equal(d.defaultLanguage,c.locale==='fi'?'Suomi':'English');
+  const prompt=h.split('id="promptText"')[1].split('</div>')[0];
+  assert.ok(prompt.includes(d.fields.replace));
+  assert.ok(prompt.includes('data-field="language">'+d.defaultLanguage+'</p>'));
+  assert.ok(!prompt.includes(d.sample));
+  assert.ok(!prompt.includes(d.why));
+  const options=[...d.modes,...d.wishes];
+  assert.deepEqual(options.map(x=>x.key),['clarify','overview','direct','terms','further','search']);
+  assert.deepEqual(d.wishes.map(w=>w.on),[true,true,false]);
+  for(const [i,opt] of options.entries()){
+   assert.ok(h.includes('id="why-'+opt.key+'" hidden>'+opt.why+'</p>'));
+   assert.ok(!prompt.includes(opt.why));
+   const paragraphs=[...prompt.matchAll(new RegExp('<p data-option="'+opt.key+'"( hidden)?>([^<]+)</p>','g'))];
+   assert.deepEqual(paragraphs.map(m=>m[2]),[opt.text].flat());
+   assert.ok(paragraphs.every(m=>!m[1]===(i===0||!!opt.on)));
+  }
+  assert.ok(h.includes('id="manual"') && h.includes('data-filename="'+d.filename+'"'));
+  assert.doesNotMatch(h,/\bundefined\b|\bnull\b|\son[a-z]+="|\sstyle="/i);
  }
 });

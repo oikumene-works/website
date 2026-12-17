@@ -62,7 +62,56 @@ const problems = (route,state,error) => report.errors.push({route,state,message:
 const scan = async(page,route,state)=>{
   const result=await new AxeBuilder({page}).withTags(tags).analyze();
   report.scans.push({route,state,violations:result.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:result.incomplete.map(v=>({id:v.id,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),passes:result.passes.length});
+  await reviewBuilderContrast(page,route,state,result);
 };
+
+// A sticky toolbar and a separate scrolling prompt can cover text while axe
+// inspects off-screen content. Keep every original finding in the report, and
+// provide a second observation of each uncertain element in reading position.
+async function reviewBuilderContrast(page,route,state,result){
+  const uncertain=result.incomplete.find(rule=>rule.id==='color-contrast');
+  if(!uncertain || !await page.locator('.builder.ready').count())return;
+  const original=await page.evaluate(()=>[window.scrollY, document.querySelector('#promptText').scrollTop]);
+  try{
+    for(const node of uncertain.nodes){
+      if(node.target.length!==1 || typeof node.target[0]!=='string')continue;
+      const selector=node.target[0];
+      const target=page.locator(selector);
+      if(await target.count()!==1)continue;
+      await target.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest'}));
+      const observation=await target.evaluate(el=>{
+        const visible=[...el.getClientRects()].some(r=>
+          el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)));
+        // Only report a ratio for plain, opaque colours. Leave other cases
+        // open for inspection, including any transparency or background image.
+        let bg;
+        for(let p=el;p;p=p.parentElement){
+          const style=getComputedStyle(p);
+          if(style.opacity!=='1'||style.filter!=='none'||style.mixBlendMode!=='normal')return {visible};
+          if(!bg && style.backgroundImage!=='none')return {visible};
+          if(!bg && style.backgroundColor!=='rgba(0, 0, 0, 0)')bg=style.backgroundColor;
+        }
+        const fg=getComputedStyle(el).color;
+        if(!bg?.startsWith('rgb(')||!fg.startsWith('rgb('))return {visible,fg,bg};
+        const luminance=rgb=>rgb.match(/\d+/g).reduce((sum,n,i)=>{
+          const c=Number(n)/255;
+          return sum+[0.2126,0.7152,0.0722][i]*(c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4);
+        },0);
+        const a=luminance(fg),b=luminance(bg);
+        return {visible,fg,bg,ratio:(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05)};
+      });
+      const passed=observation.visible && observation.ratio>=4.5;
+      (report.contrastRechecks??=[]).push({route,state,selector,...observation,passed});
+      if(observation.ratio<4.5)problems(route,'contrast in reading position',new Error(selector));
+    }
+  }finally{
+    await page.evaluate(([y,scroll])=>{
+      document.querySelector('#promptText').scrollTop=scroll;
+      window.scrollTo(0,y);
+    },original);
+  }
+}
+
 const home = route => route==='/fi/'||route==='/en/';
 async function load(page,origin,route,viewport){
   await page.setViewportSize(viewport);
@@ -93,6 +142,104 @@ async function expand(page){
     assert.equal(await page.locator('.comparison:visible').count(),1);
   }
 }
+// Check the local builder with an isolated clipboard, including all 3 x 2³
+// possible prompts per language. The reference comes from rendered passages.
+async function checkBuilder(page,route){
+  const record={route,steps:[]};
+  report.keyboard.push(record);
+  const el=id=>page.locator('#'+id);
+  const prompt=async()=>(await page.locator('#promptText > :visible').allTextContents()).join('\n\n');
+  const storage=()=>page.evaluate(()=>[location.href,history.length,localStorage.length,sessionStorage.length,document.cookie]);
+  const before=await storage();
+  const requests=[];
+  const observed=r=>requests.push(r.url());
+  const variants=new Set();
+  const modes=['clarify','overview','direct'], wishes=['terms','further','search'];
+  const passages=await page.locator('#promptText [data-option]').evaluateAll(nodes=>nodes.map(p=>[p.dataset.option,p.textContent]));
+  const original=await prompt();
+  assert.ok(original.includes(await el('topic').inputValue()));
+  await page.evaluate(()=>{
+    Object.defineProperty(navigator,'clipboard',{value:{async writeText(text){window.testCopy=text;}}});
+  });
+  page.on('request',observed);
+  try{
+    await el('openGuide').press('Enter');
+    assert.ok(await el('instructions').isVisible());
+    await page.keyboard.press('Escape');
+    for(const why of await page.locator('#options .why').all()){
+      await why.press('Enter');
+      assert.equal(await why.getAttribute('aria-expanded'),'true');
+      assert.equal(await prompt(),original);
+      await why.press('Space');
+    }
+    await el('sample').click();
+    assert.ok(await el('copy').isDisabled() && await el('save').isDisabled());
+    await el('sample').click();
+    assert.equal(await prompt(),original);
+    await el('topic').fill('Åä <question> & Ω');
+    await page.locator('#extra summary').press('Enter');
+    await el('context').fill('A < B\nC & D');
+    await el('language').fill('Svenska');
+    await page.locator('#extra summary').press('Space');
+    for(const mode of modes){
+      await el(mode).check();
+      for(let bits=0;bits<8;bits++){
+        const active=new Set([mode]);
+        for(const [i,key] of wishes.entries()){
+          const on=!!(bits&(1<<i));
+          await el(key).setChecked(on);
+          if(on)active.add(key);
+        }
+        const text=await prompt();
+        assert.ok(text.includes('Åä <question> & Ω') && text.includes('A < B\nC & D') && text.includes('Svenska'));
+        for(const [key,line] of passages)assert.equal(text.includes(line),active.has(key),key);
+        await el('copy').press('Enter');
+        assert.equal(await page.evaluate(()=>window.testCopy),text);
+        variants.add(text);
+      }
+    }
+    assert.equal(variants.size,24);
+    record.steps.push('24 distinct prompts, reasons excluded, clipboard matches preview');
+    await el('search').press('Space');
+    const removed=await page.locator('.paper .removed blockquote').textContent();
+    assert.ok(removed && !(await prompt()).includes(removed));
+    await el('reset').press('Enter');
+    assert.ok(await el('clarify').isChecked() && !(await el('search').isChecked()));
+    assert.ok((await prompt()).includes('Åä <question> & Ω'));
+    const [download]=await Promise.all([page.waitForEvent('download'),el('save').click()]);
+    assert.equal(await readFile(await download.path(),'utf8'),await prompt());
+    await download.delete();
+    await page.setViewportSize(narrow);
+    await el('search').press('Space');
+    assert.ok(await page.locator('#wishes .change').isVisible());
+    await el('jump').click();
+    assert.ok(await el('paper').evaluate(e=>e===document.activeElement));
+    await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('test denial');};});
+    await el('copyMobile').click();
+    assert.ok(await el('manual').isVisible());
+    assert.equal(await el('plainText').inputValue(),await prompt());
+    assert.ok(await el('plainText').evaluate(e=>e.selectionStart===0 && e.selectionEnd===e.value.length));
+    await page.keyboard.press('Escape');
+    await el('jump').click();
+    assert.ok(await el('settings').evaluate(e=>e===document.activeElement));
+    assert.deepEqual(before,await storage());
+    assert.deepEqual(requests.filter(url=>!url.startsWith('blob:')),[]);
+    record.steps.push('reset, text download, mobile jump and manual copy without requests or storage');
+  }finally{
+    page.off('request',observed);
+  }
+  const asset='**/assets/prompt-builder.js';
+  await page.route(asset,r=>r.abort());
+  try{
+    await page.reload();
+    assert.ok(await el('fallback').isVisible() && !await el('settings').isVisible());
+    assert.ok(original.replace(await el('topic').inputValue(),await page.locator('[data-field="topic"]').textContent())===await prompt());
+    record.steps.push('default prompt remains readable if the interactive script is unavailable');
+  }finally{
+    await page.unroute(asset);
+  }
+}
+
 async function checkQuestions(page,route){
   const record={route,steps:[]};
   report.keyboard.push(record);
@@ -345,6 +492,10 @@ try {
       await scan(page,route,'default');
       await geometry(page,route,'default');
       const disclosures=await page.locator('details').count()>0;
+      if(await page.locator('.builder').count()){
+        try{await checkBuilder(page,route);}catch(e){problems(route,'prompt builder',e);}
+        await load(page,origin,route,normal);
+      }
       if(await page.locator('.question-page').count()){
         try{await checkQuestions(page,route);}catch(e){problems(route,'question choices',e);}
         await load(page,origin,route,normal);

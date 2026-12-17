@@ -1,10 +1,12 @@
 import { legal } from './legal-content.mjs';
 import { perspectives } from './perspectives.mjs';
+import { builders } from './prompt-builder.mjs';
 
 // v3 design and accepted principles, with public-information pages integrated.
 export const site = {
   "fi": {
     "locale": "fi",
+    "builder": builders.fi,
     "perspectives": perspectives.fi,
     "language": "Suomi",
     "skip": "Siirry sisältöön",
@@ -27,6 +29,7 @@ export const site = {
       "feedback": "/fi/palaute/",
       "privacy": "/fi/yksityisyys/",
       "agape": "/fi/tietoa/agape/",
+      "builder": builders.fi.path,
       "perspectives": perspectives.fi.path,
       "rights": "/fi/kayttooikeudet/"
     },
@@ -81,6 +84,7 @@ export const site = {
   },
   "en": {
     "locale": "en",
+    "builder": builders.en,
     "perspectives": perspectives.en,
     "language": "English",
     "skip": "Skip to content",
@@ -103,6 +107,7 @@ export const site = {
       "feedback": "/en/feedback/",
       "privacy": "/en/privacy/",
       "agape": "/en/about/agape/",
+      "builder": builders.en.path,
       "perspectives": perspectives.en.path,
       "rights": "/en/rights/"
     },

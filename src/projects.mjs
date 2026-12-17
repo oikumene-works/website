@@ -1,37 +1,30 @@
 // Stable entry IDs, area placement and optional localized metadata/action lists.
 import { perspectives } from './perspectives.mjs';
+import { builders } from './prompt-builder.mjs';
 
 export const projects = [
   {
     "id": "deep-research-guide",
     "fi": {
-      "name": "Syvätutkimusohjeen muodostaja",
-      "description": "Muodosta ohje tekoälylle yksittäisen väitteen lähdekriittiseen tutkimiseen.",
+      "name": builders.fi.heading,
+      "description": "Muodosta tekoälylle ohje sinua kiinnostavan aiheen tai kysymyksen tutkimiseen.",
       "detail": [
-        "Kirjoita tutkittava väite ja kopioi työkalun muodostama ohje valitsemasi tekoälyn keskusteluun. Voit itse määrittää, millä kielellä haluat tutkimusvastauksen.",
-        "Nykyisen työkalun rinnalle suunnitellaan menetelmää avoimien tutkimuskysymysten käsittelyyn."
+        "Voit aloittaa pelkästä aiheesta. Jos aihe on laaja, voit pyytää tekoälyä ehdottamaan erilaisia rajauksia ja odottamaan valintaasi ennen tutkimuksen aloittamista.",
+        "Näet heti, miten valintasi muuttavat ohjetta. Voit kopioida sen tai tallentaa sen tekstitiedostona ja muokata sitä vapaasti ennen kuin käytät sitä valitsemassasi tekoälypalvelussa."
       ]
     },
     "en": {
-      "name": "Deep Research Prompt Builder",
-      "description": "Create a prompt for an AI to investigate a specific claim and critically assess the sources.",
+      "name": builders.en.heading,
+      "description": "Create a prompt for an AI to explore a topic or question that interests you.",
       "detail": [
-        "Enter the claim you want to investigate and copy the generated prompt into a conversation with the AI of your choice. The tool is in Finnish, but you can specify the language of the research response.",
-        "A method for investigating open-ended research questions is also being planned."
+        "You can start with just a topic. If it is broad, you can ask the AI to suggest different ways to narrow it down and wait for you to choose before starting the research.",
+        "You can see how each choice changes the prompt. Copy it or save it as a text file and feel free to edit it before using it with an AI service of your choice."
       ]
     },
-    "actions": [
-      {
-        "fi": {
-          "href": "https://wennström.fi/syvatutkimus/",
-          "label": "Avaa nykyinen väitteen tutkimisohje"
-        },
-        "en": {
-          "href": "https://wennström.fi/syvatutkimus/",
-          "label": "Open the current claim research guide (Finnish)"
-        }
-      }
-    ],
+    "actions": [{
+      "fi": {"label": builders.fi.action, "href": builders.fi.path},
+      "en": {"label": builders.en.action, "href": builders.en.path}
+    }],
     "area": "reflection"
   },
   {

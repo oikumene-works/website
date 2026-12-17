@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: MPL-2.0
+import { renderBuilder } from './render-builder.mjs';
+
 // Static renderer; directory, project data and page shell are independent.
 // Switch the preview to 'development' when the published home pages are live.
 export const previewMode='prelaunch';
-export function renderSite(site,projects,brand,css,language,headers,{mode=previewMode,perspectivesScript=''}={}){
+export function renderSite(site,projects,brand,css,language,headers,{mode=previewMode,perspectivesScript='',builderScript='',builderStyle=''}={}){
  if(!['prelaunch','development','production'].includes(mode))throw new TypeError('Unknown site mode');
  const indexable=mode==='production';
  const out={};
@@ -14,13 +16,13 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  const heading=s=>t(s).replace(/\p{L}+/gu,word=>breaks.get(word)??word);
  const p=(s,cls='')=>`<p${cls?` class="${cls}"`:''}>${t(s)}</p>`;
  const link=(url,label,attrs='')=>`<a href="${t(url)}"${attrs?' '+attrs:''}>${t(label)}</a>`;
- const keys=['home','about','feedback','privacy','agape','perspectives','rights'];
+ const keys=['home','about','feedback','privacy','agape','builder','perspectives','rights'];
  const footerKeys=['about','privacy','rights','feedback'];
  const navKeys=['home','about','feedback'];
  const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
  const projectPath=(c,id)=>c.projectBase+id+'/';
  const brandLink=(url,label)=>`<a href="${t(url)}" class="brand"><img class="brand-mark" src="${t(brand.markUrl)}" width="36" height="36" alt="" decoding="async"><span>${t(label)}</span></a>`;
- const head=(lang,title,otherPath=null,canIndex=indexable,withExamples=false)=>`<!doctype html>\n<!-- Technical template source: MPL-2.0. Source: https://github.com/oikumene-works/website/tree/preview/integrated-site ; scope: https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md . Editorial content and brand are separately governed. -->\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n${canIndex?'':'<meta name="robots" content="noindex, nofollow">\n'}<meta name="referrer" content="no-referrer">\n<title>${t(title)} | Oikumene</title>\n<link rel="stylesheet" href="/assets/site.css">\n<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">\n${otherPath?`<link rel="alternate" hreflang="${lang==='fi'?'en':'fi'}" href="${t(otherPath)}">\n`:''}<script defer src="/assets/language.js"></script>\n${withExamples?'<script defer src="/assets/perspectives.js"></script>\n':''}</head>\n`;
+ const head=(lang,title,otherPath=null,canIndex=indexable,withExamples=false,withBuilder=false)=>`<!doctype html>\n<!-- Technical template source: MPL-2.0. Source: https://github.com/oikumene-works/website/tree/preview/integrated-site ; scope: https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md . Editorial content and brand are separately governed. -->\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n${canIndex?'':'<meta name="robots" content="noindex, nofollow">\n'}<meta name="referrer" content="no-referrer">\n<title>${t(title)} | Oikumene</title>\n<link rel="stylesheet" href="/assets/site.css">\n${withBuilder?'<link rel="stylesheet" href="/assets/prompt-builder.css">\n':''}<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">\n${otherPath?`<link rel="alternate" hreflang="${lang==='fi'?'en':'fi'}" href="${t(otherPath)}">\n`:''}<script defer src="/assets/language.js"></script>\n${withExamples?'<script defer src="/assets/perspectives.js"></script>\n':''}${withBuilder?'<script defer src="/assets/prompt-builder.js"></script>\n':''}</head>\n`;
  function banner(c){
   if(mode==='production')return '';
   if(mode==='prelaunch'){
@@ -36,7 +38,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   const path=pathFor(c),otherPath=pathFor(site[c.locale==='fi'?'en':'fi']);
   const footer=mode==='prelaunch'?c.prelaunchFooter:c.brand;
   const choice=`<nav class="language-choice" aria-label="${t(c.langLabel)}">${['fi','en'].map(l=>link(l===c.locale?path:otherPath,l.toUpperCase(),`lang="${l}" hreflang="${l}" aria-label="${l==='fi'?'FI – Suomi':'EN – English'}" data-language-choice="${l}"${l===c.locale?' aria-current="true"':''}`)).join('<span aria-hidden="true">/</span>')}</nav>`;
-  return head(c.locale,title,otherPath,indexable,key==='question'&&!!perspectivesScript)+`<body>\n<a class="skip" href="#content">${t(c.skip)}</a>\n${banner(c)}\n<header><div class="wrap header-row">${brandLink(c.paths.home,c.brand)}<nav class="main-nav" aria-label="${t(c.navLabel)}"><ul class="nav-list">${navKeys.map(k=>`<li>${link(c.paths[k],c.nav[k],key===k&&!id?'aria-current="page"':'')}</li>`).join('')}</ul></nav>${choice}</div></header>\n<main id="content" class="wrap"><div class="prose">${body}</div></main>\n<footer><div class="wrap">${p(footer)}<nav aria-label="${t(c.footerNavLabel)}" class="footer-nav"><ul class="footer-links">${footerKeys.map(k=>`<li>${link(c.paths[k],c.nav[k],key===k&&!id?'aria-current="page"':'')}</li>`).join('')}</ul></nav></div></footer>\n</body></html>\n`;
+  return head(c.locale,title,otherPath,indexable,key==='question'&&!!perspectivesScript,key==='builder')+`<body>\n<a class="skip" href="#content">${t(c.skip)}</a>\n${banner(c)}\n<header><div class="wrap header-row">${brandLink(c.paths.home,c.brand)}<nav class="main-nav" aria-label="${t(c.navLabel)}"><ul class="nav-list">${navKeys.map(k=>`<li>${link(c.paths[k],c.nav[k],key===k&&!id?'aria-current="page"':'')}</li>`).join('')}</ul></nav>${choice}</div></header>\n<main id="content" class="wrap${key==='builder'?' builder-page':''}"><div class="${key==='builder'?'builder-container':'prose'}">${body}</div></main>\n<footer><div class="wrap">${p(footer)}<nav aria-label="${t(c.footerNavLabel)}" class="footer-nav"><ul class="footer-links">${footerKeys.map(k=>`<li>${link(c.paths[k],c.nav[k],key===k&&!id?'aria-current="page"':'')}</li>`).join('')}</ul></nav></div></footer>\n</body></html>\n`;
  }
  // Actions may have different labels and destinations for each language. No
  // generic call to action, no empty wrapper, no compulsory external target.
@@ -145,7 +147,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  function feedback(c){const d=c.feedback;return `<h1>${t(d.heading)}</h1>${p(d.lead,'lead')}<p class="feedback-address">${link("mailto:"+d.address,d.address)}</p>${sections(d.sections,c.paths)}`;}
  function info(c,d){return `<h1>${t(d.heading)}</h1><p class="lead">${inlineText(d.lead)}</p>${sections(d.sections,c.paths)}`;}
  for(const c of Object.values(site)){
-  const bodies={home:()=>directory(c),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),perspectives:()=>perspectives(c),rights:()=>info(c,c.rights)};
+  const bodies={home:()=>directory(c),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),builder:()=>renderBuilder(c.builder,{t,heading,inlineText}),perspectives:()=>perspectives(c),rights:()=>info(c,c.rights)};
   for(const key of keys)out[c.paths[key].slice(1)+'index.html']=shell(c,key,c[key].heading,bodies[key]());
   for(const id of c.perspectives.topics){
    out[questionPath(c,id).slice(1)+'index.html']=shell(c,'question',c.perspectives[id].title,question(c,id),id);
@@ -156,6 +158,8 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  const langLinks=`<div class="language-links">${link('/fi/','Suomi','class="primary" lang="fi" hreflang="fi" data-language-choice="fi"')}${link('/en/','English','class="primary" lang="en" hreflang="en" data-language-choice="en"')}</div>`;
  out['index.html']=simple('Oikumene',`<p class="lead"><span lang="fi">Valitse kieli.</span> Choose your language.</p>${langLinks}`);
  out['404.html']=simple('404',`<p><span lang="fi">Sivua ei löytynyt.</span> Page not found.</p>${langLinks}`,false);
+ out['assets/prompt-builder.js']=builderScript;
+ out['assets/prompt-builder.css']=builderStyle;
  if(perspectivesScript)out['assets/perspectives.js']=perspectivesScript;
  out['assets/site.css']=css;out['assets/language.js']=language;out[brand.markPath]=brand.markSvg;out[brand.faviconPath]=brand.faviconSvg;
  // Crawlers need to fetch preview pages to read the indexing restriction.
