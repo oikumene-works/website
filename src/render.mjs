@@ -60,6 +60,8 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   if(typeof value==='string')return t(value);
   return value.map(part=>{
    if(typeof part==='string')return t(part);
+   if('term' in part)return '<i>'+t(part.term)+'</i>';
+   if('lang' in part&&'text' in part)return '<span lang="'+t(part.lang)+'">'+t(part.text)+'</span>';
    if('strong' in part)return '<strong>'+t(part.strong)+'</strong>';
    if('prelaunch' in part)return t(mode==='prelaunch'?part.prelaunch:part.afterLaunch);
    return link(part.url,part.label);
@@ -69,12 +71,17 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  const paragraph=x=>'<p>'+inlineText(x)+'</p>';
  function references(refs,paths){
   if(!refs?.length)return '';
-  const links=refs.map(r=>link(r.href??paths[r.page],r.label));
+  const links=refs.map(r=>link(r.href??paths[r.page],r.label,
+   r.description?'aria-label="'+t(r.label+' – '+r.description)+'"':''));
   return '<p class="principles-reference">'+links.join('<span aria-hidden="true">·</span>')+'</p>';
  }
  function sections(ss,paths){return ss.map(s=>'<section'+(s.id?' id="'+t(s.id)+'"':'')+'><h2>'+heading(s.heading)+'</h2>'+(s.items?.length?'<ul>'+s.items.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+s.paragraphs.map(paragraph).join('')+references(s.references,paths)+(s.links?.length?'<ul>'+s.links.map(x=>'<li>'+link(x.url,x.label)+'</li>').join('')+'</ul>':'')+(s.clauses??[]).map(clause).join('')+'</section>').join('');}
  function about(c){const d=c.about;return `<h1>${t(d.heading)}</h1>${d.lead?p(d.lead):''}${sections(d.sections,c.paths)}`;}
- function agape(c){const d=c.agape;return `<h1>${t(d.heading)}</h1>${d.paragraphs.map(s=>p(s)).join('')}<h2>${t(d.sourcesHeading)}</h2>${p(d.sources)}`;}
+ function agape(c){
+  const d=c.agape;
+  const sources=d.sources.map(s=>'<li>'+inlineText(s)+'</li>').join('');
+  return `<h1>${t(d.heading)}</h1>${d.paragraphs.map(paragraph).join('')}<h2>${t(d.sourcesHeading)}</h2><ul>${sources}</ul>`;
+ }
  function contactLink(c){
   const d=c.perspectives;
   return `<div class="question-contact">${link(c.paths.feedback,d.contact)}${p(d.feedback,'aside')}</div>`;

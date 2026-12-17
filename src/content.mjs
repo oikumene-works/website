@@ -2,6 +2,8 @@ import { legal } from './legal-content.mjs';
 import { perspectives } from './perspectives.mjs';
 import { builders } from './prompt-builder.mjs';
 
+const greekAgape = { lang: 'grc', text: 'ἀγάπη' };
+
 // v3 design and accepted principles, with public-information pages integrated.
 export const site = {
   "fi": {
@@ -58,7 +60,8 @@ export const site = {
           ],
           "references": [
             {
-              "label": "Mitä agape tarkoittaa?",
+              "label": "Agape (?)",
+              "description": "sanan merkitys",
               "page": "agape"
             }
           ]
@@ -74,11 +77,17 @@ export const site = {
     "agape": {
       "heading": "Agape",
       "paragraphs": [
-        "Agape (kreik. ἀγάπη) tarkoittaa rakkautta. Sana ei itsessään rajaa rakkautta yhteen tiettyyn lajiin.",
-        "Uudessa testamentissa sanaa käytetään muun muassa Jumalan rakkaudesta ihmisiä kohtaan ja ihmisten keskinäisestä rakkaudesta. Paavali kuvaa rakkautta, joka ei tavoittele omaa etuaan. Jeesuksen opetuksessa rakkaus ja hyvän tekeminen ulottuvat myös niihin, joilta ei saada vastarakkautta."
+        ["Kreikan sana ", { "term": "agape" }, " (", greekAgape, ") tarkoittaa rakkautta. Pelkkä sana ei vielä kerro, millaisesta rakkaudesta on kyse."],
+        "Uudessa testamentissa sanaa käytetään muun muassa Jumalan rakkaudesta ihmisiä kohtaan ja ihmisten keskinäisestä rakkaudesta.",
+        "Paavali kuvaa rakkautta, joka ei tavoittele omaa etuaan. Jeesuksen opetuksessa rakkaus ja hyvän tekeminen ulottuvat myös niihin, joilta ei saada vastarakkautta."
       ],
       "sourcesHeading": "Lähteet",
-      "sources": "Liddell–Scott–Jones, A Greek-English Lexicon, hakusana ἀγάπη; 1. Kor. 13:4–7; Luuk. 6:27–36; 1. Joh. 4:7–19."
+      "sources": [
+        ["Liddell–Scott–Jones, ", { "lang": "en", "text": "A Greek-English Lexicon" }, ", hakusana ", greekAgape],
+        "1. Kor. 13:3–7",
+        "Luuk. 6:27–36",
+        "1. Joh. 4:7–19"
+      ]
     },
     "footerNavLabel": "Sivuston tiedot"
   },
@@ -136,7 +145,8 @@ export const site = {
           ],
           "references": [
             {
-              "label": "What does agape mean?",
+              "label": "Agape (?)",
+              "description": "meaning of the word",
               "page": "agape"
             }
           ]
@@ -152,11 +162,17 @@ export const site = {
     "agape": {
       "heading": "Agape",
       "paragraphs": [
-        "Agape (Greek: ἀγάπη) means love. The word itself does not restrict love to any one particular kind.",
-        "In the New Testament, the word is used, among other things, for God's love for human beings and for the love people have for one another. Paul describes love that does not seek its own interests. In Jesus' teaching, love and doing good extend even to those who do not return that love."
+        ["The Greek word ", { "term": "agape" }, " (", greekAgape, ") means love. The word alone does not tell us what kind of love is meant."],
+        "In the New Testament, the word can refer, for example, to God's love for people and to their love for one another.",
+        "Paul describes love that does not seek its own interests. In Jesus' teaching, love and doing good extend even to those who do not return that love."
       ],
       "sourcesHeading": "Sources",
-      "sources": "Liddell–Scott–Jones, A Greek-English Lexicon, entry ἀγάπη; 1 Corinthians 13:4–7; Luke 6:27–36; 1 John 4:7–19."
+      "sources": [
+        ["Liddell–Scott–Jones, A Greek-English Lexicon, entry ", greekAgape],
+        "1 Corinthians 13:3–7",
+        "Luke 6:27–36",
+        "1 John 4:7–19"
+      ]
     },
     "footerNavLabel": "Site information"
   }

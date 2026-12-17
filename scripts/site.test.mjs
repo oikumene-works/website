@@ -304,14 +304,21 @@ test('both About pages end the guiding principles with just the Agape link',asyn
  for(const c of Object.values(site)){
   const about=await read(fileFor(c.paths.about));
   const agape=(await read(fileFor(c.paths.agape))).replaceAll('&#39;',"'");
-  const question=c.locale==='fi'?'Mitä agape tarkoittaa?':'What does agape mean?';
-  const local='<a href="'+c.paths.agape+'">'+question+'</a>';
+  const description=c.locale==='fi'?'sanan merkitys':'meaning of the word';
+  const local='<a href="'+c.paths.agape+'" aria-label="Agape (?) – '+description+'">Agape (?)</a>';
   const refs='<p class="principles-reference">'+local+'</p>';
   assert.ok(about.split('</section>')[0].endsWith(refs),c.locale);
-  assert.equal(about.split(local).length,2);
+  assert.equal(about.split('href="'+c.paths.agape+'"').length,2);
   assert.doesNotMatch(about,/Luuk\. 6:37|Luke 6:37|luuk-6-37|luke-6-37/);
-  for(const paragraph of c.agape.paragraphs)assert.ok(agape.includes('<p>'+paragraph+'</p>'));
-  assert.ok(agape.includes(c.agape.sources));
+  const content=agape.split('<h1>Agape</h1>')[1].split('</main>')[0];
+  assert.equal(content.match(/<p>/g)?.length,3);
+  assert.ok(content.includes('<i>agape</i> (<span lang="grc">ἀγάπη</span>)'));
+  const plain=value=>typeof value==='string'?value:value.map(part=>part.term??part.text??part).join('');
+  const texts=tag=>Array.from(content.matchAll(new RegExp('<'+tag+'>(.*?)</'+tag+'>','g')),m=>m[1].replace(/<[^>]+>/g,''));
+  assert.deepEqual(texts('p'),c.agape.paragraphs.map(plain));
+  assert.ok(content.includes('<h2>'+c.agape.sourcesHeading+'</h2><ul>'));
+  assert.deepEqual(texts('li'),c.agape.sources.map(plain));
+  assert.equal(texts('li')[1],c.locale==='fi'?'1. Kor. 13:3–7':'1 Corinthians 13:3–7');
  }
 });
 test('zero, one and multiple actions and optional metadata; no generic compulsory action',async()=>{
