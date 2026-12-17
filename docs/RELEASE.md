@@ -1,6 +1,6 @@
 # Website release and rollback
 
-**Status on 17 December 2026.** The site is in prelaunch review. Preparing or testing a build gives no permission to activate the domain, merge to main or publish. Keep the two operator decisions separate. The [integration record](SITE_INTEGRATION.md) tracks the approved content and the [operating record](LEGAL_AND_COMPLIANCE.md) covers the service and its remaining checks.
+**First release on 17 December 2026.** [Production](https://oikumene.works/) serves [bd0974e](https://github.com/oikumene-works/website/commit/bd0974edb778d8701f0ff3691a331f311caad35e). The [integration record](SITE_INTEGRATION.md#first-publication--17-december-2026) identifies the deployment and checks. The [operating record](LEGAL_AND_COMPLIANCE.md) covers data handling. Future publication requires a new release decision. A preview update leaves the live site unchanged.
 
 ## Prepare a candidate without deploying
 
@@ -29,11 +29,11 @@ After the matching preview build succeeds, run the [hosted preview audit](../too
 
 ## Keep the two deployment paths separate
 
-- The named preview uses `npm test` and `npx --yes cf@1.0.0-rc.2 previews deploy ./public`. It stays in `prelaunch` until both published home pages work.
-- The legacy Workers Builds trigger on `main` still targets `public/`. Keep the draft off main. This revision rejects the default preview build when [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) reports `WORKERS_CI_BRANCH=main`. That check only exists on revisions containing it. It cannot stop an earlier revision or a direct deployment.
-- Before a main update, disable or pause that automatic deployment under the approved release plan and confirm its state. Keep the preview trigger intact. For a controlled release, use the exact tested checkout and `dist/` only. If automated production deployment is chosen later, review both commands together and retain explicit release approval.
+- The named preview uses `npm test` and `npx --yes cf@1.0.0-rc.2 previews deploy ./public`. Keep `previewMode` at `development`. Verify the language-specific home links and indexing restrictions after preview changes.
+- The production trigger still lists `main` but excludes every path (`*`). Its old `deploy ./public` command was retired before first attachment. The manual build checks the approved Git SHA before `npm run check:release`. Deployment checks that SHA and the manifest digest again before running `npx --yes cf@1.0.0-rc.2 deploy ./dist`. Keep automatic production builds excluded. The build script's separate protection against a preview build on main remains in place.
+- For a subsequent release, review the exact candidate, pinned CLI and [directory deployment](https://developers.cloudflare.com/cf/projects/). Record the working version, hostname and fallback. After approval, update both SHA checks and the digest in the production trigger together, read back its settings and run it manually with that exact commit hash. Verify the resulting version at 100%, the apex mapping, redirects, live audit, DNS and mail. Keep the existing hostname attached during normal releases. Verify the external mapping after deployment because it is managed outside `cloudflare.config.ts`.
 
-## Domain activation and first publication
+## Domain activation and first publication (completed)
 
 1. **Obtain approval for domain activation.** Before changing nameservers, compare the authoritative and proposed DNS records again, including all Tuta records, proxy status and DNSSEC. Keep a recoverable copy of the old settings. Protect mail delivery and leave Cloudflare Email Routing off. Keep the website hostname detached from the old Worker content. After migration, verify authoritative DNS and mail in both directions. Check certificate readiness before attaching the website.
 2. **Obtain approval to publish the tested version.** Record the candidate SHA, digest, current Worker version ID, hostname configuration and fallback before making a change. Verify the Cloudflare account is Oikumene and the Worker is `website`. Check the current pinned CLI and [directory deployment](https://developers.cloudflare.com/cf/projects/) against the approved configuration. With the hostname still detached on first release, deploy the verified files using `npx --yes cf@1.0.0-rc.2 deploy ./dist` from the repository root. Record the new Worker version and deployment ID. Confirm the intended version before attaching the approved hostname. Keep the default workers.dev address disabled.

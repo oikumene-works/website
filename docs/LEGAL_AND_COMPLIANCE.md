@@ -9,7 +9,7 @@ Scope: the website and its links to independent projects, not a blanket certific
 - Apply data minimisation by design. Do not introduce browser analytics, advertising trackers, third-party embeds or non-essential terminal-device access without a new assessment. This is an implementation constraint, not a legal prohibition.
 - **Approved 2026-11-27: measure overall site usage, not individual behaviour.** Use only Cloudflare's existing server-side aggregate Zone Analytics when the custom domain is active. Use approximate unique visitors and HTTP request totals for a broad trend. No added tracking scripts, cookies, identifiers, visitor-level exports, own IP database, analytics service or paid upgrade for this purpose. Do not enable Cloudflare Web Analytics (RUM). Do not sum daily unique counts and represent them as unique monthly people. Include bots/shared and changing IP addresses in the interpretation caveat. If the free tier is insufficient, review before adding anything. No analytics configuration or DNS changes have been made.
 - Keep CBE responses/results on the user's device by default; do not send them in feedback or telemetry. Religious or philosophical beliefs may constitute special-category personal data (GDPR Art. 9). Other projects, including Visual Routines, need their own assessment based on what they actually process and distribute.
-- Follow the existing README launch gates. No DNS cutover, production release, feedback activation or contract acceptance is authorised by this record alone.
+- Follow the [release procedure](RELEASE.md). No DNS cutover, production release, feedback activation or contract acceptance is authorised by this record alone.
 
 ## 2. Baseline audit — verified 2026-11-27
 
@@ -593,7 +593,7 @@ The operator approved disabling [Share site and page insights](https://developer
 
 Other checks on the same date found no Web Analytics sites, account or zone Logpush jobs, or configured Zaraz tools. Workers Logs and Traces were disabled for website. Bot Fight Mode and JavaScript Detections were off and Challenge Passage was 1,800 seconds. Worker preview URLs were enabled and public to anyone with the URL. The default production workers.dev URL was disabled and the Worker had no custom domain or zone route.
 
-- [ ] After domain activation, recheck that `site_insights_sharing` remains `off` alongside the production cookie, storage and request checks in [SITE_INTEGRATION.md](SITE_INTEGRATION.md). Pending-zone settings alone cannot establish what a visitor's browser receives.
+- [x] On 17 December 2026, `site_insights_sharing` remained `off` on the active domain. See section 23 for the separate browser checks.
 
 ## 22. Review of the new tools and texts
 
@@ -626,3 +626,11 @@ The tools select prepared text and insert the reader's words. They perform no AI
 ### Decision on the two wording changes — 17 December 2026
 
 The maintainer accepted the comparison disclosure and the reminder before pasting. Both are now in the FI/EN prelaunch preview source. See [the integration record](SITE_INTEGRATION.md#approved-comparison-and-prompt-guidance--17-december-2026). The data flows, licence scope and decisions on publication and domain activation are unchanged.
+
+## 23. First publication — 17 December 2026
+
+The published host and the preview use separate deployments. The operator confirmed two-way email after the DNS change. The contact channel and local research tools are unchanged.
+
+The [first production check](https://github.com/oikumene-works/website/actions/runs/50004337256/attempts/1) recorded request events for `static.cloudflareinsights.com` in the three JavaScript-enabled Chromium contexts. The script recorded request origins only. It cannot establish whether those requests succeeded or transferred data. Zone RUM reported off, the account Web Analytics list was empty and site insights sharing was off. The release files contained no analytics code.
+
+A [configuration rule](https://developers.cloudflare.com/rules/configuration-rules/settings/) now sets `disable_rum` for the exact hostname `oikumene.works`. The [repeat check](https://github.com/oikumene-works/website/actions/runs/50004337256/attempts/2) against the same published version found no external request origins, Set-Cookie headers or residual browser storage in the tested flows. No analytics were added. Keep this rule in place and repeat the checks after relevant changes. The test did not encounter a security challenge and cannot characterize every visitor session or Cloudflare's internal processing.
