@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Development-only browser checks. Run after building the repository's public/.
+// Development-only browser checks on a locally built preview or release.
 // Reports are evidence of tested states, not a WCAG conformance certificate.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -11,10 +11,12 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
-const root = join(repo, 'public');
-const output = join(repo, 'tools/accessibility/results');
 const began = Date.now();
 const args = process.argv.slice(2);
+const production = args.includes('--production');
+const target = production ? 'dist' : 'public';
+const root = join(repo, target);
+const output = join(repo, 'tools/accessibility/results', production ? 'production' : '');
 const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22a','wcag22aa'];
 const normal = {width:1280,height:800};
 const narrow = {width:320,height:800};
@@ -548,10 +550,12 @@ async function verifyLanguage(browser,origin){
 try {
   await mkdir(output,{recursive:true});
   await inventory(root);
-  assert.ok(routes.size>0,'build public/ before testing');
+  assert.ok(routes.size>0,'Build '+target+'/ before testing');
+  assert.equal(assets.get('/').toString('utf8').includes('class="preview"'),!production,'Unexpected site mode in '+target);
+  report.target=target;
   const selection=scope([...routes].sort());
   Object.assign(report,selection);
-  console.log('Accessibility scope: '+selection.mode+' ('+selection.routes.length+'/'+routes.size+' pages): '+selection.reason);
+  console.log('Accessibility scope ('+target+'): '+selection.mode+' ('+selection.routes.length+'/'+routes.size+' pages): '+selection.reason);
   server=createServer((req,res)=>{
     const path=new URL(req.url,'http://127.0.0.1').pathname;
     const bytes=assets.get(path);

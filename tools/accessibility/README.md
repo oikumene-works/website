@@ -7,26 +7,27 @@ This is the initial automation-first baseline for the integrated site preview, a
 From the repository root:
 
 ```sh
-npm test
+npm run check:release
 npm --prefix tools/accessibility ci --ignore-scripts
 cd tools/accessibility
 ./node_modules/.bin/playwright install --with-deps chromium
 npm run test:full
+npm run test:full -- --production
 ```
 
-The dependency lock is confined to this development directory. It was prepared from exact version manifests and tarball integrity values from the npm registry (Playwright 1.64.1, axe integration 4.14.1 and their dependencies); the first npm ci run must confirm it. No test assets are built into public/. The existing Cloudflare build stays dependency-free.
+Use `npm test` at the repository root for preview-only work. The two browser commands above serve `public/` and `dist/` respectively on loopback. Reports go to `results/report.json` and `results/production/report.json`. Both runs use the same locked development dependencies. No browser dependencies or reports are shipped with the site.
 
 The GitHub workflow runs on relevant pushes to main and preview branches; docs-only changes do not trigger it. Compare generated HTML against the previous commit for content-only edits. Run targeted scans and layout checks on the affected pages; fall back to all pages when the previous commit/affected pages are not known, a route is removed, or shared code changes. Shared changes and manually requested pre-release runs include additional narrow scans and text-spacing checks. The workflow_dispatch option becomes available after the workflow is on the default branch. There is no new required status/deployment gate yet. Measure actual overhead before further optimization.
 
 ## Evidence and limits
 
-- Discover HTML from public/ (including the root and 404). Block external network requests. Scan relevant WCAG-tagged axe rules, without suppressing failures; record incomplete items for review. Test normal and expanded home states in both languages when in scope.
+- Discover HTML from the selected directory (including the root and 404). Block external network requests. Scan relevant WCAG-tagged axe rules and record incomplete items for review. Test normal and expanded home states in both languages when in scope.
 - Check reflow at 320 CSS px and simulate 200% root text size at desktop width. Also test both 320 and 390 CSS px with 125%, 150% and 200% root text size, expanding the home folders. Full mode adds text-spacing overrides. Report horizontal overflow and simple clipping proxies and capture screenshots of layout failures. These checks do not cover native browser zoom or a complete visual assessment.
 - Home keyboard checks cover skip link, focus indication, Enter/Space activation, tab order into nested disclosure, and accessibility snapshots of closed/open states. Real screen reader pronunciation and announcements are unverified. Focus styling and geometry checks are proxies, not proof of meaningful visible focus everywhere.
 - Local HTTP test server serves generated files, not actual Cloudflare headers/TLS, and permits test injection; root scan blocks the language redirect script to inspect the neutral page. Language behaviour has existing unit tests; actual live browser language/storage and production headers need separate verification. No test contacts or third-party sites are used.
 - Reports and failure screenshots are stored only under results/ and as short-lived GitHub test artifacts. Inspect violations, incomplete checks, and any unexpected failures before deciding on fixes. A failed setup is not a successful accessibility test.
 
-First implementation: source prepared; actual install, initial CI results and duration must be verified before treating the baseline as operational. No release, no formal conformance claim, no production changes.
+Both local builds use the same routes. Content-only pushes select affected routes from the tracked preview for both sets of checks. A full run checks the entire selected output. The separate public-preview audit addresses a deployed site and has its own target and indexing assumptions.
 
 ## First observed run — 10 December 2026
 

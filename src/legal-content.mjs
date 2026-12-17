@@ -205,15 +205,15 @@ export const legal = {
           "links": [
             {
               "label": "Tekninen lähdekoodi",
-              "url": "https://github.com/oikumene-works/website/tree/preview/integrated-site"
+              "websiteSource": "tree"
             },
             {
               "label": "Lisenssin soveltamisala ja poissuljetut aineistot",
-              "url": "https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md"
+              "websiteSource": "scope"
             },
             {
               "label": "Mozilla Public License 2.0",
-              "url": "https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/MPL-2.0.txt"
+              "websiteSource": "mpl"
             }
           ]
         },
@@ -541,15 +541,15 @@ export const legal = {
           "links": [
             {
               "label": "Technical source code",
-              "url": "https://github.com/oikumene-works/website/tree/preview/integrated-site"
+              "websiteSource": "tree"
             },
             {
               "label": "Licence scope and excluded material",
-              "url": "https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md"
+              "websiteSource": "scope"
             },
             {
               "label": "Mozilla Public License 2.0",
-              "url": "https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/MPL-2.0.txt"
+              "websiteSource": "mpl"
             }
           ]
         },

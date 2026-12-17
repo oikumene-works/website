@@ -93,7 +93,11 @@ test('banners, footers, public notices and indexing match each launch stage',asy
  const scripts={perspectivesScript:await read('assets/perspectives.js'),builderScript:await read('assets/prompt-builder.js'),builderStyle:await read('assets/prompt-builder.css')};
  const preview=renderSite(...args,{mode:'prelaunch',...scripts});
  const development=renderSite(...args,{mode:'development',...scripts});
- const indexed=renderSite(...args,{mode:'production',...scripts});
+ const sourceRevision='0123456789abcdef0123456789abcdef01234567';
+ const indexed=renderSite(...args,{mode:'production',sourceRevision,...scripts});
+ for(const invalid of [undefined,null,'main','preview/integrated-site','abc1234','0'.repeat(40),'z'.repeat(40),sourceRevision+'/extra']){
+  assert.throws(()=>renderSite(...args,{mode:'production',sourceRevision:invalid,...scripts}),/full source commit SHA/);
+ }
  assert.throws(()=>renderSite(...args,{mode:'unexpected'}),TypeError);
  const messages={
   fi:'Kehitysversio · <a href="https://oikumene.works/fi/">Siirry julkaistulle sivustolle</a>',
@@ -140,7 +144,10 @@ test('banners, footers, public notices and indexing match each launch stage',asy
     }
    }
    assert.equal(development[path].replace(banner,''),body,path);
-   assert.equal(indexed[path],path==='404.html'?body:body.replace(robots,''),path);
+   const repo='https://github.com/oikumene-works/website';
+   const release=body.replaceAll('preview/integrated-site',sourceRevision)
+     .replace('/LICENSES/README.md . Editorial','/LICENSES/README.md ; licence: '+repo+'/blob/'+sourceRevision+'/LICENSES/MPL-2.0.txt . Editorial');
+   assert.equal(indexed[path],path==='404.html'?release:release.replace(robots,''),path);
    assert.doesNotMatch(indexed[path],/class="preview"/,path);
    if(path!=='404.html')assert.doesNotMatch(indexed[path],/<meta name="robots"/i,path);
   }else assert.equal(indexed[path],data,path);
@@ -413,7 +420,7 @@ test('scoped licensing notices and additional permission anchors are present',as
  const notice=await readFile(join(root,'LICENSES','MPL-2.0.txt'),'utf8');
  assert.match(notice,/^Mozilla Public License Version 2\.0/);
  assert.match(notice,/Exhibit A - Source Code Form License Notice/);
- for(const path of ['src/render.mjs','src/styles.css','src/language.js','src/perspectives.js','src/prompt-builder.js','src/prompt-builder.css','src/render-builder.mjs','scripts/build.mjs','scripts/site.test.mjs','cloudflare.config.ts','.github/workflows/accessibility.yml','tools/accessibility/check.mjs'])assert.match(await readFile(join(root,path),'utf8'),/SPDX-License-Identifier: MPL-2\.0/);
+ for(const path of ['src/render.mjs','src/styles.css','src/language.js','src/perspectives.js','src/prompt-builder.js','src/prompt-builder.css','src/render-builder.mjs','scripts/build.mjs','scripts/site-files.mjs','scripts/site.test.mjs','scripts/production.test.mjs','cloudflare.config.ts','.github/workflows/accessibility.yml','tools/accessibility/check.mjs'])assert.match(await readFile(join(root,path),'utf8'),/SPDX-License-Identifier: MPL-2\.0/);
  for(const path of ['src/brand.mjs','src/content.mjs','src/legal-content.mjs','src/perspectives.mjs','src/research-prompts.mjs','src/prompt-builder.mjs','src/projects.mjs'])assert.doesNotMatch(await readFile(join(root,path),'utf8'),/^\/\/ SPDX-License-Identifier: MPL-2\.0/m);
  for(const [generated,source] of [['assets/site.css','src/styles.css'],['assets/language.js','src/language.js'],['assets/perspectives.js','src/perspectives.js'],['assets/prompt-builder.css','src/prompt-builder.css'],['assets/prompt-builder.js','src/prompt-builder.js']])assert.equal(await read(generated),await readFile(join(root,source),'utf8'));
  for(const c of Object.values(site)){

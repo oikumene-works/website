@@ -4,9 +4,19 @@ import { renderBuilder } from './render-builder.mjs';
 // Static renderer; directory, project data and page shell are independent.
 // Switch the preview to 'development' when the published home pages are live.
 export const previewMode='prelaunch';
-export function renderSite(site,projects,brand,css,language,headers,{mode=previewMode,perspectivesScript='',builderScript='',builderStyle=''}={}){
+export function renderSite(site,projects,brand,css,language,headers,{mode=previewMode,sourceRevision,perspectivesScript='',builderScript='',builderStyle=''}={}){
  if(!['prelaunch','development','production'].includes(mode))throw new TypeError('Unknown site mode');
  const indexable=mode==='production';
+ if(indexable && (typeof sourceRevision!=='string'||!/^[a-f0-9]{40}$/.test(sourceRevision)||/^0+$/.test(sourceRevision))){
+  throw new TypeError('Production needs the full source commit SHA.');
+ }
+ const ref=indexable?sourceRevision:'preview/integrated-site';
+ const repo='https://github.com/oikumene-works/website';
+ const sourceUrls={
+  tree:repo+'/tree/'+ref,
+  scope:repo+'/blob/'+ref+'/LICENSES/README.md',
+  mpl:repo+'/blob/'+ref+'/LICENSES/MPL-2.0.txt'
+ };
  const out={};
  const t=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
  // Suggest word breaks in visible headings even without a Finnish dictionary.
@@ -22,7 +32,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
  const projectPath=(c,id)=>c.projectBase+id+'/';
  const brandLink=(url,label)=>`<a href="${t(url)}" class="brand"><img class="brand-mark" src="${t(brand.markUrl)}" width="36" height="36" alt="" decoding="async"><span>${t(label)}</span></a>`;
- const head=(lang,title,otherPath=null,canIndex=indexable,withExamples=false,withBuilder=false)=>`<!doctype html>\n<!-- Technical template source: MPL-2.0. Source: https://github.com/oikumene-works/website/tree/preview/integrated-site ; scope: https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md . Editorial content and brand are separately governed. -->\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n${canIndex?'':'<meta name="robots" content="noindex, nofollow">\n'}<meta name="referrer" content="no-referrer">\n<title>${t(title)} | Oikumene</title>\n<link rel="stylesheet" href="/assets/site.css">\n${withBuilder?'<link rel="stylesheet" href="/assets/prompt-builder.css">\n':''}<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">\n${otherPath?`<link rel="alternate" hreflang="${lang==='fi'?'en':'fi'}" href="${t(otherPath)}">\n`:''}<script defer src="/assets/language.js"></script>\n${withExamples?'<script defer src="/assets/perspectives.js"></script>\n':''}${withBuilder?'<script defer src="/assets/prompt-builder.js"></script>\n':''}</head>\n`;
+ const head=(lang,title,otherPath=null,canIndex=indexable,withExamples=false,withBuilder=false)=>`<!doctype html>\n<!-- Technical template source: MPL-2.0. Source: ${sourceUrls.tree} ; scope: ${sourceUrls.scope}${indexable?' ; licence: '+sourceUrls.mpl:''} . Editorial content and brand are separately governed. -->\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n${canIndex?'':'<meta name="robots" content="noindex, nofollow">\n'}<meta name="referrer" content="no-referrer">\n<title>${t(title)} | Oikumene</title>\n<link rel="stylesheet" href="/assets/site.css">\n${withBuilder?'<link rel="stylesheet" href="/assets/prompt-builder.css">\n':''}<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">\n${otherPath?`<link rel="alternate" hreflang="${lang==='fi'?'en':'fi'}" href="${t(otherPath)}">\n`:''}<script defer src="/assets/language.js"></script>\n${withExamples?'<script defer src="/assets/perspectives.js"></script>\n':''}${withBuilder?'<script defer src="/assets/prompt-builder.js"></script>\n':''}</head>\n`;
  function banner(c){
   if(mode==='production')return '';
   if(mode==='prelaunch'){
@@ -76,7 +86,12 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
    r.description?'aria-label="'+t(r.label+' – '+r.description)+'"':''));
   return '<p class="principles-reference">'+links.join('<span aria-hidden="true">·</span>')+'</p>';
  }
- function sections(ss,paths){return ss.map(s=>'<section'+(s.id?' id="'+t(s.id)+'"':'')+'><h2>'+heading(s.heading)+'</h2>'+(s.items?.length?'<ul>'+s.items.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+s.paragraphs.map(paragraph).join('')+references(s.references,paths)+(s.links?.length?'<ul>'+s.links.map(x=>'<li>'+link(x.url,x.label)+'</li>').join('')+'</ul>':'')+(s.clauses??[]).map(clause).join('')+'</section>').join('');}
+ function sectionUrl(item){
+  if(!('websiteSource' in item))return item.url;
+  if(!Object.hasOwn(sourceUrls,item.websiteSource))throw new TypeError('Unknown website source link');
+  return sourceUrls[item.websiteSource];
+ }
+ function sections(ss,paths){return ss.map(s=>'<section'+(s.id?' id="'+t(s.id)+'"':'')+'><h2>'+heading(s.heading)+'</h2>'+(s.items?.length?'<ul>'+s.items.map(x=>'<li>'+t(x)+'</li>').join('')+'</ul>':'')+s.paragraphs.map(paragraph).join('')+references(s.references,paths)+(s.links?.length?'<ul>'+s.links.map(x=>'<li>'+link(sectionUrl(x),x.label)+'</li>').join('')+'</ul>':'')+(s.clauses??[]).map(clause).join('')+'</section>').join('');}
  function about(c){const d=c.about;return `<h1>${t(d.heading)}</h1>${d.lead?p(d.lead):''}${sections(d.sections,c.paths)}`;}
  function agape(c){
   const d=c.agape;

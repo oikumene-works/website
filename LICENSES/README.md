@@ -6,12 +6,14 @@ This is a scoped licence notice, not a licence for the whole repository. It impl
 
 - `src/render.mjs`, `src/styles.css`, `src/language.js`, `src/perspectives.js`
 - `src/render-builder.mjs`, `src/prompt-builder.js`, `src/prompt-builder.css`
-- `scripts/build.mjs`, `scripts/site.test.mjs`
+- `scripts/build.mjs`, `scripts/site-files.mjs`, `scripts/site.test.mjs`, `scripts/production.test.mjs`
 - `cloudflare.config.ts`, `.github/workflows/accessibility.yml`, `tools/accessibility/check.mjs`, `tools/accessibility/live-preview-check.mjs`, `.github/workflows/public-preview-audit.yml`
 
 These files carry SPDX-License-Identifier: MPL-2.0. The following original technical configuration files, where comments are impractical or unnecessary, are also identified by this notice: `package.json`, `tools/accessibility/package.json`, `.gitignore`, `tools/accessibility/.gitignore`, `src/preview-headers.txt`. This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with a covered file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-Generated `public/assets/site.css`, `public/assets/language.js`, `public/assets/perspectives.js`, `public/assets/prompt-builder.css`, `public/assets/prompt-builder.js` and `public/_headers` are copies of covered sources. Covered technical portions of the generated HTML derive from the renderer. The preferred source form is available in this repository; HTML comments and the bilingual rights pages identify where to find it. The generated robots directive is not a claim of exclusive rights in trivial configuration. Before production, replace the preview branch source links with a maintained public source location and verify source availability for the distributed revision. Preserve covered notices when distributing new revisions.
+The generated files under `assets/` named `site.css`, `language.js`, `perspectives.js`, `prompt-builder.css` and `prompt-builder.js` are copies of covered sources in both builds. The `_headers` files and covered technical portions of HTML also derive from covered sources. The generated robots directive makes no claim to exclusive rights in trivial configuration.
+
+The preferred source form is available in this repository. In the tracked preview, HTML comments and both rights pages refer to the review branch. In production, the corresponding links identify the exact source commit, this notice and the MPL text. Keep that revision publicly available and preserve the notices when distributing new revisions. See [Release and rollback](../docs/RELEASE.md) for reproduction and verification.
 
 ## Not covered by this notice
 

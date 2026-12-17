@@ -1,4 +1,4 @@
-# Oikumene Works website — technical scaffold 0.1.0
+# Oikumene Works website
 
 **Pre-launch preview, 17 December 2026.** The general Deep Research Prompt Builder is available in Finnish and English under For Reflection and Research. Each of the two Christian Belief Explorer questions now has its own page and an optional research prompt in Finnish and English. The separate AI reading exercise is on hold. Both About pages link only to Agape at the end of the guiding principles. The website repository is `oikumene-works/website`. The canonical CBE project remains at <https://github.com/oikumene-works/christian-belief-explorer>.
 
@@ -22,7 +22,7 @@ The third design preview and legal-information draft are integrated in this revi
 - No feedback form, API, analytics, mail delivery or server-side storage. A same-origin script chooses the language at the root from browser language settings, with English fallback; no language preference is saved. The old preview-only preference is removed on workers.dev where possible. Language links and disclosures work without JavaScript. The individual question pages load a separate local script to keep the active control visible, clear a dependent choice when its parent is deselected and copy the prompt on request. The text remains available for manual copying without JavaScript or clipboard access. The public contact address contact@oikumene.works was verified by the operator on 27 November 2026 (see main-branch docs/LEGAL_AND_COMPLIANCE.md). The separate CBE launch requirement is not changed.
 - Preview is the default. Crawlers can fetch pages to read the `noindex, nofollow` directive in the HTML and the indexing restriction in the HTTP response. Anyone with the URL can still read the preview. Never include secrets or real feedback in it.
 - Keep the existing named preview after launch. The `previewMode` in `src/render.mjs` stays `prelaunch` until the published Finnish and English home pages are live. Then change it to `development` on the preview branch and rebuild. This replaces the design notice with a link to the published home page in the corresponding language.
-- The separate renderer option `{mode:'production'}` omits the banner and allows indexing of normal pages. Tests exercise it in memory. The existing build still writes only preview files to `public/`. Production wording, source links and release authorization are separate steps.
+- The [release procedure](docs/RELEASE.md) builds a separate `dist/` directory. Production uses the approved launch wording, allows indexing of normal pages and pins the source and licence links to the full Git commit. The 404 page retains its indexing restriction.
 
 ## Local development
 
@@ -33,7 +33,9 @@ npm test
 npm run preview
 ```
 
-Open <http://127.0.0.1:8080/>. Generated files are committed in `public/` for inspection and reproducible first deployment. Edit the source, not generated HTML, then run `npm run build`. No npm dependencies are required for the static build. Optional development-only browser accessibility checks have their own locked dependencies; see [accessibility checks](tools/accessibility/README.md). Do not put credentials in the repository.
+Open <http://127.0.0.1:8080/>. Edit the source and run `npm run build` to update the tracked preview in `public/`. The static build uses Node built-ins. The [browser checks](tools/accessibility/README.md) use separate locked development dependencies. Keep credentials outside the repository.
+
+Run `npm run check:release` in a clean checkout to build and test both outputs without deploying. To build just the production directory, run `npm run build:production`. To verify that directory without rebuilding it, run `npm run test:production`. Keep `dist/` out of Git.
 
 ## Site-wide visual identity
 
@@ -45,14 +47,9 @@ The editable single source of truth is `src/brand.mjs`. Change its geometry and 
 
 The selected platform is **Cloudflare Workers + Static Assets**, in the separate **Oikumene** account. The source is this repository. `cloudflare.config.ts` explicitly names the Worker `website`, disables the retired default workers.dev host and retains Preview URLs, and configures static HTML routing and custom 404 handling. No custom domain or server-side bindings are configured.
 
-Initial Workers Builds settings (repository root, main branch):
+The non-main Workers Builds trigger runs `npm test` followed by `npx --yes cf@1.0.0-rc.2 previews deploy ./public`. The [named preview](https://preview-integrated-site-website.oikumene.workers.dev/) stays publicly readable with `noindex`.
 
-- Project name: `website`
-- Build command: `npm test` (builds the static site and runs its tests)
-- Deploy command: `npx --yes cf@1.0.0-rc.2 deploy ./public`
-- Preview command: `npx --yes cf@1.0.0-rc.2 previews deploy ./public`
-
-The pinned Cloudflare CLI release candidate supports direct deployment of an already built directory as an assets-only Worker. See [Cloudflare CLI documentation](https://developers.cloudflare.com/cf/projects/) and [programmatic configuration](https://developers.cloudflare.com/cf/projects/cloudflare-config/). The initial deployment must target the Oikumene account and workers.dev only. The CLI configuration has been prepared, but its actual cloud build, deployment, HTTP routing, and headers have not yet been verified. The preview is publicly reachable if deployed, not private; retain noindex and nofollow.
+**Keep the draft off main during preparation.** The original main trigger still deploys `public/`. This branch refuses its preview build when Workers Builds reports `main`. See [Release and rollback](docs/RELEASE.md) before any change to the main branch, trigger or domain. Domain activation and site publication need separate operator approvals.
 
 Do not add a second CLI configuration in parallel. Keep the DNS zone pending until the migration checks are complete. Do not modify Dynadot nameservers or Tuta DNS as part of this deployment. Do not enable Cloudflare Email Routing.
 

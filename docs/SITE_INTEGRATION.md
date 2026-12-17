@@ -244,3 +244,13 @@ Only the two About pages and the two definition pages changed in the generated p
 The maintainer approved “Tietoa” and “About” in the main navigation after the Finnish Contact link wrapped onto its own line on a phone. Keep “Tietoa Oikumenesta” and “About Oikumene” in the page headings and footer links. The existing text size, spacing, touch targets and wrapping at larger text sizes remain unchanged.
 
 All 27 local tests passed. Compared with a2b06d2, the generated files differ only in that one header label on each of the 36 localized pages. The language chooser, 404 page and shared assets are unchanged. The site remains in prelaunch mode.
+
+## Separate production build — 17 December 2026
+
+After the navigation review at dbc811b the maintainer confirmed the first release content and requested technical preparation. The two example questions, their optional research instructions, the general builder and Agape in both languages are included. Keep the reader exercise and claim tool out of this release.
+
+Use the [release and rollback procedure](RELEASE.md). In a clean checkout, `npm run check:release` builds and verifies the tracked preview in `public/` and the separate production files in `dist/`. The latter carry the full Git SHA in every source notice and both rights pages. The output is reproducible without storing a self-referential commit ID in Git. The preview retains its branch links and indexing restrictions. The two browser runs use separate reports.
+
+Local checks passed for 38 pages in each output, 27 site tests and four production tests including 680 internal references. The preview files matched dbc811b byte for byte. Isolated tests rejected a dirty source, mismatched CI revisions, a preview page and an extra file in the release directory, and the legacy main Workers Builds command. Rebuilding restored the same files.
+
+No production or domain action is approved. The current main trigger still targets the preview directory. Keep the draft off main and address that trigger under the release plan. Next review the effects of the new tools on privacy, rights and AI disclosures, then update the live audit and verify the candidate before domain work. Keep the preview in prelaunch mode until the published home pages work.
