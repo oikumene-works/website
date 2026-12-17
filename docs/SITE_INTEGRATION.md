@@ -208,4 +208,6 @@ Local checks passed on 36 HTML pages with 23 site tests, 106 axe scans and 392 l
 
 The four question pages now offer two independent disclosures under the copy button. “Miten käytän tutkimusohjetta?” explains how to paste and send the prompt, including an optional step for services that let readers adjust thinking time. “Näytä kopioitava teksti” opens the exact text to copy. Without JavaScript or after a clipboard error, the first step explains how to copy the text manually. The short note about differences between answers and checking sources is visible with both disclosures closed.
 
+The introduction above the button makes clear that readers can review the prompt and use it as written or edit it freely. A text editor and the AI service’s message box are examples. Step 1 reminds readers to copy their edited version if they used a separate editor. Step 5 simply says to send the message when ready.
+
 The Finnish wording and the English draft live together in `src/research-prompts.mjs`. All four prompts match [revision 9cddfe5](https://github.com/oikumene-works/website/commit/9cddfe5afa36b8a0a85cf09237bcc04647b5f032) byte for byte. Use `#tutkimusohje` or `#research-prompt` on a question URL to review the section directly. The separate reader exercise remains on hold. The change is confined to the prelaunch preview.

@@ -220,12 +220,16 @@ test('reader instructions and visible notes stay outside the copyable research p
    const section=html.split('<section class="research" id="'+r.anchor+'">')[1].split('</section>')[0];
    const labels=[...section.matchAll(/<summary><span>([^<]+)<\/span><\/summary>/g)].map(m=>m[1]);
    assert.deepEqual(labels,[r.help.title,r.show]);
-   assert.equal((section.match(/<li>/g)||[]).length,5);
+   const steps=[...section.matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1]);
+   assert.equal(steps.length,5);
+   assert.ok(section.split('<button')[0].includes('<p>'+r.editing+'</p>'));
+   assert.ok(steps[0].includes(r.help.editor));
+   assert.equal(steps[4],r.help.steps.at(-1));
    assert.ok(section.includes('class="copy-with-button" hidden'));
    assert.ok(section.includes('class="copy-by-hand">'));
    for(const shortcut of ['Ctrl+V','⌘+V',c.locale==='fi'?'Liitä':'Paste'])assert.ok(section.includes('<strong>'+shortcut+'</strong>'));
    const prompt=section.match(/<pre translate="no">([^<]+)<\/pre>/)[1];
-   assert.ok(!prompt.includes(r.help.privacy));
+   for(const line of [r.intro,r.editing,r.help.privacy,r.help.editor,r.help.steps.at(-1)])assert.ok(!prompt.includes(line));
    const after=section.split('</details>').at(-1);
    for(const note of r.notice)assert.ok(after.includes(note)&&!prompt.includes(note));
   }

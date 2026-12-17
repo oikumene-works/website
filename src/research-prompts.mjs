@@ -7,7 +7,8 @@ export const researchPrompts = {
   fi: {
     anchor: 'tutkimusohje',
     heading: 'Tutkimusohje tekoälylle',
-    intro: 'Voit liittää ohjeen valitsemaasi tekoälypalveluun. Mukana ovat kysymys ja kaikki vastausvaihtoehdot. Omat valintasi jäävät pois.',
+    intro: 'Tutkimusohjeessa ovat mukana kysymys ja kaikki vastausvaihtoehdot. Omat valintasi jäävät pois.',
+    editing: 'Voit tutustua ohjeeseen ennen kopiointia ja käyttää sitä sellaisenaan tai muokata sitä vapaasti esimerkiksi omassa tekstieditorissasi tai tekoälypalvelun viestikentässä.',
     copy: copyFi,
     show: showFi,
     copied: 'Ohje kopioitu leikepöydälle.',
@@ -17,11 +18,12 @@ export const researchPrompts = {
       button: ['Valitse ', {strong: copyFi}, '.'],
       manual: ['Avaa ', {strong: showFi}, ' ja kopioi teksti.'],
       privacy: 'Kopiointi ei vielä lähetä mitään tekoälypalveluun.',
+      editor: 'Jos muokkaat ohjetta omassa tekstieditorissasi, kopioi lopuksi muokkaamasi teksti.',
       steps: [
         'Aloita uusi keskustelu valitsemassasi tekoälypalvelussa.',
         ['Napsauta kohtaa, johon kirjoittaisit viestisi, ja paina ', {strong: 'Ctrl+V'}, ' (Macissa ', {strong: '⌘+V'}, '). Puhelimessa paina samaa kohtaa hetken ajan ja valitse ', {strong: 'Liitä'}, '.'],
         'Jos palvelussa voi valita, kuinka pitkään tekoäly pohtii vastaustaan, voit kokeilla perusteellisempaa vaihtoehtoa. Jos tällaista valintaa ei näy, voit jatkaa suoraan.',
-        'Lähetä viesti. Teksti on valmis sellaisenaan.'
+        'Kun olet valmis, lähetä viesti.'
       ]
     },
     notice: [
@@ -79,7 +81,8 @@ Kerro lopuksi, mitkä olennaiset kysymykset jäävät tutkimuksesi jälkeen avoi
   en: {
     anchor: 'research-prompt',
     heading: 'Research prompt for AI',
-    intro: 'You can paste this prompt into an AI service of your choice. It includes the question and all the options. Your selections are left out.',
+    intro: 'The research prompt includes the question and all the answer options. Your selections are left out.',
+    editing: 'You can review the prompt before copying it. You can use it as is or edit it freely, for example in your own text editor or in the AI service’s message box.',
     copy: copyEn,
     show: showEn,
     copied: 'Prompt copied to the clipboard.',
@@ -89,11 +92,12 @@ Kerro lopuksi, mitkä olennaiset kysymykset jäävät tutkimuksesi jälkeen avoi
       button: ['Select ', {strong: copyEn}, '.'],
       manual: ['Open ', {strong: showEn}, ' and copy the text.'],
       privacy: 'Copying alone does not send anything to an AI service.',
+      editor: 'If you edit the prompt in your own text editor, copy the revised text when you’re done.',
       steps: [
         'Start a new chat in the AI service of your choice.',
         ['Click where you would type your message and press ', {strong: 'Ctrl+V'}, ' (', {strong: '⌘+V'}, ' on a Mac). On a phone, touch and hold the same spot, then select ', {strong: 'Paste'}, '.'],
         'If the service lets you choose how long the AI spends thinking about its answer, you can try giving it more time. If you don’t see that option, just move on to the next step.',
-        'Send the message. The text is ready to use as it is.'
+        'When you’re ready, send the message.'
       ]
     },
     notice: [
