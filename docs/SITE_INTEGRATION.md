@@ -254,3 +254,9 @@ Use the [release and rollback procedure](RELEASE.md). In a clean checkout, `npm 
 Local checks passed for 38 pages in each output, 27 site tests and four production tests including 680 internal references. The preview files matched dbc811b byte for byte. Isolated tests rejected a dirty source, mismatched CI revisions, a preview page and an extra file in the release directory, and the legacy main Workers Builds command. Rebuilding restored the same files.
 
 No production or domain action is approved. The current main trigger still targets the preview directory. Keep the draft off main and address that trigger under the release plan. Next review the effects of the new tools on privacy, rights and AI disclosures, then update the live audit and verify the candidate before domain work. Keep the preview in prelaunch mode until the published home pages work.
+
+## Review of the two questions, research prompts and Agape — 17 December 2026
+
+[Section 22 of the legal record](LEGAL_AND_COMPLIANCE.md#22-review-of-the-new-tools-and-texts) covers both languages at cb14fdc. It records the local data flows, the six historical passages, Agape references, the existing permissions and the assessment of AI transparency. The README now distinguishes the adapted CBE material from new website text.
+
+The proposed clarification about AI in the comparisons and optional reminder before pasting are for the maintainer to consider. No reader-facing changes or new licence grants were made. Next update the hosted preview audit under the [release procedure](RELEASE.md). Domain activation and publication still require separate operator approval.
