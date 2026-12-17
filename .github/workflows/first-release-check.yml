@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MPL-2.0
+# One-time, read-only verification of the approved first release and its separate preview.
+name: First release verification
+on:
+  push:
+    branches: [preview/integrated-site]
+    paths: ['.github/workflows/first-release-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: production
+            revision: 'bd0974edb778d8701f0ff3691a331f311caad35e'
+            origin: 'https://oikumene.works'
+          - mode: preview
+            revision: ${{ github.sha }}
+            origin: 'https://preview-integrated-site-website.oikumene.workers.dev'
+    env:
+      AUDIT_ORIGIN: ${{ matrix.origin }}
+      AUDIT_REVISION: ${{ matrix.revision }}
+      AUDIT_MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Verify the selected commit and the production digest
+        run: |
+          test "$(git rev-parse HEAD)" = "$AUDIT_REVISION"
+          # The triggering preview commit differs from the published checkout.
+          if [ "$AUDIT_MODE" = production ]; then
+            env -u GITHUB_SHA npm run check:release
+            (cd dist && find . -type f -printf '%P\n' | LC_ALL=C sort | xargs sha256sum | sha256sum) | grep '^d6cc10cc101b5567b08bb2eea14c264abbc450703df5f5faec7b19bb2f482634 '
+          else
+            npm run check:release
+          fi
+      - name: Install locked audit dependencies and Chromium
+        working-directory: tools/accessibility
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify the published site
+        if: matrix.mode == 'production'
+        run: |
+          test "$(git rev-parse HEAD)" = "$AUDIT_REVISION"
+          env -u GITHUB_SHA node tools/accessibility/live-preview-check.mjs "$AUDIT_ORIGIN" --production
+      - name: Check HTTP redirects including paths and query strings
+        if: always() && matrix.mode == 'production'
+        run: |
+          for path in '/' '/fi/' '/en/' '/fi/nakemyksia/?test=1'; do
+            response=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code} %{redirect_url}' "http://oikumene.works$path")
+            echo "$response"
+            test "$response" = "301 $AUDIT_ORIGIN$path" || test "$response" = "308 $AUDIT_ORIGIN$path"
+          done
+      - name: Verify the development preview once the build is visible
+        if: matrix.mode == 'preview'
+        run: |
+          for attempt in {1..30}; do
+            if curl -fsS --max-time 12 "$AUDIT_ORIGIN/fi/" | cmp -s public/fi/index.html -; then
+              break
+            fi
+            sleep 10
+          done
+          node tools/accessibility/live-preview-check.mjs "$AUDIT_ORIGIN"
+      - name: Save audit results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: first-release-${{ matrix.mode }}
+          path: tools/accessibility/results/live-*.json
+          if-no-files-found: warn
+          retention-days: 7

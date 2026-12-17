@@ -2,8 +2,8 @@
 import { renderBuilder } from './render-builder.mjs';
 
 // Static renderer; directory, project data and page shell are independent.
-// Switch the preview to 'development' when the published home pages are live.
-export const previewMode='prelaunch';
+// The separate development preview links to the published home in each language.
+export const previewMode='development';
 export function renderSite(site,projects,brand,css,language,headers,{mode=previewMode,sourceRevision,perspectivesScript='',builderScript='',builderStyle=''}={}){
  if(!['prelaunch','development','production'].includes(mode))throw new TypeError('Unknown site mode');
  const indexable=mode==='production';
