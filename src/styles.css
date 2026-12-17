@@ -117,10 +117,18 @@ footer{border-top:1px solid var(--border);padding-block:1.6rem;background:var(--
 .voice .reference{font-size:.9em;margin:0}
 .question-contact{margin-top:2rem}
 .question-contact p{margin:.25rem 0 0}
-.research{border-block:1px solid var(--border);padding-bottom:.35rem}
+.research{border-block:1px solid var(--border);padding-bottom:.35rem;scroll-margin-block-start:1rem}
 .research h2{margin-top:1.25rem}
 .copy-row{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
 .copy-prompt{border:1px solid var(--accent-dark);border-radius:.32rem;background:var(--accent-dark);color:var(--paper);font:inherit;font-weight:600;line-height:1.4;padding:.7rem 1rem;max-width:100%;overflow-wrap:anywhere;cursor:pointer}
 .copy-prompt:hover{background:#0f3833}
 .research summary{color:var(--accent-dark)}
+.prompt-help{margin-top:.45rem}
+.prompt-help ol{padding-inline-start:1.55em;margin:.2rem 0 1.15rem}
+.prompt-help li+li{margin-top:.65rem}
+.prompt-help li::marker{font-weight:600;color:var(--accent-dark)}
+.prompt-text,.prompt-notice{border-top:1px solid var(--border)}
+.prompt-notice{padding-block:.9rem .7rem}
+.prompt-notice p{margin:0}
+.prompt-notice p+p{margin-top:.65rem}
 .research pre{max-width:100%;margin:0 0 1rem;padding:1rem;background:var(--paper);border-left:3px solid var(--accent);white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.6;-webkit-user-select:all;user-select:all}

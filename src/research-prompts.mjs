@@ -1,13 +1,33 @@
 // Shared editorial copy. The renderer inserts each question and its choices
 // from the same data used to display them. Finnish follows the tested prompt.
+const copyFi = 'Kopioi tutkimusohje', showFi = 'Näytä kopioitava teksti';
+const copyEn = 'Copy research prompt', showEn = 'Show the text to copy';
+
 export const researchPrompts = {
   fi: {
+    anchor: 'tutkimusohje',
     heading: 'Tutkimusohje tekoälylle',
     intro: 'Voit liittää ohjeen valitsemaasi tekoälypalveluun. Mukana ovat kysymys ja kaikki vastausvaihtoehdot. Omat valintasi jäävät pois.',
-    copy: 'Kopioi tutkimusohje',
-    show: 'Lue ohje',
+    copy: copyFi,
+    show: showFi,
     copied: 'Ohje kopioitu leikepöydälle.',
-    manual: 'Automaattinen kopiointi ei onnistunut. Kopioi alla oleva teksti itse.',
+    manual: `Automaattinen kopiointi ei onnistunut. Kopioi teksti kohdasta ”${showFi}”.`,
+    help: {
+      title: 'Miten käytän tutkimusohjetta?',
+      button: ['Valitse ', {strong: copyFi}, '.'],
+      manual: ['Avaa ', {strong: showFi}, ' ja kopioi teksti.'],
+      privacy: 'Kopiointi ei vielä lähetä mitään tekoälypalveluun.',
+      steps: [
+        'Aloita uusi keskustelu valitsemassasi tekoälypalvelussa.',
+        ['Napsauta kohtaa, johon kirjoittaisit viestisi, ja paina ', {strong: 'Ctrl+V'}, ' (Macissa ', {strong: '⌘+V'}, '). Puhelimessa paina samaa kohtaa hetken ajan ja valitse ', {strong: 'Liitä'}, '.'],
+        'Jos palvelussa voi valita, kuinka pitkään tekoäly pohtii vastaustaan, voit kokeilla perusteellisempaa vaihtoehtoa. Jos tällaista valintaa ei näy, voit jatkaa suoraan.',
+        'Lähetä viesti. Teksti on valmis sellaisenaan.'
+      ]
+    },
+    notice: [
+      'Samalla tutkimusohjeella voi saada hyvinkin erilaisia vastauksia. Käytetty tekoälymalli ja tilaukseen sisältyvät ominaisuudet voivat vaikuttaa esimerkiksi siihen, mitä näkemyksiä tekoäly käsittelee ja mitä lähteitä se pystyy tarkistamaan.',
+      'Tekoäly voi myös erehtyä. Itsellesi tärkeät väitteet kannattaa tarkistaa alkuperäisistä lähteistä.'
+    ],
     start: `Haluan tutkia perusteellisesti seuraavaa kristilliseen uskoon liittyvää kysymystä ja siihen liittyviä erilaisia näkemyksiä.
 
 Tavoitteeni on ymmärtää, millaisiin käsityksiin eri kristityt ovat päätyneet, millä perusteilla ja millaisia ongelmia heidän päättelyynsä mahdollisesti liittyy. Haluan muodostaa oman käsitykseni asiasta itse.
@@ -57,12 +77,29 @@ Selitä käyttämäsi teologiset ja muut erikoiskäsitteet.
 Kerro lopuksi, mitkä olennaiset kysymykset jäävät tutkimuksesi jälkeen avoimiksi.`
   },
   en: {
+    anchor: 'research-prompt',
     heading: 'Research prompt for AI',
     intro: 'You can paste this prompt into an AI service of your choice. It includes the question and all the options. Your selections are left out.',
-    copy: 'Copy research prompt',
-    show: 'Read the prompt',
+    copy: copyEn,
+    show: showEn,
     copied: 'Prompt copied to the clipboard.',
-    manual: 'Automatic copying failed. Please copy the text below manually.',
+    manual: `Automatic copying failed. Copy the text under “${showEn}” manually.`,
+    help: {
+      title: 'How do I use the research prompt?',
+      button: ['Select ', {strong: copyEn}, '.'],
+      manual: ['Open ', {strong: showEn}, ' and copy the text.'],
+      privacy: 'Copying alone does not send anything to an AI service.',
+      steps: [
+        'Start a new chat in the AI service of your choice.',
+        ['Click where you would type your message and press ', {strong: 'Ctrl+V'}, ' (', {strong: '⌘+V'}, ' on a Mac). On a phone, touch and hold the same spot, then select ', {strong: 'Paste'}, '.'],
+        'If the service lets you choose how long the AI spends thinking about its answer, you can try giving it more time. If you don’t see that option, just move on to the next step.',
+        'Send the message. The text is ready to use as it is.'
+      ]
+    },
+    notice: [
+      'The same research prompt can produce very different answers. The AI model and the features included in your plan can affect which views the AI discusses and which sources it can check.',
+      'AI can also make mistakes. It’s worth checking the claims that matter to you against the original sources.'
+    ],
     start: `I want to explore the following question about the Christian faith in depth, along with different views on it.
 
 My aim is to understand what conclusions different Christians have reached, why they hold those views and what problems there might be in their reasoning. I want to make up my own mind.

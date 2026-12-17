@@ -25,18 +25,25 @@
   if (!research) return;
   const button = research.querySelector('.copy-prompt');
   const status = research.querySelector('[role="status"]');
-  const preview = research.querySelector('details');
-  const text = preview.querySelector('pre');
+  const text = research.querySelector('pre');
+  const preview = text.closest('details');
+  function showCopyStep(useButton) {
+    research.querySelector('.copy-by-hand').hidden = useButton;
+    research.querySelector('.copy-with-button').hidden = !useButton;
+  }
   button.addEventListener('click', async () => {
     status.textContent = '';
     try {
       await navigator.clipboard.writeText(text.textContent);
       status.textContent = button.dataset.copied;
+      showCopyStep(true);
     } catch {
+      showCopyStep(false);
       preview.open = true;
       status.textContent = button.dataset.manual;
       window.getSelection()?.selectAllChildren(text);
     }
   });
   button.hidden = false;
+  showCopyStep(true);
 })();

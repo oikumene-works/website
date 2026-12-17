@@ -212,6 +212,25 @@ test('CBE indices lead to separate questions with all 11 outcomes and their sour
   }
  }
 });
+test('reader instructions and visible notes stay outside the copyable research prompt',async()=>{
+ for(const c of Object.values(site)){
+  const d=c.perspectives,r=d.research;
+  for(const id of d.topics){
+   const html=await read(fileFor(questionPath(c,id)));
+   const section=html.split('<section class="research" id="'+r.anchor+'">')[1].split('</section>')[0];
+   const labels=[...section.matchAll(/<summary><span>([^<]+)<\/span><\/summary>/g)].map(m=>m[1]);
+   assert.deepEqual(labels,[r.help.title,r.show]);
+   assert.equal((section.match(/<li>/g)||[]).length,5);
+   assert.ok(section.includes('class="copy-with-button" hidden'));
+   assert.ok(section.includes('class="copy-by-hand">'));
+   for(const shortcut of ['Ctrl+V','⌘+V',c.locale==='fi'?'Liitä':'Paste'])assert.ok(section.includes('<strong>'+shortcut+'</strong>'));
+   const prompt=section.match(/<pre translate="no">([^<]+)<\/pre>/)[1];
+   assert.ok(!prompt.includes(r.help.privacy));
+   const after=section.split('</details>').at(-1);
+   for(const note of r.notice)assert.ok(after.includes(note)&&!prompt.includes(note));
+  }
+ }
+});
 test('a single plain-text research prompt uses the shared guide and the full question, never a personal result',async()=>{
  for(const c of Object.values(site)){
   const d=c.perspectives,guide=d.research;

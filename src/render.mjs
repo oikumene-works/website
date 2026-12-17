@@ -58,6 +58,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   if(typeof value==='string')return t(value);
   return value.map(part=>{
    if(typeof part==='string')return t(part);
+   if('strong' in part)return '<strong>'+t(part.strong)+'</strong>';
    if('prelaunch' in part)return t(mode==='prelaunch'?part.prelaunch:part.afterLaunch);
    return link(part.url,part.label);
   }).join('');
@@ -82,6 +83,12 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   return `<div class="perspectives"><h1>${heading(d.heading)}</h1>`+p(d.intro,'lead')
    +p(d.privacy,'aside')+`<ul class="topic-list">${entries.join('')}</ul>`+contactLink(c)+'</div>';
  }
+ function promptHelp(help){
+  return `<details class="folder prompt-help"><summary><span>${t(help.title)}</span></summary><ol>`
+   +`<li><span class="copy-with-button" hidden>${inlineText(help.button)}</span>`
+   +`<span class="copy-by-hand">${inlineText(help.manual)}</span> ${t(help.privacy)}</li>`
+   +help.steps.map(step=>'<li>'+inlineText(step)+'</li>').join('')+'</ol></details>';
+ }
  // Assemble the fixed, inspectable prompt before any reader has made a choice.
  // No selected answer, comparison, profile or service-specific markup is used.
  function research(d,q){
@@ -94,10 +101,12 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   }
   parts.push(r.end);
   const text=parts.join('\n\n');
-  return `<section class="research"><h2>${t(r.heading)}</h2>`+p(r.intro)
+  return `<section class="research" id="${t(r.anchor)}"><h2>${t(r.heading)}</h2>`+p(r.intro)
    +`<div class="copy-row"><button type="button" class="copy-prompt" hidden data-copied="${t(r.copied)}" data-manual="${t(r.manual)}">${t(r.copy)}</button>`
    +'<span class="aside" role="status" aria-atomic="true"></span></div>'
-   +`<details class="folder"><summary><span>${t(r.show)}</span></summary><pre translate="no">${t(text)}</pre></details></section>`;
+   +promptHelp(r.help)
+   +`<details class="folder prompt-text"><summary><span>${t(r.show)}</span></summary><pre translate="no">${t(text)}</pre></details>`
+   +'<div class="prompt-notice aside">'+r.notice.map(line=>p(line)).join('')+'</div></section>';
  }
  function question(c,id){
   const d=c.perspectives,q=d[id];

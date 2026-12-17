@@ -138,8 +138,25 @@ async function checkQuestions(page,route){
     const values=name==='conscience'?['yes','no','unsettled']:['decisive','preference','none','unsettled','missing'];
     const copy=page.locator('.copy-prompt');
     const status=page.locator('.research [role="status"]');
+    const help=page.locator('.prompt-help > summary');
+    const preview=page.locator('.prompt-text > summary');
+    const steps=page.locator('.prompt-help li:visible');
     const text=await page.locator('.research pre').textContent();
     assert.ok(text);
+    assert.ok(await page.locator('.prompt-notice').isVisible());
+    await toggle(help,'Enter');
+    assert.equal(await steps.count(),5);
+    assert.equal(await steps.first().locator('strong:visible').innerText(),await copy.innerText());
+    assert.ok(!await page.locator('.research pre').isVisible());
+    await page.keyboard.press('Tab');
+    assert.ok(await preview.evaluate(el=>el===document.activeElement));
+    await toggle(preview,'Space');
+    assert.ok(await page.locator('.research pre').isVisible());
+    await toggle(help,'Space');
+    assert.equal(await steps.count(),0);
+    assert.ok(await page.locator('.research pre').isVisible());
+    await toggle(preview,'Enter');
+    record.steps.push('separate keyboard access to reader instructions and prompt text');
     // Intercept writes in this isolated test page. Never touch the host clipboard.
     await page.evaluate(()=>{
       window.testWrites=[];
@@ -185,8 +202,10 @@ async function checkQuestions(page,route){
     });
     record.steps.push('last answer kept in view at 320px');
     await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('test denial');};});
+    await toggle(help,'Enter');
     await copy.click();
     assert.equal(await status.textContent(),await copy.getAttribute('data-manual'));
+    assert.equal(await steps.first().locator('strong:visible').innerText(),await preview.innerText());
     assert.ok(await page.locator('.research pre').isVisible());
     assert.equal(await page.evaluate(()=>window.getSelection().toString()),text);
     assert.equal(await page.locator('.comparison:visible').count(),1);
