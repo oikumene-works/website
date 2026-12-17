@@ -9,6 +9,7 @@ import { runInNewContext } from 'node:vm';
 import { site } from '../src/content.mjs';
 import { projects } from '../src/projects.mjs';
 import { brand } from '../src/brand.mjs';
+import { beforePaste } from '../src/research-prompts.mjs';
 import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
@@ -227,6 +228,8 @@ test('CBE indices lead to separate questions with all 11 outcomes and their sour
    assert.doesNotMatch(html,/\bundefined\b|\bnull\b|\son[a-z]+="|<details\b[^>]*\bopen\b/i);
    assert.equal((html.match(/class="follow-up"/g)||[]).length,q.followUp?1:0);
    assert.equal((html.match(/class="comparison"/g)||[]).length,count);
+   assert.match(d.editorial,c.locale==='fi'?/etukäteen tekoälyn avulla/:/used AI .* in advance/);
+   assert.equal(html.split('<p class="aside">'+d.editorial+'</p><section class="voice">').length-1,count);
    assert.equal(new Set(q.voices.map(v=>v.name)).size,3);
    for(const v of q.voices){
     assert.equal(new URL(v.href).protocol,'https:');
@@ -270,6 +273,23 @@ test('only explicit research additions are offered in a closed disclosure, separ
      assert.ok(!prompt.includes(text));
     }
    }
+  }
+ }
+});
+test('both tools show the privacy reminder before the paste shortcut in the help only',async()=>{
+ for(const c of Object.values(site)){
+  const reminder=beforePaste[c.locale];
+  assert.ok(reminder);
+  const checkHelp=(html,selector)=>{
+   const help=html.match(selector)?.[1];
+   assert.ok(help?.includes(reminder));
+   assert.equal(html.split(reminder).length-1,1);
+   const step=help.split('</li>').find(s=>s.includes(reminder));
+   assert.ok(step.indexOf(reminder)<step.indexOf('<strong>Ctrl+V</strong>'));
+  };
+  checkHelp(await read(fileFor(c.paths.builder)),/<dialog id="instructions"[^>]*>([\s\S]*?)<\/dialog>/);
+  for(const id of c.perspectives.topics){
+   checkHelp(await read(fileFor(questionPath(c,id))),/<details class="folder prompt-help">([\s\S]*?)<\/details>/);
   }
  }
 });

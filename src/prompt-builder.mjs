@@ -1,6 +1,8 @@
 // Editorial copy for the two local prompt builders. The Finnish prompt follows
 // the approved standalone prototype. Keep each option together with its reason
 // and the actual passage added to the prompt.
+import { beforePaste } from './research-prompts.mjs';
+
 export const builders = {
   fi: {
     path: '/fi/tutkimusohje/',
@@ -13,7 +15,7 @@ export const builders = {
       'Kirjoita aihe tai kysymys esimerkin tilalle. Voit halutessasi antaa lisätietoja tai vaihtaa vastauksen kielen.',
       ['Oletusvalinnoilla pääset alkuun. Jos muutat valintoja, näet samalla, miten tutkimusohje muuttuu. ', {strong:'Miksi?'}, ' avaa valinnan perustelun.'],
       'Lue valmis ohje. Voit kopioida sen leikepöydälle tai tallentaa sen tekstitiedostona. Voit muokata tekstiä vapaasti esimerkiksi omassa tekstieditorissasi. Kopioi silloin lopuksi muokkaamasi versio.',
-      ['Aloita uusi keskustelu valitsemassasi tekoälypalvelussa. Napsauta viestikenttää ja paina ', {strong:'Ctrl+V'}, ' (Macissa ', {strong:'⌘+V'}, '). Puhelimessa paina kenttää hetken ajan ja valitse ', {strong:'Liitä'}, '.'],
+      ['Aloita uusi keskustelu valitsemassasi tekoälypalvelussa. ', beforePaste.fi, ' Napsauta viestikenttää ja paina ', {strong:'Ctrl+V'}, ' (Macissa ', {strong:'⌘+V'}, '). Puhelimessa paina kenttää hetken ajan ja valitse ', {strong:'Liitä'}, '.'],
       'Kun olet valmis, lähetä viesti.'
     ],
     notice: 'Tekoälypalvelut voivat toteuttaa saman pyynnön eri tavoin. Itsellesi tärkeät väitteet kannattaa tarkistaa alkuperäisistä lähteistä.',
@@ -206,7 +208,7 @@ export const builders = {
       'Replace the example with your topic or question. If you like, add some background or choose a different language for the response.',
       ['The default options are enough to get started. As you change them, you can see how they affect the prompt. Select ', {strong:'Why?'}, ' to find out what an option is for.'],
       'Read the finished prompt. You can copy it to the clipboard or save it as a text file. Feel free to edit it, for example in your own text editor. If you do, copy the edited version when you are ready.',
-      ['Start a new chat in an AI service of your choice. Click the message box and press ', {strong:'Ctrl+V'}, ' (', {strong:'⌘+V'}, ' on a Mac). On a phone, touch and hold the message box, then select ', {strong:'Paste'}, '.'],
+      ['Start a new chat in an AI service of your choice. ', beforePaste.en, ' Click the message box and press ', {strong:'Ctrl+V'}, ' (', {strong:'⌘+V'}, ' on a Mac). On a phone, touch and hold the message box, then select ', {strong:'Paste'}, '.'],
       'When you are ready, send the message.'
     ],
     notice: 'AI services may respond to the same request in different ways. It is worth checking claims that matter to you against the original sources.',

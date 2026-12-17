@@ -3,6 +3,12 @@
 const copyFi = 'Kopioi tutkimusohje', showFi = 'Näytä kopioitava teksti';
 const copyEn = 'Copy research prompt', showEn = 'Show the text to copy';
 
+// Reader guidance shared by both tools, outside the prompt itself.
+export const beforePaste = {
+  fi: 'Tarkista ennen ohjeen liittämistä, ettei siinä ole tietoja, joita et halua antaa tekoälypalvelulle.',
+  en: 'Before you paste the prompt, check that it contains only information you’re willing to share with the AI service.'
+};
+
 export const researchPrompts = {
   fi: {
     anchor: 'tutkimusohje',
@@ -33,7 +39,7 @@ export const researchPrompts = {
       editor: 'Jos muokkaat ohjetta omassa tekstieditorissasi, kopioi lopuksi muokkaamasi teksti.',
       steps: [
         'Aloita uusi keskustelu valitsemassasi tekoälypalvelussa.',
-        ['Napsauta kohtaa, johon kirjoittaisit viestisi, ja paina ', {strong: 'Ctrl+V'}, ' (Macissa ', {strong: '⌘+V'}, '). Puhelimessa paina samaa kohtaa hetken ajan ja valitse ', {strong: 'Liitä'}, '.'],
+        [beforePaste.fi, ' Napsauta kohtaa, johon kirjoittaisit viestisi, ja paina ', {strong: 'Ctrl+V'}, ' (Macissa ', {strong: '⌘+V'}, '). Puhelimessa paina samaa kohtaa hetken ajan ja valitse ', {strong: 'Liitä'}, '.'],
         'Jos palvelussa voi valita, kuinka pitkään tekoäly pohtii vastaustaan, voit kokeilla perusteellisempaa vaihtoehtoa. Jos tällaista valintaa ei näy, voit jatkaa suoraan.',
         'Kun olet valmis, lähetä viesti.'
       ]
@@ -119,7 +125,7 @@ Kerro lopuksi, mitkä olennaiset kysymykset jäävät tutkimuksesi jälkeen avoi
       editor: 'If you edit the prompt in your own text editor, copy the revised text when you’re done.',
       steps: [
         'Start a new chat in the AI service of your choice.',
-        ['Click where you would type your message and press ', {strong: 'Ctrl+V'}, ' (', {strong: '⌘+V'}, ' on a Mac). On a phone, touch and hold the same spot, then select ', {strong: 'Paste'}, '.'],
+        [beforePaste.en, ' Click where you would type your message and press ', {strong: 'Ctrl+V'}, ' (', {strong: '⌘+V'}, ' on a Mac). On a phone, touch and hold the same spot, then select ', {strong: 'Paste'}, '.'],
         'If the service lets you choose how long the AI spends thinking about its answer, you can try giving it more time. If you don’t see that option, just move on to the next step.',
         'When you’re ready, send the message.'
       ]

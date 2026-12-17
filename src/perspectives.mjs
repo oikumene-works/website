@@ -37,7 +37,7 @@ export const perspectives = {
     change: 'Vaihda vastausta',
     follow: 'Jatkokysymys',
     compare: 'Kolme näkökulmaa',
-    editorial: 'Tiivistelmät ja vertailut ovat Oikumenen. Lähdetekstit ovat englanniksi. Voit käyttää niiden lukemiseen selaimesi käännöstoimintoa.',
+    editorial: 'Oikumene on laatinut tiivistelmät ja vertailut etukäteen tekoälyn avulla. Lähdetekstit ovat englanniksi. Voit käyttää niiden lukemiseen selaimesi käännöstoimintoa.',
     contact: 'Anna palautetta kysymyksistä',
     feedback: 'Omaa vastaustasi ei tarvitse kertoa.',
     conscience: {
@@ -164,7 +164,7 @@ Selvitä, vaikuttaako tämä ero eri näkemysten mukaan yksimielisyyden itsenäi
     change: 'Change answer',
     follow: 'Follow-up question',
     compare: 'Three perspectives',
-    editorial: 'Oikumene wrote the summaries and comparisons. The links lead to English translations.',
+    editorial: 'Oikumene used AI to prepare these summaries and comparisons in advance. The links lead to English translations.',
     contact: 'Give feedback on the questions',
     feedback: 'You don’t need to share your answer.',
     conscience: {

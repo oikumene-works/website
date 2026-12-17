@@ -260,3 +260,11 @@ No production or domain action is approved. The current main trigger still targe
 [Section 22 of the legal record](LEGAL_AND_COMPLIANCE.md#22-review-of-the-new-tools-and-texts) covers both languages at cb14fdc. It records the local data flows, the six historical passages, Agape references, the existing permissions and the assessment of AI transparency. The README now distinguishes the adapted CBE material from new website text.
 
 The proposed clarification about AI in the comparisons and optional reminder before pasting are for the maintainer to consider. No reader-facing changes or new licence grants were made. Next update the hosted preview audit under the [release procedure](RELEASE.md). Domain activation and publication still require separate operator approval.
+
+## Approved comparison and prompt guidance — 17 December 2026
+
+The maintainer accepted both suggestions in [section 22](LEGAL_AND_COMPLIANCE.md#22-review-of-the-new-tools-and-texts). Each historical comparison now opens with “Oikumene on laatinut tiivistelmät ja vertailut etukäteen tekoälyn avulla.” or “Oikumene used AI to prepare these summaries and comparisons in advance.” The source-language guidance follows as before.
+
+The five-step instructions for the two questions and the general builder share one reminder in `src/research-prompts.mjs`, just before the paste instructions. It reads “Tarkista ennen ohjeen liittämistä, ettei siinä ole tietoja, joita et halua antaa tekoälypalvelulle.” or “Before you paste the prompt, check that it contains only information you’re willing to share with the AI service.” Keep it outside the text sent to the clipboard or downloaded.
+
+Compared all 47 tracked preview files with db6dc70. Only the two wording changes occurred, on six pages covering 22 comparison outcomes. Local Chromium tests at 320, 412 and 1280 CSS pixels checked both languages, the visibility and order of the guidance, the clipboard contents and the builder downloads. All 28 site tests passed. The preview remains in prelaunch mode.
