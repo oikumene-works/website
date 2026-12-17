@@ -31,6 +31,18 @@ test('complete bilingual pages with one main heading and stable project routes',
   }
  }
 });
+test('only the main navigation uses the short About label',async()=>{
+ for(const [c,short,full] of [[site.fi,'Tietoa','Tietoa Oikumenesta'],[site.en,'About','About Oikumene']]){
+  for(const path of localizedPaths(c)){
+   const html=await read(fileFor(path));
+   const current=path===c.paths.about?' aria-current="page"':'';
+   const anchor='<a href="'+c.paths.about+'"'+current+'>';
+   assert.ok(html.match(/<header>[\s\S]*?<\/header>/)?.[0].includes(anchor+short+'</a>'),path+' header');
+   assert.ok(html.match(/<footer>[\s\S]*?<\/footer>/)?.[0].includes(anchor+full+'</a>'),path+' footer');
+   if(path===c.paths.about)assert.ok(html.includes('<h1>'+full+'</h1>'),path+' heading');
+  }
+ }
+});
 test('Finnish heading breaks preserve the words and stay out of the page title',async()=>{
  const guide=await read(fileFor(pathFor(site.fi,'deep-research-guide')));
  const privacy=await read(fileFor(site.fi.paths.privacy));

@@ -238,3 +238,9 @@ Local verification covered 26 site tests, 118 automated accessibility scans and 
 The maintainer chose “Agape (?)” as the sole link after the guiding principles in both languages. Its accessible name starts with the visible label and adds “sanan merkitys” or “meaning of the word”. The [Finnish definition](https://preview-integrated-site-website.oikumene.workers.dev/fi/tietoa/agape/) and [English definition](https://preview-integrated-site-website.oikumene.workers.dev/en/about/agape/) are preview drafts. Both keep the heading “Agape”, distinguish the meaning of the word from its use in context and present the four sources as a list. The reference to 1 Corinthians now starts at 13:3. The text leaves any application to the reader.
 
 Only the two About pages and the two definition pages changed in the generated preview. All 26 site tests passed. The four pages passed eight automated accessibility scans and 40 layout checks. Separate Chromium checks covered accessible link names, keyboard activation, paired language links and 320 px at 200% text size with JavaScript off. Actual screen reader speech remains untested. The full run had no violations, layout issues or errors. Seven incomplete contrast checks were confined to the unchanged research prompt pages.
+
+## Shorter navigation labels — 17 December 2026
+
+The maintainer approved “Tietoa” and “About” in the main navigation after the Finnish Contact link wrapped onto its own line on a phone. Keep “Tietoa Oikumenesta” and “About Oikumene” in the page headings and footer links. The existing text size, spacing, touch targets and wrapping at larger text sizes remain unchanged.
+
+All 27 local tests passed. Compared with a2b06d2, the generated files differ only in that one header label on each of the 36 localized pages. The language chooser, 404 page and shared assets are unchanged. The site remains in prelaunch mode.

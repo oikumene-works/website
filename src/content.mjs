@@ -20,7 +20,7 @@ export const site = {
     "langLabel": "Kieli",
     "nav": {
       "home": "Etusivu",
-      "about": "Tietoa Oikumenesta",
+      "about": "Tietoa",
       "feedback": "Yhteydenotto",
       "privacy": "Tietosuoja",
       "rights": "Käyttöoikeudet"
@@ -105,7 +105,7 @@ export const site = {
     "langLabel": "Language",
     "nav": {
       "home": "Home",
-      "about": "About Oikumene",
+      "about": "About",
       "feedback": "Contact",
       "privacy": "Privacy",
       "rights": "Rights and licences"
