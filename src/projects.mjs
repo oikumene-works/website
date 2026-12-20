@@ -162,18 +162,38 @@ export const projects = [
     "area": "tools",
     "fi": {
       "name": "Android Test Helpers",
-      "description": "Kaksi komentorivityökalua Android-sovellusten testaajille. Toinen auttaa dokumentoimaan käyttöliittymän ongelmia ja toinen tarkistamaan verkkoliikenteen tallenteita.",
+      "description": "Komentorivityökaluja Android-sovellusten testaajille. Niillä voit dokumentoida käyttöliittymän ongelmia, tarkistaa verkkoliikenteen tallenteita ja tallentaa esteettömyysääniä.",
       "detail": [
         "Oletetaan, että sovelluksen painike katoaa näkyvistä, kun suurennat tekstiä. Ensimmäisellä työkalulla voit tallentaa yhdellä komennolla kuvakaappauksen, käyttöliittymän rakenteen ja laitteen tekstikokoasetuksen.",
-        "Entä jos sovellus sai palvelimelta vastauksen, mutta verkkoliikenteen tallenne on tyhjä? Toisella työkalulla voit verrata tallennetta sovelluksen ja palvelimen tietoihin samasta HTTP-yhteydestä."
+        "Entä jos sovellus sai palvelimelta vastauksen, mutta verkkoliikenteen tallenne on tyhjä? Toisella työkalulla voit verrata tallennetta sovelluksen ja palvelimen tietoihin samasta HTTP-yhteydestä.",
+        "Lukeeko TalkBack uuden näkymän otsikon kahdesti? Kokeellisella työkalulla voit tallentaa lyhyen ääninäytteen ja kuunnella sen jälkikäteen. Mukaan voi tulla muitakin esteettömyysääniä, eikä puhe välttämättä kuulu kuulokkeista tallennuksen aikana.",
+        "Tallennuksen rajaaminen esteettömyysääniin ei kuulu scrcpyn vakiotoimintoihin. Tarvitset Oikumenen kokeellisesta scrcpy-haarasta erikseen käännetyn palvelimen.",
+        "Codex toteutti tallennustyökalun ja testasi julkaistun komennon Samsung Galaxy A36 -puhelimella."
+      ],
+      "metadata": [
+        {
+          "label": "capture_accessibility_audio.py",
+          "value": "Ohje esteettömyysäänien tallentamiseen (englanniksi)",
+          "href": "https://github.com/oikumene-works/android-test-helpers/blob/main/docs/accessibility-audio.md"
+        }
       ]
     },
     "en": {
       "name": "Android Test Helpers",
-      "description": "Two command-line tools for Android app testers. One helps document user interface issues and the other helps check network traffic recordings.",
+      "description": "Command-line tools for Android app testers. You can document user interface issues, check network traffic recordings and record accessibility audio.",
       "detail": [
         "Suppose a button disappears when you increase the text size. With the first tool, you can save a screenshot, the UI hierarchy and the device’s font scale with a single command.",
-        "What if the app received a response from the server, but the network recording is empty? The second tool lets you compare the recording with information from both the app and the server about the same HTTP connection."
+        "What if the app received a response from the server, but the network recording is empty? The second tool lets you compare the recording with information from both the app and the server about the same HTTP connection.",
+        "Does TalkBack read the heading twice when a new screen opens? An experimental tool lets you record a short clip and listen to it afterwards. The clip may include other accessibility sounds. You may not hear speech through your headphones while recording.",
+        "Standard scrcpy cannot limit recording to accessibility audio. The tool requires a separate server build from Oikumene’s experimental scrcpy branch.",
+        "Codex implemented the recording tool and tested the published command on a Samsung Galaxy A36."
+      ],
+      "metadata": [
+        {
+          "label": "capture_accessibility_audio.py",
+          "value": "How to record accessibility audio",
+          "href": "https://github.com/oikumene-works/android-test-helpers/blob/main/docs/accessibility-audio.md"
+        }
       ]
     },
     "actions": [
