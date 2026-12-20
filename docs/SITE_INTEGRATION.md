@@ -1,6 +1,6 @@
 # Oikumene website integration
 
-**Current status** · [Live in Finnish](https://oikumene.works/fi/) and [English](https://oikumene.works/en/). See [first publication](#first-publication--17-december-2026) and [release and rollback](RELEASE.md). Earlier entries describe their state at the time.
+**Current status** · [Live in Finnish](https://oikumene.works/fi/) and [English](https://oikumene.works/en/). See [latest publication](#android-test-helpers-publication--20-december-2026), [first publication](#first-publication--17-december-2026) and [release and rollback](RELEASE.md). Earlier entries describe their state at the time.
 
 ## Integrated website preview — 2026-12-10
 
@@ -308,3 +308,14 @@ Next, seek feedback on the two example questions from the Usko ja rukous forum b
 The shared Finnish and English summaries now cover UI evidence, network recordings and accessibility audio. The project pages add the repeated TalkBack heading example and link to the [recording guide](https://github.com/oikumene-works/android-test-helpers/blob/main/docs/accessibility-audio.md) for `capture_accessibility_audio.py`. The experimental helper needs a separate server build from Oikumene’s scrcpy branch. Other accessibility sounds can be recorded and speech may be inaudible through headphones during capture.
 
 Codex tested the [published command on a Galaxy A36](https://github.com/oikumene-works/android-test-helpers/blob/main/docs/validation.md#public-command-on-a-galaxy-a36). The earlier three-device trial covered the server prototype. The website only describes the tool and links to the guide. It does not record audio or load the tool. Development preview only, pending review.
+
+## Android Test Helpers publication — 20 December 2026
+
+The maintainer approved the three-guide layout and publication. The [Finnish](https://oikumene.works/fi/projektit/android-test-helpers/) and [English](https://oikumene.works/en/projects/android-test-helpers/) project pages link to all three English guides in example order. The repository link remains above the examples. The two home pages include the updated summary. These four pages account for all production changes apart from the source revision. The links use ordinary anchors. The site adds no scripts, embedded content, permissions or data handling.
+
+At 05:52 Finnish time the manual Workers build `9d3ebcb6-6d03-4b34-9b22-46aebf9ad0ac` deployed [934b093ab794d515c950c15a0994099be3ee1124](https://github.com/oikumene-works/website/commit/934b093ab794d515c950c15a0994099be3ee1124). Local, GitHub and Cloudflare builds agreed on the 47-file manifest SHA-256 `b3055f4f36da7e051c5a0ec109728e2accf151b0e3e5549ee3e0880f3213e703`. Worker `website` version `ad7c4405-2173-4a48-88bd-883b0943d71c` serves 100% of traffic in deployment `2837f52c-0cb6-460e-b43b-6e425b2762b1`. The [first publication](#first-publication--17-december-2026) is the previous working version. The domain, eight DNS-only mail records and privacy settings were unchanged. Automatic production builds remain excluded. No merge to main.
+
+- [Build and browser checks](https://github.com/oikumene-works/website/actions/runs/50577536397) passed 29 site tests, four production tests and 680 internal references. Each build had 118 scans and 418 layout checks with zero violations, layout issues or errors. All 15 targets in the seven incomplete contrast scans per build passed in reading position. Neither Android Test Helpers page had incomplete findings.
+- [Hosted checks](https://github.com/oikumene-works/website/actions/runs/50577536467) matched all 38 pages including the 404 and eight assets byte for byte on each host. Both passed indexing, headers and four browser configurations. All five production redirect tests returned 301. The project link, three guides and three release source links returned 200. The previously reviewed Luther reference still returned 403 to automation. Both language switches worked in the preview and on the live site.
+
+The one-time read-only verification workflow is removed with this record. The separate development preview retains noindex. Rebuild the recorded release commit to reproduce production.
