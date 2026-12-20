@@ -1,6 +1,6 @@
 # Oikumene website integration
 
-**Current status** · [Live in Finnish](https://oikumene.works/fi/) and [English](https://oikumene.works/en/). See [latest publication](#android-test-helpers-publication--20-december-2026), [first publication](#first-publication--17-december-2026) and [release and rollback](RELEASE.md). Earlier entries describe their state at the time.
+**Current status** · [Live in Finnish](https://oikumene.works/fi/) and [English](https://oikumene.works/en/). See [latest publication](#privacy-notice-publication--20-december-2026), [first publication](#first-publication--17-december-2026) and [release and rollback](RELEASE.md). Earlier entries describe their state at the time.
 
 ## Integrated website preview — 2026-12-10
 
@@ -317,5 +317,16 @@ At 05:52 Finnish time the manual Workers build `9d3ebcb6-6d03-4b34-9b22-46aebf9a
 
 - [Build and browser checks](https://github.com/oikumene-works/website/actions/runs/50577536397) passed 29 site tests, four production tests and 680 internal references. Each build had 118 scans and 418 layout checks with zero violations, layout issues or errors. All 15 targets in the seven incomplete contrast scans per build passed in reading position. Neither Android Test Helpers page had incomplete findings.
 - [Hosted checks](https://github.com/oikumene-works/website/actions/runs/50577536467) matched all 38 pages including the 404 and eight assets byte for byte on each host. Both passed indexing, headers and four browser configurations. All five production redirect tests returned 301. The project link, three guides and three release source links returned 200. The previously reviewed Luther reference still returned 403 to automation. Both language switches worked in the preview and on the live site.
+
+The one-time read-only verification workflow is removed with this record. The separate development preview retains noindex. Rebuild the recorded release commit to reproduce production.
+
+## Privacy notice publication — 20 December 2026
+
+The maintainer approved the exact [Finnish](https://oikumene.works/fi/yksityisyys/) and [English](https://oikumene.works/en/privacy/) paragraphs and their publication. The two privacy notices are the only production changes apart from the source revision. Both live pages returned 200 and matched the approved output before the first daily totals query under [the new scope](LEGAL_AND_COMPLIANCE.md#24-daily-page-views--20-december-2026). No changes to scripts, cookies, browser storage or analytics settings.
+
+At 08:20 Finnish time, manual Workers build `443844c4-122b-4b39-87b9-71c5e7238c99` deployed [30c77ab08dcd07187ac8bd463e1a50127e59b4d4](https://github.com/oikumene-works/website/commit/30c77ab08dcd07187ac8bd463e1a50127e59b4d4). The 47-file manifest SHA-256 was `6de875dc7c6c1adaa825e69caaba4e912dd6b3d165ada94f55683fc4c6190ad5` locally, in GitHub Actions and in Cloudflare. Worker `website` version `b59eb41c-ee6b-4b78-8de1-ea4aa0d60b78` serves 100% in deployment `48648c4e-2e31-43ad-8c13-daa095a624a4`. The [Android Test Helpers release](#android-test-helpers-publication--20-december-2026) is the previous working version. The apex, eight DNS-only mail records, HTTPS, disabled site insights sharing and RUM suppression were unchanged. Automatic production builds remain excluded. No merge to main.
+
+- [Browser and build checks](https://github.com/oikumene-works/website/actions/runs/50589891225/attempts/2) passed 30 site tests, four production tests and 680 internal references. Each build passed 118 scans and 418 layout checks. All 15 contrast targets from the seven incomplete scans per build passed in reading position. Both notice pages had no incomplete results. The [first run](https://github.com/oikumene-works/website/actions/runs/50589891225/attempts/1) saw an empty fragment immediately after pressing Enter on the Finnish home skip link. Tab, Enter and Tab reached the first folder in Brave on the preview. The full rerun passed on the same commit.
+- [Hosted checks](https://github.com/oikumene-works/website/actions/runs/50589891217) matched all 38 pages including the 404 and eight assets on both hosts. Headers, indexing, three release source links and four browser configurations passed. All five production redirects returned 301. DataExplorer could not be verified by the preview check and returned 200 on the production check. The previously reviewed Luther reference still returned 403 to automation.
 
 The one-time read-only verification workflow is removed with this record. The separate development preview retains noindex. Rebuild the recorded release commit to reproduce production.
