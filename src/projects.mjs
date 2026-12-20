@@ -2,6 +2,8 @@
 import { perspectives } from './perspectives.mjs';
 import { builders } from './prompt-builder.mjs';
 
+const androidGuides = 'https://github.com/oikumene-works/android-test-helpers/blob/main/docs/';
+
 export const projects = [
   {
     "id": "deep-research-guide",
@@ -170,11 +172,15 @@ export const projects = [
         "Tallennuksen rajaaminen esteettömyysääniin ei kuulu scrcpyn vakiotoimintoihin. Tarvitset Oikumenen kokeellisesta scrcpy-haarasta erikseen käännetyn palvelimen.",
         "Codex toteutti tallennustyökalun ja testasi julkaistun komennon Samsung Galaxy A36 -puhelimella."
       ],
-      "metadata": [
+      "sections": [
         {
-          "label": "capture_accessibility_audio.py",
-          "value": "Ohje esteettömyysäänien tallentamiseen (englanniksi)",
-          "href": "https://github.com/oikumene-works/android-test-helpers/blob/main/docs/accessibility-audio.md"
+          "heading": "Käyttöohjeet (englanniksi)",
+          "paragraphs": [],
+          "links": [
+            {"label": "Käyttöliittymän tilan tallentaminen", "url": androidGuides + "capture.md"},
+            {"label": "Verkkoliikenteen tallenteen tarkistaminen", "url": androidGuides + "network-coverage.md"},
+            {"label": "Esteettömyysäänien tallentaminen", "url": androidGuides + "accessibility-audio.md"}
+          ]
         }
       ]
     },
@@ -188,11 +194,15 @@ export const projects = [
         "Standard scrcpy cannot limit recording to accessibility audio. The tool requires a separate server build from Oikumene’s experimental scrcpy branch.",
         "Codex implemented the recording tool and tested the published command on a Samsung Galaxy A36."
       ],
-      "metadata": [
+      "sections": [
         {
-          "label": "capture_accessibility_audio.py",
-          "value": "How to record accessibility audio",
-          "href": "https://github.com/oikumene-works/android-test-helpers/blob/main/docs/accessibility-audio.md"
+          "heading": "User guides",
+          "paragraphs": [],
+          "links": [
+            {"label": "Capturing the UI state", "url": androidGuides + "capture.md"},
+            {"label": "Checking a network traffic recording", "url": androidGuides + "network-coverage.md"},
+            {"label": "Recording accessibility audio", "url": androidGuides + "accessibility-audio.md"}
+          ]
         }
       ]
     },

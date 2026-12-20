@@ -192,7 +192,10 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  }
  function project(c,q){
   const d=q[c.locale],m=d.metadata??[];
-  return `<h1>${heading(d.name)}</h1>${d.description?p(d.description,'lead'):''}${actions(q,c,'project-detail-actions')}${(d.detail??[]).map(s=>p(s)).join('')}${m.length?`<section class="project-details"><h2>${t(q.area==='reflection'?(c.locale==='fi'?'Lisätietoja':'Further information'):c.projectDetails)}</h2><dl>${m.map(x=>`<dt>${t(x.label)}</dt><dd>${x.href?link(x.href,x.value):t(x.value)}</dd>`).join('')}</dl></section>`:''}<p class="back-link">${link(c.paths.home+'#entry-'+q.id,c.home.back)}</p>`;
+  return `<h1>${heading(d.name)}</h1>${d.description?p(d.description,'lead'):''}${actions(q,c,'project-detail-actions')}`
+   +(d.detail??[]).map(s=>p(s)).join('')+sections(d.sections??[],c.paths)
+   +(m.length?`<section class="project-details"><h2>${t(q.area==='reflection'?(c.locale==='fi'?'Lisätietoja':'Further information'):c.projectDetails)}</h2><dl>${m.map(x=>`<dt>${t(x.label)}</dt><dd>${x.href?link(x.href,x.value):t(x.value)}</dd>`).join('')}</dl></section>`:'')
+   +`<p class="back-link">${link(c.paths.home+'#entry-'+q.id,c.home.back)}</p>`;
  }
  function feedback(c){const d=c.feedback;return `<h1>${t(d.heading)}</h1>${p(d.lead,'lead')}<p class="feedback-address">${link("mailto:"+d.address,d.address)}</p>${sections(d.sections,c.paths)}`;}
  function info(c,d){return `<h1>${t(d.heading)}</h1><p class="lead">${inlineText(d.lead)}</p>${sections(d.sections,c.paths)}`;}

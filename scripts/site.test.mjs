@@ -379,6 +379,20 @@ test('zero, one and multiple actions and optional metadata; no generic compulsor
  assert.ok(pages['en/projects/fixture/index.html'].includes('href="https://example.com/en">Read</a>'));
  assert.ok(!pages['en/projects/fixture/index.html'].includes('https://example.com/second'));
 });
+test('Android Test Helpers lists all three guides in example order on the project pages only',async()=>{
+ const repo='https://github.com/oikumene-works/android-test-helpers';
+ const guides=['capture.md','network-coverage.md','accessibility-audio.md'].map(file=>repo+'/blob/main/docs/'+file);
+ for(const [c,title] of [[site.fi,'Käyttöohjeet (englanniksi)'],[site.en,'User guides']]){
+  const project=await read(fileFor(pathFor(c,'android-test-helpers')));
+  const home=await read(fileFor(c.paths.home));
+  const list=project.split('<h2>'+title+'</h2><ul>')[1]?.split('</ul>')[0];
+  assert.ok(list,c.locale);
+  assert.deepEqual([...list.matchAll(/<li><a href="([^"]+)">[^<]+<\/a><\/li>/g)].map(m=>m[1]),guides);
+  assert.doesNotMatch(project,/capture_accessibility_audio\.py/);
+  assert.ok(!home.includes(repo+'/blob/'));
+  for(const page of [home,project])assert.ok(page.includes('href="'+repo+'"'));
+ }
+});
 test('language selection: explicit URL, browser preference, no remembered choice',async()=>{
  const code=await read('assets/language.js');
  function simulate(path,languages,{hostname='oikumene.works',legacy='fi',blocked=false,search='',hash='',language=languages[0]}={}){
