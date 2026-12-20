@@ -125,8 +125,8 @@ test('banners, footers, public notices and indexing match each launch stage',asy
     const notice='<p>'+c.prelaunchFooter+'</p>';
     assert.ok(body.includes('<footer><div class="wrap">'+notice),path);
     body=body.replace(notice,'<p>Oikumene</p>');
-    // Both post-launch modes use the same four approved edits per language.
-    for(const [key,count] of [['privacy',3],['rights',1]]){
+    // Both post-launch modes use the same approved wording per language.
+    for(const [key,count] of [['privacy',4],['rights',1]]){
      if(path!==fileFor(c.paths[key]))continue;
      const page=c[key];
      const blocks=[page.lead,...page.sections.flatMap(section=>section.paragraphs)];
@@ -536,6 +536,18 @@ test('privacy notices qualify technical checks, retention and international tran
  }
 });
 
+test('both privacy notices limit usage statistics to daily site-wide page views and explain the basis',async()=>{
+ for(const c of Object.values(site)){
+  const page=await read(fileFor(c.paths.privacy)),fi=c.locale==='fi';
+  const totals=fi?'kuinka monta sivulatausta koko sivustolla on ollut kunakin päivänä':'the daily total of page views across the website';
+  const notice=page.split('<section>').find(s=>s.includes(totals))?.split('</section>')[0];
+  assert.ok(notice,c.locale);
+  assert.match(notice,fi?/Emme seuraa yksittäisten kävijöiden toimintaa/:/We do not track individual visitors/);
+  assert.match(notice,fi?/emme tallenna laitteellesi mitään emmekä lue siltä lisätietoja/:/do not store anything on your device or read any additional information from it/);
+  assert.match(notice,fi?/oikeutettuun etuumme.*6 artiklan 1 kohdan f alakohta/:/legitimate interest.*Article 6\(1\)\(f\)/);
+  assert.doesNotMatch(page,/Tilastojen käyttö ja sen perusteet kuvataan|before we begin doing so/);
+ }
+});
 test('privacy notices explain the right to object separately before the other rights',async()=>{
  for(const c of Object.values(site)){
   const page=await read(fileFor(c.paths.privacy));

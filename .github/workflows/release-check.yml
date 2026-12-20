@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: MPL-2.0
+# One-time, read-only checks for the approved Privacy notice update.
+# The production job can only check the release after a separate manual deployment.
+name: Privacy notice release verification
+on:
+  push:
+    branches: [preview/integrated-site]
+    paths: ['.github/workflows/release-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: preview
+            directory: public
+            origin: 'https://preview-integrated-site-website.oikumene.workers.dev'
+          - mode: production
+            directory: dist
+            origin: 'https://oikumene.works'
+    env:
+      AUDIT_ORIGIN: ${{ matrix.origin }}
+      AUDIT_DIRECTORY: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Verify the exact candidate
+        run: npm run check:release
+      - name: Install locked audit dependencies and Chromium
+        working-directory: tools/accessibility
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Wait for the matching privacy notice before auditing
+        run: |
+          page=/fi/yksityisyys/
+          for attempt in {1..48}; do
+            if curl -fsS --max-time 10 "$AUDIT_ORIGIN$page" | cmp -s "$AUDIT_DIRECTORY${page}index.html" -; then
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
+      - name: Verify the development preview
+        if: matrix.mode == 'preview'
+        run: node tools/accessibility/live-preview-check.mjs "$AUDIT_ORIGIN"
+      - name: Verify the published site
+        if: matrix.mode == 'production'
+        run: node tools/accessibility/live-preview-check.mjs "$AUDIT_ORIGIN" --production
+      - name: Check HTTP redirects including paths and query strings
+        if: matrix.mode == 'production'
+        run: |
+          for path in '/' '/fi/' '/en/' '/fi/yksityisyys/' '/en/privacy/?test=1'; do
+            response=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code} %{redirect_url}' "http://oikumene.works$path")
+            echo "$response"
+            test "$response" = "301 $AUDIT_ORIGIN$path" || test "$response" = "308 $AUDIT_ORIGIN$path"
+          done
+      - name: Save audit results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-${{ matrix.mode }}
+          path: tools/accessibility/results/live-*.json
+          if-no-files-found: warn
+          retention-days: 7

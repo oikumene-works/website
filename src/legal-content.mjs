@@ -106,8 +106,14 @@ export const legal = {
             ],
             [
               {
-                "prelaunch": "Tavoitteena on käyttää varsinaisen verkkotunnuksen käyttöönoton jälkeen vain palvelun valmiita koontitilastoja sivuston kokonaiskäyttömäärän arvioimiseksi. Mahdollinen tilastointi ja sen perusteet kuvataan tässä ennen käyttöönottoa. Esikatselussa ei ole otettu käyttöön erillistä kävijäseurantaa.",
-                "afterLaunch": "Oikumene ei käytä erillistä kävijäseurantaa. Tarkoituksena on arvioida sivuston kokonaiskäyttöä vain Cloudflaren valmiiden koontitilastojen avulla. Tilastojen käyttö ja sen perusteet kuvataan tässä ennen käyttöönottoa."
+                "prelaunch": "Tavoitteena on käyttää varsinaisen verkkotunnuksen käyttöönoton jälkeen vain palvelun valmiita koontitilastoja sivuston kokonaiskäyttömäärän arvioimiseksi. Mahdollinen tilastointi ja sen perusteet kuvataan tässä ennen käyttöönottoa.",
+                "afterLaunch": "Katsomme Cloudflaren valmiista koontitilastoista vain, kuinka monta sivulatausta koko sivustolla on ollut kunakin päivänä. Emme seuraa yksittäisten kävijöiden toimintaa. Tilastointia varten emme tallenna laitteellesi mitään emmekä lue siltä lisätietoja."
+              }
+            ],
+            [
+              {
+                "prelaunch": "Esikatselussa ei ole otettu käyttöön erillistä kävijäseurantaa.",
+                "afterLaunch": "Jos tilastojen laatiminen edellyttää henkilötietojen käsittelyä, käsittely perustuu oikeutettuun etuumme arvioida sivuston käyttöä sen ylläpidon ja kehittämisen tueksi (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta)."
               }
             ]
           ],
@@ -442,8 +448,14 @@ export const legal = {
             ],
             [
               {
-                "prelaunch": "Once the custom domain is active, we intend to use only existing aggregate service statistics to estimate overall usage. Any such measurement and its basis will be described here before use. No separate visitor tracking has been enabled in the preview.",
-                "afterLaunch": "Oikumene does not use separate visitor tracking. We intend to estimate overall website usage using only Cloudflare’s existing aggregate statistics. We will describe how and on what basis we use these statistics here before we begin doing so."
+                "prelaunch": "Once the custom domain is active, we intend to use only existing aggregate service statistics to estimate overall usage. Any such measurement and its basis will be described here before use.",
+                "afterLaunch": "The only figure we use from Cloudflare’s existing aggregate statistics is the daily total of page views across the website. We do not track individual visitors. For these statistics, we do not store anything on your device or read any additional information from it."
+              }
+            ],
+            [
+              {
+                "prelaunch": "No separate visitor tracking has been enabled in the preview.",
+                "afterLaunch": "If compiling these statistics requires processing personal data, we rely on our legitimate interest in understanding how much the website is used so we can plan its maintenance and development (Article 6(1)(f) of the GDPR)."
               }
             ]
           ],
