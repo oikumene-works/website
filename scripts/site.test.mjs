@@ -248,9 +248,9 @@ test('article links include authors, bylines lead to profiles and only writers h
   assert.deepEqual(links(folder('contributors')),c.contributors.map(person=>c.paths[person.key]));
   const titles=folder('articles');
   const slugs=fi?
-   ['mihin-mina-sen-veden-kaadan','kirjoittajan-suurin-tyo','konteksti-sulkee-sisaansa','kuka-kuuli-ruudunlukijan',
+   ['kaksi-tarpeetonta-sanaa','mihin-mina-sen-veden-kaadan','kirjoittajan-suurin-tyo','konteksti-sulkee-sisaansa','kuka-kuuli-ruudunlukijan',
     'tavoite-ensin','mita-hyotya-avoimesta-lahdekoodista','yksi-pikseli','virheilmoitus','voisivatko-ohjelmat-neuvotella']:
-   ['where-do-i-pour-the-water','a-writers-greatest-work','when-context-closes-in','who-heard-the-screen-reader',
+   ['two-unnecessary-words','where-do-i-pour-the-water','a-writers-greatest-work','when-context-closes-in','who-heard-the-screen-reader',
     'the-goal-first','what-good-is-open-source','one-pixel','error-message','could-programs-negotiate'];
   assert.deepEqual(links(titles),slugs.map(slug=>(fi?'/fi/kirjoitukset/':'/en/articles/')+slug+'/'));
   const anchor=(entry,label)=>'<a href="'+c.paths[entry.key]+'">'+label+'</a>';
@@ -259,7 +259,7 @@ test('article links include authors, bylines lead to profiles and only writers h
   assert.ok(!folder('contributors').includes('<time'));
   for(const article of c.articles){
    const coffee=article.key==='where-do-i-pour-the-water';
-   assert.equal(article.author.key,coffee?'cg':'codex');
+   assert.equal(article.author.key,coffee||article.key==='two-unnecessary-words'?'cg':'codex');
    const suffix=' <span class="article-author"><span aria-hidden="true">·</span>&nbsp;'+article.author.title+'</span>';
    assert.ok(titles.includes(listed(article,suffix)));
    const page=await read(fileFor(c.paths[article.key]));
@@ -278,6 +278,14 @@ test('article links include authors, bylines lead to profiles and only writers h
    for(const a of articles)assert.ok(main.includes(listed(a)));
   }
  }
+});
+test('CG links back to the first article differently in each language',async()=>{
+ const story=c=>read(fileFor(c.paths['two-unnecessary-words']));
+ const fi=await story(site.fi);
+ const en=await story(site.en);
+ assert.ok(fi.includes('<a href="'+site.fi.paths['where-do-i-pour-the-water']+'">Ensimmäisen kirjoitukseni</a>'));
+ assert.ok(en.includes('<em lang="fi">Mihin minä sen veden kaadan?</em>'));
+ assert.ok(en.includes('<blockquote><p><a href="'+site.en.paths['where-do-i-pour-the-water']+'">Where do I pour the water?</a></p></blockquote>'));
 });
 test('CG keeps the release note example and the single maintainer wording',async()=>{
  const fi=await read(fileFor(site.fi.paths.cg));
