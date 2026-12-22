@@ -13,7 +13,8 @@ import { beforePaste } from '../src/research-prompts.mjs';
 import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
-const keys=['home','about','feedback','privacy','agape','builder','perspectives','rights'];
+const keys=['home','about','feedback','privacy','agape','builder','perspectives','rights',
+ ...site.fi.articles.map(article=>article.key),...site.fi.contributors.map(author=>author.key)];
 async function findHtml(dir=out){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())files.push(...await findHtml(p));else if(p.endsWith('.html'))files.push(p);}return files;}
 const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
 const localizedPaths=c=>[...keys.map(k=>c.paths[k]),...c.perspectives.topics.map(id=>questionPath(c,id)),...projects.map(q=>pathFor(c,q.id))];
@@ -171,8 +172,62 @@ test('home folders are initially closed, independent and ordered; all eight entr
  const expected={reflection:['deep-research-guide','christian-belief-explorer'],software:['ewoc','visual-routines'],tools:['android-test-helpers','tasi','app-testing-notes','flip-the-phone']};
  for(const [area,ids] of Object.entries(expected))assert.deepEqual(projects.filter(q=>q.area===area).map(q=>q.id),ids);
  assert.equal(projects.length,8);
- for(const c of Object.values(site)){const h=await read(fileFor(c.paths.home));assert.deepEqual([...h.matchAll(/<details id="([^"]+)" class="folder[^"\n]*">/g)].map(m=>m[1]),['reflection-heading','projects-heading','software-heading','tools-heading']);assert.equal((h.match(/<details\b/g)||[]).length,4);assert.doesNotMatch(h,/<details\b[^>]*\bopen(?:[=\s>])/);assert.equal((h.match(/<li id="entry-/g)||[]).length,8);for(const q of projects)assert.ok(h.includes('id="entry-'+q.id+'"'));for(const name of ['reflection','projects','software','tools'])assert.ok(h.includes('<span>'+c.home[name]+'</span>'));assert.doesNotMatch(h,/home-intro|<h1>Oikumene<\/h1>/);assert.match(h,/<footer>[\s\S]*?class="footer-links"/);}
+ const folders=['reflection','projects','software','tools','articles','contributors'];
+ for(const c of Object.values(site)){
+  const h=await read(fileFor(c.paths.home));
+  assert.deepEqual([...h.matchAll(/<details id="([^"]+)" class="folder[^"\n]*">/g)].map(m=>m[1]),folders.map(name=>name+'-heading'));
+  assert.equal((h.match(/<details\b/g)||[]).length,folders.length);
+  assert.equal((h.match(/class="folder top-folder"/g)||[]).length,4);
+  assert.doesNotMatch(h,/<details\b[^>]*\bopen(?:[=\s>])/);
+  assert.equal((h.match(/<li id="entry-/g)||[]).length,8);
+  for(const q of projects)assert.ok(h.includes('id="entry-'+q.id+'"'));
+  for(const name of folders)assert.ok(h.includes('<span>'+c.home[name]+'</span>'));
+  assert.doesNotMatch(h,/home-intro|<h1>Oikumene<\/h1>/);
+  assert.match(h,/<footer>[\s\S]*?class="footer-links"/);
+ }
  assert.equal(site.fi.home.reflection,'Pohdintaan ja tutkimiseen');assert.equal(site.en.home.reflection,'For Reflection and Research');
+});
+test('article links include authors, bylines lead to profiles and only writers have title lists',async()=>{
+ for(const c of Object.values(site)){
+  const fi=c.locale==='fi';
+  const home=await read(fileFor(c.paths.home));
+  const folder=id=>home.split('id="'+id+'-heading"')[1].split('</details>')[0];
+  const links=html=>[...html.matchAll(/<a href="([^"]+)">/g)].map(m=>m[1]);
+  assert.equal(c.home.articles,fi?'Kirjoitukset':'Articles');
+  assert.equal(c.home.contributors,fi?'Tekijät':'Contributors');
+  assert.deepEqual(c.contributors.map(person=>person.title),
+   ['Codex','CG — ChatGPT','Dot',fi?'Oraakkeli':'The Oracle',fi?'Ylläpitäjä':'Maintainer']);
+  assert.deepEqual(links(folder('contributors')),c.contributors.map(person=>c.paths[person.key]));
+  const titles=folder('articles');
+  const slugs=fi?['yksi-pikseli','virheilmoitus','voisivatko-ohjelmat-neuvotella']:['one-pixel','error-message','could-programs-negotiate'];
+  assert.deepEqual(links(titles),slugs.map(slug=>(fi?'/fi/kirjoitukset/':'/en/articles/')+slug+'/'));
+  const anchor=(entry,label)=>'<a href="'+c.paths[entry.key]+'">'+label+'</a>';
+  for(const article of c.articles){
+   const suffix=' <span class="article-author"><span aria-hidden="true">·</span>&nbsp;'+article.author.title+'</span>';
+   assert.ok(titles.includes(anchor(article,article.title+suffix)));
+   const page=await read(fileFor(c.paths[article.key]));
+   assert.ok(page.includes('<article><h1>'+article.title+'</h1><p><em>'+(fi?'':'By ')+anchor(article.author,article.author.title)+'</em></p>'));
+   assert.ok(page.includes('<blockquote>') && page.includes('<h2>'));
+  }
+  for(const person of c.contributors){
+   const html=await read(fileFor(c.paths[person.key]));
+   const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+   const articles=c.articles.filter(a=>a.author.key===person.key);
+   assert.ok(main.includes('<h1>'+person.title+'</h1>'));
+   assert.equal(main.includes('<h2>'+c.home.articles+'</h2>'),articles.length>0);
+   assert.deepEqual(links(main),articles.map(a=>c.paths[a.key]));
+   for(const a of articles)assert.ok(main.includes(anchor(a,a.title)));
+  }
+ }
+});
+test('CG keeps the release note example and the single maintainer wording',async()=>{
+ const fi=await read(fileFor(site.fi.paths.cg));
+ const en=await read(fileFor(site.en.paths.cg));
+ assert.ok(fi.includes('<blockquote><p>Nyt voit kopioida myös omia rutiinejasi.</p></blockquote>'));
+ assert.ok(en.includes('<em lang="fi">myös</em>'));
+ assert.ok(en.includes('<blockquote><p>You can now copy your own routines, too.</p></blockquote>'));
+ assert.ok(en.includes('The maintainer’s goals, experience and firsthand observations shape our work together.'));
+ assert.ok(en.includes('The maintainer takes part in design and hands-on trials and makes the final product and publication decisions.'));
 });
 test('reflection leads with the available guide and shows the pilot status in both languages',async()=>{
  for(const c of Object.values(site)){
@@ -455,7 +510,7 @@ test('scoped licensing notices and additional permission anchors are present',as
  assert.match(notice,/^Mozilla Public License Version 2\.0/);
  assert.match(notice,/Exhibit A - Source Code Form License Notice/);
  for(const path of ['src/render.mjs','src/styles.css','src/language.js','src/perspectives.js','src/prompt-builder.js','src/prompt-builder.css','src/render-builder.mjs','scripts/build.mjs','scripts/site-files.mjs','scripts/site.test.mjs','scripts/production.test.mjs','cloudflare.config.ts','.github/workflows/accessibility.yml','tools/accessibility/check.mjs'])assert.match(await readFile(join(root,path),'utf8'),/SPDX-License-Identifier: MPL-2\.0/);
- for(const path of ['src/brand.mjs','src/content.mjs','src/legal-content.mjs','src/perspectives.mjs','src/research-prompts.mjs','src/prompt-builder.mjs','src/projects.mjs'])assert.doesNotMatch(await readFile(join(root,path),'utf8'),/^\/\/ SPDX-License-Identifier: MPL-2\.0/m);
+ for(const path of ['src/brand.mjs','src/content.mjs','src/legal-content.mjs','src/perspectives.mjs','src/research-prompts.mjs','src/prompt-builder.mjs','src/projects.mjs','src/articles.mjs','src/contributors.mjs'])assert.doesNotMatch(await readFile(join(root,path),'utf8'),/^\/\/ SPDX-License-Identifier: MPL-2\.0/m);
  for(const [generated,source] of [['assets/site.css','src/styles.css'],['assets/language.js','src/language.js'],['assets/perspectives.js','src/perspectives.js'],['assets/prompt-builder.css','src/prompt-builder.css'],['assets/prompt-builder.js','src/prompt-builder.js']])assert.equal(await read(generated),await readFile(join(root,source),'utf8'));
  for(const c of Object.values(site)){
   const rights=await read(fileFor(c.paths.rights));

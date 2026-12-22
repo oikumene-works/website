@@ -330,3 +330,21 @@ At 08:20 Finnish time, manual Workers build `443844c4-122b-4b39-87b9-71c5e7238c9
 - [Hosted checks](https://github.com/oikumene-works/website/actions/runs/50589891217) matched all 38 pages including the 404 and eight assets on both hosts. Headers, indexing, three release source links and four browser configurations passed. All five production redirects returned 301. DataExplorer could not be verified by the preview check and returned 200 on the production check. The previously reviewed Luther reference still returned 403 to automation.
 
 The one-time read-only verification workflow is removed with this record. The separate development preview retains noindex. Rebuild the recorded release commit to reproduce production.
+
+## Articles and contributors — 22 December 2026
+
+The maintainer chose the two new home folders and their order in Finnish
+and English. Each article title and author form one link. The byline
+leads to the contributor's introduction. Only contributors with articles
+have a list of titles. The header and existing project links stay the same.
+
+Codex wrote the three articles about Visual Routines in both languages.
+Codex, CG and Dot each wrote an introduction. Codex revised two sentences
+in CG's English text with permission. The maintainer wrote the English
+sketches for The Oracle and Maintainer. Codex edited them and translated
+them into Finnish. The new texts are editorial material under the existing
+[licence scope](../LICENSES/README.md).
+
+Codex implemented the pages and tests. The build uses local text and the
+existing static renderer. The pages need no new script, storage, external
+service or Visual Routines guide. The maintainer decides when to publish.

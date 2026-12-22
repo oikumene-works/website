@@ -65,7 +65,20 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
    return `<li id="entry-${t(q.id)}"><h3>${link(projectPath(c,q.id),d.name)}</h3>${d.description?p(d.description):''}${notes}${actions(q,c)}</li>`;
   }).join('')}</ul>`;
   const folder=(id,label,body,cls='')=>`<details id="${id}" class="folder ${cls}"><summary><svg class="folder-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="folder-closed" d="M3 6h7l2 2h9v12H3z"/><path class="folder-open" d="M3 19V6h7l2 2h9v3M3 19l4-8h15l-3 8z"/></svg><span>${t(label)}</span></summary><div class="folder-body">${body}</div></details>`;
-  return `<h1 class="visually-hidden">${t(c.home.heading)}</h1><div class="home-directory">${folder('reflection-heading',c.home.reflection,rows('reflection'),'top-folder')}${folder('projects-heading',c.home.projects,folder('software-heading',c.home.software,rows('software'))+folder('tools-heading',c.home.tools,rows('tools')),'top-folder')}</div>`;
+  const groups=[
+   ['reflection-heading',c.home.reflection,rows('reflection')],
+   ['projects-heading',c.home.projects,folder('software-heading',c.home.software,rows('software'))+folder('tools-heading',c.home.tools,rows('tools'))],
+   ['articles-heading',c.home.articles,readingList(c,c.articles,{showAuthor:true})],
+   ['contributors-heading',c.home.contributors,readingList(c,c.contributors)]
+  ];
+  return `<h1 class="visually-hidden">${t(c.home.heading)}</h1><div class="home-directory">${groups.map(([id,label,body])=>folder(id,label,body,'top-folder')).join('')}</div>`;
+ }
+ function readingList(c,entries,{level='h2',showAuthor=false}={}){
+  return '<ul class="project-list">'+entries.map(item=>{
+   // Keep the separator with the name and the whole entry in one focus stop.
+   const suffix=showAuthor?` <span class="article-author"><span aria-hidden="true">·</span>&nbsp;${t(item.author.title)}</span>`:'';
+   return `<li><${level}><a href="${t(c.paths[item.key])}">${t(item.title)}${suffix}</a></${level}></li>`;
+  }).join('')+'</ul>';
  }
  function inlineText(value){
   if(typeof value==='string')return t(value);
@@ -74,12 +87,33 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
    if('term' in part)return '<i>'+t(part.term)+'</i>';
    if('lang' in part&&'text' in part)return '<span lang="'+t(part.lang)+'">'+t(part.text)+'</span>';
    if('strong' in part)return '<strong>'+t(part.strong)+'</strong>';
+   if('em' in part)return '<em'+(part.lang?' lang="'+t(part.lang)+'"':'')+'>'+t(part.em)+'</em>';
+   if('suffix' in part)return '<span class="compound-suffix">'+t(part.suffix)+'</span>';
    if('prelaunch' in part)return t(mode==='prelaunch'?part.prelaunch:part.afterLaunch);
    return link(part.url,part.label);
   }).join('');
  }
  function clause(c){return '<h3>'+t(c.heading)+'</h3>'+c.blocks.map(b=>b.paragraph?'<p>'+inlineText(b.paragraph)+'</p>':'<ul>'+b.items.map(i=>'<li>'+inlineText(i)+'</li>').join('')+'</ul>').join('');}
  const paragraph=x=>'<p>'+inlineText(x)+'</p>';
+ function readingBlocks(blocks){
+  return blocks.map(block=>{
+   if(typeof block==='string'||Array.isArray(block))return paragraph(block);
+   if(block.heading)return '<h2>'+heading(block.heading)+'</h2>';
+   if(block.quote)return '<blockquote>'+block.quote.map(paragraph).join('')+'</blockquote>';
+   if(block.items)return '<ul>'+block.items.map(item=>'<li>'+inlineText(item)+'</li>').join('')+'</ul>';
+   throw new TypeError('Unknown editorial block');
+  }).join('');
+ }
+ function articlePage(c,article){
+  const author=article.author;
+  const byline=(c.locale==='en'?'By ':'')+link(c.paths[author.key],author.title);
+  return '<article><h1>'+heading(article.title)+'</h1><p><em>'+byline+'</em></p>'+readingBlocks(article.blocks)+'</article>';
+ }
+ function contributorPage(c,author){
+  const articles=c.articles.filter(article=>article.author.key===author.key);
+  const list=articles.length?'<h2>'+t(c.home.articles)+'</h2>'+readingList(c,articles,{level:'h3'}):'';
+  return '<h1>'+heading(author.title)+'</h1>'+readingBlocks(author.blocks)+list;
+ }
  function references(refs,paths){
   if(!refs?.length)return '';
   const links=refs.map(r=>link(r.href??paths[r.page],r.label,
@@ -202,6 +236,11 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  for(const c of Object.values(site)){
   const bodies={home:()=>directory(c),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),builder:()=>renderBuilder(c.builder,{t,heading,inlineText}),perspectives:()=>perspectives(c),rights:()=>info(c,c.rights)};
   for(const key of keys)out[c.paths[key].slice(1)+'index.html']=shell(c,key,c[key].heading,bodies[key]());
+  for(const [entries,render] of [[c.articles,articlePage],[c.contributors,contributorPage]]){
+   for(const entry of entries){
+    out[c.paths[entry.key].slice(1)+'index.html']=shell(c,entry.key,entry.title,render(c,entry));
+   }
+  }
   for(const id of c.perspectives.topics){
    out[questionPath(c,id).slice(1)+'index.html']=shell(c,'question',c.perspectives[id].title,question(c,id),id);
   }

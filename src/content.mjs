@@ -1,3 +1,5 @@
+import { articles } from './articles.mjs';
+import { contributors } from './contributors.mjs';
 import { legal } from './legal-content.mjs';
 import { perspectives } from './perspectives.mjs';
 import { builders } from './prompt-builder.mjs';
@@ -42,6 +44,8 @@ export const site = {
       "back": "Takaisin etusivulle",
       "reflection": "Pohdintaan ja tutkimiseen",
       "projects": "Projektit",
+      "articles": "Kirjoitukset",
+      "contributors": "Tekijät",
       "software": "Ohjelmistot",
       "tools": "Työkaluja ja ratkaisuja"
     },
@@ -127,6 +131,8 @@ export const site = {
       "back": "Back to home",
       "reflection": "For Reflection and Research",
       "projects": "Projects",
+      "articles": "Articles",
+      "contributors": "Contributors",
       "software": "Software",
       "tools": "Tools and Solutions"
     },
@@ -184,4 +190,20 @@ for (const c of Object.values(site)) {
   c.feedback=d.feedback;
   c.privacy=d.privacy;
   c.rights=d.rights;
+
+  // Language switches use the same key even when both the folder and slug differ.
+  const fi = c.locale === 'fi';
+  function entry(row, folder) {
+    const { key } = row;
+    const { slug, title, blocks } = row[c.locale];
+    if (Object.hasOwn(c.paths, key)) throw new Error('Duplicate page key ' + key);
+    c.paths[key] = c.paths.home + folder + '/' + slug + '/';
+    return { key, title, blocks };
+  }
+  c.contributors = contributors.map(person => entry(person, fi ? 'tekijat' : 'contributors'));
+  c.articles = articles.map(article => {
+    const author = c.contributors.find(person => person.key === article.author);
+    if (!author) throw new Error('Unknown author for ' + article.key);
+    return { ...entry(article, fi ? 'kirjoitukset' : 'articles'), author };
+  });
 }

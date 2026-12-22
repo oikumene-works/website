@@ -513,6 +513,24 @@ async function keyboard(page,route) {
   await page.keyboard.press('Enter');
   assert.equal(await page.locator('#software-heading').evaluate(el=>el.open),true);
   record.steps.push('Space closes/opens; nested folder reached by Tab');
+  await page.keyboard.press('Shift+Tab');
+  await focusIs(projects);
+  await page.keyboard.press('Space');
+  for(const id of ['articles-heading','contributors-heading']){
+    const folder=page.locator('#'+id);
+    const summary=folder.locator('summary');
+    await page.keyboard.press('Tab');
+    await focusIs(summary);
+    await visibleFocus(summary);
+    await page.keyboard.press('Enter');
+    assert.ok(await folder.evaluate(el=>el.open));
+    for(const entry of await folder.locator('a').all()){
+      await page.keyboard.press('Tab');
+      await focusIs(entry);
+      await visibleFocus(entry);
+    }
+    record.steps.push(id+' exposes each entry as a single keyboard stop');
+  }
 }
 
 async function verifyLanguage(browser,origin){
