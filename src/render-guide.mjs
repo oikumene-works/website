@@ -2,6 +2,7 @@
 const repo = 'https://github.com/oikumene-works/visual-routines';
 const labels = {
   fi: {
+    updateNote: 'Jos käytät vielä versiota 0.3.0, saat osan tässä kuvatuista toiminnoista käyttöösi vasta päivityksen jälkeen.',
     path: 'kayttoohje', action: 'Lue käyttöohje', search: 'Hae käyttöohjeesta',
     results: 'Hakutulokset', clear: 'Tyhjennä haku', open: 'Avaa kaikki', close: 'Sulje kaikki',
     print: 'Tulosta koko ohje', printOne: 'Tulosta aihe', printIntro: 'Tulosta osion johdanto', link: 'Suora linkki',
@@ -10,6 +11,7 @@ const labels = {
     sample: 'Esimerkkiaineisto', candidate: 'Julkaisematon käyttöohje', language: 'In English'
   },
   en: {
+    updateNote: 'If you’re still using version 0.3.0, you’ll need to update the app to use some of the features described here.',
     path: 'guide', action: 'Read the user guide', search: 'Search the guide',
     results: 'Search results', clear: 'Clear search', open: 'Expand all', close: 'Collapse all',
     print: 'Print the whole guide', printOne: 'Print topic', printIntro: 'Print section introduction', link: 'Direct link',
@@ -34,6 +36,10 @@ export function renderGuide(c, guide, escape, otherPath) {
   const l = labels[lang];
   const book = guide[lang];
   const t = escape;
+  // The first web guide can precede the app update. Keep the tagged text intact.
+  const introduction = guide.manifest.versionName === '1.0.0'
+    ? book.introduction.replace('</p>', `</p>\n<p>${t(l.updateNote)}</p>`)
+    : book.introduction;
   const original = revision => repo + '/blob/' + revision + '/docs/guide/' + lang + '.md';
   const source = guide.revision
     ? `<a href="${original(guide.revision)}">${l.source}</a> · <a href="${repo}/blob/${guide.revision}/LICENSE">GPL-3.0-or-later</a>`
@@ -68,7 +74,7 @@ export function renderGuide(c, guide, escape, otherPath) {
 
   return `<p class="eyebrow"><a href="${c.projectBase}visual-routines/">Visual Routines</a>${guide.revision ? '' : ' · ' + notice}</p>
     <article class="guide"><h1 id="guide">${t(book.title)}</h1>
-    <div class="guide-intro" data-text>${book.introduction}</div>
+    <div class="guide-intro" data-text>${introduction}</div>
     <div class="guide-controls" hidden>
       <div role="search">
         <label for="manual-search">${l.search}</label>

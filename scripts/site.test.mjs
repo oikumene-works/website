@@ -97,6 +97,24 @@ test('Visual Routines links to the same guide from home and project in each lang
   assert.ok(html.includes('/blob/'+guide.revision+'/docs/guide/'+c.locale+'.md"'),path);
  }
 });
+test('only the 1.0.0 web guide explains the update from 0.3.0 below the version',async()=>{
+ if(!guide)return;
+ for(const c of Object.values(site)){
+  const page=await read(fileFor(guidePath(c)));
+  const intro=page.split('<div class="guide-intro" data-text>')[1].split('</div>')[0];
+  const original=guide[c.locale].introduction;
+  if(guide.manifest.versionName!=='1.0.0'){
+   assert.equal(intro,original);
+   continue;
+  }
+  const note=c.locale==='fi'?'Jos käytät vielä versiota':'If you’re still using version';
+  const paragraphs=intro.split('\n');
+  assert.ok(paragraphs[0].endsWith(' 1.0.0</p>'));
+  assert.ok(paragraphs[1].startsWith('<p>'+note+' 0.3.0,'));
+  paragraphs.splice(1,1);
+  assert.equal(paragraphs.join('\n'),original);
+ }
+});
 test('email-only contact, no submitting forms, external scripts or indexing',async()=>{
  for(const f of await findHtml()){const h=await readFile(f,'utf8');assert.match(h,/name="robots" content="noindex, nofollow"/);assert.doesNotMatch(h,/<form\b|\/api\/feedback|feedback@oikumene\.works/i);for(const m of h.matchAll(/href="(mailto:[^"]+)"/g))assert.equal(m[1],'mailto:contact@oikumene.works');
   const builder=Object.values(site).some(c=>f===join(out,fileFor(c.paths.builder)));

@@ -1,7 +1,7 @@
 # Visual Routines guide
 
-Oikumene shows one bilingual guide for the latest Visual Routines version
-available on F-Droid. Earlier guides stay on GitHub. The site builds from
+Oikumene normally shows one bilingual guide for the latest Visual Routines
+version available on F-Droid. Earlier guides stay on GitHub. The site builds from
 a local snapshot without fetching the guide or scheduling updates.
 
 ## Local integration on 22 December 2026
@@ -14,9 +14,12 @@ The home and project pages link to the guide after the F-Droid link.
 Codex tested both routes, switching languages within a topic, search,
 keyboard navigation, large text and the browser's A4 print output.
 
-This was a local review. The importer could not confirm availability on
-F-Droid. Check actual availability before publishing on Oikumene.
-Public preview and production each require the maintainer's approval.
+After reviewing the public preview, the maintainer approved publishing this
+first guide before F-Droid offers 1.0.0. Codex wrote the approved Finnish
+note for readers on 0.3.0 and translated it into English. The site inserts
+it below the version number for 1.0.0 only. The tagged text and the
+in-app guides are unchanged. For later releases, confirm availability
+before switching guides. Public preview and production each require approval.
 
 ## Try the fictional example
 
