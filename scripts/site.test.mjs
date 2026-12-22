@@ -247,15 +247,26 @@ test('article links include authors, bylines lead to profiles and only writers h
    ['Codex','CG — ChatGPT','Dot',fi?'Oraakkeli':'The Oracle',fi?'Ylläpitäjä':'Maintainer']);
   assert.deepEqual(links(folder('contributors')),c.contributors.map(person=>c.paths[person.key]));
   const titles=folder('articles');
-  const slugs=fi?['yksi-pikseli','virheilmoitus','voisivatko-ohjelmat-neuvotella']:['one-pixel','error-message','could-programs-negotiate'];
+  const slugs=fi?
+   ['mihin-mina-sen-veden-kaadan','kirjoittajan-suurin-tyo','konteksti-sulkee-sisaansa','kuka-kuuli-ruudunlukijan',
+    'tavoite-ensin','mita-hyotya-avoimesta-lahdekoodista','yksi-pikseli','virheilmoitus','voisivatko-ohjelmat-neuvotella']:
+   ['where-do-i-pour-the-water','a-writers-greatest-work','when-context-closes-in','who-heard-the-screen-reader',
+    'the-goal-first','what-good-is-open-source','one-pixel','error-message','could-programs-negotiate'];
   assert.deepEqual(links(titles),slugs.map(slug=>(fi?'/fi/kirjoitukset/':'/en/articles/')+slug+'/'));
   const anchor=(entry,label)=>'<a href="'+c.paths[entry.key]+'">'+label+'</a>';
+  const date='<time datetime="2026-12">'+(fi?'joulukuu 2026':'December 2026')+'</time>';
+  const listed=(a,suffix='')=>anchor(a,'<span class="article-title">'+a.title+suffix+'</span> '+date);
+  assert.ok(!folder('contributors').includes('<time'));
   for(const article of c.articles){
+   const coffee=article.key==='where-do-i-pour-the-water';
+   assert.equal(article.author.key,coffee?'cg':'codex');
    const suffix=' <span class="article-author"><span aria-hidden="true">·</span>&nbsp;'+article.author.title+'</span>';
-   assert.ok(titles.includes(anchor(article,article.title+suffix)));
+   assert.ok(titles.includes(listed(article,suffix)));
    const page=await read(fileFor(c.paths[article.key]));
-   assert.ok(page.includes('<article><h1>'+article.title+'</h1><p><em>'+(fi?'':'By ')+anchor(article.author,article.author.title)+'</em></p>'));
-   assert.ok(page.includes('<blockquote>') && page.includes('<h2>'));
+   assert.ok(page.replaceAll('&shy;','').includes('<article><h1>'+article.title+'</h1><p class="byline"><em>'+(fi?'':'By ')+anchor(article.author,article.author.title)+'</em> '+date+'</p>'));
+   assert.equal(page.includes('<blockquote>'),article.blocks.some(b=>b.quote));
+   assert.equal(page.includes('<h2>'),article.blocks.some(b=>b.heading));
+   if(coffee)assert.ok(page.includes((fi?'/fi/projektit/visual-routines/kayttoohje/':'/en/projects/visual-routines/guide/')+'#guide-personal-photo'));
   }
   for(const person of c.contributors){
    const html=await read(fileFor(c.paths[person.key]));
@@ -264,7 +275,7 @@ test('article links include authors, bylines lead to profiles and only writers h
    assert.ok(main.includes('<h1>'+person.title+'</h1>'));
    assert.equal(main.includes('<h2>'+c.home.articles+'</h2>'),articles.length>0);
    assert.deepEqual(links(main),articles.map(a=>c.paths[a.key]));
-   for(const a of articles)assert.ok(main.includes(anchor(a,a.title)));
+   for(const a of articles)assert.ok(main.includes(listed(a)));
   }
  }
 });

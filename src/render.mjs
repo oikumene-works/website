@@ -23,7 +23,8 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  const t=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
  // Suggest word breaks in visible headings even without a Finnish dictionary.
  // Keep titles, links and the editorial source free of soft hyphens.
- const breaks=new Map(['Syvä-tutkimus-ohjeen','muodos-taja','Sähkö-posti-yhteyden-otot']
+ const breaks=new Map(['Syvä-tutkimus-ohjeen','muodos-taja','Sähkö-posti-yhteyden-otot',
+   'Kir-joit-ta-jan','lu-ke-mat-ta','ruudun-lukijan','lähde-koodista','kahvin-keitintä','vas-tauk-seni']
    .map(word=>[word.replaceAll('-',''),word.replaceAll('-','&shy;')]));
  const heading=s=>t(s).replace(/\p{L}+/gu,word=>breaks.get(word)??word);
  const p=(s,cls='')=>`<p${cls?` class="${cls}"`:''}>${t(s)}</p>`;
@@ -76,11 +77,20 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   ];
   return `<h1 class="visually-hidden">${t(c.home.heading)}</h1><div class="home-directory">${groups.map(([id,label,body])=>folder(id,label,body,'top-folder')).join('')}</div>`;
  }
+ function publicationMonth(c,article){
+  const month=article.published;
+  const label=new Intl.DateTimeFormat(c.locale,{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(month+'-01'));
+  return '<time datetime="'+month+'">'+t(label)+'</time>';
+ }
  function readingList(c,entries,{level='h2',showAuthor=false}={}){
   return '<ul class="project-list">'+entries.map(item=>{
    // Keep the separator with the name and the whole entry in one focus stop.
    const suffix=showAuthor?` <span class="article-author"><span aria-hidden="true">·</span>&nbsp;${t(item.author.title)}</span>`:'';
-   return `<li><${level}><a href="${t(c.paths[item.key])}">${t(item.title)}${suffix}</a></${level}></li>`;
+   const label=item.published
+    ? '<span class="article-title">'+t(item.title)+suffix+'</span> '+publicationMonth(c,item)
+    : t(item.title);
+   const cls=item.published?' class="article-entry"':'';
+   return `<li${cls}><${level}><a href="${t(c.paths[item.key])}">${label}</a></${level}></li>`;
   }).join('')+'</ul>';
  }
  function inlineText(value){
@@ -90,7 +100,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
    if('term' in part)return '<i>'+t(part.term)+'</i>';
    if('lang' in part&&'text' in part)return '<span lang="'+t(part.lang)+'">'+t(part.text)+'</span>';
    if('strong' in part)return '<strong>'+t(part.strong)+'</strong>';
-   if('em' in part)return '<em'+(part.lang?' lang="'+t(part.lang)+'"':'')+'>'+t(part.em)+'</em>';
+   if('em' in part)return '<em'+(part.lang?' lang="'+t(part.lang)+'"':'')+'>'+inlineText(part.em)+'</em>';
    if('suffix' in part)return '<span class="compound-suffix">'+t(part.suffix)+'</span>';
    if('prelaunch' in part)return t(mode==='prelaunch'?part.prelaunch:part.afterLaunch);
    return link(part.url,part.label);
@@ -110,7 +120,8 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  function articlePage(c,article){
   const author=article.author;
   const byline=(c.locale==='en'?'By ':'')+link(c.paths[author.key],author.title);
-  return '<article><h1>'+heading(article.title)+'</h1><p><em>'+byline+'</em></p>'+readingBlocks(article.blocks)+'</article>';
+  const credit='<p class="byline"><em>'+byline+'</em> '+publicationMonth(c,article)+'</p>';
+  return '<article><h1>'+heading(article.title)+'</h1>'+credit+readingBlocks(article.blocks)+'</article>';
  }
  function contributorPage(c,author){
   const articles=c.articles.filter(article=>article.author.key===author.key);

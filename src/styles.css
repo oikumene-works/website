@@ -28,6 +28,12 @@ footer{border-top:1px solid var(--border);padding-block:1.6rem;background:var(--
 .project-list li:last-child{border-bottom:1px solid var(--border)}
 .project-list h2,.project-list h3{font-size:1.15rem;line-height:1.4;margin:0 0 .3rem;font-weight:650;overflow-wrap:anywhere}
 #articles-heading h2{text-wrap:balance}
+.article-entry a{display:block;text-decoration:none}
+.article-title{text-decoration:underline;text-underline-offset:.2em}
+.article-entry a:hover .article-title{text-decoration-thickness:2px}
+.article-entry time,.byline time{color:var(--muted);font-size:.94rem;font-weight:400}
+.article-entry time{display:block;margin-top:.18rem}
+.byline{display:flex;align-items:baseline;gap:.2rem 1rem;flex-wrap:wrap}
 .project-list .article-author{font-weight:400;font-style:italic}
 .project-list p{margin:0 0 .35rem;color:var(--muted)}
 .project-actions{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;font-size:.9rem}
