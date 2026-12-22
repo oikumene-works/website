@@ -29,6 +29,8 @@ The website combines the third design with the approved public information. The 
 
 ## Local development
 
+The [Visual Routines guide](docs/VR_GUIDE.md) uses a reviewed bilingual snapshot from a specific GitHub release. The site build reads it locally from `src/vr-guide.json`. The importer and its tests have separate dependencies.
+
 Use Node.js 24 and Git for release builds and verification. Python 3 is used only for the local preview server.
 
 ```sh

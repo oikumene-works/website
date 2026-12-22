@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
+import { guidePath, guideAction, renderGuide } from './render-guide.mjs';
 import { renderBuilder } from './render-builder.mjs';
 
 // Static renderer; directory, project data and page shell are independent.
 // The separate development preview links to the published home in each language.
 export const previewMode='development';
-export function renderSite(site,projects,brand,css,language,headers,{mode=previewMode,sourceRevision,perspectivesScript='',builderScript='',builderStyle=''}={}){
+export function renderSite(site,projects,brand,css,language,headers,{mode=previewMode,sourceRevision,perspectivesScript='',builderScript='',builderStyle='',guide=null,guideScript='',guideStyle=''}={}){
  if(!['prelaunch','development','production'].includes(mode))throw new TypeError('Unknown site mode');
  const indexable=mode==='production';
  if(indexable && (typeof sourceRevision!=='string'||!/^[a-f0-9]{40}$/.test(sourceRevision)||/^0+$/.test(sourceRevision))){
@@ -17,6 +18,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   scope:repo+'/blob/'+ref+'/LICENSES/README.md',
   mpl:repo+'/blob/'+ref+'/LICENSES/MPL-2.0.txt'
  };
+ if(guide && indexable && !guide.revision)throw new Error('Unpublished guides are local only');
  const out={};
  const t=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
  // Suggest word breaks in visible headings even without a Finnish dictionary.
@@ -32,7 +34,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
  const projectPath=(c,id)=>c.projectBase+id+'/';
  const brandLink=(url,label)=>`<a href="${t(url)}" class="brand"><img class="brand-mark" src="${t(brand.markUrl)}" width="36" height="36" alt="" decoding="async"><span>${t(label)}</span></a>`;
- const head=(lang,title,otherPath=null,canIndex=indexable,withExamples=false,withBuilder=false)=>`<!doctype html>\n<!-- Technical template source: MPL-2.0. Source: ${sourceUrls.tree} ; scope: ${sourceUrls.scope}${indexable?' ; licence: '+sourceUrls.mpl:''} . Editorial content and brand are separately governed. -->\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n${canIndex?'':'<meta name="robots" content="noindex, nofollow">\n'}<meta name="referrer" content="no-referrer">\n<title>${t(title)} | Oikumene</title>\n<link rel="stylesheet" href="/assets/site.css">\n${withBuilder?'<link rel="stylesheet" href="/assets/prompt-builder.css">\n':''}<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">\n${otherPath?`<link rel="alternate" hreflang="${lang==='fi'?'en':'fi'}" href="${t(otherPath)}">\n`:''}<script defer src="/assets/language.js"></script>\n${withExamples?'<script defer src="/assets/perspectives.js"></script>\n':''}${withBuilder?'<script defer src="/assets/prompt-builder.js"></script>\n':''}</head>\n`;
+ const head=(lang,title,otherPath=null,canIndex=indexable,withExamples=false,withBuilder=false,withGuide=false)=>`<!doctype html>\n<!-- Technical template source: MPL-2.0. Source: ${sourceUrls.tree} ; scope: ${sourceUrls.scope}${indexable?' ; licence: '+sourceUrls.mpl:''} . Editorial content and brand are separately governed. -->\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n${canIndex?'':'<meta name="robots" content="noindex, nofollow">\n'}<meta name="referrer" content="no-referrer">\n<title>${t(title)} | Oikumene</title>\n<link rel="stylesheet" href="/assets/site.css">\n${withGuide?'<link rel="stylesheet" href="/assets/guide.css">\n':''}${withBuilder?'<link rel="stylesheet" href="/assets/prompt-builder.css">\n':''}<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">\n${otherPath?`<link rel="alternate" hreflang="${lang==='fi'?'en':'fi'}" href="${t(otherPath)}">\n`:''}<script defer src="/assets/language.js"></script>\n${withExamples?'<script defer src="/assets/perspectives.js"></script>\n':''}${withBuilder?'<script defer src="/assets/prompt-builder.js"></script>\n':''}${withGuide?'<script defer src="/assets/guide.js"></script>\n':''}</head>\n`;
  function banner(c){
   if(mode==='production')return '';
   if(mode==='prelaunch'){
@@ -44,17 +46,18 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   return `<div class="preview">${text}</div>`;
  }
  function shell(c,key,title,body,id=null){
-  const pathFor=locale=>key==='question'?questionPath(locale,id):id?projectPath(locale,id):locale.paths[key];
+  const pathFor=locale=>key==='guide'?guidePath(locale):key==='question'?questionPath(locale,id):id?projectPath(locale,id):locale.paths[key];
   const path=pathFor(c),otherPath=pathFor(site[c.locale==='fi'?'en':'fi']);
   const footer=mode==='prelaunch'?c.prelaunchFooter:c.brand;
   const footerLabels={...c.nav,about:c.about.heading};
   const choice=`<nav class="language-choice" aria-label="${t(c.langLabel)}">${['fi','en'].map(l=>link(l===c.locale?path:otherPath,l.toUpperCase(),`lang="${l}" hreflang="${l}" aria-label="${l==='fi'?'FI – Suomi':'EN – English'}" data-language-choice="${l}"${l===c.locale?' aria-current="true"':''}`)).join('<span aria-hidden="true">/</span>')}</nav>`;
-  return head(c.locale,title,otherPath,indexable,key==='question'&&!!perspectivesScript,key==='builder')+`<body>\n<a class="skip" href="#content">${t(c.skip)}</a>\n${banner(c)}\n<header><div class="wrap header-row">${brandLink(c.paths.home,c.brand)}<nav class="main-nav" aria-label="${t(c.navLabel)}"><ul class="nav-list">${navKeys.map(k=>`<li>${link(c.paths[k],c.nav[k],key===k&&!id?'aria-current="page"':'')}</li>`).join('')}</ul></nav>${choice}</div></header>\n<main id="content" class="wrap${key==='builder'?' builder-page':''}"><div class="${key==='builder'?'builder-container':'prose'}">${body}</div></main>\n<footer><div class="wrap">${p(footer)}<nav aria-label="${t(c.footerNavLabel)}" class="footer-nav"><ul class="footer-links">${footerKeys.map(k=>`<li>${link(c.paths[k],footerLabels[k],key===k&&!id?'aria-current="page"':'')}</li>`).join('')}</ul></nav></div></footer>\n</body></html>\n`;
+  return head(c.locale,title,otherPath,indexable,key==='question'&&!!perspectivesScript,key==='builder',key==='guide')+`<body>\n<a class="skip" href="#content">${t(c.skip)}</a>\n${banner(c)}\n<header><div class="wrap header-row">${brandLink(c.paths.home,c.brand)}<nav class="main-nav" aria-label="${t(c.navLabel)}"><ul class="nav-list">${navKeys.map(k=>`<li>${link(c.paths[k],c.nav[k],key===k&&!id?'aria-current="page"':'')}</li>`).join('')}</ul></nav>${choice}</div></header>\n<main id="content" class="wrap${key==='builder'?' builder-page':''}"><div class="${key==='guide'?'guide-page':key==='builder'?'builder-container':'prose'}">${body}</div></main>\n<footer><div class="wrap">${p(footer)}<nav aria-label="${t(c.footerNavLabel)}" class="footer-nav"><ul class="footer-links">${footerKeys.map(k=>`<li>${link(c.paths[k],footerLabels[k],key===k&&!id?'aria-current="page"':'')}</li>`).join('')}</ul></nav></div></footer>\n</body></html>\n`;
  }
  // Actions may have different labels and destinations for each language. No
  // generic call to action, no empty wrapper, no compulsory external target.
  function actions(q,c,extra=''){
   const a=(q.actions??[]).map(x=>x[c.locale]).filter(Boolean);
+  if(guide && q.id==='visual-routines')a.splice(1,0,guideAction(c));
   return a.length?`<div class="project-actions${extra?' '+extra:''}">${a.map(x=>link(x.href,x.label)).join('')}</div>`:'';
  }
  // Native, independent disclosure elements; no JavaScript needed to expand them.
@@ -244,12 +247,20 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   for(const id of c.perspectives.topics){
    out[questionPath(c,id).slice(1)+'index.html']=shell(c,'question',c.perspectives[id].title,question(c,id),id);
   }
+  if(guide){
+   const content=renderGuide(c,guide,t,guidePath(site[c.locale==='fi'?'en':'fi']));
+   out[guidePath(c).slice(1)+'index.html']=shell(c,'guide',guide[c.locale].title,content);
+  }
   for(const q of projects)out[projectPath(c,q.id).slice(1)+'index.html']=shell(c,'project',q[c.locale].name,project(c,q),q.id);
  }
  function simple(title,body,canIndex=indexable){return head('en',title,null,canIndex)+`<body>${banner()}<header><div class="wrap header-row">${brandLink('/',site.en.brand)}</div></header><main id="content" class="wrap"><div class="prose"><h1>${t(title)}</h1>${body}</div></main><footer><div class="wrap"><ul class="footer-links"><li><a href="/fi/yksityisyys/" lang="fi">Tietosuoja</a></li><li><a href="/en/privacy/" lang="en">Privacy</a></li></ul></div></footer></body></html>\n`;}
  const langLinks=`<div class="language-links">${link('/fi/','Suomi','class="primary" lang="fi" hreflang="fi" data-language-choice="fi"')}${link('/en/','English','class="primary" lang="en" hreflang="en" data-language-choice="en"')}</div>`;
  out['index.html']=simple('Oikumene',`<p class="lead"><span lang="fi">Valitse kieli.</span> Choose your language.</p>${langLinks}`);
  out['404.html']=simple('404',`<p><span lang="fi">Sivua ei löytynyt.</span> Page not found.</p>${langLinks}`,false);
+ if(guide){
+  out['assets/guide.js']=guideScript;
+  out['assets/guide.css']=guideStyle;
+ }
  out['assets/prompt-builder.js']=builderScript;
  out['assets/prompt-builder.css']=builderStyle;
  if(perspectivesScript)out['assets/perspectives.js']=perspectivesScript;

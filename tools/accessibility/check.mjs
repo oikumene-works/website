@@ -64,16 +64,19 @@ const problems = (route,state,error) => report.errors.push({route,state,message:
 const scan = async(page,route,state)=>{
   const result=await new AxeBuilder({page}).withTags(tags).analyze();
   report.scans.push({route,state,violations:result.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:result.incomplete.map(v=>({id:v.id,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),passes:result.passes.length});
-  await reviewPromptContrast(page,route,state,result);
+  await reviewContrast(page,route,state,result);
 };
 
-// A scrolling prompt, text selection or sticky controls can leave contrast
+// A scrolling prompt or guide index, selection or sticky controls can leave contrast
 // unresolved. Keep the original findings and record the colours and visibility
 // of the affected text in reading position as a separate observation.
-async function reviewPromptContrast(page,route,state,result){
+async function reviewContrast(page,route,state,result){
   const uncertain=result.incomplete.find(rule=>rule.id==='color-contrast');
-  if(!uncertain || !await page.locator('.builder.ready, .research').count())return;
-  const original=await page.evaluate(()=>[window.scrollY, document.querySelector('#promptText')?.scrollTop]);
+  if(!uncertain || !await page.locator('.builder.ready, .research, .guide').count())return;
+  const original=await page.evaluate(()=>[
+    window.scrollY, document.querySelector('#promptText')?.scrollTop,
+    document.querySelector('.guide-toc')?.scrollTop
+  ]);
   try{
     for(const node of uncertain.nodes){
       if(node.target.length!==1 || typeof node.target[0]!=='string')continue;
@@ -107,9 +110,11 @@ async function reviewPromptContrast(page,route,state,result){
       if(observation.ratio<4.5)problems(route,'contrast in reading position',new Error(selector));
     }
   }finally{
-    await page.evaluate(([y,scroll])=>{
+    await page.evaluate(([y,scroll,indexScroll])=>{
       const prompt=document.querySelector('#promptText');
+      const index=document.querySelector('.guide-toc');
       if(prompt)prompt.scrollTop=scroll;
+      if(index)index.scrollTop=indexScroll;
       window.scrollTo(0,y);
     },original);
   }

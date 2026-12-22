@@ -10,6 +10,8 @@ import { site } from '../src/content.mjs';
 import { projects } from '../src/projects.mjs';
 import { brand } from '../src/brand.mjs';
 import { beforePaste } from '../src/research-prompts.mjs';
+import { installedGuide } from './site-files.mjs';
+import { guidePath } from '../src/render-guide.mjs';
 import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
@@ -20,12 +22,14 @@ const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
 const localizedPaths=c=>[...keys.map(k=>c.paths[k]),...c.perspectives.topics.map(id=>questionPath(c,id)),...projects.map(q=>pathFor(c,q.id))];
 const pathFor=(c,id)=>c.projectBase+id+'/';
 const fileFor=path=>path.slice(1)+'index.html';
+const guide=await installedGuide();
 const otherOf=c=>site[c.locale==='fi'?'en':'fi'];
 test('complete bilingual pages with one main heading and stable project routes',async()=>{
- assert.equal((await findHtml()).length,2+2*(keys.length+projects.length+site.fi.perspectives.topics.length));
+ assert.equal((await findHtml()).length,2+2*(keys.length+projects.length+site.fi.perspectives.topics.length+Number(!!guide)));
  assert.equal(new Set(projects.map(q=>q.id)).size,projects.length);
  for(const c of Object.values(site)){
   const paths=localizedPaths(c);
+  if(guide)paths.push(guidePath(c));
   for(const path of paths){
    const h=await read(fileFor(path));assert.ok(h.includes('<html lang="'+c.locale+'">'));
    assert.equal((h.match(/<h1\b/g)||[]).length,1,path);
@@ -63,6 +67,7 @@ test('local links and assets resolve, every paired language page points to its c
  for(const c of Object.values(site)){
   const other=otherOf(c);
   const pairs=[...keys.map(k=>[c.paths[k],other.paths[k]]),...c.perspectives.topics.map(id=>[questionPath(c,id),questionPath(other,id)]),...projects.map(q=>[pathFor(c,q.id),pathFor(other,q.id)])];
+  if(guide)pairs.push([guidePath(c),guidePath(other)]);
   for(const [here,there] of pairs){
    const h=await read(fileFor(here));
    assert.ok(h.includes('href="'+there+'"'),here);
@@ -70,15 +75,39 @@ test('local links and assets resolve, every paired language page points to its c
   }
  }
 });
+test('Visual Routines links to the same guide from home and project in each language',async()=>{
+ for(const c of Object.values(site)){
+  const path=guidePath(c);
+  for(const entry of [c.paths.home,pathFor(c,'visual-routines')]){
+   const html=await read(fileFor(entry));
+   const link='href="'+path+'"';
+   assert.equal(html.split(link).length-1,Number(!!guide),entry);
+   if(guide){
+    const fdroid=html.indexOf('href="https://f-droid.org/packages/io.github.ewoc2026.visualroutines/');
+    const source=html.indexOf('href="https://github.com/oikumene-works/visual-routines"');
+    assert.ok(fdroid>=0 && fdroid<html.indexOf(link) && html.indexOf(link)<source,entry);
+   }
+  }
+  if(!guide)continue;
+  const html=await read(fileFor(path));
+  const ids=guide.manifest.sections.flatMap(s=>[s,...s.topics]).map(row=>'guide-'+row.id);
+  assert.deepEqual([...html.matchAll(/<summary id="([^"]+)"/g)].map(m=>m[1]),ids);
+  const other=guidePath(otherOf(c));
+  for(const id of ids)assert.ok(html.includes('href="'+other+'#'+id+'"'),path+'#'+id);
+  assert.ok(html.includes('/blob/'+guide.revision+'/docs/guide/'+c.locale+'.md"'),path);
+ }
+});
 test('email-only contact, no submitting forms, external scripts or indexing',async()=>{
  for(const f of await findHtml()){const h=await readFile(f,'utf8');assert.match(h,/name="robots" content="noindex, nofollow"/);assert.doesNotMatch(h,/<form\b|\/api\/feedback|feedback@oikumene\.works/i);for(const m of h.matchAll(/href="(mailto:[^"]+)"/g))assert.equal(m[1],'mailto:contact@oikumene.works');
   const builder=Object.values(site).some(c=>f===join(out,fileFor(c.paths.builder)));
   assert.doesNotMatch(h,/wennström\.fi\/syvatutkimus|syvatutkimus\//i);
   const question=Object.values(site).some(c=>c.perspectives.topics.some(id=>f===join(out,fileFor(questionPath(c,id)))));
-  if(!builder&&!question)assert.doesNotMatch(h,/<fieldset\b|<textarea\b|<input\b/i,f);
+  const manual=guide && Object.values(site).some(c=>f===join(out,fileFor(guidePath(c))));
+  if(!builder&&!question&&!manual)assert.doesNotMatch(h,/<fieldset\b|<textarea\b|<input\b/i,f);
   if(question)assert.doesNotMatch(h.replace(/<details class="folder prompt-custom"[^>]*>[\s\S]*?<\/details>/,''),/<fieldset\b|<textarea\b|<input\b/i,f);
   const scripts=['<script defer src="/assets/language.js">'];
   if(question)scripts.push('<script defer src="/assets/perspectives.js">');
+  if(manual)scripts.push('<script defer src="/assets/guide.js">');
   if(builder)scripts.push('<script defer src="/assets/prompt-builder.js">');
   assert.equal(h.includes('href="/assets/prompt-builder.css"'),builder);
   assert.deepEqual(h.match(/<script\b[^>]*>/gi),scripts,f);
@@ -93,6 +122,7 @@ test('crawlers can read preview noindex and security headers remain staged',asyn
 test('banners, footers, public notices and indexing match each launch stage',async()=>{
  const args=[site,projects,brand,await read('assets/site.css'),await read('assets/language.js'),await read('_headers')];
  const scripts={perspectivesScript:await read('assets/perspectives.js'),builderScript:await read('assets/prompt-builder.js'),builderStyle:await read('assets/prompt-builder.css')};
+ if(guide)Object.assign(scripts,{guide,guideStyle:await read('assets/guide.css'),guideScript:await read('assets/guide.js')});
  const preview=renderSite(...args,{mode:'prelaunch',...scripts});
  const development=renderSite(...args,{mode:'development',...scripts});
  const sourceRevision='0123456789abcdef0123456789abcdef01234567';

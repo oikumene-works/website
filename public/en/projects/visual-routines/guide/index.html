@@ -1,0 +1,2263 @@
+<!doctype html>
+<!-- Technical template source: MPL-2.0. Source: https://github.com/oikumene-works/website/tree/preview/integrated-site ; scope: https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md . Editorial content and brand are separately governed. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Visual Routines user guide | Oikumene</title>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/guide.css">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=f534e4fbbacf">
+<link rel="alternate" hreflang="fi" href="/fi/projektit/visual-routines/kayttoohje/">
+<script defer src="/assets/language.js"></script>
+<script defer src="/assets/guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="preview">Development version · <a href="https://oikumene.works/en/">Go to the published site</a></div>
+<header><div class="wrap header-row"><a href="/en/" class="brand"><img class="brand-mark" src="/assets/brand-mark.svg?v=31cc7c9ebfd3" width="36" height="36" alt="" decoding="async"><span>Oikumene</span></a><nav class="main-nav" aria-label="Main navigation"><ul class="nav-list"><li><a href="/en/">Home</a></li><li><a href="/en/about/">About</a></li><li><a href="/en/feedback/">Contact</a></li></ul></nav><nav class="language-choice" aria-label="Language"><a href="/fi/projektit/visual-routines/kayttoohje/" lang="fi" hreflang="fi" aria-label="FI – Suomi" data-language-choice="fi">FI</a><span aria-hidden="true">/</span><a href="/en/projects/visual-routines/guide/" lang="en" hreflang="en" aria-label="EN – English" data-language-choice="en" aria-current="true">EN</a></nav></div></header>
+<main id="content" class="wrap"><div class="guide-page"><p class="eyebrow"><a href="/en/projects/visual-routines/">Visual Routines</a></p>
+    <article class="guide"><h1 id="guide">Visual Routines user guide</h1>
+    <div class="guide-intro" data-text><p>Version 1.0.0</p>
+<p>Visual Routines is a free Android app that guides you through everyday routines one step at a time.</p>
+<p><a href="#guide-try-example">Try an example routine</a></p>
+<p>Codex drafted the guide with the maintainer and translated it into English.</p>
+</div>
+    <div class="guide-controls" hidden>
+      <div role="search">
+        <label for="manual-search">Search the guide</label>
+        <div class="guide-search-row">
+          <input type="search" id="manual-search" autocomplete="off" spellcheck="false">
+          <button type="button" data-clear hidden>Clear search</button>
+        </div>
+        <p role="status" id="manual-status"></p>
+        <ul id="manual-results" aria-label="Search results" hidden></ul>
+      </div>
+      <div class="guide-actions">
+        <button type="button" data-open>Expand all</button>
+        <button type="button" data-close>Collapse all</button>
+        <button type="button" data-print="all">Print the whole guide</button>
+      </div>
+    </div>
+    <div class="guide-layout">
+      <nav class="guide-toc" aria-label="Contents">
+        <details open><summary>Contents</summary><ul>
+<li><a href="#guide-steps">Follow a routine step by step</a>
+<ul>
+<li><a href="#guide-try-example">Try an example routine</a></li>
+<li><a href="#guide-previous-step">Go back to the previous step</a></li>
+<li><a href="#guide-pause-routine">Pause a routine and return to the Home screen</a></li>
+<li><a href="#guide-finish-routine">Finish a routine</a></li>
+</ul>
+</li>
+<li><a href="#guide-resume">Continue a paused routine or start over</a>
+<ul>
+<li><a href="#guide-start-over">Want to start the routine over?</a></li>
+</ul>
+</li>
+<li><a href="#guide-troubleshooting">When something goes wrong</a>
+<ul>
+<li><a href="#guide-cannot-edit">Why can't I edit a routine?</a></li>
+<li><a href="#guide-save-failed">What should I do if the app can't save?</a></li>
+<li><a href="#guide-missing-completion">Why is a completion missing from the calendar?</a></li>
+<li><a href="#guide-missing-example">Why did an example routine disappear from the Home screen?</a></li>
+<li><a href="#guide-troubleshooting-tips">What else can I try if the problem keeps happening?</a></li>
+<li><a href="#guide-duplicate-routine-names">What if two or more routines have the same name?</a></li>
+</ul>
+</li>
+<li><a href="#guide-personal">Your own routines – create, edit and delete</a>
+<ul>
+<li><a href="#guide-allow-editing">Allow editing or turn it off</a></li>
+<li><a href="#guide-create-routine">Create your own routine from scratch</a></li>
+<li><a href="#guide-edit-routine">Edit your own routine</a></li>
+<li><a href="#guide-built-in-image">Add a built-in image to a step</a></li>
+<li><a href="#guide-image-description">When does an image need a description?</a></li>
+<li><a href="#guide-personal-photo">Add your own photo to a step</a></li>
+<li><a href="#guide-remove-image">Remove an image from a step</a></li>
+<li><a href="#guide-recover-image">Did you remove an image by mistake?</a></li>
+<li><a href="#guide-step-notes">Step notes – add, edit or remove a note</a></li>
+<li><a href="#guide-add-step">Add a step to a routine</a></li>
+<li><a href="#guide-reorder-steps">Change the order of steps</a></li>
+<li><a href="#guide-delete-step">Delete a step you no longer need</a></li>
+<li><a href="#guide-copy-example">Create a routine from another routine</a></li>
+<li><a href="#guide-reorder-routines">Change the order of routines on the Home screen</a></li>
+<li><a href="#guide-delete-routine">Delete one of your routines</a></li>
+</ul>
+</li>
+<li><a href="#guide-history">Completion history and calendars</a>
+<ul>
+<li><a href="#guide-enable-recording">Turn on recording for a routine</a></li>
+<li><a href="#guide-completion-data">What does the app save when I finish a routine?</a></li>
+<li><a href="#guide-routine-calendar">See completions for one routine on the calendar</a></li>
+<li><a href="#guide-calendar-counts">What do the numbers above a single routine's calendar mean?</a></li>
+<li><a href="#guide-combined-calendar">See all your routines on one calendar</a></li>
+<li><a href="#guide-paused-history">How do I open the history of a paused routine?</a></li>
+<li><a href="#guide-completion-states">What's the difference between a paused routine, a pending completion and a recorded completion?</a></li>
+<li><a href="#guide-retention-period">How long does the app keep details of my completions?</a></li>
+<li><a href="#guide-change-retention">Change how long completions are kept</a></li>
+<li><a href="#guide-disable-recording">Turn off recording for a routine</a></li>
+<li><a href="#guide-delete-pending-completions">Delete completions waiting to be recorded</a></li>
+<li><a href="#guide-delete-routine-history">Delete the completion history for one routine</a></li>
+</ul>
+</li>
+<li><a href="#guide-preferences">Visibility of example routines, theme, language and TalkBack</a>
+<ul>
+<li><a href="#guide-example-visibility">Hide or show example routines</a></li>
+<li><a href="#guide-theme">Change the app theme</a></li>
+<li><a href="#guide-app-language">Change the app language</a></li>
+<li><a href="#guide-talkback-language">Choose the language TalkBack uses for step instructions</a></li>
+</ul>
+</li>
+<li><a href="#guide-privacy">Privacy, the technical error log and feedback</a>
+<ul>
+<li><a href="#guide-offline-use">Do I need an account or an internet connection?</a></li>
+<li><a href="#guide-storage-and-backups">Data storage, backups and switching devices</a></li>
+<li><a href="#guide-error-log">What is the technical error log for?</a></li>
+<li><a href="#guide-feedback">Give feedback or report a bug</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      </nav>
+      <div class="guide-chapters"><details class="guide-section" open>
+      <summary id="guide-steps"><h2>Follow a routine step by step</h2></summary>
+      <div class="guide-body" data-text></div><div class="guide-links">
+      <a href="#guide-steps" aria-label="Direct link – Follow a routine step by step">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-steps" lang="fi" hreflang="fi" aria-describedby="guide-steps">Suomeksi</a>
+    </div><details class="guide-topic" open>
+      <summary id="guide-try-example"><h3>Try an example routine</h3></summary>
+      <div class="guide-body" data-text><ol>
+<li>
+<p>On the Home screen, select <strong>Change bed linen</strong>. You'll see that the routine
+has nine steps.</p>
+<p>If you can't find <em>Change bed linen</em> on the Home screen, see <a href="#guide-example-visibility"><strong>Hide or show
+example routines</strong></a>.</p>
+<p>Recording is off by default. To include this run in your history, <a href="#guide-enable-recording"><strong>turn on
+recording</strong></a> before you start. You can't add
+this run later.</p>
+</li>
+<li>
+<p>Select <strong>Start</strong>. The first instruction is <em>Take the bedspread off the bed.</em></p>
+</li>
+<li>
+<p>Once you've taken the bedspread off, select <strong>Done</strong>. If you don't use a
+bedspread, select <strong>Skip</strong>.</p>
+</li>
+</ol>
+<p>Either choice takes you to step 2. You'll see a picture and the instruction
+<em>Take the duvet out of the duvet cover.</em></p>
+</div><div class="guide-links">
+      <a href="#guide-try-example" aria-label="Direct link – Try an example routine">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-try-example" lang="fi" hreflang="fi" aria-describedby="guide-try-example">Suomeksi</a><button hidden type="button" data-print="guide-try-example" aria-label="Print topic – Try an example routine">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-previous-step"><h3>Go back to the previous step</h3></summary>
+      <div class="guide-body" data-text><p>Select <strong>Previous</strong> to go back one step. Going back doesn't change any step
+marks.</p>
+<p><strong>How do I correct a step I skipped by mistake?</strong></p>
+<p>You're following the example routine <em>Change bed linen</em>.</p>
+<p>You selected <strong>Skip</strong> by mistake at step 2. You now see the instruction for
+step 3, <em>Take the pillow out of the pillowcase.</em></p>
+<ol>
+<li>Select <strong>Previous</strong>. You're back at step 2. You'll see “<em>Marked skipped</em>”
+and the instruction <em>Take the duvet out of the duvet cover.</em></li>
+<li>Once you've taken the duvet out, select <strong>Done</strong>.</li>
+</ol>
+<p>Step 2 is now marked as done. You're back at step 3.</p>
+</div><div class="guide-links">
+      <a href="#guide-previous-step" aria-label="Direct link – Go back to the previous step">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-previous-step" lang="fi" hreflang="fi" aria-describedby="guide-previous-step">Suomeksi</a><button hidden type="button" data-print="guide-previous-step" aria-label="Print topic – Go back to the previous step">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-pause-routine"><h3>Pause a routine and return to the Home screen</h3></summary>
+      <div class="guide-body" data-text><p>You can pause a routine at any step.</p>
+<ol>
+<li>
+<p>Select <strong>Home</strong>. The app asks “<em>Return to Home?</em>”</p>
+<p>Below the question, you'll usually see “<em>You can continue from this step
+later.</em>”</p>
+<p>If the app warns that <strong>you might lose your place</strong>, you may want to write down
+which step you're on.</p>
+</li>
+<li>
+<p>To pause the routine, select <strong>Return to Home</strong>. To continue right away,
+select <strong>Continue routine</strong>.</p>
+</li>
+</ol>
+<p>On the Home screen, look for the heading <strong>Paused routine</strong>.</p>
+<p>For example, if you paused <em>Change bed linen</em> at step 3, select <strong>Continue from
+step 3</strong> when you're ready to carry on.</p>
+</div><div class="guide-links">
+      <a href="#guide-pause-routine" aria-label="Direct link – Pause a routine and return to the Home screen">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-pause-routine" lang="fi" hreflang="fi" aria-describedby="guide-pause-routine">Suomeksi</a><button hidden type="button" data-print="guide-pause-routine" aria-label="Print topic – Pause a routine and return to the Home screen">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-finish-routine"><h3>Finish a routine</h3></summary>
+      <div class="guide-body" data-text><p>When you've completed a step, select <strong>Done</strong> to move on. To skip the step,
+select <strong>Skip</strong>.</p>
+<p>On the last step, you can finish the routine with either <strong>Done</strong> or <strong>Skip</strong>.</p>
+<p><strong>When does a completion appear in my history?</strong></p>
+<p>Recording is off by default. While it's off, the app won't ask whether to
+record a completion or add it to your history.</p>
+<p>You can <a href="#guide-enable-recording"><strong>turn on recording</strong></a> for each
+routine separately.</p>
+<p>When recording is on for this routine, what happens depends on the step marks.</p>
+<ul>
+<li>If you marked every step as done, the app records the completion
+automatically.</li>
+<li>If any step is still marked as skipped, the app asks “<em>Record this completion
+in history?</em>” Select <strong>Record completion</strong> or <strong>Finish without recording</strong>.</li>
+</ul>
+<p>If you choose <strong>Finish without recording</strong>, you can't add this completion to
+your history later.</p>
+<p>If you selected <strong>Start without saving</strong>, the app won't ask about recording
+or record the completion.</p>
+<p>At the end, you'll see “<em>Routine finished</em>”. You can usually select
+<strong>Return to routine list</strong> or <strong>Repeat this routine</strong>.</p>
+<p>If there's a problem recording the completion, see <a href="#guide-save-failed"><strong>What should I do if the
+app can't save?</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-finish-routine" aria-label="Direct link – Finish a routine">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-finish-routine" lang="fi" hreflang="fi" aria-describedby="guide-finish-routine">Suomeksi</a><button hidden type="button" data-print="guide-finish-routine" aria-label="Print topic – Finish a routine">Print topic</button>
+    </div>
+    </details>
+    </details><details class="guide-section" open>
+      <summary id="guide-resume"><h2>Continue a paused routine or start over</h2></summary>
+      <div class="guide-body" data-text><ol>
+<li>On the Home screen, find the routine you want to continue. Paused routines
+appear before the others. Look for the heading <strong>Paused routine</strong>.</li>
+<li>Below the routine name, select <strong>Continue from step</strong> followed by the step
+number.</li>
+</ol>
+<p>For example, if you paused <em>Change bed linen</em> at step 2, the button says
+<strong>Continue from step 2</strong>.</p>
+<p>The routine opens at the step shown on the button. Steps you marked as done or
+skipped keep their marks.</p>
+<p>If you see <strong>Check names</strong> in place of your routine, <a href="#guide-duplicate-routine-names"><strong>give the routines different
+names</strong></a> before you
+continue. You'll keep your place.</p>
+<p><strong>Why did the routine open at a different step from where I left off?</strong></p>
+<p>If the app closed before it could save your progress, you may be back at the
+last step it saved. Your most recent step marks may also be missing.</p>
+</div><div class="guide-links">
+      <a href="#guide-resume" aria-label="Direct link – Continue a paused routine or start over">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-resume" lang="fi" hreflang="fi" aria-describedby="guide-resume">Suomeksi</a><button hidden type="button" data-print="guide-resume" aria-label="Print section introduction – Continue a paused routine or start over">Print section introduction</button>
+    </div><details class="guide-topic" open>
+      <summary id="guide-start-over"><h3>Want to start the routine over?</h3></summary>
+      <div class="guide-body" data-text><p>First, discard the unfinished run. This clears your place in the routine and
+the step marks for this run. You keep the routine and its completion history.</p>
+<ol>
+<li>
+<p>On the Home screen, find the routine and select <strong>Discard unfinished run</strong>.</p>
+</li>
+<li>
+<p>Check the routine name. If you chose the wrong routine or want to keep
+the unfinished run, select <strong>Keep progress</strong>. To confirm, select
+<strong>Discard unfinished run</strong> again.</p>
+<p>If you see either of these messages, you can try again.</p>
+<ul>
+<li>“<em>The app could not discard this unfinished run.</em>”</li>
+<li>“<em>The app could not confirm whether this unfinished run was discarded.</em>”</li>
+</ul>
+<p>If you still want to discard the unfinished run, select <strong>Try discarding
+again</strong>. The app won't ask you to confirm again.</p>
+</li>
+<li>
+<p>Select the routine again on the Home screen, then select <strong>Start</strong>.</p>
+</li>
+</ol>
+<p><strong>If you can't start over</strong></p>
+<ul>
+<li>If an example routine has disappeared from the Home screen, see <a href="#guide-missing-example"><strong>How to
+show example routines
+again</strong></a>.</li>
+<li>If you chose <strong>Start without saving</strong> because the app couldn't read your
+progress, the app may later find a saved position from an earlier run of the
+same routine. When you discard the newer run, the earlier one reappears on
+the Home screen. <strong>Keep the earlier run if you want to continue it later.</strong></li>
+</ul>
+</div><div class="guide-links">
+      <a href="#guide-start-over" aria-label="Direct link – Want to start the routine over?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-start-over" lang="fi" hreflang="fi" aria-describedby="guide-start-over">Suomeksi</a><button hidden type="button" data-print="guide-start-over" aria-label="Print topic – Want to start the routine over?">Print topic</button>
+    </div>
+    </details>
+    </details><details class="guide-section" open>
+      <summary id="guide-troubleshooting"><h2>When something goes wrong</h2></summary>
+      <div class="guide-body" data-text></div><div class="guide-links">
+      <a href="#guide-troubleshooting" aria-label="Direct link – When something goes wrong">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-troubleshooting" lang="fi" hreflang="fi" aria-describedby="guide-troubleshooting">Suomeksi</a>
+    </div><details class="guide-topic" open>
+      <summary id="guide-cannot-edit"><h3>Why can&#39;t I edit a routine?</h3></summary>
+      <div class="guide-body" data-text><p><strong>The pencil button is missing from the Home screen</strong></p>
+<p>Editing is off. See <a href="#guide-allow-editing"><strong>Allow editing</strong></a>.</p>
+<p><strong>You see “Check names” in place of the routine</strong></p>
+<p>You can <a href="#guide-duplicate-routine-names"><strong>give the routines different names</strong></a>
+even if a run is paused. You don't need to discard it.</p>
+<p><strong>You have an unfinished run</strong></p>
+<p>You can edit the steps once you finish the current run.</p>
+<p>If you don't want to continue the run, find the routine on the Home screen and
+select <strong>Discard unfinished run</strong>.</p>
+<p>This clears your place and the step marks for this run. You keep the routine
+and its completion history.</p>
+<p><strong>It's an example routine</strong></p>
+<p>You can't edit the original example. You can <a href="#guide-copy-example"><strong>create your own routine from an
+example</strong></a>.</p>
+<p><strong>There's an error message on the “Manage routines” screen</strong></p>
+<p>If the app can't read your personal routines, they won't appear in the list.</p>
+<p>The pencil button next to a routine may also be missing if the app can't check
+whether you have an unfinished run of that routine.</p>
+<p>If you see any of these messages, select <strong>Try again</strong>.</p>
+<ul>
+<li>“<em>The app could not read your personal routines, so they are not shown in
+this list.</em>”</li>
+<li>“<em>The app could not read your saved positions and step marks.</em>”</li>
+<li>“<em>Some paused routines could not be shown.</em>”</li>
+</ul>
+</div><div class="guide-links">
+      <a href="#guide-cannot-edit" aria-label="Direct link – Why can&#39;t I edit a routine?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-cannot-edit" lang="fi" hreflang="fi" aria-describedby="guide-cannot-edit">Suomeksi</a><button hidden type="button" data-print="guide-cannot-edit" aria-label="Print topic – Why can&#39;t I edit a routine?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-save-failed"><h3>What should I do if the app can&#39;t save?</h3></summary>
+      <div class="guide-body" data-text><p><strong>Did you delete the wrong step?</strong></p>
+<p>Don't select <strong>Save</strong> again yet. The deletion may have been saved even if
+you saw an error message. See <a href="#guide-delete-step"><strong>Delete a step you no longer need</strong></a>.</p>
+<p><strong>While creating or editing a routine</strong></p>
+<p>Select <strong>Save</strong> again. You can also keep editing and try saving later.</p>
+<p>If you leave the editor without saving, you may lose your changes.</p>
+<p><strong>When the app cannot check whether you finished a routine</strong></p>
+<p>If the app couldn't read your completion history, select <strong>Try again</strong>
+under the routine name. This check does not record a completion.</p>
+<p>If you paused the routine, you can continue. If the completion is already
+in your history or waiting to be recorded, you can start the routine again.
+If the check fails, you can use other routines and try again later.</p>
+<p><strong>When starting a routine</strong></p>
+<p>Select <strong>Try saving again</strong>.</p>
+<p>If the app offers <strong>Start without saving</strong>, you can still finish the routine,
+but the completion won't be recorded in your history. If the app closes partway
+through, you'll lose your place.</p>
+<p><strong>During a routine</strong></p>
+<p>You can keep going. The app will try to save your progress again when you move
+to another step or return to the Home screen.</p>
+<p>If the app closes before it can save, you may lose your latest step marks and
+your place in the routine.</p>
+<p><strong>At the end of a routine</strong></p>
+<p>Look at the start of the message.</p>
+<ul>
+<li>
+<p>“<em>Could not read the recording settings. This completion was not recorded
+in history.</em>”<br />
+Select <strong>Try again</strong> before you leave the finish screen. Once the app
+can read the settings, it follows your recording preference for this
+routine. If the message appears again, you can retry.</p>
+</li>
+<li>
+<p>“<em>Could not confirm whether this completion was recorded.</em>”<br />
+Select <strong>Check whether this completion was recorded</strong>.</p>
+</li>
+<li>
+<p>“<em>Could not record this completion in history.</em>”<br />
+Select <strong>Try recording again</strong>.</p>
+</li>
+</ul>
+<p>If you see <strong>Leave pending and go to Home</strong>, you can choose it and try again
+later. On the Home screen, look for <strong>Completions waiting to be recorded</strong>.</p>
+<p>If the app warns that <strong>you may lose the completion</strong>, check whether it was
+recorded or try recording it again before returning to the Home screen.</p>
+<p>If the app asks “<em>Go to Home?</em>”, select <strong>Stay on the finish screen</strong> to go
+back and check.</p>
+<p><a href="#guide-troubleshooting-tips"><strong>What else can I try if the problem keeps
+happening?</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-save-failed" aria-label="Direct link – What should I do if the app can&#39;t save?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-save-failed" lang="fi" hreflang="fi" aria-describedby="guide-save-failed">Suomeksi</a><button hidden type="button" data-print="guide-save-failed" aria-label="Print topic – What should I do if the app can&#39;t save?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-missing-completion"><h3>Why is a completion missing from the calendar?</h3></summary>
+      <div class="guide-body" data-text><p>The calendar shows only completions recorded in your history.</p>
+<p><strong>Was recording on?</strong></p>
+<p>The app won't record a completion in any of these cases.</p>
+<ul>
+<li>Recording was off when you finished the routine.</li>
+<li>You selected <strong>Start without saving</strong>.</li>
+<li>You selected <strong>Finish without recording</strong>.</li>
+</ul>
+<p>Turning recording on later won't add earlier completions to your history.</p>
+<p><strong>Are you looking at the right day?</strong></p>
+<p>In this example, you started changing the bed linen on Saturday and
+finished on Sunday.</p>
+<ul>
+<li>If the app recorded the completion automatically, it appears under Sunday.</li>
+<li>If the app asked “<em>Record this completion in history?</em>”, the completion
+appears under the day you selected <strong>Record completion</strong>.</li>
+</ul>
+<p>For example, if you left the question open on Sunday evening and selected
+<strong>Record completion</strong> on Monday morning, the completion appears under Monday.</p>
+<p><strong>Is the completion waiting to be recorded?</strong></p>
+<p>If you see <strong>Completions waiting to be recorded</strong> on the Home screen, select
+it.</p>
+<p>If all the pending completions are for one routine, check the routine name and
+select <strong>Try recording the completion</strong> or <strong>Try recording the completions</strong>.</p>
+<p>If there are pending completions for several routines, the app asks “<em>Which
+pending completions should be recorded?</em>”</p>
+<ul>
+<li>Select <strong>All routines</strong>, then <strong>Try recording the completions</strong>.</li>
+<li>Or select <strong>One routine</strong>. Choose the routine from the list, then select
+<strong>Try recording this routine’s completion</strong> or <strong>Try recording this
+routine’s completions</strong>.</li>
+</ul>
+<p>If the app asks you to check names, <a href="#guide-duplicate-routine-names"><strong>give the routines different
+names</strong></a>. On the Home
+screen, open the pending completions again and choose which ones to record.</p>
+<p>When one completion is waiting to be recorded, you can see its date.
+Trying again doesn't change the completion date.</p>
+<p>For example, if you selected <strong>Record completion</strong> on Sunday but the app
+couldn't record it until Monday, the completion appears under Sunday.</p>
+<p>If recording failed, select <strong>Try recording the pending completion</strong> or
+<strong>Leave pending and go to Home</strong>.</p>
+<p>If the app couldn't verify the result, select <strong>Check whether this completion
+was recorded</strong>. Checking does not try to record the completion again.</p>
+<p><a href="#guide-troubleshooting-tips"><strong>What else can I try if the problem keeps
+happening?</strong></a></p>
+<p><strong>Has the retention period ended?</strong></p>
+<p>You can check how long completions are kept in the routine's completion
+history. The same period applies to pending completions.</p>
+<p>Once that period ends, a recorded completion disappears from the calendar
+and you can no longer record a pending completion. See <a href="#guide-retention-period"><strong>How long does the app
+keep details of my completions?</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-missing-completion" aria-label="Direct link – Why is a completion missing from the calendar?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-missing-completion" lang="fi" hreflang="fi" aria-describedby="guide-missing-completion">Suomeksi</a><button hidden type="button" data-print="guide-missing-completion" aria-label="Print topic – Why is a completion missing from the calendar?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-missing-example"><h3>Why did an example routine disappear from the Home screen?</h3></summary>
+      <div class="guide-body" data-text><p>If example routines are hidden, a paused example still appears on the Home
+screen so you can continue it later.</p>
+<p>Once you finish that run or discard it, the example disappears from the Home
+screen.</p>
+<p>Hiding a routine doesn't delete it or its completion history.</p>
+<p><strong>How to show example routines again</strong></p>
+<ol>
+<li>
+<p>On the Home screen, select <strong>Settings</strong> (the gear icon).</p>
+</li>
+<li>
+<p>Select <strong>Home</strong>.</p>
+<p>If <strong>Home</strong> is missing from Settings, editing is off. Follow steps 2 and 3
+in <a href="#guide-allow-editing"><strong>Allow editing</strong></a>.</p>
+<p>After you turn on editing, select <strong>Back</strong> once. You'll return to
+Settings. Now select <strong>Home</strong>.</p>
+</li>
+<li>
+<p>Turn on <strong>Show example routines</strong>.</p>
+</li>
+<li>
+<p>Select <strong>Back</strong> twice.</p>
+</li>
+</ol>
+</div><div class="guide-links">
+      <a href="#guide-missing-example" aria-label="Direct link – Why did an example routine disappear from the Home screen?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-missing-example" lang="fi" hreflang="fi" aria-describedby="guide-missing-example">Suomeksi</a><button hidden type="button" data-print="guide-missing-example" aria-label="Print topic – Why did an example routine disappear from the Home screen?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-troubleshooting-tips"><h3>What else can I try if the problem keeps happening?</h3></summary>
+      <div class="guide-body" data-text><p>If you see an error message, follow the instructions in the message first.</p>
+<p><strong>Before leaving the app</strong></p>
+<p>If the app closes, you may lose unsaved work. If you can't save, make a note of
+your changes or which step you're on.</p>
+<p><strong>If the app can't save</strong></p>
+<p><strong>Don't clear the storage for Visual Routines or uninstall the app.</strong> You could
+lose your personal routines and completion history.</p>
+<p>Open your device settings and search for <em>storage</em>. Check how much free space
+you have.</p>
+<p>If you're low on space, you could delete downloaded files you no longer need.
+Then try saving again.</p>
+<p><strong>If you saw this message at the end of a routine</strong></p>
+<blockquote>
+<p>“<em>Could not read the recording settings. This completion was not recorded
+in history.</em>”</p>
+</blockquote>
+<p>If you're still on the finish screen, select <strong>Try again</strong>. If the app
+still can't read the settings and you go to Home, the completion won't be
+kept as pending. You can't record it later. From Home, you can check
+whether the app can now read the settings.</p>
+<ol>
+<li>At the top of the Home screen, select the clock with an arrow around it.
+It's the first button even when the pencil is hidden. TalkBack calls it
+<strong>Completion history</strong>.</li>
+<li>Select <strong>Try again</strong> if you see the message “<em>Could not read completion
+history.</em>”</li>
+</ol>
+<p>If the calendar for all routines opens, the app was able to read the recording
+settings this time.</p>
+<p><strong>What else can I try?</strong></p>
+<p>When you have no work in progress, close Visual Routines and open it again. If
+the problem persists, try restarting your device.</p>
+<p>Check for updates where you originally downloaded Visual Routines.</p>
+<p><strong>If the problem continues</strong></p>
+<p>Notice when the problem occurs. For example, does it happen only when you try
+to add one particular picture, or with other pictures too?</p>
+<p>You can report the problem without any error log entries. See <a href="#guide-feedback"><strong>Give
+feedback</strong></a>.</p>
+<p>You may also want to read <a href="#guide-error-log"><strong>What is the technical error log
+for?</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-troubleshooting-tips" aria-label="Direct link – What else can I try if the problem keeps happening?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-troubleshooting-tips" lang="fi" hreflang="fi" aria-describedby="guide-troubleshooting-tips">Suomeksi</a><button hidden type="button" data-print="guide-troubleshooting-tips" aria-label="Print topic – What else can I try if the problem keeps happening?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-duplicate-routine-names"><h3>What if two or more routines have the same name?</h3></summary>
+      <div class="guide-body" data-text><p>When you open the app after an update, it shows you which of your own
+routines have the same name. The names change only when you save them.</p>
+<p>For example, if you have two routines called <em>Morning routine</em>, give one
+a new name. You can enter it yourself or let the app add a number to the
+name. You can then use both routines again.</p>
+<p>You can still use other routines and open Settings. To change the names
+later, select <strong>Home</strong>. To return to the comparison, select <strong>Check names –
+2 routines called Morning routine</strong> on the Home screen.</p>
+<p><strong>How do I tell the routines apart?</strong></p>
+<p>Compare the steps in routines 1 and 2. If four or more routines have the
+same name, select <strong>Show steps</strong> for each routine you want to compare.</p>
+<p><strong>If editing is off</strong></p>
+<p>Select <strong>Open Settings</strong> and <a href="#guide-allow-editing"><strong>allow editing</strong></a>.
+Select <strong>Back</strong> twice to return to the comparison.</p>
+<p><strong>How do I enter a new name myself?</strong></p>
+<ol>
+<li>To change the first routine's name, select <strong>Rename routine 1</strong>.</li>
+<li>In <strong>New name for routine 1</strong>, replace <em>Morning routine</em> with a name
+such as <em>Weekday mornings</em>.</li>
+<li>Select <strong>Save</strong>. Routine 2 keeps the name <em>Morning routine</em>.</li>
+</ol>
+<p>If the name is already in use, try adding a word. Changing just the
+capitalization or adding an extra space won't make the names different.
+The new name can have up to 60 characters.</p>
+<p>If some routines still have the same name, you can continue one at a time
+or number the rest. The names you've already saved stay in place.</p>
+<p><strong>How do I number the names?</strong></p>
+<ol>
+<li>Select <strong>Number names</strong>.</li>
+<li>Choose the routine that <strong>keeps its name</strong>. For example, to keep
+<em>Morning routine</em> as the name of routine 1, select <strong>Choose routine 1</strong>.</li>
+<li>Check the new name for routine 2, for example <em>Morning routine (2)</em>.
+Select <strong>Save new name</strong> or <strong>Cancel</strong>.</li>
+</ol>
+<p>For example, if ten routines have the same name, select <strong>Show all new
+names (9)</strong>. The app skips names already in use. Check the suggestions
+and select <strong>Save 9 new names</strong>.</p>
+<p>If there's no room for the number, enter a shorter name in <strong>Name before
+the number</strong> and select <strong>Review new names</strong>. The routine you chose keeps
+its original name.</p>
+<p>If the app can't verify that it saved the names, select <strong>Check and retry
+if needed</strong>.</p>
+<p><strong>What happens once the routines have different names?</strong></p>
+<p>Select <strong>Home</strong>. You can use the routines again. Each routine keeps its
+steps, your place and step marks, its completion history and any
+completions waiting to be recorded.</p>
+<p>If you were trying to record or delete pending completions, go back to
+<strong>Completions waiting to be recorded</strong> and choose again.</p>
+<p>Editing stays on until you turn it off in Settings.</p>
+</div><div class="guide-links">
+      <a href="#guide-duplicate-routine-names" aria-label="Direct link – What if two or more routines have the same name?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-duplicate-routine-names" lang="fi" hreflang="fi" aria-describedby="guide-duplicate-routine-names">Suomeksi</a><button hidden type="button" data-print="guide-duplicate-routine-names" aria-label="Print topic – What if two or more routines have the same name?">Print topic</button>
+    </div>
+    </details>
+    </details><details class="guide-section" open>
+      <summary id="guide-personal"><h2>Your own routines – create, edit and delete</h2></summary>
+      <div class="guide-body" data-text></div><div class="guide-links">
+      <a href="#guide-personal" aria-label="Direct link – Your own routines – create, edit and delete">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-personal" lang="fi" hreflang="fi" aria-describedby="guide-personal">Suomeksi</a>
+    </div><details class="guide-topic" open>
+      <summary id="guide-allow-editing"><h3>Allow editing or turn it off</h3></summary>
+      <div class="guide-body" data-text><p>If you see the <strong>Manage routines</strong> button (a pencil) at the top of the Home
+screen, editing is already on. The pencil sits between <strong>Completion history</strong>
+and <strong>Settings</strong>. When editing is off, those two buttons are side by side.</p>
+<p>If you don't see the pencil, follow these steps.</p>
+<ol>
+<li>
+<p>On the Home screen, select <strong>Settings</strong> (the gear icon). If you already
+selected <strong>Open Settings</strong> while comparing routines, go to step 2.</p>
+</li>
+<li>
+<p>Find the <strong>Settings</strong> heading at the top of the screen.</p>
+<ul>
+<li>Tap the heading three times.</li>
+<li>If you use TalkBack, move to the heading and activate it three times.</li>
+</ul>
+<p>Take your time. Don't tap anywhere else or scroll in between.</p>
+</li>
+<li>
+<p>The <strong>Editing</strong> screen opens. If TalkBack says <strong>Back</strong>, the Back button
+has focus. Move to <strong>Allow editing</strong> and turn it on.</p>
+</li>
+<li>
+<p>Select <strong>Back</strong> twice. If you came from the comparison, you'll return
+to it. Otherwise, you'll see the pencil at the top of the Home screen.</p>
+</li>
+</ol>
+<p>Editing stays on until you turn it off.</p>
+<p><strong>How do I turn editing off?</strong></p>
+<p>Repeat steps 1 and 2 to open the <strong>Editing</strong> screen. Turn off <strong>Allow
+editing</strong>.</p>
+<p>You can still use your routines.</p>
+<p>Anyone using the device can turn editing back on.</p>
+</div><div class="guide-links">
+      <a href="#guide-allow-editing" aria-label="Direct link – Allow editing or turn it off">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-allow-editing" lang="fi" hreflang="fi" aria-describedby="guide-allow-editing">Suomeksi</a><button hidden type="button" data-print="guide-allow-editing" aria-label="Print topic – Allow editing or turn it off">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-create-routine"><h3>Create your own routine from scratch</h3></summary>
+      <div class="guide-body" data-text><p>In this example, you'll create a three-step routine called <em>Leaving home</em> to
+help you remember what to take with you.</p>
+<p>If there's no pencil at the top of the Home screen, editing is off. See
+<a href="#guide-allow-editing"><strong>Allow editing</strong></a> first.</p>
+<ol>
+<li>On the Home screen, select <strong>Manage routines</strong> (the pencil button).</li>
+<li>Under <strong>Create a routine</strong>, select <strong>From scratch</strong>.</li>
+<li>In <strong>Routine name</strong>, enter <em>Leaving home</em>.</li>
+<li>In <strong>Step 1</strong>, enter <em>Take your phone.</em></li>
+<li>Select <strong>Add step</strong>. In <strong>Step 2</strong>, enter <em>Take your keys.</em></li>
+<li>Select <strong>Add step</strong> again. In <strong>Step 3</strong>, enter <em>Take your wallet.</em></li>
+<li>Select <strong>Save</strong>.</li>
+</ol>
+<p>You'll return to the Home screen, where you'll see <em>Leaving home</em>. You can try
+it right away.</p>
+<p>A routine can have just one step. To save a routine, give it a name and enter
+an instruction for every step.</p>
+<p>Give each routine of your own a different name. A new name can have up to
+60 characters. Changing just the capitalization or adding extra spaces
+won't make the names different.</p>
+<p>If a name is already in use, change it and select <strong>Save</strong> again. The app
+keeps the step instructions you've entered.</p>
+</div><div class="guide-links">
+      <a href="#guide-create-routine" aria-label="Direct link – Create your own routine from scratch">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-create-routine" lang="fi" hreflang="fi" aria-describedby="guide-create-routine">Suomeksi</a><button hidden type="button" data-print="guide-create-routine" aria-label="Print topic – Create your own routine from scratch">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-edit-routine"><h3>Edit your own routine</h3></summary>
+      <div class="guide-body" data-text><p>If you don't have a routine of your own yet, see <a href="#guide-create-routine"><strong>Create your own routine
+from scratch</strong></a> first.</p>
+<ol>
+<li>
+<p>On the Home screen, select <strong>Manage routines</strong> (the pencil button).</p>
+</li>
+<li>
+<p>Find the routine you want to edit. Select the pencil button next to it.</p>
+<p>For example, the button for <em>Leaving home</em> is called <strong>Edit Leaving home</strong>.</p>
+</li>
+</ol>
+<p>If you don't see a pencil on the Home screen or next to your routine, see
+<a href="#guide-cannot-edit"><strong>Why can't I edit a routine?</strong></a></p>
+<p>You can now change the routine name and step instructions, add or delete steps
+and change their order. You can also add images to steps.</p>
+<p>If you change the name, use up to 60 characters. Choose a name that none
+of your other routines use.</p>
+<p>When you're ready, select <strong>Save</strong>. If the app saves your changes, you'll
+return to <strong>Manage routines</strong>.</p>
+<p>If you haven't selected <strong>Save</strong> yet, you can discard all your changes.
+Select <strong>Cancel</strong>, then <strong>Leave without saving</strong>.</p>
+<p>You keep the routine's completion history even if you change its name,
+add steps or delete them. If recording is on, the app adds new completions
+to the same history.</p>
+</div><div class="guide-links">
+      <a href="#guide-edit-routine" aria-label="Direct link – Edit your own routine">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-edit-routine" lang="fi" hreflang="fi" aria-describedby="guide-edit-routine">Suomeksi</a><button hidden type="button" data-print="guide-edit-routine" aria-label="Print topic – Edit your own routine">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-built-in-image"><h3>Add a built-in image to a step</h3></summary>
+      <div class="guide-body" data-text><p>You can use the images that come with the app in your own routines.</p>
+<p>In this example, you'll add an image of keys to <em>Leaving home</em>. If you don't
+have a routine of your own yet, see <a href="#guide-create-routine"><strong>Create your own routine from
+scratch</strong></a>.</p>
+<ol>
+<li>
+<p>Open the routine you want to edit. For help, see <a href="#guide-edit-routine"><strong>Edit your own
+routine</strong></a>.</p>
+</li>
+<li>
+<p>Find the step where you want the image. In this example, it's <strong>Step 2</strong>,
+<em>Take your keys.</em></p>
+</li>
+<li>
+<p>Select <strong>Add image</strong> for that step. If the step already has an image, select
+<strong>Replace image</strong>.</p>
+<p>In this example, the screen that opens is called <strong>Choose an image for step
+2</strong>.</p>
+</li>
+<li>
+<p>Scroll to <strong>Bundled images</strong> and choose an image that suits the step. For
+the second step of <em>Leaving home</em>, select <strong>Keys</strong>.</p>
+</li>
+</ol>
+<p>You'll return to the routine editor.</p>
+<p>When you follow a routine, the image description doesn't appear as text. A
+screen reader such as TalkBack reads the description aloud when you move to the
+image.</p>
+<p>Below the image, choose an option under <strong>Screen reader use</strong>.</p>
+<ul>
+<li>If the image tells you the same thing as the instruction, select <strong>The step
+instruction is enough</strong>. You can do this for the image of the keys. The image
+stays visible, but screen readers skip it.</li>
+<li>If the image adds important information, select <strong>The image needs a
+description</strong>. See <a href="#guide-image-description"><strong>When does an image need a
+description?</strong></a></li>
+</ul>
+<p>Choose a screen reader option for each image you add before saving the routine.</p>
+<p>To show extra information below the instruction, <a href="#guide-step-notes"><strong>add a note to the
+step</strong></a>.</p>
+<p>Select <strong>Save</strong> when you're done. If the app saves your changes, you'll return
+to <strong>Manage routines</strong>.</p>
+</div><div class="guide-links">
+      <a href="#guide-built-in-image" aria-label="Direct link – Add a built-in image to a step">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-built-in-image" lang="fi" hreflang="fi" aria-describedby="guide-built-in-image">Suomeksi</a><button hidden type="button" data-print="guide-built-in-image" aria-label="Print topic – Add a built-in image to a step">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-image-description"><h3>When does an image need a description?</h3></summary>
+      <div class="guide-body" data-text><p>An image needs a description if it tells you something useful that the step
+instruction leaves out. The description gives someone using a screen reader
+access to that information.</p>
+<p>In both examples, the instruction is <em>Take your keys.</em></p>
+<p><strong>The image shows just the keys.</strong></p>
+<p>The instruction already tells you what to take. Select <strong>The step instruction
+is enough</strong>.</p>
+<p><strong>The photo also shows where the keys are kept.</strong></p>
+<p>The instruction doesn't tell you where to find the keys. Select <strong>The image
+needs a description</strong>. If this is step 2, you could enter the following in
+<strong>Image description for step 2</strong>.</p>
+<p><em>The keys are hanging on the leftmost hook of the coat rack in the hall.</em></p>
+<p>For a built-in image, you can use the description that comes with it or select
+<strong>Write my own image description</strong>.</p>
+<p>Keep the description short and focus on what matters for this step.</p>
+</div><div class="guide-links">
+      <a href="#guide-image-description" aria-label="Direct link – When does an image need a description?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-image-description" lang="fi" hreflang="fi" aria-describedby="guide-image-description">Suomeksi</a><button hidden type="button" data-print="guide-image-description" aria-label="Print topic – When does an image need a description?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-personal-photo"><h3>Add your own photo to a step</h3></summary>
+      <div class="guide-body" data-text><p>In this example, you'll add a photo of keys hanging on a coat rack in the hall
+to <em>Leaving home</em>. You can use a different routine and a photo that fits it.</p>
+<p>If you don't have a suitable photo yet, take one with your device's camera
+first.</p>
+<ol>
+<li>Open the routine you want to edit. For help, see <a href="#guide-edit-routine"><strong>Edit your own
+routine</strong></a>.</li>
+<li>Find the step where you want the photo. In this example, it's <strong>Step 2</strong>,
+<em>Take your keys.</em></li>
+<li>Select <strong>Add image</strong> for that step. If the step already has an image, select
+<strong>Replace image</strong>.</li>
+<li>Select <strong>Choose from device</strong> to open your device's file picker.</li>
+<li>Find the photo and select it.</li>
+</ol>
+<p>Once the app has copied the photo, you'll return to the editor. Check that you
+can see the important details at this size.</p>
+<p>When you follow a routine, the image description doesn't appear as text. A
+screen reader such as TalkBack reads the description aloud when you move to the
+image.</p>
+<p>Below the photo, choose an option under <strong>Screen reader use</strong>.</p>
+<ul>
+<li>If the photo tells you the same thing as the instruction, select <strong>The step
+instruction is enough</strong>.</li>
+<li>If the photo adds important information, select <strong>The image needs a
+description</strong>. In this example, the photo shows where to find the keys. In
+<strong>Image description for step 2</strong>, you could enter <em>The keys are hanging on the
+leftmost hook of the coat rack in the hall.</em></li>
+</ul>
+<p>To show extra information below the instruction, <a href="#guide-step-notes"><strong>add a note to the
+step</strong></a>.</p>
+<p>Select <strong>Save</strong> when you're done. If the app saves your changes, you'll return
+to <strong>Manage routines</strong>.</p>
+<p>You can use JPEG and PNG images. Animated PNG images aren't supported.</p>
+<p>The app saves its own copy of the photo and reduces its size if needed. The
+original photo stays as it is.</p>
+<p><strong>If you can't add or replace an image</strong></p>
+<p>You'll see an error message on the image selection screen. In this example,
+that's <strong>Choose an image for step 2</strong>. If the step already had an image, it
+stays in place.</p>
+<ul>
+<li>If the app can't open the image or doesn't support its format, choose another
+image.</li>
+<li>If the image is too large, choose a smaller one. The file size limit is 32
+MiB (about 33.6 megabytes). The image can have up to 100 million pixels.</li>
+<li>If the app can't save a copy, check how much free storage space your device
+has.</li>
+</ul>
+<p>To try again, select <strong>Choose from device</strong>. To go back without choosing an
+image, select <strong>Cancel</strong>.</p>
+<p><a href="#guide-troubleshooting-tips"><strong>What else can I try if the problem keeps
+happening?</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-personal-photo" aria-label="Direct link – Add your own photo to a step">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-personal-photo" lang="fi" hreflang="fi" aria-describedby="guide-personal-photo">Suomeksi</a><button hidden type="button" data-print="guide-personal-photo" aria-label="Print topic – Add your own photo to a step">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-remove-image"><h3>Remove an image from a step</h3></summary>
+      <div class="guide-body" data-text><ol>
+<li>Open the routine you want to edit. For help, see <a href="#guide-edit-routine"><strong>Edit your own
+routine</strong></a>.</li>
+<li>Find the step with the image you want to remove.</li>
+<li>Select <strong>Remove image</strong> for that step.</li>
+</ol>
+<p>The image disappears right away. The step instruction and any note stay in
+place. Removing an image from a step leaves the original photo on your device.</p>
+<ul>
+<li>
+<p>If you removed the image by mistake, select <strong>Restore image</strong> for the same
+step before saving the routine.</p>
+<p>If the <strong>Restore image</strong> button is gone, read <a href="#guide-recover-image"><strong>Did you remove an image by
+mistake?</strong></a></p>
+</li>
+<li>
+<p>To keep the step without the image, select <strong>Save</strong>. If the app saves your
+changes, you'll return to <strong>Manage routines</strong>.</p>
+</li>
+</ul>
+</div><div class="guide-links">
+      <a href="#guide-remove-image" aria-label="Direct link – Remove an image from a step">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-remove-image" lang="fi" hreflang="fi" aria-describedby="guide-remove-image">Suomeksi</a><button hidden type="button" data-print="guide-remove-image" aria-label="Print topic – Remove an image from a step">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-recover-image"><h3>Did you remove an image by mistake?</h3></summary>
+      <div class="guide-body" data-text><p>If you see <strong>Restore image</strong> for the step, select it. This brings back the
+image, any description and your screen reader choice.</p>
+<p><strong>If you no longer see “Restore image”</strong></p>
+<p>The button disappears when you successfully save the routine, leave the editor
+or choose a new image for the step.</p>
+<p>If you've left the editor, <a href="#guide-edit-routine"><strong>open the routine for editing
+again</strong></a>. First check whether the image you want is
+already there.</p>
+<ul>
+<li>If the step has no image, select <strong>Add image</strong>.</li>
+<li>If the step has a different image, select <strong>Replace image</strong>.</li>
+</ul>
+<p>Choose the image you want. You can choose a personal photo again if it's still
+on your device.</p>
+<p>Choose an option under <strong>Screen reader use</strong>. If the image needs a new
+description, enter one.</p>
+<p>Select <strong>Save</strong>.</p>
+</div><div class="guide-links">
+      <a href="#guide-recover-image" aria-label="Direct link – Did you remove an image by mistake?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-recover-image" lang="fi" hreflang="fi" aria-describedby="guide-recover-image">Suomeksi</a><button hidden type="button" data-print="guide-recover-image" aria-label="Print topic – Did you remove an image by mistake?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-step-notes"><h3>Step notes – add, edit or remove a note</h3></summary>
+      <div class="guide-body" data-text><p>When you follow a routine, the note appears below the step instruction.
+If the step has an image, adding a note keeps the image in place.</p>
+<p>For example, a note in <em>Leaving home</em> could tell you which keys to take.</p>
+<blockquote>
+<p><strong>Take your keys.</strong></p>
+<p>House key and bike key.</p>
+</blockquote>
+<ol>
+<li>If you're not already editing the routine, <a href="#guide-edit-routine"><strong>open it for
+editing</strong></a>.</li>
+<li>Find the step you want to add more detail to. In this example, it's
+<strong>Step 2</strong>, <em>Take your keys.</em></li>
+<li>If you don't see a note field below the step instruction, select
+<strong>Add note</strong>.</li>
+<li>Enter or edit the text in the note field. In this example, it's <strong>Note for
+step 2</strong>.</li>
+<li>Select <strong>Save</strong>. If the app saves your changes, you'll return to <strong>Manage
+routines</strong>.</li>
+</ol>
+<p><strong>To remove a note</strong></p>
+<p>Select <strong>Remove note</strong> for the step, then <strong>Save</strong>.</p>
+<p>If you just erase the text, the empty field stays there and you can't save the
+routine. If that happens, select <strong>Remove note</strong> or enter a new note in the
+field.</p>
+</div><div class="guide-links">
+      <a href="#guide-step-notes" aria-label="Direct link – Step notes – add, edit or remove a note">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-step-notes" lang="fi" hreflang="fi" aria-describedby="guide-step-notes">Suomeksi</a><button hidden type="button" data-print="guide-step-notes" aria-label="Print topic – Step notes – add, edit or remove a note">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-add-step"><h3>Add a step to a routine</h3></summary>
+      <div class="guide-body" data-text><ol>
+<li>
+<p>If you're not already editing the routine, <a href="#guide-edit-routine"><strong>open it for
+editing</strong></a>.</p>
+</li>
+<li>
+<p>If needed, scroll to the end of the routine. Select <strong>Add step</strong>.
+An empty field for the new step instruction appears at the end of the
+routine.</p>
+</li>
+<li>
+<p>Enter the instruction for the new step.</p>
+<p>If the routine already has three steps, the new field is called <strong>Step 4</strong>.
+In <em>Leaving home</em>, for example, you could enter <em>Take your library books.</em></p>
+</li>
+</ol>
+<ul>
+<li>To keep the new step at the end, select <strong>Save</strong>. If the app saves your
+changes, you'll return to <strong>Manage routines</strong>.</li>
+<li>To move the new step, follow the instructions in <a href="#guide-reorder-steps"><strong>Change the order of
+steps</strong></a> before saving.</li>
+</ul>
+</div><div class="guide-links">
+      <a href="#guide-add-step" aria-label="Direct link – Add a step to a routine">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-add-step" lang="fi" hreflang="fi" aria-describedby="guide-add-step">Suomeksi</a><button hidden type="button" data-print="guide-add-step" aria-label="Print topic – Add a step to a routine">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-reorder-steps"><h3>Change the order of steps</h3></summary>
+      <div class="guide-body" data-text><p>If you're not already editing the routine, <a href="#guide-edit-routine"><strong>open it for
+editing</strong></a>.</p>
+<p>Find the step you want to move.</p>
+<ul>
+<li>To move the step earlier in the routine, select <strong>Move step up</strong> (the up
+arrow) next to it.</li>
+<li>To move the step later in the routine, select <strong>Move step down</strong> (the down
+arrow) next to it.</li>
+</ul>
+<p>Each press moves the step one place. Any image or note moves with the step.</p>
+<p>To move the same step again, first find the instruction in its new position.
+Then select the up or down arrow.</p>
+<p>In this example, step 4 of <em>Leaving home</em> is <em>Take your library books.</em> When you
+select the up arrow next to that step once, the steps will be in this order.</p>
+<ol>
+<li>Take your phone.</li>
+<li>Take your keys.</li>
+<li>Take your library books.</li>
+<li>Take your wallet.</li>
+</ol>
+<p>Select <strong>Save</strong> when you're done. If the app saves your changes, you'll return
+to <strong>Manage routines</strong>.</p>
+</div><div class="guide-links">
+      <a href="#guide-reorder-steps" aria-label="Direct link – Change the order of steps">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-reorder-steps" lang="fi" hreflang="fi" aria-describedby="guide-reorder-steps">Suomeksi</a><button hidden type="button" data-print="guide-reorder-steps" aria-label="Print topic – Change the order of steps">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-delete-step"><h3>Delete a step you no longer need</h3></summary>
+      <div class="guide-body" data-text><p>For example, once you've returned your library books, you can remove the step
+about them from <em>Leaving home</em>.</p>
+<ol>
+<li>
+<p>If you're not already editing the routine, <a href="#guide-edit-routine"><strong>open it for
+editing</strong></a>.</p>
+</li>
+<li>
+<p>Find the step you want to delete. In this example, the instruction is
+<em>Take your library books.</em></p>
+</li>
+<li>
+<p>Select <strong>Delete step</strong> (the trash button) next to that step. The step
+disappears right away. The app doesn't ask you to confirm.</p>
+<p>If the routine has only one step, you can't use the trash button for that
+step.</p>
+</li>
+<li>
+<p>Check which step disappeared. If it was the right one, select <strong>Save</strong>.</p>
+</li>
+</ol>
+<p>If the app saves your changes, you'll return to <strong>Manage routines</strong>.</p>
+<p><strong>Did you delete the wrong step?</strong></p>
+<p>If you haven't selected <strong>Save</strong> yet, you can undo the deletion. You'll also
+lose any other unsaved changes.</p>
+<p>To undo the deletion, select <strong>Cancel</strong>, then <strong>Leave without saving</strong>.</p>
+<p>If you've already selected <strong>Save</strong>, the deletion may have been saved even if
+you saw an error message. You can
+<a href="#guide-add-step"><strong>add the step again</strong></a> if needed.</p>
+</div><div class="guide-links">
+      <a href="#guide-delete-step" aria-label="Direct link – Delete a step you no longer need">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-delete-step" lang="fi" hreflang="fi" aria-describedby="guide-delete-step">Suomeksi</a><button hidden type="button" data-print="guide-delete-step" aria-label="Print topic – Delete a step you no longer need">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-copy-example"><h3>Create a routine from another routine</h3></summary>
+      <div class="guide-body" data-text><p>You can copy one of your own routines or an example routine. The copy includes
+the images. You can edit it without changing the original.</p>
+<p>You can copy a routine even if you haven't finished it. Your progress and
+completion history stay with the original routine.</p>
+<p>The example <em>Change bed linen</em> has two steps involving a bedspread. If you
+don't use one, you can delete both steps from your copy.</p>
+<p>If there's no pencil at the top of the Home screen, editing is off. See
+<a href="#guide-allow-editing"><strong>Allow editing</strong></a> first.</p>
+<ol>
+<li>On the Home screen, select <strong>Manage routines</strong> (the pencil button).</li>
+<li>Under <strong>Create a routine</strong>, select <strong>From another</strong>.</li>
+<li>To copy one of your own routines, select it under <strong>My routines</strong>.
+For this example, select <strong>Example routines</strong>, then <strong>Change bed linen</strong>.
+You'll find the examples here even if they're hidden from the Home screen.</li>
+<li>The <strong>Routine name</strong> field already contains <em>Change bed linen (copy)</em>.
+If that name is taken, the app adds a number. You can keep the suggested
+name or change it to something like <em>Change bed linen without a bedspread</em>.</li>
+<li>Find the first step, <em>Take the bedspread off the bed.</em> Select the trash
+button next to it. The step disappears right away. The app doesn't ask
+you to confirm.</li>
+<li>Scroll to the end of the routine. Use the trash button to delete the
+last step, <em>Put the bedspread on the bed.</em></li>
+<li>Check that the last step is <strong>Step 7</strong> and the instruction is
+<em>Put the duvet in a clean duvet cover.</em> Select <strong>Save</strong>.</li>
+</ol>
+<p>Once the copy is saved, you'll see the start screen for your new routine.
+To include your first run in the history, turn on recording before you start.</p>
+<p>Select <strong>Completion history</strong>, then <strong>Enable recording</strong>.
+Choose a retention period and select <strong>Enable recording</strong> again.</p>
+</div><div class="guide-links">
+      <a href="#guide-copy-example" aria-label="Direct link – Create a routine from another routine">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-copy-example" lang="fi" hreflang="fi" aria-describedby="guide-copy-example">Suomeksi</a><button hidden type="button" data-print="guide-copy-example" aria-label="Print topic – Create a routine from another routine">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-reorder-routines"><h3>Change the order of routines on the Home screen</h3></summary>
+      <div class="guide-body" data-text><p>Once you have at least two routines of your own, you can change their order.
+The order of example routines is fixed.</p>
+<p>If there's no pencil at the top of the Home screen, editing is off. See
+<a href="#guide-allow-editing"><strong>Allow editing</strong></a> first.</p>
+<ol>
+<li>
+<p>On the Home screen, select <strong>Manage routines</strong> (the pencil button).</p>
+</li>
+<li>
+<p>At the top of the screen, select <strong>Reorder routines</strong>. The button has
+two arrows, one pointing up and one pointing down.</p>
+</li>
+<li>
+<p>Find the routine you want to move. There are two arrow buttons next to
+the routine name.</p>
+<ul>
+<li>To move the routine closer to the top of the list, select the up arrow.</li>
+<li>To move the routine closer to the bottom of the list, select the down
+arrow.</li>
+</ul>
+<p>Each press moves the routine one place. To move the same routine again,
+first find it in its new position.</p>
+<p>The app saves the new order after each move.</p>
+<p>If a message starts like this, the app still shows the previous order.
+You can try the same move again.</p>
+<ul>
+<li>“<em>The order was not saved.</em>”</li>
+<li>“<em>Saving could not be confirmed.</em>”</li>
+</ul>
+</li>
+<li>
+<p>Once the routines are in the order you want, select <strong>Back</strong>. You'll
+return to <strong>Manage routines</strong>.</p>
+<p>If you want to return to the Home screen, select <strong>Back</strong> again.</p>
+</li>
+</ol>
+<p><strong>Why doesn't the Home screen show my routines in the order I chose?</strong></p>
+<p>Paused routines always appear before the other routines on the Home screen.
+Look for the heading <strong>Paused routine</strong>.</p>
+<p>In this example, you chose the following order for your routines.</p>
+<ol>
+<li>Change bed linen without a bedspread</li>
+<li>Leaving home</li>
+</ol>
+<p>If only <em>Leaving home</em> is paused, it appears first. Otherwise, the two
+routines appear in the order you chose.</p>
+</div><div class="guide-links">
+      <a href="#guide-reorder-routines" aria-label="Direct link – Change the order of routines on the Home screen">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-reorder-routines" lang="fi" hreflang="fi" aria-describedby="guide-reorder-routines">Suomeksi</a><button hidden type="button" data-print="guide-reorder-routines" aria-label="Print topic – Change the order of routines on the Home screen">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-delete-routine"><h3>Delete one of your routines</h3></summary>
+      <div class="guide-body" data-text><p><strong>What gets deleted with the routine?</strong></p>
+<p>Deleting the routine removes all of these from this device.</p>
+<ul>
+<li>The routine and all its steps</li>
+<li>Its entire completion history</li>
+<li>All completions waiting to be recorded for that routine</li>
+</ul>
+<p>Other routines and their data stay as they are.</p>
+<p><strong>This cannot be undone.</strong></p>
+<p>To keep the routine and delete just its history, see <a href="#guide-delete-routine-history"><strong>Delete the completion
+history for one routine</strong></a>.</p>
+<p><strong>What happens to the images?</strong></p>
+<p>When you add your own photo to a routine, the app makes a copy. The
+original photo stays where it was, even if you delete the routine.</p>
+<p>The app may delete its copy if no other routine or draft needs it.</p>
+<p>The images that came with the app are still available.</p>
+<p><strong>How to delete a routine</strong></p>
+<p>If there's no pencil at the top of the Home screen, editing is off. See
+<a href="#guide-allow-editing"><strong>Allow editing</strong></a> first.</p>
+<ol>
+<li>
+<p>On the Home screen, select <strong>Manage routines</strong> (the pencil button).</p>
+</li>
+<li>
+<p>Find the routine you want to delete. Select the trash button next to it.</p>
+<p>For example, the button for <em>Leaving home</em> is called <strong>Delete Leaving
+home</strong>.</p>
+</li>
+<li>
+<p>The app asks “<em>Delete this routine?</em>” Check that the name above the
+question matches the routine you want to delete. If the routine has
+recorded or pending completions, you'll also see how many there are.</p>
+</li>
+<li>
+<p>To keep the routine, select <strong>Keep routine</strong>. To delete it, select
+<strong>Delete routine</strong>.</p>
+</li>
+</ol>
+<p><strong>What if there's a problem deleting a routine?</strong></p>
+<ul>
+<li>
+<p>“<em>Could not check completion history. The routine has not been deleted.</em>”</p>
+<ul>
+<li>To stop here, select <strong>Close</strong>.</li>
+<li>To continue, select <strong>Try again</strong>. If the app can check the completion
+history, it will still ask you to confirm the deletion.</li>
+</ul>
+</li>
+<li>
+<p>“<em>Completion history has changed. Check the details before deleting.</em>”<br />
+The routine has not been deleted. Check the routine name and any
+counts shown for recorded or pending completions.</p>
+<ul>
+<li>To keep the routine, select <strong>Keep routine</strong>.</li>
+<li>If you still want to delete the routine, select <strong>Delete routine</strong>.</li>
+</ul>
+</li>
+<li>
+<p>“<em>The routine was not deleted. You can try again.</em>”</p>
+<ul>
+<li>To keep the routine, select <strong>Keep routine</strong>.</li>
+<li>To try deleting the routine again, select <strong>Delete routine</strong>.</li>
+</ul>
+</li>
+<li>
+<p>“<em>Deletion could not be confirmed. You can check whether the routine is still saved.</em>”<br />
+The routine may already be gone. Select <strong>Check status</strong>. This check
+won't delete the routine.</p>
+<p>If the result is still unclear, select <strong>Close</strong>. The app checks once
+more whether the routine was deleted.</p>
+<p>If the app still can't tell, you'll return to the Home screen. The
+routine won't appear in the list of routines on the Home screen, even
+if it's still saved. Select <strong>Manage routines</strong> (the pencil button) to
+have the app check again.</p>
+</li>
+</ul>
+<p>You may see the following message on the Home screen.</p>
+<blockquote>
+<p>“<em>Routine deletion was interrupted. If the routine was deleted, its history
+will be deleted too. If the routine was kept, its history will also be kept.</em>”</p>
+</blockquote>
+<p>Below the message, select <strong>Finish updating completion history</strong>.</p>
+<p>The app checks whether the routine was deleted.</p>
+<p>Pending completions for this routine are deleted only if the routine was
+deleted.</p>
+<p><a href="#guide-troubleshooting-tips"><strong>What else can I try if the problem keeps
+happening?</strong></a></p>
+<p><strong>Why is the trash button missing?</strong></p>
+<p>The trash button doesn't appear if you have an unfinished run of the
+routine. To delete the routine, first finish the run or discard it.</p>
+<p>Discarding the run clears your place and step marks for this run. You keep the
+routine and its completion history.</p>
+<ol>
+<li>If you're on the <strong>Manage routines</strong> screen, select <strong>Back</strong> to return
+to the Home screen. Find the routine and select <strong>Discard unfinished run</strong>.</li>
+<li>Check the routine name. If you chose the wrong routine or want to keep
+the unfinished run, select <strong>Keep progress</strong>. To confirm, select
+<strong>Discard unfinished run</strong> again.</li>
+<li>If you also want to delete the routine, select <strong>Manage routines</strong>
+(the pencil button) on the Home screen. Find the routine and select
+the trash button next to it.</li>
+</ol>
+<p>The trash button may also be missing if the app can't check whether you have an
+unfinished run.</p>
+<p>If you see either of these messages, select <strong>Try again</strong>. This check won't
+delete the routine.</p>
+<ul>
+<li>“<em>The app could not read your saved positions and step marks.</em>”</li>
+<li>“<em>Some paused routines could not be shown.</em>”</li>
+</ul>
+</div><div class="guide-links">
+      <a href="#guide-delete-routine" aria-label="Direct link – Delete one of your routines">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-delete-routine" lang="fi" hreflang="fi" aria-describedby="guide-delete-routine">Suomeksi</a><button hidden type="button" data-print="guide-delete-routine" aria-label="Print topic – Delete one of your routines">Print topic</button>
+    </div>
+    </details>
+    </details><details class="guide-section" open>
+      <summary id="guide-history"><h2>Completion history and calendars</h2></summary>
+      <div class="guide-body" data-text></div><div class="guide-links">
+      <a href="#guide-history" aria-label="Direct link – Completion history and calendars">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-history" lang="fi" hreflang="fi" aria-describedby="guide-history">Suomeksi</a>
+    </div><details class="guide-topic" open>
+      <summary id="guide-enable-recording"><h3>Turn on recording for a routine</h3></summary>
+      <div class="guide-body" data-text><p>You choose which routines to keep a record of. You can turn on recording for
+example routines too.</p>
+<p><strong>Turn recording on before the first run you want in your history.</strong> Earlier
+runs won't be added later.</p>
+<p>For example, to keep track of your dog walks, you could <a href="#guide-create-routine"><strong>create your own
+routine</strong></a> called <em>Walk the dog</em>. Once
+recording is on, the routine's calendar shows how many walks were recorded each
+day.</p>
+<p>You can turn on recording only if editing is allowed. For help, see <a href="#guide-allow-editing"><strong>Allow
+editing</strong></a>.</p>
+<ol>
+<li>
+<p>On the Home screen, select the routine you want to record completions for.</p>
+<p><a href="#guide-paused-history"><strong>How do I open the history of a paused
+routine?</strong></a></p>
+</li>
+<li>
+<p>Select <strong>Completion history</strong>. The button may also say <strong>Saved
+completions</strong> even if recording is currently off.</p>
+</li>
+<li>
+<p>Select <strong>Enable recording</strong>.</p>
+<p>If the routine has any recorded or pending completions, the button is
+below the calendar. Otherwise, it's above the calendar.</p>
+<p>Scroll down if needed.</p>
+</li>
+<li>
+<p>The app asks “<em>How long should this routine’s completions be kept?</em>”</p>
+<p>Choose a retention period.</p>
+<ul>
+<li><strong>30 days</strong></li>
+<li><strong>90 days</strong></li>
+<li><strong>1 year (365 days)</strong></li>
+<li><strong>Until I delete the history</strong></li>
+</ul>
+<p>The first time, the app suggests <strong>90 days</strong>. If you turn recording back
+on, the app suggests the retention period you last chose for this routine.
+You can accept the suggestion or choose another option.</p>
+<p>If you choose a limited retention period, the app automatically deletes
+expired completions. The same period applies to completions waiting to be
+recorded.</p>
+<p><a href="#guide-retention-period"><strong>How long does the app keep details of my completions?</strong></a></p>
+</li>
+<li>
+<p>Select <strong>Enable recording</strong> again.</p>
+<p>If shortening the retention period would delete any completions, the app
+shows how many would be deleted and asks you to confirm.</p>
+<p><strong>This cannot be undone.</strong></p>
+<ul>
+<li>To keep the completions, select <strong>Cancel</strong>. Recording stays off. You
+can go back to step 3 and choose a longer retention period.</li>
+<li>To confirm deletion, select <strong>Shorten period and delete completions</strong>.</li>
+</ul>
+</li>
+</ol>
+<p>Once the app turns on recording, you'll return to the routine's completion
+history. You'll see “<em>Recording is on for this routine.</em>”</p>
+<p>You can change these settings later.</p>
+<p><a href="#guide-change-retention"><strong>Change how long completions are kept</strong></a></p>
+<p><a href="#guide-disable-recording"><strong>Turn off recording for a routine</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-enable-recording" aria-label="Direct link – Turn on recording for a routine">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-enable-recording" lang="fi" hreflang="fi" aria-describedby="guide-enable-recording">Suomeksi</a><button hidden type="button" data-print="guide-enable-recording" aria-label="Print topic – Turn on recording for a routine">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-completion-data"><h3>What does the app save when I finish a routine?</h3></summary>
+      <div class="guide-body" data-text><p>For each completion in your history, the app saves which routine you finished
+and the date shown for that completion in the calendar.</p>
+<ul>
+<li>If the app recorded the completion automatically, it appears in the
+calendar under the day you finished the routine.</li>
+<li>If the app asked whether to record the completion, it appears under the
+day you selected <strong>Record completion</strong>.</li>
+</ul>
+<p>The completion date stays the same even if you try to record it again on
+another day.</p>
+<p>Each recorded completion has its own ID. This lets the app tell completions
+apart even if you do the same routine several times in one day.</p>
+<p>Completion history doesn't include the time of day, how long the routine took
+or which steps you did or skipped.</p>
+<p><strong>Example of three completions on the same day</strong></p>
+<p>In this example, you've turned on recording for <em>Walk the dog</em>.</p>
+<p>On Saturday, you walk the dog three times. You start the routine at the
+beginning of each walk.</p>
+<p>In the morning and evening, you mark all the steps as done, so the app
+records both completions automatically.</p>
+<p>In the afternoon, you skip one step. When the app asks “<em>Record this
+completion in history?</em>”, you select <strong>Record completion</strong>.</p>
+<p>After each walk, you see “<em>This completion was recorded in history.</em>”</p>
+<p>When you select that Saturday in the calendar for <em>Walk the dog</em>, you see
+the date and “<em>3 completions</em>” below the calendar.</p>
+</div><div class="guide-links">
+      <a href="#guide-completion-data" aria-label="Direct link – What does the app save when I finish a routine?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-completion-data" lang="fi" hreflang="fi" aria-describedby="guide-completion-data">Suomeksi</a><button hidden type="button" data-print="guide-completion-data" aria-label="Print topic – What does the app save when I finish a routine?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-routine-calendar"><h3>See completions for one routine on the calendar</h3></summary>
+      <div class="guide-body" data-text><p>You can open a routine's calendar from its start screen or from the combined
+calendar for all your routines.</p>
+<p><a href="#guide-combined-calendar"><strong>See all your routines on one calendar</strong></a></p>
+<ol>
+<li>
+<p>On the Home screen, select the routine you want to check.</p>
+<p><a href="#guide-paused-history"><strong>How do I open the history of a paused
+routine?</strong></a></p>
+</li>
+<li>
+<p>Select <strong>Completion history</strong>. If the routine has any saved completions, the
+button also says <strong>Saved completions</strong>.</p>
+<p>When you open completion history from the routine's start screen, you'll
+see the calendar for the current month with today already selected.</p>
+</li>
+<li>
+<p>You can also select another day on the calendar.</p>
+</li>
+</ol>
+<p>Below the calendar, you'll see which day is selected and how many
+completions were recorded for that day.</p>
+<p>If there are none, instead of a number you'll see “<em>No completions recorded
+for this day.</em>”</p>
+<p><strong>What does the dot under a number on the calendar mean?</strong></p>
+<p>A dot means at least one completion was recorded for that day.</p>
+<p>In this example, <em>Walk the dog</em> has three completions recorded for Saturday.</p>
+<p>There's still only one dot for Saturday. Select Saturday to see
+“<em>3 completions</em>” below the calendar.</p>
+<p><strong>How do I see completions from earlier months?</strong></p>
+<p>There are two arrow buttons at the top of the calendar. The month and year
+appear between them.</p>
+<ul>
+<li>The left arrow takes you to the previous month.</li>
+<li>The right arrow takes you to the next month.</li>
+</ul>
+<p>You can go back as far as the month of the oldest completion still in this
+routine's history. You can go forward as far as the current month.</p>
+<p>When viewing an earlier month, select <strong>Today</strong> to go straight back to today's
+date.</p>
+</div><div class="guide-links">
+      <a href="#guide-routine-calendar" aria-label="Direct link – See completions for one routine on the calendar">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-routine-calendar" lang="fi" hreflang="fi" aria-describedby="guide-routine-calendar">Suomeksi</a><button hidden type="button" data-print="guide-routine-calendar" aria-label="Print topic – See completions for one routine on the calendar">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-calendar-counts"><h3>What do the numbers above a single routine&#39;s calendar mean?</h3></summary>
+      <div class="guide-body" data-text><p>On <a href="#guide-routine-calendar"><strong>the calendar for one
+routine</strong></a>, the number below
+the month and year is the total number of completions recorded for that
+routine during the month.</p>
+<p>If the routine has saved completions, you'll also see your current streak. This
+is the number of days in a row with at least one recorded completion.</p>
+<p><strong>Example of how the app counts completions and calculates your streak</strong></p>
+<p>In this example, it's the second Sunday of the month. You first turned on
+recording for <em>Walk the dog</em> yesterday morning.</p>
+<p>You walked the dog three times yesterday, and all three walks were recorded
+for Saturday.</p>
+<p>Before your first walk on Sunday, the routine's calendar shows the following.</p>
+<blockquote>
+<p><strong>3 completions</strong></p>
+<p>Consecutive days recorded so far · 1 day</p>
+</blockquote>
+<p>Once your first Sunday walk is recorded, the numbers change.</p>
+<blockquote>
+<p><strong>4 completions</strong></p>
+<p>Consecutive days recorded so far · 2 days</p>
+</blockquote>
+<p>If you walk the dog twice more on Sunday and both walks are recorded, the total
+goes up to six. Your streak is still two days.</p>
+<p><strong>When does the streak of recorded days start over?</strong></p>
+<p>If no completions are recorded for Monday, the streak stays at two days
+until the end of Monday.</p>
+<p>If no completions have been recorded for Tuesday yet, the routine's calendar
+shows “<em>No current streak of recorded days.</em>”</p>
+<p>When the first completion is recorded for Tuesday, the day count starts over
+at one and the calendar shows “<em>Consecutive days recorded so far · 1 day</em>”.</p>
+<p><strong>What do the numbers on the calendar mean when I look at earlier months?</strong></p>
+<p>You can see how many completions were recorded for this routine in the month
+you selected. The streak, however, always shows where you stand today.</p>
+<p><strong>Why do I sometimes see “At least” before the number of days in my streak?</strong></p>
+<p>In this example, you turned on recording for the routine four months ago and
+chose to keep completions for 90 days. The routine has at least one recorded
+completion for each of the last 90 days, including today. The routine's
+calendar shows “<em>Consecutive days recorded so far · At least 90 days</em>”.</p>
+<p>“At least” means your streak may be longer than 90 days. The app can no
+longer calculate the exact number of days because older completions have
+expired.</p>
+</div><div class="guide-links">
+      <a href="#guide-calendar-counts" aria-label="Direct link – What do the numbers above a single routine&#39;s calendar mean?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-calendar-counts" lang="fi" hreflang="fi" aria-describedby="guide-calendar-counts">Suomeksi</a><button hidden type="button" data-print="guide-calendar-counts" aria-label="Print topic – What do the numbers above a single routine&#39;s calendar mean?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-combined-calendar"><h3>See all your routines on one calendar</h3></summary>
+      <div class="guide-body" data-text><p>You can use the combined calendar to check how many completions were recorded
+for each routine on the day you select.</p>
+<ol>
+<li>
+<p>At the top of the Home screen, select the clock with an arrow around it.
+It's the first button even when the pencil is hidden. TalkBack calls it
+<strong>Completion history</strong>.</p>
+<p>The combined calendar opens. Below the month and year, you'll see how many
+different routines had completions recorded that month and the total number
+of completions. If no completions were recorded for the selected month,
+you'll see “<em>No saved completions</em>” instead of the numbers.</p>
+</li>
+<li>
+<p>Select a day to see its completions.</p>
+</li>
+</ol>
+<p>The details for that day open on a separate screen. If you select a day
+with no dot under its number, the screen shows “<em>No completions recorded
+for this day.</em>”</p>
+<p><strong>Example of completions for two routines on the same day</strong></p>
+<p>You select last Saturday. Below the date, you see the following.</p>
+<blockquote>
+<p><strong>2 different routines · 4 completions in total</strong></p>
+<p>Change bed linen without a bedspread · 1</p>
+<p>Walk the dog · 3</p>
+</blockquote>
+<p>Routines are listed in alphabetical order. The number after each name tells you
+how many completions were recorded for that routine on the selected day.</p>
+<p><strong>How do I open one routine's history from the details for the day I selected?</strong></p>
+<p>If the row says <strong>Check names</strong>, select it and <a href="#guide-duplicate-routine-names"><strong>give the routines different
+names</strong></a>. The completions
+stay on the calendar. Open the same day again.</p>
+<p>Select an underlined routine name to open its completion history.</p>
+<ol>
+<li>
+<p>Select the routine you want from the list. You can tap anywhere on its row.</p>
+<p>For example, if you select <strong>Walk the dog</strong> from Saturday's list, that
+routine's calendar opens with Saturday already selected. Below the
+calendar, you'll see “<em>3 completions</em>”.</p>
+</li>
+<li>
+<p>If you want to return to the list of completions for that day, select
+<strong>Back</strong>.</p>
+</li>
+<li>
+<p>From the list, you can return to the combined calendar by selecting
+<strong>Back</strong> again.</p>
+</li>
+</ol>
+</div><div class="guide-links">
+      <a href="#guide-combined-calendar" aria-label="Direct link – See all your routines on one calendar">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-combined-calendar" lang="fi" hreflang="fi" aria-describedby="guide-combined-calendar">Suomeksi</a><button hidden type="button" data-print="guide-combined-calendar" aria-label="Print topic – See all your routines on one calendar">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-paused-history"><h3>How do I open the history of a paused routine?</h3></summary>
+      <div class="guide-body" data-text><p>While a routine is paused, you can't go directly to its start screen from
+the Home screen.</p>
+<p>You can still open the routine's history from the combined calendar. All you
+need is one completion for that routine on the calendar. It can be from any
+month. You keep your place and your step marks.</p>
+<ol>
+<li>
+<p>At the top of the Home screen, select the clock with an arrow around it.
+It's the first button even when the pencil is hidden. TalkBack calls it
+<strong>Completion history</strong>.</p>
+</li>
+<li>
+<p>On the combined calendar, select a day with a recorded completion for the
+routine you're looking for.</p>
+<p>If you don't remember the date, try a day with a dot under its number.
+You'll see a list of the routines with completions recorded for the day
+you selected.</p>
+<p>If the routine you want isn't listed, select <strong>Back</strong> and try another day.
+You can change the month using the arrow buttons at the top of the calendar.</p>
+<p>If the row says <strong>Check names</strong>, select it and <a href="#guide-duplicate-routine-names"><strong>give the routines
+different names</strong></a>.
+Then return to the list for the same day. You'll keep your place.</p>
+</li>
+<li>
+<p>In the list, select the routine you're looking for. You can tap anywhere
+on its row. The routine's own completion history opens with the same day
+selected as on the combined calendar.</p>
+</li>
+</ol>
+<p><strong>What if the combined calendar shows no completions for the routine I'm
+looking for?</strong></p>
+<p>In that case, you can't open the routine's history while it's paused. Once you
+finish the routine, you can select it on the Home screen to open its start
+screen again.</p>
+<p>You can continue where you left off. If recording is off when you finish the
+routine, the app won't record that completion in your history, and you can't
+add it later.</p>
+<p>You can <a href="#guide-enable-recording"><strong>turn on recording</strong></a> for
+future completions.</p>
+</div><div class="guide-links">
+      <a href="#guide-paused-history" aria-label="Direct link – How do I open the history of a paused routine?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-paused-history" lang="fi" hreflang="fi" aria-describedby="guide-paused-history">Suomeksi</a><button hidden type="button" data-print="guide-paused-history" aria-label="Print topic – How do I open the history of a paused routine?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-completion-states"><h3>What&#39;s the difference between a paused routine, a pending completion and a recorded completion?</h3></summary>
+      <div class="guide-body" data-text><p>In this example, you've turned on recording for <em>Walk the dog</em>.</p>
+<p><strong>Paused routine</strong></p>
+<p>You've started the routine but haven't finished it.</p>
+<p>On Saturday, you pause the <em>Walk the dog</em> routine at step 2 and return to
+the Home screen. You see <strong>Paused routine</strong> above the routine name.</p>
+<p>To pick up where you left off, select <strong>Continue from step 2</strong>.</p>
+<p><strong>Pending completion</strong></p>
+<p>Later that Saturday, you continue the routine and finish it.</p>
+<p>The app tries to record the completion in your history. If it can't, you
+may see the following message.</p>
+<blockquote>
+<p>“<em>Could not record this completion in history.</em><br />
+<em>The details will be saved until the retention period ends. You can try
+recording it later.</em>”</p>
+</blockquote>
+<p>You select <strong>Leave pending and go to Home</strong>.</p>
+<p>You don't have to repeat the routine.</p>
+<p>If you don't want to record this completion in your history, see
+<a href="#guide-delete-pending-completions"><strong>Delete completions
+waiting to be recorded</strong></a>.</p>
+<p>On Sunday, you try again. In this example, Saturday's walk is the only
+completion waiting to be recorded.</p>
+<ol>
+<li>On the Home screen, select <strong>Completions waiting to be recorded (1)</strong>.</li>
+<li>Check that the routine name is <em>Walk the dog</em> and that Saturday's date
+appears under <strong>Completion date</strong>.</li>
+<li>Select <strong>Try recording the completion</strong>.</li>
+</ol>
+<p><a href="#guide-troubleshooting-tips"><strong>What else can I try if the problem keeps
+happening?</strong></a></p>
+<p><strong>Recorded completion</strong></p>
+<p>In this example, the app records the completion on the second attempt. You
+see the following message.</p>
+<blockquote>
+<p>“<em>This completion has now been recorded in history.</em>”</p>
+</blockquote>
+<p>The completion now appears both in the calendar for <em>Walk the dog</em> and in
+the combined calendar.</p>
+<p>Although the app didn't record the completion until Sunday, you'll find it
+under Saturday in both calendars.</p>
+<p><strong>Both calendars count only completions recorded in your history.</strong></p>
+</div><div class="guide-links">
+      <a href="#guide-completion-states" aria-label="Direct link – What&#39;s the difference between a paused routine, a pending completion and a recorded completion?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-completion-states" lang="fi" hreflang="fi" aria-describedby="guide-completion-states">Suomeksi</a><button hidden type="button" data-print="guide-completion-states" aria-label="Print topic – What&#39;s the difference between a paused routine, a pending completion and a recorded completion?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-retention-period"><h3>How long does the app keep details of my completions?</h3></summary>
+      <div class="guide-body" data-text><p>For each routine, you can choose how long the app keeps details of your
+completions.</p>
+<p><strong>Retention period options</strong></p>
+<ul>
+<li><strong>30 days</strong></li>
+<li><strong>90 days</strong></li>
+<li><strong>1 year (365 days)</strong></li>
+<li><strong>Until I delete the history</strong></li>
+</ul>
+<p>The completion date counts as day one.</p>
+<p><strong>Example of a 90-day retention period</strong></p>
+<p>You've chosen to keep completions for <em>Walk the dog</em> for 90 days.</p>
+<p>On Saturday, 12 December 2026, you walk the dog three times, and all three
+walks are recorded for that day.</p>
+<ul>
+<li><strong>12 December 2026</strong> is day one for all three completions.</li>
+<li><strong>11 March 2027</strong> is day 90, the last day they're kept.</li>
+<li><strong>12 March 2027</strong> is the first day you no longer see those three completions
+from Saturday in your history.</li>
+</ul>
+<p>Even after completions disappear from your history, their details may stay
+on your device for a while. The app deletes these details automatically, so
+you don't need to delete them yourself.</p>
+<p><strong>Does the retention period also apply to pending completions?</strong></p>
+<p>Yes, it does. The period always starts on the original completion date.</p>
+<p>For example, even if the app can't record Saturday's walk until Sunday,
+Saturday still counts as day one of the retention period.</p>
+<p>You can still try to record a pending completion on the last day of its
+retention period.</p>
+<p>If the app hasn't recorded it before the retention period ends, the
+completion expires and can no longer be added to your history.</p>
+<p><strong>Where can I see the retention period I chose?</strong></p>
+<ol>
+<li>
+<p>On the Home screen, select the routine whose retention period you want
+to check.</p>
+<p>If the routine is paused, you can open its history from the combined
+calendar. All you need is one earlier completion for that routine on
+the calendar.</p>
+<p>When you open the routine's history this way, you can skip step 2.
+You'll see the retention period below the routine's own calendar.</p>
+<p><a href="#guide-paused-history"><strong>How do I open the history of a paused
+routine?</strong></a></p>
+</li>
+<li>
+<p>On the routine's start screen, select <strong>Completion history</strong>.</p>
+</li>
+</ol>
+<p>If the routine has recorded completions, you'll see details like these
+below the routine's own calendar.</p>
+<blockquote>
+<p>Oldest entry 12 Dec 2026 · History kept for 90 days</p>
+</blockquote>
+<p>If recording is on for this routine and editing is allowed, you can see
+the retention period even when the routine has no recorded completions.</p>
+<p><strong>What if I want to keep all my completions for a routine?</strong></p>
+<p>Select <strong>Until I delete the history</strong>. Completions will no longer expire
+automatically.</p>
+<p>If you want to keep earlier completions too, change the retention period
+before they expire. You can't get expired completions back.</p>
+<p><a href="#guide-change-retention"><strong>Change how long completions are
+kept</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-retention-period" aria-label="Direct link – How long does the app keep details of my completions?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-retention-period" lang="fi" hreflang="fi" aria-describedby="guide-retention-period">Suomeksi</a><button hidden type="button" data-print="guide-retention-period" aria-label="Print topic – How long does the app keep details of my completions?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-change-retention"><h3>Change how long completions are kept</h3></summary>
+      <div class="guide-body" data-text><p>You can choose a separate retention period for each routine.</p>
+<p>You can change the retention period only if editing is allowed. For help, see
+<a href="#guide-allow-editing"><strong>Allow editing</strong></a>.</p>
+<p>If recording is off, you won't see the <strong>Change retention period</strong> button.
+You can choose a new retention period when you <a href="#guide-enable-recording"><strong>turn recording back
+on</strong></a>.</p>
+<ol>
+<li>
+<p>On the Home screen, select the routine whose retention period you want to
+change.</p>
+<p>If the routine is paused, you can open its history from the combined
+calendar. All you need is one earlier completion for that routine on
+the calendar.</p>
+<p>When you open the routine's history this way, continue with step 3 below.</p>
+<p><a href="#guide-paused-history"><strong>How do I open the history of a paused
+routine?</strong></a></p>
+</li>
+<li>
+<p>On the routine's start screen, select <strong>Completion history</strong>.</p>
+</li>
+<li>
+<p>Below the calendar, select <strong>Change retention period</strong>. Scroll down if
+needed.</p>
+</li>
+<li>
+<p>The app asks “<em>How long should this routine’s completions be kept?</em>”</p>
+<p>The current retention period is already selected.</p>
+<p>Choose a new retention period.</p>
+<ul>
+<li><strong>30 days</strong></li>
+<li><strong>90 days</strong></li>
+<li><strong>1 year (365 days)</strong></li>
+<li><strong>Until I delete the history</strong></li>
+</ul>
+</li>
+<li>
+<p>Select <strong>Save</strong>.</p>
+<p>If shortening the retention period would delete any completions, the app
+shows how many would be deleted and asks you to confirm.</p>
+<p><strong>This cannot be undone.</strong></p>
+<ul>
+<li>To keep the completions, select <strong>Cancel</strong>. The retention period stays
+the same.</li>
+<li>To confirm deletion, select <strong>Shorten period and delete completions</strong>.</li>
+</ul>
+</li>
+</ol>
+<p>Once the app saves the change, you'll return to the routine's completion
+history. You'll see the new retention period below the calendar.</p>
+<p><strong>Example of keeping completions longer</strong></p>
+<p>The retention period for <em>Walk the dog</em> is 90 days.</p>
+<p>In January 2027, you extend the retention period to 365 days before the
+December entries expire.</p>
+<p>In the fall of 2027, you can still check the calendar to see how many
+walks were recorded for December 2026.</p>
+<p>The new period also applies to previously recorded completions and
+<a href="#guide-completion-states"><strong>completions waiting to be
+recorded</strong></a>.</p>
+<p>The period still starts on the original completion date.</p>
+<p><strong>Extending the retention period won't bring back expired completions.</strong></p>
+<p><strong>What happens if I shorten the retention period?</strong></p>
+<p>It's 11 January 2027. The retention period for <em>Walk the dog</em> is one year.</p>
+<p>You choose 30 days as the new retention period.</p>
+<p>The 30 days include today, 11 January 2027, and the previous 29 days.</p>
+<ul>
+<li>Sunday, <strong>13 December 2026</strong>, is still included.</li>
+<li>Saturday, <strong>12 December 2026</strong>, falls just outside the 30-day period.</li>
+</ul>
+<p>Three dog walks are recorded for that Saturday.</p>
+<p>The app tells you how many completions would be deleted.<br />
+If any pending completions would also be deleted, you'll see a separate count
+for them.</p>
+<p>The app asks for confirmation.<br />
+If you confirm the change, the app permanently deletes all three completions
+recorded for Saturday.</p>
+<p>If no completions are deleted, the app applies the new retention period
+without asking for confirmation.</p>
+</div><div class="guide-links">
+      <a href="#guide-change-retention" aria-label="Direct link – Change how long completions are kept">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-change-retention" lang="fi" hreflang="fi" aria-describedby="guide-change-retention">Suomeksi</a><button hidden type="button" data-print="guide-change-retention" aria-label="Print topic – Change how long completions are kept">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-disable-recording"><h3>Turn off recording for a routine</h3></summary>
+      <div class="guide-body" data-text><p>You can still use the routine after you turn off recording. You can choose
+whether to keep or delete earlier completions.</p>
+<p>When you finish the routine, the app checks whether recording is on.
+If recording is off, the app won't record the completion in your history.</p>
+<p>You can turn off recording only if editing is allowed. For help, see <a href="#guide-allow-editing"><strong>Allow
+editing</strong></a>.</p>
+<p><strong>Check the retention period before you turn off recording</strong></p>
+<p>You can see the retention period you chose below the calendar in the
+routine's completion history.</p>
+<p>When you turn off recording, the retention period stays the same. If the
+retention period is 30 days, 90 days or one year, <strong>the app automatically
+deletes each completion when it expires.</strong></p>
+<p>This applies to recorded and pending completions alike.</p>
+<p>The <strong>Change retention period</strong> button disappears when you turn off
+recording.</p>
+<p>To prevent the app from automatically deleting completions, first select
+<strong>Until I delete the history</strong> as the retention period.</p>
+<p><a href="#guide-change-retention"><strong>Change how long completions are kept</strong></a></p>
+<p>If you're already in the routine's completion history, you can go straight
+to step 3.</p>
+<ol>
+<li>
+<p>On the Home screen, select the routine you no longer want to record
+completions for.</p>
+<p>If the routine is paused, you can open its history from the combined
+calendar. All you need is one earlier completion for that routine on
+the calendar.</p>
+<p><a href="#guide-paused-history"><strong>How do I open the history of a paused
+routine?</strong></a></p>
+</li>
+<li>
+<p>On the routine's start screen, select <strong>Completion history</strong>.</p>
+</li>
+<li>
+<p>Below the calendar, select <strong>Turn off recording</strong>. Scroll down if needed.</p>
+</li>
+</ol>
+<p>Check that you see “<em>Recording is off for this routine.</em>”</p>
+<p>If the routine has recorded or pending completions, you'll see this question.</p>
+<blockquote>
+<p>“<em>Delete this routine’s history?</em>”</p>
+</blockquote>
+<p>To keep earlier completions, select <strong>Keep history</strong>.</p>
+<p>Recorded completions still appear on the calendar. Pending completions are
+kept too.</p>
+<p><strong>What if I select “Delete history”?</strong></p>
+<p>All recorded and pending completions for this routine will be permanently
+deleted from this device. The routine itself stays the same.</p>
+<p><strong>This cannot be undone.</strong></p>
+<p>Recording stays off whether you keep or delete the history.</p>
+<p><strong>What if I see an error message?</strong></p>
+<ul>
+<li>
+<p>“<em>Could not verify whether recording was turned off.</em>”<br />
+Select <strong>Check recording status</strong>. Checking doesn't turn recording on or off.</p>
+</li>
+<li>
+<p>“<em>Could not turn off recording. Recording is still on.</em>”<br />
+Select <strong>Try again</strong>.</p>
+</li>
+</ul>
+<p>In either case, you can also select <strong>Return to completion history</strong>.</p>
+<p><a href="#guide-troubleshooting-tips"><strong>What else can I try if the problem keeps
+happening?</strong></a></p>
+<p><strong>Can I turn recording back on later?</strong></p>
+<p>Yes. See <a href="#guide-enable-recording"><strong>Turn on recording for a
+routine</strong></a>.</p>
+<p>The app suggests the retention period you last chose for this routine.</p>
+<p>If recording was off when you finished the routine, that completion can't
+be added to your history later.</p>
+</div><div class="guide-links">
+      <a href="#guide-disable-recording" aria-label="Direct link – Turn off recording for a routine">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-disable-recording" lang="fi" hreflang="fi" aria-describedby="guide-disable-recording">Suomeksi</a><button hidden type="button" data-print="guide-disable-recording" aria-label="Print topic – Turn off recording for a routine">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-delete-pending-completions"><h3>Delete completions waiting to be recorded</h3></summary>
+      <div class="guide-body" data-text><p>You can delete all pending completions for one routine or for all of them
+at once.</p>
+<p>Your routines and any completions already recorded stay the same.</p>
+<p><strong>Can I delete just some of the pending completions for one routine?</strong></p>
+<p>No, the app deletes all pending completions for that routine at once.</p>
+<p>In this example, three completions are waiting to be recorded. Two are for
+<em>Morning walk</em> and one is for <em>Evening walk</em>.</p>
+<p>You can delete both <em>Morning walk</em> completions and leave the <em>Evening walk</em>
+completion waiting to be recorded.</p>
+<p>You can't delete just one of the two <em>Morning walk</em> completions.</p>
+<p><strong>This cannot be undone.</strong></p>
+<p><strong>How to delete pending completions</strong></p>
+<p>You can delete completions only if editing is allowed. For help, see
+<a href="#guide-allow-editing"><strong>Allow editing</strong></a>.</p>
+<ol>
+<li>
+<p>On the Home screen, select <strong>Completions waiting to be recorded</strong>.
+The number in parentheses shows how many completions are pending.</p>
+</li>
+<li>
+<p>At the bottom of the page, select <strong>Delete the completion waiting to be
+recorded</strong> or <strong>Delete completions waiting to be recorded</strong>. Scroll down
+if needed.</p>
+</li>
+<li>
+<p>If all the pending completions are for one routine, the app asks you
+to confirm the deletion. Go to step 4.</p>
+<p>If there are pending completions for several routines, the app asks<br />
+“<em>Which completions waiting to be recorded should be deleted?</em>”</p>
+<ul>
+<li>If you want to delete all pending completions, select <strong>All routines</strong>.</li>
+<li>If you want to delete pending completions for just one routine, select
+<strong>One routine</strong>, then choose the routine from the list.</li>
+</ul>
+<p>If the app asks you to check names, <a href="#guide-duplicate-routine-names"><strong>give the routines different
+names</strong></a>. Nothing is
+deleted. If you still want to delete completions, start again at step 1.
+This also applies if you selected <strong>All routines</strong>.</p>
+</li>
+<li>
+<p>Check how many completions will be deleted.</p>
+<ul>
+<li>If you're deleting completions for one routine, also check its name.</li>
+<li>If you're deleting completions for several routines, also check the
+number of routines.</li>
+</ul>
+</li>
+<li>
+<p>To confirm, select <strong>Delete the pending completion</strong> or <strong>Delete the
+pending completions</strong>. To keep them, select <strong>Do not delete</strong>.</p>
+</li>
+</ol>
+<p>After the app deletes the completions, you return to the Home screen.
+A message briefly shows how many completions were deleted.</p>
+<p><strong>What if there's a problem deleting the pending completions?</strong></p>
+<ul>
+<li>
+<p>If the app says the deletion failed, nothing was deleted.</p>
+<p>You can select <strong>Try deleting again</strong>. The app won't ask you to confirm
+again.</p>
+</li>
+<li>
+<p>“<em>Could not verify the deletion result.</em>”<br />
+Select <strong>Check the deletion result</strong>. Checking doesn't delete any
+completions.</p>
+</li>
+<li>
+<p>“<em>The list of pending completions has changed. Check the current list from
+Home.</em>”<br />
+Select <strong>Go to Home</strong>. If there are still pending completions and you want
+to delete them, go back to step 1.</p>
+</li>
+</ul>
+<p>In the first two cases, you can also select <strong>Go to Home</strong>.</p>
+</div><div class="guide-links">
+      <a href="#guide-delete-pending-completions" aria-label="Direct link – Delete completions waiting to be recorded">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-delete-pending-completions" lang="fi" hreflang="fi" aria-describedby="guide-delete-pending-completions">Suomeksi</a><button hidden type="button" data-print="guide-delete-pending-completions" aria-label="Print topic – Delete completions waiting to be recorded">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-delete-routine-history"><h3>Delete the completion history for one routine</h3></summary>
+      <div class="guide-body" data-text><p>You can delete a routine's history if, for example, you want to start
+counting completions from zero again.</p>
+<p>Do you want to delete only the pending completions?</p>
+<p>If so, see <a href="#guide-delete-pending-completions"><strong>Delete completions waiting to be
+recorded</strong></a>. Your recorded
+completions stay the same.</p>
+<p><strong>What happens if I delete a routine's completion history?</strong></p>
+<p>For the routine you select, the app removes two kinds of data from this
+device.</p>
+<ul>
+<li>All recorded completions</li>
+<li>All completions waiting to be recorded</li>
+</ul>
+<p>The routine itself stays the same. If you're partway through it, you can
+pick up where you left off.</p>
+<p>The history of your other routines doesn't change.</p>
+<p><strong>This cannot be undone.</strong></p>
+<p><strong>How to delete completion history</strong></p>
+<p>You can delete completion history only if editing is allowed. For help, see
+<a href="#guide-allow-editing"><strong>Allow editing</strong></a>.</p>
+<ol>
+<li>
+<p>On the Home screen, select the routine whose history you want to delete.</p>
+<p>If you see <strong>Check names</strong> in place of the routine, <a href="#guide-duplicate-routine-names"><strong>give the routines
+different names</strong></a>
+and select the routine again. Changing its name keeps its history intact.</p>
+<p>If the routine is paused, you can open its history from the combined
+calendar. All you need is one earlier completion for that routine on
+the calendar.</p>
+<p>When you open the routine's history this way, continue with step 3 below.</p>
+<p><a href="#guide-paused-history"><strong>How do I open the history of a paused
+routine?</strong></a></p>
+</li>
+<li>
+<p>On the routine's start screen, select <strong>Completion history</strong>.</p>
+</li>
+<li>
+<p>Below the calendar, select <strong>Delete this routine’s history</strong>. Scroll down
+if needed.</p>
+<p>This button appears if the routine has at least one recorded or pending
+completion.</p>
+</li>
+<li>
+<p>The app asks “<em>Delete this routine’s history?</em>” Check the routine name and
+the numbers of recorded and pending completions.</p>
+<p>If you're not sure which routine's history you're about to delete, select
+<strong>Keep history</strong>. Nothing will be deleted.</p>
+</li>
+<li>
+<p>To confirm, select <strong>Delete history</strong>.</p>
+</li>
+</ol>
+<p>After the deletion, a message appears briefly above the calendar saying
+“<em>This routine’s history was deleted.</em>”</p>
+<p><strong>Do I need to turn recording back on?</strong></p>
+<p>No, deleting the history doesn't change the recording setting.</p>
+<p><strong>What if there's a problem deleting the history?</strong></p>
+<ul>
+<li>
+<p>“<em>Could not delete this routine’s history.</em>”<br />
+You can select <strong>Try deleting again</strong>. The app won't ask you to confirm
+again.</p>
+</li>
+<li>
+<p>“<em>Could not verify whether this routine’s history was deleted.</em>”<br />
+Select <strong>Check whether the history was deleted</strong>. Checking won't delete any
+completions.</p>
+</li>
+</ul>
+<p>In either case, you can also select <strong>Return to completion history</strong>.</p>
+<p>Above the calendar, you may also see the message “<em>The history has changed.
+Check the current details before trying again.</em>”</p>
+<p>Check whether the routine still has any recorded or pending completions.
+If you want to delete them, go back to step 3.</p>
+</div><div class="guide-links">
+      <a href="#guide-delete-routine-history" aria-label="Direct link – Delete the completion history for one routine">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-delete-routine-history" lang="fi" hreflang="fi" aria-describedby="guide-delete-routine-history">Suomeksi</a><button hidden type="button" data-print="guide-delete-routine-history" aria-label="Print topic – Delete the completion history for one routine">Print topic</button>
+    </div>
+    </details>
+    </details><details class="guide-section" open>
+      <summary id="guide-preferences"><h2>Visibility of example routines, theme, language and TalkBack</h2></summary>
+      <div class="guide-body" data-text></div><div class="guide-links">
+      <a href="#guide-preferences" aria-label="Direct link – Visibility of example routines, theme, language and TalkBack">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-preferences" lang="fi" hreflang="fi" aria-describedby="guide-preferences">Suomeksi</a>
+    </div><details class="guide-topic" open>
+      <summary id="guide-example-visibility"><h3>Hide or show example routines</h3></summary>
+      <div class="guide-body" data-text><p>You can choose whether example routines appear on the Home screen.</p>
+<p>Hiding example routines doesn't delete them or their completion history.</p>
+<p>In Settings, <strong>Home</strong> appears only if editing is allowed. For help, see
+<a href="#guide-allow-editing"><strong>Allow editing</strong></a>.</p>
+<ol>
+<li>On the Home screen, select <strong>Settings</strong> (the gear icon).</li>
+<li>On the <strong>Settings</strong> screen, select <strong>Home</strong>.</li>
+<li>To hide the examples, turn off <strong>Show example routines</strong>. To show them,
+turn it on.</li>
+<li>To return to the app's Home screen, select <strong>Back</strong> twice.</li>
+</ol>
+<p><strong>What happens to my own routines if I hide the examples?</strong></p>
+<p>Your own routines stay on the Home screen. That includes routines you created
+from examples.</p>
+<p>You can also <a href="#guide-copy-example"><strong>create your own routine from a hidden example</strong></a>.</p>
+<p><strong>Why is one of the example routines still on the Home screen?</strong></p>
+<p>A paused example stays on the Home screen. That way, you can continue it
+later.</p>
+<p>Once you finish that run or discard it, the example disappears from the Home
+screen.</p>
+</div><div class="guide-links">
+      <a href="#guide-example-visibility" aria-label="Direct link – Hide or show example routines">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-example-visibility" lang="fi" hreflang="fi" aria-describedby="guide-example-visibility">Suomeksi</a><button hidden type="button" data-print="guide-example-visibility" aria-label="Print topic – Hide or show example routines">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-theme"><h3>Change the app theme</h3></summary>
+      <div class="guide-body" data-text><p>The theme affects the colors of the background and text, among other things.</p>
+<p>You can change the app theme even when editing is off.</p>
+<ol>
+<li>
+<p>On the Home screen, select <strong>Settings</strong> (the gear icon).</p>
+</li>
+<li>
+<p>On the <strong>Settings</strong> screen, select <strong>Appearance</strong>.</p>
+</li>
+<li>
+<p>On the <strong>Appearance</strong> screen, choose one of the following under <strong>Theme</strong>.</p>
+<ul>
+<li><strong>System</strong> – The app uses the light or dark theme based on your
+device settings.</li>
+<li><strong>Light</strong> – The app always uses the light theme.</li>
+<li><strong>Dark</strong> – The app always uses the dark theme.</li>
+</ul>
+</li>
+</ol>
+<p>The app saves your choice automatically.</p>
+<p><strong>How do the dark theme styles differ?</strong></p>
+<p>On the <strong>Appearance</strong> screen, you have two options under <strong>Dark theme style</strong>.</p>
+<ul>
+<li><strong>Standard</strong> – The background is dark gray.</li>
+<li><strong>Black (AMOLED)</strong> – The background is black.</li>
+</ul>
+<p>You can choose a dark theme style even while the light theme is active. You'll
+see that style the next time the app switches to the dark theme.</p>
+<p>To see it right away, select <strong>Dark</strong> under <strong>Theme</strong>.</p>
+<p><strong>Can the app's theme change automatically?</strong></p>
+<p>Yes. Under <strong>Theme</strong>, select <strong>System</strong>.</p>
+<p>If you've scheduled a theme change on your device, the app follows the
+same schedule.</p>
+</div><div class="guide-links">
+      <a href="#guide-theme" aria-label="Direct link – Change the app theme">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-theme" lang="fi" hreflang="fi" aria-describedby="guide-theme">Suomeksi</a><button hidden type="button" data-print="guide-theme" aria-label="Print topic – Change the app theme">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-app-language"><h3>Change the app language</h3></summary>
+      <div class="guide-body" data-text><p>By default, the app follows your device's language settings. You can choose a
+language for the app without changing the language of your device.</p>
+<p>You can change the app language even when editing is off.</p>
+<p><strong>How to switch the app to Finnish</strong></p>
+<ol>
+<li>
+<p>On the Home screen, select <strong>Settings</strong> (the gear icon).</p>
+</li>
+<li>
+<p>On the <strong>Settings</strong> screen, select <strong>Appearance</strong>.</p>
+</li>
+<li>
+<p>On the <strong>Appearance</strong> screen, select <strong>App language</strong>. Scroll down if
+needed.</p>
+<p>The language options open either in the app or in your device settings,
+depending on your version of Android.</p>
+</li>
+<li>
+<p>Select <strong>Suomi</strong> (Finnish). In your device settings, the option may
+appear as <strong>Suomi (Suomi)</strong>, for example.</p>
+</li>
+</ol>
+<p><strong>How do I switch the app from Finnish to English?</strong></p>
+<ol>
+<li>On the Home screen, select <strong>Asetukset</strong> (the gear icon).</li>
+<li>On the <strong>Asetukset</strong> screen, select <strong>Ulkoasu</strong>.</li>
+<li>On the <strong>Ulkoasu</strong> screen, select <strong>Sovelluksen kieli</strong>. Scroll down if
+needed.</li>
+<li>Select <strong>English</strong> or the regional version you prefer, such as
+<strong>English (Finland)</strong>.</li>
+</ol>
+<p>If you select <strong>English</strong>, your device may then ask you to choose a country
+or region.</p>
+<p><strong>How do I get the app to follow the device language?</strong></p>
+<p>Choose the instructions above with the button names in your app's current
+language. Follow steps 1–3 to open the language options.</p>
+<ul>
+<li>If the language options open in the app, select <strong>Device language</strong>.
+In Finnish, this option is called <strong>Laitteen kieli</strong>.</li>
+<li>If they open in your device settings, choose the system default language.
+For example, the option may be called <strong>System default</strong> in English or
+<strong>Järjestelmän oletusarvo</strong> in Finnish.</li>
+</ul>
+<p><strong>What happens to my own routines if I change the app language?</strong></p>
+<p>The names, instructions and other text you wrote stay as you wrote them. The
+app doesn't translate them.</p>
+<p><strong>What about example routines?</strong></p>
+<p>When you start an example routine, its name and instructions are in the
+language the app is using.</p>
+<p>For example, you start <em>Change bed linen</em> in English. Partway through the
+routine, you switch the app to Finnish. The button labels switch to Finnish
+too, but the instructions stay in English until you finish the routine.</p>
+<p>If you start the same example routine again from the beginning and the app
+is still in Finnish, the instructions will be in Finnish too.</p>
+</div><div class="guide-links">
+      <a href="#guide-app-language" aria-label="Direct link – Change the app language">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-app-language" lang="fi" hreflang="fi" aria-describedby="guide-app-language">Suomeksi</a><button hidden type="button" data-print="guide-app-language" aria-label="Print topic – Change the app language">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-talkback-language"><h3>Choose the language TalkBack uses for step instructions</h3></summary>
+      <div class="guide-body" data-text><p>TalkBack is Android's screen reader. It reads text on the screen aloud.</p>
+<p>You can turn on TalkBack in your device settings. Choosing a language for
+step instructions in Visual Routines doesn't turn TalkBack on.</p>
+<p>This setting tells TalkBack which language to use when reading step
+instructions, notes and image descriptions aloud.</p>
+<p>You can choose a different language for each routine of your own.</p>
+<p><strong>When would I change this language?</strong></p>
+<p>For example, if you use Visual Routines in English but have written the step
+instructions for one of your routines in Finnish.</p>
+<p>The routine is called <em>Kotoa lähtö</em> (Leaving home). Its first instruction means
+“Take your phone.” In Finnish, it reads <em>Ota puhelin mukaan.</em></p>
+<p>If TalkBack mispronounces the words in this instruction, try selecting
+<strong>Finnish</strong> as the TalkBack language for this routine.</p>
+<p><strong>How to change the language for step instructions</strong></p>
+<p>You can change the language for step instructions only if editing is allowed.
+For help, see <a href="#guide-allow-editing"><strong>Allow editing</strong></a>.</p>
+<ol>
+<li>
+<p>On the Home screen, select <strong>Manage routines</strong> (the pencil button).</p>
+</li>
+<li>
+<p>Find the routine in the list. Select the pencil button next to it.</p>
+<p>For example, the button for <em>Kotoa lähtö</em> is called <strong>Edit Kotoa lähtö</strong>.</p>
+</li>
+<li>
+<p>Below the routine name, select <strong>TalkBack language for all steps</strong>.</p>
+</li>
+<li>
+<p>Choose the language the step instructions are written in. For this
+example, select <strong>Finnish (Suomi)</strong>. When the menu closes, you'll see
+<strong>Finnish</strong>.</p>
+</li>
+<li>
+<p>Select <strong>Save</strong>. If the app saves your changes, you'll return to <strong>Manage
+routines</strong>.</p>
+</li>
+</ol>
+<p>If you don't see a pencil on the Home screen or next to your routine, see
+<a href="#guide-cannot-edit"><strong>Why can't I edit a routine?</strong></a></p>
+<p>Your choice applies to every step in this routine, including any you add
+later. It also applies to image descriptions you write yourself. If you
+use the description that comes with a built-in image, you'll get it in
+the language you chose.</p>
+<p>This setting leaves the app language unchanged and doesn't translate the text
+in the routine.</p>
+<p><strong>What does the “TalkBack default” option mean?</strong></p>
+<p>The app lets TalkBack choose the language.</p>
+<p><strong>What if TalkBack still mispronounces the words?</strong></p>
+<p>When TalkBack reads text aloud, it uses the voice selected in your device
+settings.</p>
+<p>You can select <strong>Finnish</strong> for step instructions in Visual Routines even if
+TalkBack has no Finnish voice available.</p>
+<p>Choosing a language in Visual Routines doesn't install new voices on your
+device.</p>
+<p>Check your device's speech settings to see which voices TalkBack can use.</p>
+<p><strong>Can I choose a language even if TalkBack is off?</strong></p>
+<p>Yes. For example, you can prepare a routine for someone else who uses TalkBack.</p>
+</div><div class="guide-links">
+      <a href="#guide-talkback-language" aria-label="Direct link – Choose the language TalkBack uses for step instructions">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-talkback-language" lang="fi" hreflang="fi" aria-describedby="guide-talkback-language">Suomeksi</a><button hidden type="button" data-print="guide-talkback-language" aria-label="Print topic – Choose the language TalkBack uses for step instructions">Print topic</button>
+    </div>
+    </details>
+    </details><details class="guide-section" open>
+      <summary id="guide-privacy"><h2>Privacy, the technical error log and feedback</h2></summary>
+      <div class="guide-body" data-text></div><div class="guide-links">
+      <a href="#guide-privacy" aria-label="Direct link – Privacy, the technical error log and feedback">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-privacy" lang="fi" hreflang="fi" aria-describedby="guide-privacy">Suomeksi</a>
+    </div><details class="guide-topic" open>
+      <summary id="guide-offline-use"><h3>Do I need an account or an internet connection?</h3></summary>
+      <div class="guide-body" data-text><p>You don't need either to use Visual Routines.</p>
+<p>Without an internet connection, you can create, edit and follow routines
+and view your completion history.</p>
+<p>Visual Routines doesn't have permission to access the internet.</p>
+<p>The app has no ads and doesn't track users.</p>
+<p>If you want to <a href="#guide-feedback"><strong>send feedback by email</strong></a>,
+the email app on your device needs an internet connection.</p>
+</div><div class="guide-links">
+      <a href="#guide-offline-use" aria-label="Direct link – Do I need an account or an internet connection?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-offline-use" lang="fi" hreflang="fi" aria-describedby="guide-offline-use">Suomeksi</a><button hidden type="button" data-print="guide-offline-use" aria-label="Print topic – Do I need an account or an internet connection?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-storage-and-backups"><h3>Data storage, backups and switching devices</h3></summary>
+      <div class="guide-body" data-text><p><strong>Where is my data stored?</strong></p>
+<p>Visual Routines stores your data on the device you're using.</p>
+<p>When you add your own image to a routine, the app keeps a copy in its own
+storage. The image appears in the routine even when you're offline.</p>
+<p>The original image stays where it was and remains unchanged.</p>
+<p>The app doesn't send routines, images or completion history to its
+developers.</p>
+<p><strong>Is the data automatically backed up to the cloud?</strong></p>
+<p>No, it isn't. Here, “the cloud” means storage outside the device that you
+access over the internet.</p>
+<p><strong>Can I make a backup myself?</strong></p>
+<p>You can't make a backup with this version of Visual Routines.</p>
+<p><strong>If I switch devices, will the data transfer too?</strong></p>
+<p>If you use Android to transfer data from the old device to the new one,
+Visual Routines data may be included too. Both devices must support the
+transfer.</p>
+<p>The app may transfer without your data.</p>
+<p>On the new device, check that personal routines, images and completion
+history have transferred. Also check that you can continue your paused
+routines.</p>
+<p>Make these checks <strong>before</strong> you erase the old device or uninstall Visual
+Routines from it.</p>
+<p><strong>Where can I find the privacy policy?</strong></p>
+<ol>
+<li>On the Home screen, select <strong>Settings</strong> (the gear icon).</li>
+<li>On the <strong>Settings</strong> screen, select <strong>Privacy policy</strong>.</li>
+</ol>
+<p>You can read the privacy policy offline.</p>
+</div><div class="guide-links">
+      <a href="#guide-storage-and-backups" aria-label="Direct link – Data storage, backups and switching devices">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-storage-and-backups" lang="fi" hreflang="fi" aria-describedby="guide-storage-and-backups">Suomeksi</a><button hidden type="button" data-print="guide-storage-and-backups" aria-label="Print topic – Data storage, backups and switching devices">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-error-log"><h3>What is the technical error log for?</h3></summary>
+      <div class="guide-body" data-text><p>If the app doesn't work as expected, the information in the error log may
+help explain why.</p>
+<p>Error logging is off by default. Turning it on is optional.</p>
+<p>You can always <a href="#guide-feedback">report a problem in your own
+words</a> <strong>without including any log entries.</strong></p>
+<p>The first time you open the app, you may see the <strong>Technical error log</strong>
+screen. If you do, you can select <strong>Enable error logging</strong> or <strong>Do not
+enable error logging</strong>.</p>
+<p>You can enable or disable error logging later in Settings.</p>
+<p><strong>What goes into the error log?</strong></p>
+<p>In this example, you edit a routine, but the app can't save your changes.</p>
+<p>If error logging is on, the app may record the error in the device's
+Android log. The entry may show which part of the save process failed.</p>
+<p>The app doesn't log routine names, text or images. It doesn't send log
+entries anywhere.</p>
+<p><strong>Will turning on error logging automatically tell me what went wrong?</strong></p>
+<p>No. Someone needs to review the log entries first. The app's developers
+can't access the Android log on the device.</p>
+<p>If you want to send log entries to the developers, select only the entries
+related to that error from the Android log. Finding them takes technical
+knowledge, so you may need help.</p>
+<p>The cause of the error isn't always clear, even with the relevant log entries.</p>
+<p><strong>Can I turn on error logging if a problem has already occurred?</strong></p>
+<p>Yes, you can. But if logging was off when the error occurred, the app
+can't add the details to the log later.</p>
+<p>To find out what went wrong, you may need to repeat the same steps with error
+logging turned on.</p>
+<p><strong>Don't repeat those steps if you could lose data.</strong> You can report the
+problem in your own words.</p>
+<p><strong>How to turn error logging on or off</strong></p>
+<p>You can change the error logging setting only if editing is allowed.
+For help, see <a href="#guide-allow-editing"><strong>Allow editing</strong></a>.</p>
+<ol>
+<li>On the Home screen, select <strong>Settings</strong> (the gear icon).</li>
+<li>On the <strong>Settings</strong> screen, select <strong>Technical error log</strong>.</li>
+<li>Scroll to the bottom of the screen if needed. Turn the <strong>Enable error
+logging</strong> setting on or off.</li>
+</ol>
+<p>If you turn off error logging, the app stops recording errors in the
+Android log. It doesn't delete earlier entries.</p>
+</div><div class="guide-links">
+      <a href="#guide-error-log" aria-label="Direct link – What is the technical error log for?">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-error-log" lang="fi" hreflang="fi" aria-describedby="guide-error-log">Suomeksi</a><button hidden type="button" data-print="guide-error-log" aria-label="Print topic – What is the technical error log for?">Print topic</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-feedback"><h3>Give feedback or report a bug</h3></summary>
+      <div class="guide-body" data-text><p>You can email the Visual Routines developers to</p>
+<ul>
+<li>suggest new features</li>
+<li>report a bug</li>
+<li>give other feedback.</li>
+</ul>
+<p><strong>Always leave personal and sensitive information out of your message.</strong></p>
+<p>If you send the message, the recipient can see the email address you used.</p>
+<p>A reply cannot be guaranteed.</p>
+<p><strong>How to send a message to the developers</strong></p>
+<ol>
+<li>
+<p>On the Home screen, select <strong>Settings</strong> (the gear icon).</p>
+</li>
+<li>
+<p>On the <strong>Settings</strong> screen, select <strong>Feedback</strong>.</p>
+</li>
+<li>
+<p>On the <strong>Feedback</strong> screen, select <strong>Open email app</strong>.</p>
+<p>If you see a list of apps, choose the email app you want to use.</p>
+<p>The email app opens a draft message.</p>
+<p>If it doesn't, see <strong>What if the draft doesn't open?</strong> at the end of
+this topic.</p>
+</li>
+<li>
+<p>Check that this email address appears in the recipient field.</p>
+<p><strong>visual-routines@oikumene.works</strong></p>
+<p>If needed, see <strong>What if the recipient's address is missing or
+incorrect?</strong> at the end of this topic.</p>
+</li>
+<li>
+<p>If the subject field is blank, you could enter
+<em>Visual Routines feedback</em>, for example.</p>
+</li>
+<li>
+<p>Write your message and send it when you're ready.</p>
+</li>
+</ol>
+<p>Visual Routines doesn't send the email for you or attach routine data, images
+or log entries.</p>
+<p><strong>What should I include in a bug report?</strong></p>
+<p>In your own words, describe what you were doing, what you expected and what
+happened instead.</p>
+<p>Here's an example.</p>
+<blockquote>
+<p>I added a fourth step to a routine and selected <strong>Save</strong>. When I opened the
+routine again, it still had only three steps.</p>
+</blockquote>
+<p>You don't need to know what caused the problem. You can report it without any
+error log entries.</p>
+<p><strong>What if the draft doesn't open?</strong></p>
+<p>In Visual Routines, go to <strong>Feedback</strong> and select <strong>Copy email address</strong>.</p>
+<p>Start a new message in your email app or in a browser. Paste the address
+you copied into the recipient field.</p>
+<p>You can also type the address yourself. You'll find it on the <strong>Feedback</strong>
+screen.</p>
+<p>Once you've added the address, continue with step 4 above.</p>
+<p><strong>What if the recipient's address is missing or incorrect?</strong></p>
+<p>In Visual Routines, go to <strong>Feedback</strong> and select <strong>Copy email address</strong>.</p>
+<p>Return to the draft. Remove any incorrect address and paste the address
+you copied into the recipient field.</p>
+<p>Then continue with step 5 above.</p>
+</div><div class="guide-links">
+      <a href="#guide-feedback" aria-label="Direct link – Give feedback or report a bug">Direct link</a>
+      <a href="/fi/projektit/visual-routines/kayttoohje/#guide-feedback" lang="fi" hreflang="fi" aria-describedby="guide-feedback">Suomeksi</a><button hidden type="button" data-print="guide-feedback" aria-label="Print topic – Give feedback or report a bug">Print topic</button>
+    </div>
+    </details>
+    </details></div>
+    </div>
+    </article>
+    <div class="guide-meta"><p><a href="https://github.com/oikumene-works/visual-routines/blob/6ac513c8fc9a0254885b921ba74b2480a66db38d/docs/guide/en.md">Guide source</a> · <a href="https://github.com/oikumene-works/visual-routines/blob/6ac513c8fc9a0254885b921ba74b2480a66db38d/LICENSE">GPL-3.0-or-later</a></p><a href="https://github.com/oikumene-works/visual-routines/releases">Releases on GitHub</a></div>
+    <a class="guide-back" href="/en/projects/visual-routines/">Back to the app overview</a></div></main>
+<footer><div class="wrap"><p>Oikumene</p><nav aria-label="Site information" class="footer-nav"><ul class="footer-links"><li><a href="/en/about/">About Oikumene</a></li><li><a href="/en/privacy/">Privacy</a></li><li><a href="/en/rights/">Rights and licences</a></li><li><a href="/en/feedback/">Contact</a></li></ul></nav></div></footer>
+</body></html>

@@ -11,8 +11,23 @@ import {renderSite} from '../src/render.mjs';
 export const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const source=file=>readFile(join(root,'src',file),'utf8');
 
+// Install a reviewed snapshot deliberately. Builds with no guide stay unchanged.
+export async function installedGuide(){
+ try {
+  const guide=JSON.parse(await source('vr-guide.json'));
+  if(!/^[a-f0-9]{40}$/.test(guide?.revision))throw new Error('Expected a pinned public guide snapshot');
+  return guide;
+ } catch (error) {
+  if(error.code==='ENOENT')return null;
+  throw error;
+ }
+}
+
 export async function siteFiles(options={}){
  return renderSite(site,projects,brand,await source('styles.css'),await source('language.js'),await source('preview-headers.txt'),{
+  guide:await installedGuide(),
+  guideStyle:await source('guide.css'),
+  guideScript:await source('guide.js'),
   ...options,
   perspectivesScript:await source('perspectives.js'),
   builderScript:await source('prompt-builder.js'),
