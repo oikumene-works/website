@@ -447,3 +447,35 @@ previous working version. Automatic production builds remain excluded.
   language switches, bylines and the coffee maker story’s guide link
   in both languages at 390 CSS pixels with 150% text and 320 CSS pixels
   with 200% text and JavaScript disabled. These were browser checks.
+
+## Two unnecessary words — 22 December 2026
+
+CG wrote [Kaksi tarpeetonta sanaa](https://oikumene.works/fi/kirjoitukset/kaksi-tarpeetonta-sanaa/)
+and [Two unnecessary words](https://oikumene.works/en/articles/two-unnecessary-words/).
+With the maintainer’s approval, Codex published both versions at 11:40
+Finnish time. Codex placed them first on the home pages and CG’s lists,
+marked the Finnish title in the English text with its language and checked
+all 67 content blocks against the originals. The earlier stories kept
+their text and addresses.
+
+- Two local builds, [GitHub checks](https://github.com/oikumene-works/website/actions/runs/51023641386) and Workers Builds
+  matched the 81-file manifest for [e87c0b6](https://github.com/oikumene-works/website/commit/e87c0b69518c1b40e663a4a8a8b63fdc0b23f57d).
+  Its SHA-256 digest was
+  `c81f6ee4fec0badb3b5832368128e30a73c386f5d13a1bc5126e093a41093872`.
+  All 35 site tests and four production tests passed. Each output
+  passed 184 automated scans and 740 layout checks. Separate contrast
+  checks resolved all items flagged for review.
+- Worker `website` version `ef7dc29e-2cc4-44db-91c1-04642dd4ed8a` received 100% of traffic
+  in deployment `de925a60-511f-46d2-8b6a-6cf242dfb678`. The [previous release](#six-articles-and-publication-months--22-december-2026)
+  remains available for rollback. The domain, DNS, eight mail records and
+  automatic production build exclusion stayed unchanged.
+- Codex matched 70 HTML responses including a real 404 and ten assets
+  byte for byte on each host. All 52 preview and 47 production external
+  URLs responded. The Ewoc and Visual Routines links on F-Droid returned
+  the correct app pages on separate checks after a timeout and an HTTP
+  502 respectively. All 9 HTTP checks preserved the paths on redirect.
+- Codex used a browser to check keyboard navigation, the language switch,
+  both article lists and each link back to the coffee maker story on both
+  hosts. The checks covered 390 CSS pixels with 150% text and 320 CSS
+  pixels with 200% text and JavaScript disabled. They did not cover
+  screen reader pronunciation.
