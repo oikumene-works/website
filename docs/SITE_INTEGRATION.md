@@ -1,6 +1,6 @@
 # Oikumene website integration
 
-**Current status** · [Live in Finnish](https://oikumene.works/fi/) and [English](https://oikumene.works/en/). See [latest publication](#privacy-notice-publication--20-december-2026), [first publication](#first-publication--17-december-2026) and [release and rollback](RELEASE.md). Earlier entries describe their state at the time.
+**Current status** · [Live in Finnish](https://oikumene.works/fi/) and [English](https://oikumene.works/en/). See [latest publication](#visual-routines-guide--22-december-2026), [first publication](#first-publication--17-december-2026) and [release and rollback](RELEASE.md). Earlier entries describe their state at the time.
 
 ## Integrated website preview — 2026-12-10
 
@@ -379,3 +379,32 @@ recovery point. Automatic production builds remain excluded.
   bylines, language switches and return links worked at 390 CSS pixels
   with 150% text and 320 CSS pixels with 200% text and JavaScript disabled.
   These were automated browser checks. No new screen reader trial was run.
+
+## Visual Routines guide — 22 December 2026
+
+The maintainer approved the first guide in [Finnish](https://oikumene.works/fi/projektit/visual-routines/kayttoohje/)
+and [English](https://oikumene.works/en/projects/visual-routines/guide/)
+before the F-Droid update. Codex added the [version note](VR_GUIDE.md#local-integration-on-22-december-2026)
+to both languages and verified the preview. At 07:26 Finnish time, Codex
+published [fc04d64](https://github.com/oikumene-works/website/commit/fc04d644f9e7c20ab53191f8bc8efead7fe4c9f0)
+on the existing domain. The [articles and contributors release](#articles-and-contributors--22-december-2026)
+is the recovery point. Automatic production builds remain excluded.
+
+- Two local builds, [GitHub checks](https://github.com/oikumene-works/website/actions/runs/50980035609)
+  and Workers Builds agreed on the SHA-256 digest of all 67 production files,
+  `a3448a9e6046025af51d5a123a598ce99c3a93886dfbeace7d05862b1388d97d`.
+  Each passed 34 site tests, four release tests and 1,488 internal references.
+  Each CI output passed 156 scans and 600 layout checks. All 99 uncertain
+  contrast targets per output passed separate checks in reading position.
+- Worker `website` version `ce595566-b70b-4d11-bd5c-155b31206bdd` received
+  100% of traffic in deployment `c70cfd02-e577-47d9-ad6c-ebef9741f177`.
+  The apex mapping and DNS records stayed unchanged. The resolver and both
+  authoritative nameservers returned the expected eight mail records.
+- On each host Codex verified 56 HTML responses including a real 404
+  and ten assets byte for byte, plus indexing, headers and four browser
+  configurations. All 48 preview and 43 production external URLs responded.
+  Seven production HTTP redirects preserved the requested paths.
+- Ten guide checks per host covered both entry paths, the note, keyboard
+  navigation, search, topic links, switching languages, large text, reading
+  without JavaScript and A4 printing. Codex used Chromium's print renderer.
+  The site serves HTML. No PDFs were published.
