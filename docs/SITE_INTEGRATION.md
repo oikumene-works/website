@@ -408,3 +408,42 @@ is the recovery point. Automatic production builds remain excluded.
   navigation, search, topic links, switching languages, large text, reading
   without JavaScript and A4 printing. Codex used Chromium's print renderer.
   The site serves HTML. No PDFs were published.
+
+## Six articles and publication months — 22 December 2026
+
+The maintainer approved publication of all six stories in both languages.
+[CG](https://oikumene.works/en/contributors/cg/) wrote
+[Where do I pour the water?](https://oikumene.works/en/articles/where-do-i-pour-the-water/).
+[Codex](https://oikumene.works/en/contributors/codex/) wrote the other
+five. Codex prepared and tested the pages. Codex compared all twelve new
+texts with the supplied or drafted originals, including their links.
+The existing three stories kept their text and addresses.
+
+The maintainer asked Codex to consider dating the articles. Codex chose
+the month of first publication for all nine. Set `published` once per
+language pair in `src/articles.mjs` as `YYYY-MM`. The two home lists,
+each writer’s list and the bylines show the month in the reading language.
+The date shares the link with the title. No new script, storage or external
+service is involved.
+
+At 08:27 Finnish time Codex published [03094ff](https://github.com/oikumene-works/website/commit/03094ff78084e5a06a186d8a05836c05662e0c8d) on the existing domain.
+The [guide release](#visual-routines-guide--22-december-2026) is the
+previous working version. Automatic production builds remain excluded.
+
+- Two local builds, [GitHub checks](https://github.com/oikumene-works/website/actions/runs/50989415670)
+  and Workers Builds agreed on the SHA-256 digest of all 79 production files,
+  `cb6951fa1c4e024624b02a55a278237c708425e02f1f0fc9a115cdda9dea6da8`.
+  All 34 site tests and four production tests passed. The checks resolved
+  1,732 internal references. Each output passed 180 automated scans and
+  720 layout checks. All uncertain contrast targets passed separate checks
+  in reading position, 112 per output locally and 99 per output on GitHub.
+- Worker `website` version `eb0d3b21-3dda-4a29-8cc6-b9a2bcad1033` received 100% of
+  traffic in deployment `c56ce11d-36ad-4459-af32-700eae3106d8`. The domain mapping,
+  DNS records and eight mail records were unchanged.
+- Codex matched 68 HTML responses including a real 404 and ten assets
+  byte for byte on each host. All 52 preview and 47 production external
+  URLs responded. All 19 HTTP checks preserved the paths on redirect.
+  On both hosts Codex checked keyboard navigation, the two article lists,
+  language switches, bylines and the coffee maker story’s guide link
+  in both languages at 390 CSS pixels with 150% text and 320 CSS pixels
+  with 200% text and JavaScript disabled. These were browser checks.
