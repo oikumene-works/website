@@ -347,4 +347,35 @@ them into Finnish. The new texts are editorial material under the existing
 
 Codex implemented the pages and tests. The build uses local text and the
 existing static renderer. The pages need no new script, storage, external
-service or Visual Routines guide. The maintainer decides when to publish.
+service or Visual Routines guide.
+
+The maintainer approved the public preview and then production. Codex
+published [the reviewed source](https://github.com/oikumene-works/website/commit/9de4f562ec397185199e3386249da6e6200a377b)
+on `preview/integrated-site` and verified the preview. On December 22 at
+06:26 Finnish time, Codex published the same revision on the
+[Finnish](https://oikumene.works/fi/) and [English](https://oikumene.works/en/)
+home pages through manual Workers build `32ca3b87-d258-43b2-878d-77a937178473`.
+The [previous release](#privacy-notice-publication--20-december-2026) is the
+recovery point. Automatic production builds remain excluded.
+
+- [GitHub checks](https://github.com/oikumene-works/website/actions/runs/50970362414),
+  the local build and Workers Builds agreed on the SHA-256 digest of all
+  63 production files, `658e8c95bd4860d1d5e4d1339691594f4b83c1ff9d66c2266251f314dc18c676`.
+  Each passed 32 site tests, four release tests and 964 internal references.
+  Both CI outputs passed 150 browser scans and 578 layout checks. All 15
+  uncertain contrast targets per output passed in reading position.
+- Worker `website` version `aeba5181-dda4-4546-85a8-19a092379e3a` received
+  100% of traffic in deployment `1bda8879-9465-4f5b-9169-ed95fd4c9c9d`.
+  The existing apex mapping and eight DNS-only mail records stayed unchanged.
+  Both authoritative nameservers returned the expected records. No test
+  email was sent.
+- Codex verified all 54 HTML responses including a real 404 and eight other
+  files byte for byte on each host. Indexing and security headers passed,
+  as did five production HTTP redirects. The production Chromium audit
+  passed four browser configurations. All 39 external URLs responded,
+  including the three source links. The Ewoc F-Droid URL needed a retry.
+- On both hosts Codex exercised all six article pages, ten profiles and
+  both home pages in isolated Brave sessions. Keyboard navigation, linked
+  bylines, language switches and return links worked at 390 CSS pixels
+  with 150% text and 320 CSS pixels with 200% text and JavaScript disabled.
+  These were automated browser checks. No new screen reader trial was run.

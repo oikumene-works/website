@@ -1,6 +1,6 @@
 # Website release and rollback
 
-**Release on 20 December 2026.** [Production](https://oikumene.works/) serves [30c77ab](https://github.com/oikumene-works/website/commit/30c77ab08dcd07187ac8bd463e1a50127e59b4d4). The [integration record](SITE_INTEGRATION.md#privacy-notice-publication--20-december-2026) identifies the deployment, checks and previous working version. The [operating record](LEGAL_AND_COMPLIANCE.md) covers data handling. Future publication requires a new release decision. A preview update leaves the live site unchanged.
+**Release on 22 December 2026.** [Production](https://oikumene.works/) serves [9de4f56](https://github.com/oikumene-works/website/commit/9de4f562ec397185199e3386249da6e6200a377b). The [integration record](SITE_INTEGRATION.md#articles-and-contributors--22-december-2026) identifies the deployment, checks and previous working version. The [operating record](LEGAL_AND_COMPLIANCE.md) covers data handling. Future publication requires a new release decision. A preview update leaves the live site unchanged.
 
 ## Prepare a candidate without deploying
 
