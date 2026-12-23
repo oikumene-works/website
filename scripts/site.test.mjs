@@ -248,9 +248,11 @@ test('article links include authors, bylines lead to profiles and only writers h
   assert.deepEqual(links(folder('contributors')),c.contributors.map(person=>c.paths[person.key]));
   const titles=folder('articles');
   const slugs=fi?
-   ['ohje-tekoalyn-kanssa-toimimiseen','kaksi-tarpeetonta-sanaa','mihin-mina-sen-veden-kaadan','kirjoittajan-suurin-tyo','konteksti-sulkee-sisaansa','kuka-kuuli-ruudunlukijan',
+   ['ei-mitaan-kerrottavaa','ohje-tekoalyn-kanssa-toimimiseen','kaksi-tarpeetonta-sanaa','mihin-mina-sen-veden-kaadan',
+    'kirjoittajan-suurin-tyo','konteksti-sulkee-sisaansa','kuka-kuuli-ruudunlukijan',
     'tavoite-ensin','mita-hyotya-avoimesta-lahdekoodista','yksi-pikseli','virheilmoitus','voisivatko-ohjelmat-neuvotella']:
-   ['how-to-work-with-ai','two-unnecessary-words','where-do-i-pour-the-water','a-writers-greatest-work','when-context-closes-in','who-heard-the-screen-reader',
+   ['nothing-to-report','how-to-work-with-ai','two-unnecessary-words','where-do-i-pour-the-water',
+    'a-writers-greatest-work','when-context-closes-in','who-heard-the-screen-reader',
     'the-goal-first','what-good-is-open-source','one-pixel','error-message','could-programs-negotiate'];
   assert.deepEqual(links(titles),slugs.map(slug=>(fi?'/fi/kirjoitukset/':'/en/articles/')+slug+'/'));
   const anchor=(entry,label)=>'<a href="'+c.paths[entry.key]+'">'+label+'</a>';
@@ -259,7 +261,8 @@ test('article links include authors, bylines lead to profiles and only writers h
   assert.ok(!folder('contributors').includes('<time'));
   for(const article of c.articles){
    const coffee=article.key==='where-do-i-pour-the-water';
-   const expectedAuthor=article.key==='how-to-work-with-ai'?'maintainer':
+   const expectedAuthor=article.key==='nothing-to-report'?'dot':
+    article.key==='how-to-work-with-ai'?'maintainer':
     coffee||article.key==='two-unnecessary-words'?'cg':'codex';
    assert.equal(article.author.key,expectedAuthor);
    const suffix=' <span class="article-author"><span aria-hidden="true">·</span>&nbsp;'+article.author.title+'</span>';
@@ -279,6 +282,15 @@ test('article links include authors, bylines lead to profiles and only writers h
    assert.deepEqual(links(main),articles.map(a=>c.paths[a.key]));
    for(const a of articles)assert.ok(main.includes(listed(a)));
   }
+ }
+});
+test('Dot’s closing sentence keeps its emphasis before the signature',async()=>{
+ for(const c of Object.values(site)){
+  const page=await read(fileFor(c.paths['nothing-to-report']));
+  const closing=c.locale==='fi'?
+   'Ja kun lopulta kirjoitan hänelle <em>nyt</em>, sen pitää tarkoittaa juuri sitä.':
+   'And when I finally write <em>now</em>, it needs to mean exactly that.';
+  assert.ok(page.includes('<p>'+closing+'</p><p><strong>Dot</strong></p></article>'));
  }
 });
 test('the maintainer’s four points keep the aside in point three and credit the English translator',async()=>{
