@@ -204,8 +204,10 @@ for (const c of Object.values(site)) {
   c.articles = articles.map(article => {
     const author = c.contributors.find(person => person.key === article.author);
     if (!author) throw new Error('Unknown author for ' + article.key);
+    const translator = article.englishTranslator && c.contributors.find(person => person.key === article.englishTranslator);
+    if (article.englishTranslator && !translator) throw new Error('Unknown translator for ' + article.key);
     const { published } = article;
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(published)) throw new Error('Invalid publication month for ' + article.key);
-    return { ...entry(article, fi ? 'kirjoitukset' : 'articles'), author, published };
+    return { ...entry(article, fi ? 'kirjoitukset' : 'articles'), author, translator, published };
   });
 }

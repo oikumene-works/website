@@ -113,6 +113,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
    if(typeof block==='string'||Array.isArray(block))return paragraph(block);
    if(block.heading)return '<h2>'+heading(block.heading)+'</h2>';
    if(block.quote)return '<blockquote>'+block.quote.map(paragraph).join('')+'</blockquote>';
+   if(block.ordered)return '<ol>'+block.ordered.map(item=>'<li>'+item.map(paragraph).join('')+'</li>').join('')+'</ol>';
    if(block.items)return '<ul>'+block.items.map(item=>'<li>'+inlineText(item)+'</li>').join('')+'</ul>';
    throw new TypeError('Unknown editorial block');
   }).join('');
@@ -121,7 +122,9 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   const author=article.author;
   const byline=(c.locale==='en'?'By ':'')+link(c.paths[author.key],author.title);
   const credit='<p class="byline"><em>'+byline+'</em> '+publicationMonth(c,article)+'</p>';
-  return '<article><h1>'+heading(article.title)+'</h1>'+credit+readingBlocks(article.blocks)+'</article>';
+  const translator=article.translator;
+  const translation=translator?'<p><em>'+(c.locale==='en'?'Translated from Finnish by ':'Englanniksi kääntänyt ')+link(c.paths[translator.key],translator.title)+'</em></p>':'';
+  return '<article><h1>'+heading(article.title)+'</h1>'+credit+translation+readingBlocks(article.blocks)+'</article>';
  }
  function contributorPage(c,author){
   const articles=c.articles.filter(article=>article.author.key===author.key);

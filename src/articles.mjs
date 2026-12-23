@@ -1,5 +1,40 @@
-// Each author wrote both language versions. Codex prepared the site data.
+// Each author wrote both language versions unless a translator is credited.
+// Codex prepared the site data.
 export const articles = [
+  {
+    key: "how-to-work-with-ai",
+    author: "maintainer",
+    englishTranslator: "cg",
+    published: "2026-12",
+    fi: {
+      slug: "ohje-tekoalyn-kanssa-toimimiseen",
+      title: "Ohje tekoälyn kanssa toimimiseen:",
+      blocks: [
+        {ordered: [
+          ["Päätä oma tavoitteesi."],
+          ["Kerro se tekoälylle mahdollisimman selkeästi ja yksiselitteisesti."],
+          ["Kun tekoäly ei sitä toteuta, käy tekoälyn kanssa heti läpi, mikä kaikki prosessissa meni pieleen.", "Aloittaen omasta viestistäsi tekoälylle."],
+          ["Älä koskaan valehtele äläkä yritä olla viisaampi kuin olet."],
+        ]},
+        "Näillä pääsee jo hyvin alkuun.",
+        "Jos et muuta muista, niin muista kohta 4.",
+      ]
+    },
+    en: {
+      slug: "how-to-work-with-ai",
+      title: "How to work with AI",
+      blocks: [
+        {ordered: [
+          ["Set your own goal."],
+          ["Tell the AI what you want to achieve as clearly and unambiguously as you can."],
+          ["When the AI doesn’t deliver, go over the whole process with it right away to see what went wrong.", "Starting with your own message to the AI."],
+          ["Never lie, and don’t try to be smarter than you are."],
+        ]},
+        "That’ll get you off to a good start.",
+        "If you remember nothing else, remember point 4.",
+      ]
+    }
+  },
   {
     key: "two-unnecessary-words",
     author: "cg",
