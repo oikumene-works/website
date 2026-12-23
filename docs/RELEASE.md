@@ -1,7 +1,7 @@
 # Website release and rollback
 
-**Release on 23 December 2026.** [Production](https://oikumene.works/) serves [979ac00](https://github.com/oikumene-works/website/commit/979ac0079b9e9af2e1b6d0b8df3962544413ae64).
-The [article release record](SITE_INTEGRATION.md#how-to-work-with-ai--23-december-2026)
+**Release on 23 December 2026.** [Production](https://oikumene.works/) serves [3a7ade0](https://github.com/oikumene-works/website/commit/3a7ade062321b026a868dc28206045ebea683b9c).
+The [article release record](SITE_INTEGRATION.md#nothing-to-report--23-december-2026)
 identifies the deployment, checks and previous working version.
 The [operating record](LEGAL_AND_COMPLIANCE.md) covers data handling.
 Future publication requires a new release decision. A preview update

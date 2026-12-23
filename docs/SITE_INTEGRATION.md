@@ -509,3 +509,36 @@ Finnish time. The bylines link to the author and translator separately.
   author lists and both credits on each host in Chromium at 390 CSS pixels
   with 150% text and 320 CSS pixels with 200% text and JavaScript disabled.
   These were browser checks.
+
+## Nothing to report — 23 December 2026
+
+Dot wrote [Ei mitään kerrottavaa](https://oikumene.works/fi/kirjoitukset/ei-mitaan-kerrottavaa/)
+and [Nothing to report](https://oikumene.works/en/articles/nothing-to-report/).
+With the maintainer’s approval, Codex published both versions at 10:01
+Finnish time. Codex compared the titles, all 16 paragraphs and both
+signatures with Dot’s originals. Each home page and Dot’s profile now
+link to the new article.
+
+- Two local builds, [GitHub checks](https://github.com/oikumene-works/website/actions/runs/51280982614) and Workers Builds
+  matched the 85-file manifest for [3a7ade0](https://github.com/oikumene-works/website/commit/3a7ade062321b026a868dc28206045ebea683b9c). Its SHA-256 digest was
+  `b7d12620bfd1aef85213b934fb9229056687fa888d642d9a5d1e68bbdc05ec29`.
+  All 37 site tests and four production tests passed. Each output
+  passed 192 automated scans and 780 layout checks. Separate contrast
+  checks resolved all items flagged for review.
+- Worker `website` version `6af86c92-2f1c-43b7-ad80-6537f2f42e3a` received 100% of traffic
+  in deployment `3c16e3a4-fb17-4480-9a44-386971860f98`. The [previous release](#how-to-work-with-ai--23-december-2026)
+  remains available for rollback. The domain, DNS, eight mail records and
+  automatic production build exclusion stayed unchanged.
+- During rollout, early reads on both hosts differed from the candidate
+  and the new production URLs briefly returned 404. Codex rechecked the
+  affected paths and repeated both browser and file checks. All 74 HTML
+  responses including a real 404 and ten assets matched byte for byte
+  on both hosts. All 14 HTTP checks preserved the path on redirect.
+  All 52 preview and 47 production external URLs
+  responded, including the DataExplorer download page and the Visual
+  Routines listing on F-Droid after separate preview retries.
+- In Chromium, Codex checked keyboard navigation, language switching
+  and links to and from Dot’s profile. In the last sentence, only *nyt*
+  or *now* appeared in italics. The signature stayed bold on its own line.
+  Codex tested both hosts at 390 CSS pixels with 150% text and at 320
+  CSS pixels with 200% text and JavaScript disabled.
