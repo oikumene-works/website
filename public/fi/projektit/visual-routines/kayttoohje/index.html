@@ -1,0 +1,2301 @@
+<!doctype html>
+<!-- Technical template source: MPL-2.0. Source: https://github.com/oikumene-works/website/tree/preview/integrated-site ; scope: https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md . Editorial content and brand are separately governed. -->
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Visual Routines – käyttöohje | Oikumene</title>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/guide.css">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=f534e4fbbacf">
+<link rel="alternate" hreflang="en" href="/en/projects/visual-routines/guide/">
+<script defer src="/assets/language.js"></script>
+<script defer src="/assets/guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Siirry sisältöön</a>
+<div class="preview">Kehitysversio · <a href="https://oikumene.works/fi/">Siirry julkaistulle sivustolle</a></div>
+<header><div class="wrap header-row"><a href="/fi/" class="brand"><img class="brand-mark" src="/assets/brand-mark.svg?v=31cc7c9ebfd3" width="36" height="36" alt="" decoding="async"><span>Oikumene</span></a><nav class="main-nav" aria-label="Päävalikko"><ul class="nav-list"><li><a href="/fi/">Etusivu</a></li><li><a href="/fi/tietoa/">Tietoa</a></li><li><a href="/fi/palaute/">Yhteydenotto</a></li></ul></nav><nav class="language-choice" aria-label="Kieli"><a href="/fi/projektit/visual-routines/kayttoohje/" lang="fi" hreflang="fi" aria-label="FI – Suomi" data-language-choice="fi" aria-current="true">FI</a><span aria-hidden="true">/</span><a href="/en/projects/visual-routines/guide/" lang="en" hreflang="en" aria-label="EN – English" data-language-choice="en">EN</a></nav></div></header>
+<main id="content" class="wrap"><div class="guide-page"><p class="eyebrow"><a href="/fi/projektit/visual-routines/">Visual Routines</a></p>
+    <article class="guide"><h1 id="guide">Visual Routines – käyttöohje</h1>
+    <div class="guide-intro" data-text><p>Versio 1.0.0</p>
+<p>Jos käytät vielä versiota 0.3.0, saat osan tässä kuvatuista toiminnoista käyttöösi vasta päivityksen jälkeen.</p>
+<p>Visual Routines on maksuton Android-sovellus, joka opastaa arjen rutiineissa askel kerrallaan.</p>
+<p><a href="#guide-try-example">Kokeile esimerkkirutiinia</a></p>
+<p>Codex laati ohjeen yhdessä sovelluksen ylläpitäjän kanssa.</p>
+</div>
+    <div class="guide-controls" hidden>
+      <div role="search">
+        <label for="manual-search">Hae käyttöohjeesta</label>
+        <div class="guide-search-row">
+          <input type="search" id="manual-search" autocomplete="off" spellcheck="false">
+          <button type="button" data-clear hidden>Tyhjennä haku</button>
+        </div>
+        <p role="status" id="manual-status"></p>
+        <ul id="manual-results" aria-label="Hakutulokset" hidden></ul>
+      </div>
+      <div class="guide-actions">
+        <button type="button" data-open>Avaa kaikki</button>
+        <button type="button" data-close>Sulje kaikki</button>
+        <button type="button" data-print="all">Tulosta koko ohje</button>
+      </div>
+    </div>
+    <div class="guide-layout">
+      <nav class="guide-toc" aria-label="Sisällys">
+        <details open><summary>Sisällys</summary><ul>
+<li><a href="#guide-steps">Tee rutiini askel kerrallaan</a>
+<ul>
+<li><a href="#guide-try-example">Kokeile esimerkkirutiinia</a></li>
+<li><a href="#guide-previous-step">Palaa edelliseen askeleeseen</a></li>
+<li><a href="#guide-pause-routine">Keskeytä rutiini ja palaa etusivulle</a></li>
+<li><a href="#guide-finish-routine">Tee rutiini loppuun</a></li>
+</ul>
+</li>
+<li><a href="#guide-resume">Jatka kesken jäänyttä rutiinia tai aloita se alusta</a>
+<ul>
+<li><a href="#guide-start-over">Haluatko aloittaa rutiinin alusta?</a></li>
+</ul>
+</li>
+<li><a href="#guide-troubleshooting">Kun jokin ei onnistu</a>
+<ul>
+<li><a href="#guide-cannot-edit">Miksi en voi muokata rutiinia?</a></li>
+<li><a href="#guide-save-failed">Mitä teen, jos tallennus epäonnistuu?</a></li>
+<li><a href="#guide-missing-completion">Miksi suoritus ei näy kalenterissa?</a></li>
+<li><a href="#guide-missing-example">Miksi esimerkkirutiini katosi etusivulta?</a></li>
+<li><a href="#guide-troubleshooting-tips">Mitä voin itse kokeilla, jos ongelma toistuu?</a></li>
+<li><a href="#guide-duplicate-routine-names">Mitä teen, jos rutiineilla on sama nimi?</a></li>
+</ul>
+</li>
+<li><a href="#guide-personal">Omat rutiinit – luo, muokkaa ja poista</a>
+<ul>
+<li><a href="#guide-allow-editing">Salli muokkaus tai kytke se pois päältä</a></li>
+<li><a href="#guide-create-routine">Luo oma rutiini tyhjästä</a></li>
+<li><a href="#guide-edit-routine">Muokkaa omaa rutiinia</a></li>
+<li><a href="#guide-built-in-image">Lisää askeleeseen valmis kuva</a></li>
+<li><a href="#guide-image-description">Milloin kuva tarvitsee kuvauksen?</a></li>
+<li><a href="#guide-personal-photo">Lisää askeleeseen oma valokuva</a></li>
+<li><a href="#guide-remove-image">Poista kuva askeleesta</a></li>
+<li><a href="#guide-recover-image">Poistitko kuvan vahingossa?</a></li>
+<li><a href="#guide-step-notes">Askeleen tarkennus – lisää, muokkaa tai poista</a></li>
+<li><a href="#guide-add-step">Lisää rutiiniin uusi askel</a></li>
+<li><a href="#guide-reorder-steps">Muuta askelten järjestystä</a></li>
+<li><a href="#guide-delete-step">Poista tarpeeton askel</a></li>
+<li><a href="#guide-copy-example">Luo oma rutiini toisen pohjalta</a></li>
+<li><a href="#guide-reorder-routines">Muuta rutiinien järjestystä etusivulla</a></li>
+<li><a href="#guide-delete-routine">Poista oma rutiini</a></li>
+</ul>
+</li>
+<li><a href="#guide-history">Suoritushistoria ja kalenterit</a>
+<ul>
+<li><a href="#guide-enable-recording">Ota suoritusten tallennus käyttöön</a></li>
+<li><a href="#guide-completion-data">Mitä suorituksesta tallennetaan?</a></li>
+<li><a href="#guide-routine-calendar">Katso yhden rutiinin suoritukset kalenterista</a></li>
+<li><a href="#guide-calendar-counts">Mitä luvut yhden rutiinin kalenterin yläpuolella tarkoittavat?</a></li>
+<li><a href="#guide-combined-calendar">Katso kaikkien rutiinien suoritukset samasta kalenterista</a></li>
+<li><a href="#guide-paused-history">Miten avaan kesken jääneen rutiinin suoritushistorian?</a></li>
+<li><a href="#guide-completion-states">Mitä eroa on keskeneräisellä, kirjaamista odottavalla ja kirjatulla suorituksella?</a></li>
+<li><a href="#guide-retention-period">Kuinka kauan sovellus säilyttää tiedot suorituksistani?</a></li>
+<li><a href="#guide-change-retention">Muuta suoritusten säilytysaikaa</a></li>
+<li><a href="#guide-disable-recording">Kytke suoritusten tallennus pois päältä</a></li>
+<li><a href="#guide-delete-pending-completions">Poista kirjaamista odottavia suorituksia</a></li>
+<li><a href="#guide-delete-routine-history">Poista yhden rutiinin suoritushistoria</a></li>
+</ul>
+</li>
+<li><a href="#guide-preferences">Esimerkkirutiinien näkyvyys, teema, kieli ja TalkBack</a>
+<ul>
+<li><a href="#guide-example-visibility">Piilota tai näytä esimerkkirutiinit</a></li>
+<li><a href="#guide-theme">Vaihda sovelluksen teema</a></li>
+<li><a href="#guide-app-language">Vaihda sovelluksen kieli</a></li>
+<li><a href="#guide-talkback-language">Valitse askelohjeiden lukukieli (TalkBack)</a></li>
+</ul>
+</li>
+<li><a href="#guide-privacy">Tietosuoja, tekninen virheloki ja palaute</a>
+<ul>
+<li><a href="#guide-offline-use">Tarvitsenko käyttäjätilin tai verkkoyhteyden?</a></li>
+<li><a href="#guide-storage-and-backups">Tietojen tallennus, varmuuskopiointi ja laitteen vaihto</a></li>
+<li><a href="#guide-error-log">Mihin teknistä virhelokia käytetään?</a></li>
+<li><a href="#guide-feedback">Anna palautetta tai ilmoita virheestä</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      </nav>
+      <div class="guide-chapters"><details class="guide-section" open>
+      <summary id="guide-steps"><h2>Tee rutiini askel kerrallaan</h2></summary>
+      <div class="guide-body" data-text></div><div class="guide-links">
+      <a href="#guide-steps" aria-label="Suora linkki – Tee rutiini askel kerrallaan">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-steps" lang="en" hreflang="en" aria-describedby="guide-steps">In English</a>
+    </div><details class="guide-topic" open>
+      <summary id="guide-try-example"><h3>Kokeile esimerkkirutiinia</h3></summary>
+      <div class="guide-body" data-text><ol>
+<li>
+<p>Valitse etusivulta <strong>Liinavaatteiden vaihto</strong>. Näet, että rutiinissa
+on yhdeksän askelta.</p>
+<p>Jos et löydä <em>Liinavaatteiden vaihto</em> -rutiinia etusivulta, katso kohta
+<a href="#guide-example-visibility"><strong>Piilota tai näytä esimerkkirutiinit</strong></a>.</p>
+<p>Suoritusten tallennus on aluksi pois päältä. Jos haluat tämän suorituksen
+historiaan, <a href="#guide-enable-recording"><strong>ota suoritusten tallennus käyttöön</strong></a>
+ennen kuin aloitat. Et voi lisätä suoritusta jälkikäteen.</p>
+</li>
+<li>
+<p>Valitse <strong>Aloita</strong>. Ensimmäinen ohje on <em>Ota päiväpeite pois sängyltä.</em></p>
+</li>
+<li>
+<p>Kun olet ottanut päiväpeitteen pois, valitse <strong>Tehty → seuraava askel</strong>.
+Jos sängyssäsi ei ole päiväpeitettä, valitse <strong>Ohita</strong>.</p>
+</li>
+</ol>
+<p>Kummallakin valinnalla pääset toiseen askeleeseen. Näet kuvan ja ohjeen
+<em>Ota peitto pois pussilakanasta.</em></p>
+</div><div class="guide-links">
+      <a href="#guide-try-example" aria-label="Suora linkki – Kokeile esimerkkirutiinia">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-try-example" lang="en" hreflang="en" aria-describedby="guide-try-example">In English</a><button hidden type="button" data-print="guide-try-example" aria-label="Tulosta aihe – Kokeile esimerkkirutiinia">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-previous-step"><h3>Palaa edelliseen askeleeseen</h3></summary>
+      <div class="guide-body" data-text><p>Voit palata edelliseen askeleeseen valitsemalla <strong>Edellinen</strong>. Palaaminen
+ei muuta askelmerkintöjä.</p>
+<p><strong>Miten korjaan vahingossa ohittamani askeleen?</strong></p>
+<p>Teet <em>Liinavaatteiden vaihto</em> -esimerkkirutiinia.</p>
+<p>Valitsit toisessa askeleessa vahingossa <strong>Ohita</strong>. Näet nyt kolmannen
+askeleen ohjeen <em>Ota tyyny pois tyynyliinasta.</em></p>
+<ol>
+<li>Valitse <strong>Edellinen</strong>. Palaat toiseen askeleeseen. Näet merkinnän
+”<em>Merkitty ohitetuksi</em>” ja ohjeen <em>Ota peitto pois pussilakanasta.</em></li>
+<li>Kun olet ottanut peiton pois pussilakanasta, valitse <strong>Tehty → seuraava askel</strong>.</li>
+</ol>
+<p>Toinen askel on nyt merkitty tehdyksi ja olet jälleen kolmannessa askeleessa.</p>
+</div><div class="guide-links">
+      <a href="#guide-previous-step" aria-label="Suora linkki – Palaa edelliseen askeleeseen">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-previous-step" lang="en" hreflang="en" aria-describedby="guide-previous-step">In English</a><button hidden type="button" data-print="guide-previous-step" aria-label="Tulosta aihe – Palaa edelliseen askeleeseen">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-pause-routine"><h3>Keskeytä rutiini ja palaa etusivulle</h3></summary>
+      <div class="guide-body" data-text><p>Voit keskeyttää rutiinin missä tahansa askeleessa.</p>
+<ol>
+<li>
+<p>Valitse <strong>Etusivulle</strong>. Sovellus kysyy ”<em>Haluatko palata etusivulle?</em>”</p>
+<p>Kysymyksen alapuolella lukee tavallisesti ”<em>Voit jatkaa myöhemmin tästä
+askeleesta.</em>”</p>
+<p>Jos sovellus varoittaa, että <strong>jatkamiskohta voi kadota</strong>, kirjoita
+tarvittaessa muistiin, mihin askeleeseen jäit.</p>
+</li>
+<li>
+<p>Jos haluat keskeyttää rutiinin, valitse <strong>Palaa etusivulle</strong>. Jos haluat
+jatkaa heti, valitse <strong>Jatka rutiinia</strong>.</p>
+</li>
+</ol>
+<p>Etusivulla tunnistat kesken jääneen rutiinin otsikosta
+<strong>Keskeneräinen suoritus</strong>.</p>
+<p>Jos esimerkiksi keskeytit <em>Liinavaatteiden vaihto</em> -rutiinin kolmannessa
+askeleessa, voit jatkaa sitä myöhemmin valitsemalla <strong>Jatka askeleesta 3</strong>.</p>
+</div><div class="guide-links">
+      <a href="#guide-pause-routine" aria-label="Suora linkki – Keskeytä rutiini ja palaa etusivulle">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-pause-routine" lang="en" hreflang="en" aria-describedby="guide-pause-routine">In English</a><button hidden type="button" data-print="guide-pause-routine" aria-label="Tulosta aihe – Keskeytä rutiini ja palaa etusivulle">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-finish-routine"><h3>Tee rutiini loppuun</h3></summary>
+      <div class="guide-body" data-text><p>Kun olet tehnyt askeleen, valitse <strong>Tehty → seuraava askel</strong>. Jos haluat
+jättää askeleen väliin, valitse <strong>Ohita</strong>.</p>
+<p>Valitse viimeisen askeleen kohdalla <strong>Tehty</strong> tai <strong>Ohita</strong>.</p>
+<p><strong>Milloin suoritus kirjataan historiaan?</strong></p>
+<p>Suoritusten tallennus on aluksi pois päältä. Silloin sovellus ei kysy
+kirjaamisesta eikä kirjaa suoritusta historiaan.</p>
+<p>Voit <a href="#guide-enable-recording"><strong>ottaa suoritusten tallennuksen käyttöön</strong></a>
+jokaiselle rutiinille erikseen.</p>
+<p>Kun suoritusten tallennus on käytössä tälle rutiinille,</p>
+<ul>
+<li>jos merkitsit kaikki askeleet tehdyiksi, sovellus kirjaa suorituksen
+historiaan automaattisesti.</li>
+<li>jos yksikin askel jäi ohitetuksi, sovellus kysyy ”<em>Kirjataanko suoritus
+historiaan?</em>” Valitse <strong>Kirjaa suoritus</strong> tai <strong>Älä kirjaa</strong>.</li>
+</ul>
+<p>Jos valitset <strong>Älä kirjaa</strong>, et voi lisätä kyseistä suoritusta historiaan
+jälkikäteen.</p>
+<p>Jos valitsit <strong>Aloita ilman tallennusta</strong>, sovellus ei kysy kirjaamisesta
+eikä kirjaa suoritusta historiaan.</p>
+<p>Lopuksi näet tekstin ”<em>Rutiini päättyi</em>”. Tavallisesti voit valita
+<strong>Palaa etusivulle</strong> tai <strong>Tee tämä rutiini uudelleen</strong>.</p>
+<p>Jos kirjaaminen ei onnistu, katso kohta
+<a href="#guide-save-failed"><strong>Mitä teen, jos tallennus epäonnistuu?</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-finish-routine" aria-label="Suora linkki – Tee rutiini loppuun">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-finish-routine" lang="en" hreflang="en" aria-describedby="guide-finish-routine">In English</a><button hidden type="button" data-print="guide-finish-routine" aria-label="Tulosta aihe – Tee rutiini loppuun">Tulosta aihe</button>
+    </div>
+    </details>
+    </details><details class="guide-section" open>
+      <summary id="guide-resume"><h2>Jatka kesken jäänyttä rutiinia tai aloita se alusta</h2></summary>
+      <div class="guide-body" data-text><ol>
+<li>Etsi etusivulta rutiini, jota haluat jatkaa. Kesken jääneet rutiinit
+näkyvät ennen muita rutiineja. Tunnistat ne otsikosta <strong>Keskeneräinen suoritus</strong>.</li>
+<li>Valitse rutiinin nimen alta painike, jossa lukee <strong>Jatka askeleesta</strong>
+ja askeleen numero.</li>
+</ol>
+<p>Jos esimerkiksi <em>Liinavaatteiden vaihto</em> jäi kesken toisessa askeleessa,
+sen kohdalla näkyy painike <strong>Jatka askeleesta 2</strong>.</p>
+<p>Rutiini jatkuu painikkeessa mainitusta askeleesta. Merkinnät tehdyistä
+ja ohitetuista askeleista säilyvät.</p>
+<p>Jos rutiinin tilalla näkyy <strong>Tarkista nimet</strong>, <a href="#guide-duplicate-routine-names"><strong>korjaa nimet</strong></a>
+ennen kuin jatkat. Jatkamiskohta säilyy.</p>
+<p><strong>Miksi rutiini jatkuu eri askeleesta kuin mihin jäin?</strong></p>
+<p>Jos sovellus sulkeutui ennen kuin etenemisesi tallentui, rutiini voi
+jatkua viimeksi tallennetusta kohdasta. Myös viimeisimmät askelmerkinnät
+voivat puuttua.</p>
+</div><div class="guide-links">
+      <a href="#guide-resume" aria-label="Suora linkki – Jatka kesken jäänyttä rutiinia tai aloita se alusta">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-resume" lang="en" hreflang="en" aria-describedby="guide-resume">In English</a><button hidden type="button" data-print="guide-resume" aria-label="Tulosta osion johdanto – Jatka kesken jäänyttä rutiinia tai aloita se alusta">Tulosta osion johdanto</button>
+    </div><details class="guide-topic" open>
+      <summary id="guide-start-over"><h3>Haluatko aloittaa rutiinin alusta?</h3></summary>
+      <div class="guide-body" data-text><p>Poista ensin keskeneräinen suoritus. Tämän kerran jatkamiskohta ja
+askelmerkinnät poistuvat. Rutiini ja sen suoritushistoria säilyvät.</p>
+<ol>
+<li>
+<p>Valitse etusivulla rutiinin kohdalta <strong>Poista keskeneräinen suoritus</strong>.</p>
+</li>
+<li>
+<p>Tarkista rutiinin nimi. Jos valitsit väärän rutiinin tai haluat säilyttää
+keskeneräisen suorituksen, valitse <strong>Älä poista</strong>. Jos haluat vahvistaa
+poiston, valitse uudelleen <strong>Poista keskeneräinen suoritus</strong>.</p>
+<p>Jos näet jommankumman seuraavista ilmoituksista, voit yrittää
+poistamista uudelleen.</p>
+<ul>
+<li>”<em>Keskeneräisen suorituksen poistaminen ei onnistunut.</em>”</li>
+<li>”<em>Sovellus ei pystynyt varmistamaan, poistuiko keskeneräinen suoritus.</em>”</li>
+</ul>
+<p>Jos haluat edelleen poistaa keskeneräisen suorituksen, valitse
+<strong>Yritä poistaa uudelleen</strong>. Sovellus ei pyydä uutta vahvistusta.</p>
+</li>
+<li>
+<p>Valitse rutiini uudelleen etusivulta ja paina <strong>Aloita</strong>.</p>
+</li>
+</ol>
+<p><strong>Jos et pääse aloittamaan alusta</strong></p>
+<ul>
+<li>Jos esimerkkirutiini katosi etusivulta, katso ohje
+<a href="#guide-missing-example"><strong>Näin saat esimerkkirutiinit takaisin näkyviin</strong></a>.</li>
+<li>Jos valitsit <strong>Aloita ilman tallennusta</strong> lukuvirheen vuoksi, sovellus
+voi myöhemmin löytää saman rutiinin aiemmin tallennetun jatkamiskohdan.
+Silloin aikaisempi keskeneräinen suoritus palaa etusivulle, kun poistat
+uudemman suorituksen. <strong>Älä poista aikaisempaa suoritusta, jos haluat
+jatkaa sitä myöhemmin.</strong></li>
+</ul>
+</div><div class="guide-links">
+      <a href="#guide-start-over" aria-label="Suora linkki – Haluatko aloittaa rutiinin alusta?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-start-over" lang="en" hreflang="en" aria-describedby="guide-start-over">In English</a><button hidden type="button" data-print="guide-start-over" aria-label="Tulosta aihe – Haluatko aloittaa rutiinin alusta?">Tulosta aihe</button>
+    </div>
+    </details>
+    </details><details class="guide-section" open>
+      <summary id="guide-troubleshooting"><h2>Kun jokin ei onnistu</h2></summary>
+      <div class="guide-body" data-text></div><div class="guide-links">
+      <a href="#guide-troubleshooting" aria-label="Suora linkki – Kun jokin ei onnistu">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-troubleshooting" lang="en" hreflang="en" aria-describedby="guide-troubleshooting">In English</a>
+    </div><details class="guide-topic" open>
+      <summary id="guide-cannot-edit"><h3>Miksi en voi muokata rutiinia?</h3></summary>
+      <div class="guide-body" data-text><p><strong>Etusivulta puuttuu kynäpainike</strong></p>
+<p>Muokkaus on pois päältä. Katso kohta <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>.</p>
+<p><strong>Rutiinin tilalla näkyy ”Tarkista nimet”</strong></p>
+<p>Voit <a href="#guide-duplicate-routine-names"><strong>antaa samannimisille rutiineille eri nimet</strong></a>,
+vaikka suoritus olisi kesken. Sitä ei tarvitse poistaa.</p>
+<p><strong>Rutiinin suoritus on kesken</strong></p>
+<p>Voit muokata rutiinin askeleita, kun olet tehnyt rutiinin loppuun.</p>
+<p>Jos et halua jatkaa keskeneräistä suoritusta, voit poistaa sen valitsemalla
+etusivulta kyseisen rutiinin kohdalta <strong>Poista keskeneräinen suoritus</strong>.</p>
+<p>Tämän kerran jatkamiskohta ja askelmerkinnät poistuvat. Rutiini ja sen
+suoritushistoria säilyvät.</p>
+<p><strong>Kyseessä on esimerkkirutiini</strong></p>
+<p>Et voi muokata alkuperäistä esimerkkirutiinia. Voit kuitenkin
+<a href="#guide-copy-example"><strong>luoda oman rutiinin esimerkkirutiinin pohjalta</strong></a>.</p>
+<p><strong>”Hallitse rutiineja” -sivulla näkyy virheilmoitus</strong></p>
+<p>Jos sovellus ei pysty lukemaan omia rutiinejasi, ne eivät näy luettelossa.</p>
+<p>Kynäpainike voi puuttua rutiinin kohdalta myös silloin, kun sovellus ei
+pysty tarkistamaan, onko kyseisen rutiinin suoritus kesken.</p>
+<p>Jos näet jonkin seuraavista ilmoituksista, valitse <strong>Yritä uudelleen</strong>.</p>
+<ul>
+<li>”<em>Sovellus ei pystynyt lukemaan omia rutiinejasi. Siksi ne eivät näy luettelossa.</em>”</li>
+<li>”<em>Sovellus ei pystynyt lukemaan tallennettuja jatkamiskohtia ja askelmerkintöjä.</em>”</li>
+<li>”<em>Kaikkia keskeytyneitä rutiineja ei voitu näyttää.</em>”</li>
+</ul>
+</div><div class="guide-links">
+      <a href="#guide-cannot-edit" aria-label="Suora linkki – Miksi en voi muokata rutiinia?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-cannot-edit" lang="en" hreflang="en" aria-describedby="guide-cannot-edit">In English</a><button hidden type="button" data-print="guide-cannot-edit" aria-label="Tulosta aihe – Miksi en voi muokata rutiinia?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-save-failed"><h3>Mitä teen, jos tallennus epäonnistuu?</h3></summary>
+      <div class="guide-body" data-text><p><strong>Poistitko väärän askeleen?</strong></p>
+<p>Älä vielä paina <strong>Tallenna</strong> uudelleen. Poisto on voinut tallentua, vaikka
+sait virheilmoituksen. Katso kohta <a href="#guide-delete-step"><strong>Poista tarpeeton askel</strong></a>.</p>
+<p><strong>Kun luot tai muokkaat rutiinia</strong></p>
+<p>Valitse uudelleen <strong>Tallenna</strong>. Voit myös jatkaa muokkaamista ja yrittää
+tallennusta myöhemmin.</p>
+<p>Jos poistut muokkauksesta tallentamatta, voit menettää tekemäsi muutokset.</p>
+<p><strong>Kun etusivulla ei näy, onko suoritus kesken</strong></p>
+<p>Jos sovellus ei saanut luettua suoritushistoriaa, valitse rutiinin
+kohdalta <strong>Yritä uudelleen</strong>. Tarkistaminen ei kirjaa suoritusta.</p>
+<p>Jos suoritus on kesken, voit jatkaa sitä. Jos se on jo kirjattu tai
+odottaa kirjaamista, voit aloittaa uuden suorituksen. Jos tarkistus ei
+onnistu, voit käyttää muita rutiineja ja yrittää myöhemmin uudelleen.</p>
+<p><strong>Kun aloitat rutiinin</strong></p>
+<p>Valitse <strong>Yritä tallentaa uudelleen</strong>.</p>
+<p>Jos sovellus tarjoaa vaihtoehdon <strong>Aloita ilman tallennusta</strong>, voit tehdä
+rutiinin loppuun. Jos sovellus sulkeutuu kesken rutiinin, jatkamiskohta
+ei säily. Suoritusta ei myöskään kirjata historiaan.</p>
+<p><strong>Kun teet rutiinia</strong></p>
+<p>Voit jatkaa rutiinin tekemistä. Sovellus yrittää tallentaa etenemisesi
+uudelleen, kun siirryt toiseen askeleeseen tai palaat etusivulle.</p>
+<p>Jos sovellus sulkeutuu ennen tallennuksen onnistumista, viimeisimmät
+askelmerkinnät ja jatkamiskohta voivat kadota.</p>
+<p><strong>Kun rutiini päättyy</strong></p>
+<p>Katso, miten sovelluksen ilmoitus alkaa.</p>
+<ul>
+<li>
+<p>”<em>Tallennusasetuksia ei voitu lukea. Suoritusta ei kirjattu historiaan.</em>”<br />
+Valitse <strong>Yritä uudelleen</strong> ennen kuin poistut loppunäkymästä. Kun
+asetusten lukeminen onnistuu, sovellus noudattaa rutiinin tallennusasetusta.
+Jos ilmoitus toistuu, voit yrittää uudelleen.</p>
+</li>
+<li>
+<p>”<em>Suorituksen kirjaamisen onnistumista ei nyt voitu varmistaa.</em>”<br />
+Valitse <strong>Tarkista, onko suoritus kirjattu</strong>.</p>
+</li>
+<li>
+<p>”<em>Suorituksen kirjaaminen historiaan ei nyt onnistunut.</em>”<br />
+Valitse <strong>Yritä kirjata uudelleen</strong>.</p>
+</li>
+</ul>
+<p>Jos sovellus tarjoaa vaihtoehdon <strong>Jätä odottamaan ja siirry etusivulle</strong>,
+voit yrittää kirjaamista myöhemmin. Odottavat suoritukset löydät
+etusivulta kohdasta <strong>Kirjaamista odottavat suoritukset</strong>.</p>
+<p>Jos sovellus varoittaa, että <strong>suorituksen tiedot voivat kadota</strong>, tarkista
+kirjaamisen onnistuminen tai yritä kirjaamista uudelleen ennen etusivulle
+siirtymistä.</p>
+<p>Jos sovellus kysyy ”<em>Siirrytäänkö etusivulle?</em>”, voit palata tarkistamaan
+tilanteen valitsemalla <strong>Jää loppunäkymään</strong>.</p>
+<p><a href="#guide-troubleshooting-tips"><strong>Mitä voin itse kokeilla, jos ongelma toistuu?</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-save-failed" aria-label="Suora linkki – Mitä teen, jos tallennus epäonnistuu?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-save-failed" lang="en" hreflang="en" aria-describedby="guide-save-failed">In English</a><button hidden type="button" data-print="guide-save-failed" aria-label="Tulosta aihe – Mitä teen, jos tallennus epäonnistuu?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-missing-completion"><h3>Miksi suoritus ei näy kalenterissa?</h3></summary>
+      <div class="guide-body" data-text><p>Kalenterissa näkyvät vain suoritushistoriaan kirjatut suoritukset.</p>
+<p><strong>Oliko suoritusten tallennus käytössä?</strong></p>
+<p>Suoritusta ei kirjata historiaan, jos</p>
+<ul>
+<li>tallennus oli pois päältä rutiinin päättyessä</li>
+<li>valitsit <strong>Aloita ilman tallennusta</strong></li>
+<li>valitsit <strong>Älä kirjaa</strong>.</li>
+</ul>
+<p>Tallennuksen ottaminen käyttöön myöhemmin ei lisää aiempia suorituksia
+historiaan.</p>
+<p><strong>Katsotko oikeaa päivää?</strong></p>
+<p>Tässä esimerkissä aloitit liinavaatteiden vaihdon lauantaina ja teit sen
+loppuun sunnuntaina.</p>
+<ul>
+<li>Jos sovellus kirjasi suorituksen automaattisesti, suoritus näkyy
+sunnuntain kohdalla.</li>
+<li>Jos sovellus kysyi ”<em>Kirjataanko suoritus historiaan?</em>”, suoritus näkyy
+sen päivän kohdalla, jolloin valitsit <strong>Kirjaa suoritus</strong>.</li>
+</ul>
+<p>Jos esimerkiksi jätit kysymyksen auki sunnuntai-iltana ja valitsit
+<strong>Kirjaa suoritus</strong> vasta maanantaiaamuna, suoritus näkyy maanantain
+kohdalla.</p>
+<p><strong>Jäikö suoritus odottamaan kirjaamista?</strong></p>
+<p>Jos etusivulla näkyy <strong>Kirjaamista odottavat suoritukset</strong>, valitse se.</p>
+<p>Jos odottavia suorituksia on vain yhdestä rutiinista, tarkista rutiinin
+nimi ja valitse <strong>Yritä kirjata suoritus</strong> tai <strong>Yritä kirjata suoritukset</strong>.</p>
+<p>Jos odottavia suorituksia on useasta rutiinista, sovellus kysyy
+”<em>Mitä odottavia suorituksia yritetään kirjata?</em>”</p>
+<ul>
+<li>Valitse <strong>Kaikkien rutiinien</strong> ja sitten <strong>Yritä kirjata suoritukset</strong>.</li>
+<li>Tai valitse <strong>Yksittäisen rutiinin</strong>. Valitse haluamasi rutiini
+luettelosta ja sitten <strong>Yritä kirjata rutiinin suoritus</strong> tai
+<strong>Yritä kirjata rutiinin suoritukset</strong>.</li>
+</ul>
+<p>Jos sovellus pyytää tarkistamaan nimet, <a href="#guide-duplicate-routine-names"><strong>korjaa nimet</strong></a>.
+Palaa sitten etusivulta kirjaamista odottaviin suorituksiin ja valitse
+uudelleen, mitä suorituksia haluat kirjata.</p>
+<p>Kun kirjaamista odottaa yksi suoritus, näet sen suorituspäivän.
+Uusi kirjaamisyritys ei muuta suorituspäivää.</p>
+<p>Jos esimerkiksi valitsit <strong>Kirjaa suoritus</strong> jo sunnuntaina, suoritus
+näkyy kalenterissa sunnuntain kohdalla, vaikka kirjaaminen onnistui vasta
+maanantaina.</p>
+<p>Jos kirjaaminen ei onnistunut, voit valita <strong>Yritä kirjata odottava
+suoritus</strong> tai <strong>Jätä odottamaan ja siirry etusivulle</strong>.</p>
+<p>Jos kirjaamisen onnistumista ei voitu varmistaa, valitse <strong>Tarkista,
+onko suoritus kirjattu</strong>. Tarkistus ei yritä kirjata suoritusta uudelleen.</p>
+<p><a href="#guide-troubleshooting-tips"><strong>Mitä voin itse kokeilla, jos ongelma toistuu?</strong></a></p>
+<p><strong>Onko suorituksen säilytysaika päättynyt?</strong></p>
+<p>Voit tarkistaa säilytysajan rutiinin suoritushistoriasta. Säilytysaika
+koskee myös kirjaamista odottavia suorituksia.</p>
+<p>Kun säilytysaika päättyy, kirjattu suoritus ei enää näy kalenterissa eikä
+kirjaamista odottavaa suoritusta voi enää kirjata historiaan.
+Katso myös kohta <a href="#guide-retention-period"><strong>Kuinka kauan sovellus säilyttää tiedot suorituksistani?</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-missing-completion" aria-label="Suora linkki – Miksi suoritus ei näy kalenterissa?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-missing-completion" lang="en" hreflang="en" aria-describedby="guide-missing-completion">In English</a><button hidden type="button" data-print="guide-missing-completion" aria-label="Tulosta aihe – Miksi suoritus ei näy kalenterissa?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-missing-example"><h3>Miksi esimerkkirutiini katosi etusivulta?</h3></summary>
+      <div class="guide-body" data-text><p>Jos esimerkkirutiinit on piilotettu, keskeneräinen esimerkkirutiini näkyy
+silti etusivulla, jotta voit jatkaa sitä myöhemmin.</p>
+<p>Kun teet rutiinin loppuun tai poistat keskeneräisen suorituksen, rutiini
+katoaa etusivulta.</p>
+<p>Piilottaminen ei poista rutiinia eikä sen suoritushistoriaa.</p>
+<p><strong>Näin saat esimerkkirutiinit takaisin näkyviin</strong></p>
+<ol>
+<li>
+<p>Valitse etusivulta <strong>Asetukset</strong> (hammasratas).</p>
+</li>
+<li>
+<p>Valitse <strong>Etusivu</strong>.</p>
+<p>Jos asetuksissa ei näy kohtaa <strong>Etusivu</strong>, muokkaus on pois päältä.
+Tee kohdan <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>
+vaiheet 2 ja 3.</p>
+<p>Kun olet sallinut muokkauksen, valitse <strong>Takaisin</strong> kerran.
+Palaat asetuksiin. Valitse nyt <strong>Etusivu</strong>.</p>
+</li>
+<li>
+<p>Kytke <strong>Näytä esimerkkirutiinit</strong> päälle.</p>
+</li>
+<li>
+<p>Valitse <strong>Takaisin</strong> kahdesti.</p>
+</li>
+</ol>
+</div><div class="guide-links">
+      <a href="#guide-missing-example" aria-label="Suora linkki – Miksi esimerkkirutiini katosi etusivulta?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-missing-example" lang="en" hreflang="en" aria-describedby="guide-missing-example">In English</a><button hidden type="button" data-print="guide-missing-example" aria-label="Tulosta aihe – Miksi esimerkkirutiini katosi etusivulta?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-troubleshooting-tips"><h3>Mitä voin itse kokeilla, jos ongelma toistuu?</h3></summary>
+      <div class="guide-body" data-text><p>Jos näet virheilmoituksen, noudata ensin ilmoituksessa annettua ohjetta.</p>
+<p><strong>Ennen kuin poistut sovelluksesta</strong></p>
+<p>Tallentamattomat tiedot voivat kadota, jos sovellus sulkeutuu. Jos
+tallennus ei onnistu, kirjoita muistiin esimerkiksi tekemäsi muutokset
+tai se, mihin askeleeseen jäit.</p>
+<p><strong>Jos tallennus epäonnistuu</strong></p>
+<p><strong>Älä tyhjennä Visual Routinesin tallennustilaa äläkä poista sovellusta.</strong>
+Voit menettää omat rutiinisi ja suoritushistoriasi.</p>
+<p>Avaa laitteesi asetukset ja hae sanalla <em>tallennustila</em>. Tarkista,
+paljonko laitteellasi on vapaata tilaa.</p>
+<p>Jos tilaa on vähän, voit esimerkiksi poistaa lataamiasi tiedostoja, joita
+et enää tarvitse. Yritä sitten tallentaa uudelleen.</p>
+<p><strong>Jos näit rutiinin lopussa tämän ilmoituksen</strong></p>
+<blockquote>
+<p>”<em>Tallennusasetuksia ei voitu lukea. Suoritusta ei kirjattu historiaan.</em>”</p>
+</blockquote>
+<p>Jos olet vielä loppunäkymässä, valitse <strong>Yritä uudelleen</strong>. Jos asetusten
+lukeminen ei onnistu ja siirryt etusivulle, suoritus ei jää odottamaan
+kirjaamista. Et voi enää kirjata sitä. Voit kuitenkin tarkistaa etusivulta,
+onnistuuko asetusten lukeminen nyt.</p>
+<ol>
+<li>Valitse etusivun yläreunasta painike, jossa on kello ja sitä kiertävä
+nuoli. Se on ensimmäinen painike myös silloin, kun kynäpainiketta ei näy.
+TalkBack lukee painikkeen nimen <strong>Avaa suoritushistoria</strong>.</li>
+<li>Valitse <strong>Yritä uudelleen</strong>, jos näet ilmoituksen ”<em>Suoritushistoriaa ei
+nyt voitu lukea.</em>”</li>
+</ol>
+<p>Jos yhteinen kalenteri avautuu, sovellus onnistui tällä kertaa lukemaan
+tallennusasetukset.</p>
+<p><strong>Mitä muuta voin kokeilla?</strong></p>
+<p>Kun sinulla ei ole mitään kesken, sulje Visual Routines ja avaa sovellus
+uudelleen. Jos ongelma jatkuu, kokeile käynnistää laite uudelleen.</p>
+<p>Tarkista myös, onko Visual Routinesiin saatavilla päivitys sieltä,
+mistä asensit sovelluksen.</p>
+<p><strong>Jos ongelma jatkuu</strong></p>
+<p>Kiinnitä huomiota siihen, milloin ongelma ilmenee. Epäonnistuuko esimerkiksi
+vain yhden tietyn kuvan lisääminen vai käykö samoin muillakin kuvilla?</p>
+<p>Voit ilmoittaa ongelmasta ilman virhelokin tietoja. Katso kohta
+<a href="#guide-feedback"><strong>Anna palautetta</strong></a>.</p>
+<p>Lue halutessasi myös <a href="#guide-error-log"><strong>Mihin teknistä virhelokia käytetään?</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-troubleshooting-tips" aria-label="Suora linkki – Mitä voin itse kokeilla, jos ongelma toistuu?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-troubleshooting-tips" lang="en" hreflang="en" aria-describedby="guide-troubleshooting-tips">In English</a><button hidden type="button" data-print="guide-troubleshooting-tips" aria-label="Tulosta aihe – Mitä voin itse kokeilla, jos ongelma toistuu?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-duplicate-routine-names"><h3>Mitä teen, jos rutiineilla on sama nimi?</h3></summary>
+      <div class="guide-body" data-text><p>Kun avaat sovelluksen päivityksen jälkeen, näet vertailussa ne omat
+rutiinisi, joilla on sama nimi. Nimet muuttuvat vasta, kun tallennat ne.</p>
+<p>Jos sinulla on esimerkiksi kaksi rutiinia nimeltä <em>Aamutoimet</em>, anna
+toiselle uusi nimi. Voit kirjoittaa nimen itse tai antaa sovelluksen
+lisätä nimeen numeron. Sen jälkeen voit taas käyttää molempia rutiineja.</p>
+<p>Voit käyttää muita rutiineja ja avata asetukset. Jos haluat korjata nimet
+myöhemmin, valitse <strong>Etusivulle</strong>. Pääset takaisin vertailuun valitsemalla
+etusivulta <strong>Tarkista nimet – 2 rutiinia nimeltä Aamutoimet</strong>.</p>
+<p><strong>Miten erotan rutiinit toisistaan?</strong></p>
+<p>Vertaa rutiinien 1 ja 2 askelia. Jos samannimisiä rutiineja on vähintään
+neljä, valitse <strong>Näytä askeleet</strong> kunkin vertailtavan rutiinin kohdalta.</p>
+<p><strong>Jos muokkaus on pois päältä</strong></p>
+<p>Valitse <strong>Avaa asetukset</strong> ja <a href="#guide-allow-editing"><strong>salli muokkaus</strong></a>.
+Kun valitset <strong>Takaisin</strong> kahdesti, palaat vertailuun.</p>
+<p><strong>Miten vaihdan nimen itse?</strong></p>
+<ol>
+<li>Jos haluat vaihtaa ensimmäisen rutiinin nimen, valitse
+<strong>Vaihda rutiinin 1 nimi</strong>.</li>
+<li>Kentässä <strong>Rutiinin 1 uusi nimi</strong> lukee <em>Aamutoimet</em>. Muuta se
+esimerkiksi muotoon <em>Aamutoimet arkipäivinä</em>.</li>
+<li>Valitse <strong>Tallenna</strong>. Rutiinin 2 nimeksi jää <em>Aamutoimet</em>.</li>
+</ol>
+<p>Jos nimi on jo käytössä, kokeile esimerkiksi lisätä nimeen sana.
+Pelkkä kirjainkoon muuttaminen tai ylimääräinen välilyönti ei riitä.
+Uudessa nimessä voi olla enintään 60 merkkiä.</p>
+<p>Jos usealla rutiinilla on vielä sama nimi, voit jatkaa yksi kerrallaan
+tai numeroida loput. Jo tallentamasi nimet säilyvät.</p>
+<p><strong>Miten numeroin nimet?</strong></p>
+<ol>
+<li>Valitse <strong>Numeroi nimet</strong>.</li>
+<li>Valitse rutiini, joka <strong>säilyttää nimensä</strong>. Jos haluat säilyttää
+rutiinin 1 nimen <em>Aamutoimet</em>, paina <strong>Valitse rutiini 1</strong>.</li>
+<li>Tarkista rutiinin 2 uusi nimi, esimerkiksi <em>Aamutoimet (2)</em>.
+Valitse <strong>Tallenna uusi nimi</strong> tai <strong>Peruuta</strong>.</li>
+</ol>
+<p>Jos samannimisiä rutiineja on esimerkiksi kymmenen, valitse <strong>Näytä
+kaikki uudet nimet (9)</strong>. Sovellus ohittaa jo käytössä olevat nimet.
+Tarkista ehdotukset ja valitse <strong>Tallenna 9 uutta nimeä</strong>.</p>
+<p>Jos numero ei mahdu nimeen, kirjoita kenttään <strong>Nimi ennen numeroa</strong>
+lyhyempi nimi ja valitse <strong>Tarkista uudet nimet</strong>. Valitsemasi rutiini
+säilyttää alkuperäisen nimensä.</p>
+<p>Jos sovellus ei pysty varmistamaan tallennusta, valitse <strong>Tarkista ja
+yritä tarvittaessa uudelleen</strong>.</p>
+<p><strong>Mitä tapahtuu, kun olen korjannut nimet?</strong></p>
+<p>Valitse <strong>Etusivulle</strong>. Voit taas käyttää rutiineja. Jokaisella rutiinilla
+säilyvät sen omat askeleet, jatkamiskohta, askelmerkinnät, suoritushistoria
+ja kirjaamista odottavat suoritukset.</p>
+<p>Jos olit kirjaamassa tai poistamassa odottavia suorituksia, palaa
+kohtaan <strong>Kirjaamista odottavat suoritukset</strong> ja tee valinta uudelleen.</p>
+<p>Muokkaus pysyy sallittuna, kunnes kytket sen pois päältä asetuksissa.</p>
+</div><div class="guide-links">
+      <a href="#guide-duplicate-routine-names" aria-label="Suora linkki – Mitä teen, jos rutiineilla on sama nimi?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-duplicate-routine-names" lang="en" hreflang="en" aria-describedby="guide-duplicate-routine-names">In English</a><button hidden type="button" data-print="guide-duplicate-routine-names" aria-label="Tulosta aihe – Mitä teen, jos rutiineilla on sama nimi?">Tulosta aihe</button>
+    </div>
+    </details>
+    </details><details class="guide-section" open>
+      <summary id="guide-personal"><h2>Omat rutiinit – luo, muokkaa ja poista</h2></summary>
+      <div class="guide-body" data-text></div><div class="guide-links">
+      <a href="#guide-personal" aria-label="Suora linkki – Omat rutiinit – luo, muokkaa ja poista">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-personal" lang="en" hreflang="en" aria-describedby="guide-personal">In English</a>
+    </div><details class="guide-topic" open>
+      <summary id="guide-allow-editing"><h3>Salli muokkaus tai kytke se pois päältä</h3></summary>
+      <div class="guide-body" data-text><p>Jos etusivun yläreunassa näkyy kynäpainike <strong>Hallitse rutiineja</strong>,
+muokkaus on jo sallittu. Kynä on suoritushistorian ja asetusten välissä.
+Kun muokkaus on pois päältä, nämä kaksi painiketta ovat vierekkäin.</p>
+<p>Jos kynäpainiketta ei näy, toimi näin.</p>
+<ol>
+<li>
+<p>Valitse etusivulta <strong>Asetukset</strong> (hammasratas). Jos valitsit jo
+<strong>Avaa asetukset</strong> nimiä korjatessasi, jatka kohdasta 2.</p>
+</li>
+<li>
+<p>Etsi sivun yläreunasta <strong>Asetukset</strong>-otsikko.</p>
+<ul>
+<li>Napauta otsikkoa kolme kertaa.</li>
+<li>Jos käytät TalkBackia, siirry otsikon kohdalle ja aktivoi se kolme kertaa.</li>
+</ul>
+<p>Voit edetä rauhassa. Älä napauta välillä muualle tai vieritä sivua.</p>
+</li>
+<li>
+<p><strong>Muokkaus</strong>-sivu avautuu. Jos TalkBack sanoo <strong>Takaisin</strong>, kohdistus on
+Takaisin-painikkeessa. Siirry kohtaan <strong>Salli muokkaus</strong> ja kytke se päälle.</p>
+</li>
+<li>
+<p>Valitse <strong>Takaisin</strong> kahdesti. Jos tulit korjaamaan nimiä, palaat
+rutiinien vertailuun. Muuten näet nyt etusivun yläreunassa kynäpainikkeen.</p>
+</li>
+</ol>
+<p>Muokkaus pysyy sallittuna, kunnes kytket sen pois päältä.</p>
+<p><strong>Miten kytken muokkauksen pois päältä?</strong></p>
+<p>Avaa <strong>Muokkaus</strong>-sivu uudelleen toistamalla vaiheet 1 ja 2. Kytke
+<strong>Salli muokkaus</strong> pois päältä.</p>
+<p>Voit edelleen käyttää rutiineja.</p>
+<p>Kuka tahansa laitetta käyttävä voi sallia muokkauksen uudelleen.</p>
+</div><div class="guide-links">
+      <a href="#guide-allow-editing" aria-label="Suora linkki – Salli muokkaus tai kytke se pois päältä">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-allow-editing" lang="en" hreflang="en" aria-describedby="guide-allow-editing">In English</a><button hidden type="button" data-print="guide-allow-editing" aria-label="Tulosta aihe – Salli muokkaus tai kytke se pois päältä">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-create-routine"><h3>Luo oma rutiini tyhjästä</h3></summary>
+      <div class="guide-body" data-text><p>Tässä esimerkissä luot kolmen askeleen rutiinin nimeltä <em>Kotoa lähtö</em>.
+Rutiini auttaa sinua muistamaan, mitä otat mukaasi.</p>
+<p>Jos etusivun yläreunassa ei näy kynäpainiketta, muokkaus on pois päältä.
+Katso silloin ensin kohta <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>.</p>
+<ol>
+<li>Valitse etusivulta <strong>Hallitse rutiineja</strong> (kynäpainike).</li>
+<li>Valitse otsikon <strong>Luo rutiini</strong> alta <strong>Tyhjästä</strong>.</li>
+<li>Kirjoita kenttään <strong>Rutiinin nimi</strong> nimeksi <em>Kotoa lähtö</em>.</li>
+<li>Kirjoita kenttään <strong>Askel 1</strong> ohje <em>Ota puhelin mukaan.</em></li>
+<li>Valitse <strong>Lisää askel</strong> ja kirjoita kenttään <strong>Askel 2</strong> ohje <em>Ota avaimet mukaan.</em></li>
+<li>Valitse uudelleen <strong>Lisää askel</strong> ja kirjoita kenttään <strong>Askel 3</strong> ohje
+<em>Ota lompakko mukaan.</em></li>
+<li>Valitse <strong>Tallenna</strong>.</li>
+</ol>
+<p>Palaat etusivulle, jossa näet nyt oman rutiinisi <em>Kotoa lähtö</em>. Voit
+kokeilla sitä heti.</p>
+<p>Rutiinissa voi olla myös vain yksi askel. Tallentamista varten rutiinilla
+pitää olla nimi ja jokaisella askeleella ohje.</p>
+<p>Anna jokaiselle omalle rutiinillesi eri nimi. Uudessa nimessä voi olla
+enintään 60 merkkiä. Pelkkä kirjainkoon vaihtaminen tai ylimääräisten
+välilyöntien lisääminen ei riitä erottamaan nimiä toisistaan.</p>
+<p>Jos nimi on jo käytössä, vaihda se ja valitse uudelleen <strong>Tallenna</strong>.
+Kirjoittamasi askelohjeet säilyvät.</p>
+</div><div class="guide-links">
+      <a href="#guide-create-routine" aria-label="Suora linkki – Luo oma rutiini tyhjästä">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-create-routine" lang="en" hreflang="en" aria-describedby="guide-create-routine">In English</a><button hidden type="button" data-print="guide-create-routine" aria-label="Tulosta aihe – Luo oma rutiini tyhjästä">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-edit-routine"><h3>Muokkaa omaa rutiinia</h3></summary>
+      <div class="guide-body" data-text><p>Jos sinulla ei vielä ole omaa rutiinia, katso ensin kohta
+<a href="#guide-create-routine"><strong>Luo oma rutiini tyhjästä</strong></a>.</p>
+<ol>
+<li>
+<p>Valitse etusivulta <strong>Hallitse rutiineja</strong> (kynäpainike).</p>
+</li>
+<li>
+<p>Etsi luettelosta rutiini, jota haluat muokata. Valitse rutiinin
+kohdalta kynäpainike.</p>
+<p>Esimerkiksi <em>Kotoa lähtö</em> -rutiinin kohdalla painikkeen nimi on
+<strong>Muokkaa rutiinia ”Kotoa lähtö”</strong>.</p>
+</li>
+</ol>
+<p>Jos kynäpainiketta ei näy etusivulla tai rutiinin kohdalla, katso kohta
+<a href="#guide-cannot-edit"><strong>Miksi en voi muokata rutiinia?</strong></a></p>
+<p>Voit nyt muuttaa rutiinin nimeä ja askelohjeita sekä lisätä, poistaa
+ja järjestää askeleita. Voit myös lisätä askeleisiin kuvia.</p>
+<p>Jos vaihdat nimen, valitse enintään 60 merkin pituinen nimi, jota muilla
+omilla rutiineillasi ei ole.</p>
+<p>Kun olet tehnyt haluamasi muutokset, valitse <strong>Tallenna</strong>.
+Jos tallennus onnistuu, palaat sivulle <strong>Hallitse rutiineja</strong>.</p>
+<p>Jos et ole vielä painanut <strong>Tallenna</strong>, voit perua kaikki tekemäsi
+muutokset. Valitse <strong>Poistu muokkauksesta</strong> ja sen jälkeen
+<strong>Poistu tallentamatta</strong>.</p>
+<p>Rutiinin suoritushistoria säilyy, vaikka muuttaisit rutiinin nimeä,
+lisäisit askeleita tai poistaisit niitä. Jos suoritusten tallennus on
+käytössä, uudet suoritukset kirjataan samaan suoritushistoriaan kuin
+ennen muokkausta.</p>
+</div><div class="guide-links">
+      <a href="#guide-edit-routine" aria-label="Suora linkki – Muokkaa omaa rutiinia">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-edit-routine" lang="en" hreflang="en" aria-describedby="guide-edit-routine">In English</a><button hidden type="button" data-print="guide-edit-routine" aria-label="Tulosta aihe – Muokkaa omaa rutiinia">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-built-in-image"><h3>Lisää askeleeseen valmis kuva</h3></summary>
+      <div class="guide-body" data-text><p>Voit käyttää sovelluksen mukana tulevia kuvia myös omissa rutiineissasi.</p>
+<p>Tässä esimerkissä lisäät avainten kuvan <em>Kotoa lähtö</em> -rutiiniin.
+Jos sinulla ei vielä ole omaa rutiinia, katso kohta
+<a href="#guide-create-routine"><strong>Luo oma rutiini tyhjästä</strong></a>.</p>
+<ol>
+<li>
+<p>Avaa haluamasi rutiini muokattavaksi. Katso tarvittaessa kohta
+<a href="#guide-edit-routine"><strong>Muokkaa omaa rutiinia</strong></a>.</p>
+</li>
+<li>
+<p>Etsi askel, johon haluat lisätä kuvan. Tässä esimerkissä se on
+<strong>Askel 2</strong>, jonka ohje on <em>Ota avaimet mukaan.</em></p>
+</li>
+<li>
+<p>Valitse askeleen kohdalta <strong>Lisää kuva</strong>. Jos askeleessa on jo kuva,
+valitse <strong>Vaihda kuva</strong>.</p>
+<p>Tässä esimerkissä avautuu sivu <strong>Valitse kuva askeleeseen 2</strong>.</p>
+</li>
+<li>
+<p>Vieritä kohtaan <strong>Valmiit kuvat</strong> ja valitse askeleeseen sopiva kuva.
+Valitse <em>Kotoa lähtö</em> -rutiinin toiseen askeleeseen <strong>Avaimet</strong>.</p>
+</li>
+</ol>
+<p>Palaat rutiinin muokkaukseen.</p>
+<p>Kun teet rutiinia, kuvan kuvaus ei näy tekstinä. Ruudunlukija, kuten
+TalkBack, lukee kuvauksen ääneen, kun siirryt kuvan kohdalle.</p>
+<p>Kuvan alapuolella on kysymys
+”<em>Onko kuvassa tärkeää lisätietoa?</em>”</p>
+<ul>
+<li>Jos kuva kertoo saman asian kuin askelohje, valitse <strong>Ei, askelohje
+riittää</strong>. Näin voit tehdä avainten kuvan kohdalla. Kuva jää näkyviin,
+mutta ruudunlukija ohittaa sen.</li>
+<li>Jos kuvassa on tärkeää tietoa, jota askelohjeessa ei kerrota, valitse
+<strong>Kyllä, kuva tarvitsee kuvauksen</strong>. Katso kohta
+<a href="#guide-image-description"><strong>Milloin kuva tarvitsee kuvauksen?</strong></a></li>
+</ul>
+<p>Vastaa kysymykseen jokaisen lisäämäsi kuvan kohdalla, jotta voit
+tallentaa rutiinin.</p>
+<p>Jos haluat lisätiedon näkyviin askelohjeen alle,
+<a href="#guide-step-notes"><strong>lisää askeleeseen tarkennus</strong></a>.</p>
+<p>Valitse lopuksi <strong>Tallenna</strong>. Jos tallennus onnistuu, palaat sivulle
+<strong>Hallitse rutiineja</strong>.</p>
+</div><div class="guide-links">
+      <a href="#guide-built-in-image" aria-label="Suora linkki – Lisää askeleeseen valmis kuva">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-built-in-image" lang="en" hreflang="en" aria-describedby="guide-built-in-image">In English</a><button hidden type="button" data-print="guide-built-in-image" aria-label="Tulosta aihe – Lisää askeleeseen valmis kuva">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-image-description"><h3>Milloin kuva tarvitsee kuvauksen?</h3></summary>
+      <div class="guide-body" data-text><p>Kuva tarvitsee kuvauksen, jos se antaa rutiinin käyttäjälle hyödyllistä
+tietoa, jota askelohjeessa ei kerrota. Ruudunlukijan käyttäjä saa tämän
+tiedon kuvan kuvauksesta.</p>
+<p>Kummassakin esimerkissä askelohjeena on <em>Ota avaimet mukaan.</em></p>
+<p><strong>Kuvassa näkyvät vain avaimet.</strong></p>
+<p>Askelohje kertoo jo, mitä pitää ottaa mukaan. Valitse <strong>Ei, askelohje riittää</strong>.</p>
+<p><strong>Valokuvassa näkyy myös, missä avaimia säilytetään.</strong></p>
+<p>Askelohje ei kerro, mistä avaimet löytyvät. Valitse <strong>Kyllä, kuva tarvitsee
+kuvauksen</strong> ja kirjoita kenttään <strong>Ääneen luettava kuvaus</strong> esimerkiksi</p>
+<p><em>Avaimet riippuvat eteisen naulakon vasemmanpuoleisessa koukussa.</em></p>
+<p>Jos käytät sovelluksen valmista kuvaa, voit käyttää sen valmista kuvausta
+tai valita <strong>Kirjoita oma kuvaus</strong>.</p>
+<p>Pidä kuvaus lyhyenä ja kerro siinä askeleen kannalta olennainen tieto.</p>
+</div><div class="guide-links">
+      <a href="#guide-image-description" aria-label="Suora linkki – Milloin kuva tarvitsee kuvauksen?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-image-description" lang="en" hreflang="en" aria-describedby="guide-image-description">In English</a><button hidden type="button" data-print="guide-image-description" aria-label="Tulosta aihe – Milloin kuva tarvitsee kuvauksen?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-personal-photo"><h3>Lisää askeleeseen oma valokuva</h3></summary>
+      <div class="guide-body" data-text><p>Tässä esimerkissä lisäät <em>Kotoa lähtö</em> -rutiiniin valokuvan, jossa avaimet
+riippuvat eteisen naulakossa. Voit käyttää myös muuta rutiinia ja siihen
+sopivaa valokuvaa.</p>
+<p>Jos sinulla ei vielä ole sopivaa valokuvaa, ota se ensin laitteesi kameralla.</p>
+<ol>
+<li>Avaa haluamasi rutiini muokattavaksi. Katso tarvittaessa kohta
+<a href="#guide-edit-routine"><strong>Muokkaa omaa rutiinia</strong></a>.</li>
+<li>Etsi askel, johon haluat lisätä valokuvan. Tässä esimerkissä se on
+<strong>Askel 2</strong>, jonka ohje on <em>Ota avaimet mukaan.</em></li>
+<li>Valitse askeleen kohdalta <strong>Lisää kuva</strong>. Jos askeleessa on jo kuva,
+valitse <strong>Vaihda kuva</strong>.</li>
+<li>Valitse <strong>Valitse kuva laitteelta</strong>. Laitteesi tiedostonvalitsin avautuu.</li>
+<li>Etsi valokuva ja valitse se.</li>
+</ol>
+<p>Jos kuvan kopiointi onnistuu, palaat rutiinin muokkaukseen. Tarkista,
+että valokuvan tärkeät yksityiskohdat erottuvat tässä koossa.</p>
+<p>Kun teet rutiinia, kuvan kuvaus ei näy tekstinä. Ruudunlukija, kuten
+TalkBack, lukee kuvauksen ääneen, kun siirryt kuvan kohdalle.</p>
+<p>Vastaa valokuvan alla olevaan kysymykseen ”<em>Onko kuvassa tärkeää lisätietoa?</em>”</p>
+<ul>
+<li>Jos valokuva kertoo saman asian kuin askelohje, valitse <strong>Ei, askelohje
+riittää</strong>.</li>
+<li>Jos valokuvassa on tärkeää tietoa, jota askelohjeessa ei kerrota, valitse
+<strong>Kyllä, kuva tarvitsee kuvauksen</strong>. Tässä esimerkissä valokuvasta selviää,
+mistä avaimet löytyvät. Kirjoita kenttään <strong>Ääneen luettava kuvaus</strong>
+esimerkiksi <em>Avaimet riippuvat eteisen naulakon vasemmanpuoleisessa koukussa.</em></li>
+</ul>
+<p>Jos haluat lisätiedon näkyviin askelohjeen alle,
+<a href="#guide-step-notes"><strong>lisää askeleeseen tarkennus</strong></a>.</p>
+<p>Valitse lopuksi <strong>Tallenna</strong>. Jos tallennus onnistuu, palaat sivulle
+<strong>Hallitse rutiineja</strong>.</p>
+<p>Voit käyttää JPEG- ja PNG-kuvia. Animoidut PNG-kuvat eivät käy.</p>
+<p>Sovellus tallentaa kuvasta oman kopion ja pienentää kopiota tarvittaessa.
+Alkuperäinen valokuva säilyy ennallaan.</p>
+<p><strong>Jos kuvan lisääminen tai vaihtaminen ei onnistu</strong></p>
+<p>Näet virheilmoituksen kuvanvalintasivulla. Tässä esimerkissä sivun nimi on
+<strong>Valitse kuva askeleeseen 2</strong>.
+Jos askeleessa oli jo kuva, se säilyy ennallaan.</p>
+<ul>
+<li>Jos kuvaa ei voi avata tai kuvamuoto ei käy, valitse toinen kuva.</li>
+<li>Jos kuva on liian suuri, valitse pienempi kuva. Tiedoston koko saa olla
+enintään 32 MiB (noin 33,6 megatavua). Kuvassa saa olla enintään
+100 miljoonaa pikseliä.</li>
+<li>Jos kopion tallennus epäonnistuu, tarkista, onko laitteella vapaata
+tallennustilaa.</li>
+</ul>
+<p>Voit yrittää uudelleen painamalla <strong>Valitse kuva laitteelta</strong>.
+Voit myös valita <strong>Palaa valitsematta kuvaa</strong>.</p>
+<p><a href="#guide-troubleshooting-tips"><strong>Mitä voin itse kokeilla, jos ongelma toistuu?</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-personal-photo" aria-label="Suora linkki – Lisää askeleeseen oma valokuva">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-personal-photo" lang="en" hreflang="en" aria-describedby="guide-personal-photo">In English</a><button hidden type="button" data-print="guide-personal-photo" aria-label="Tulosta aihe – Lisää askeleeseen oma valokuva">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-remove-image"><h3>Poista kuva askeleesta</h3></summary>
+      <div class="guide-body" data-text><ol>
+<li>Avaa haluamasi rutiini muokattavaksi. Katso tarvittaessa kohta
+<a href="#guide-edit-routine"><strong>Muokkaa omaa rutiinia</strong></a>.</li>
+<li>Etsi askel, josta haluat poistaa kuvan.</li>
+<li>Valitse askeleen kohdalta <strong>Poista kuva askeleesta</strong>.</li>
+</ol>
+<p>Kuva poistuu heti näkyvistä. Askelohje ja mahdollinen tarkennus säilyvät
+ennallaan. Kuvan poistaminen askeleesta ei poista alkuperäistä valokuvaa
+laitteeltasi.</p>
+<ul>
+<li>
+<p>Jos poistit kuvan vahingossa, valitse saman askeleen kohdalta
+<strong>Palauta kuva</strong> ennen kuin tallennat rutiinin.</p>
+<p>Jos <strong>Palauta kuva</strong> -painiketta ei enää näy, katso kohta
+<a href="#guide-recover-image"><strong>Poistitko kuvan vahingossa?</strong></a></p>
+</li>
+<li>
+<p>Jos haluat jättää kuvan pois askeleesta, valitse <strong>Tallenna</strong>.
+Jos tallennus onnistuu, palaat sivulle <strong>Hallitse rutiineja</strong>.</p>
+</li>
+</ul>
+</div><div class="guide-links">
+      <a href="#guide-remove-image" aria-label="Suora linkki – Poista kuva askeleesta">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-remove-image" lang="en" hreflang="en" aria-describedby="guide-remove-image">In English</a><button hidden type="button" data-print="guide-remove-image" aria-label="Tulosta aihe – Poista kuva askeleesta">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-recover-image"><h3>Poistitko kuvan vahingossa?</h3></summary>
+      <div class="guide-body" data-text><p>Jos askeleen kohdalla näkyy <strong>Palauta kuva</strong>, valitse se. Saat takaisin
+kuvan, sen mahdollisen kuvauksen ja ruudunlukijaa koskevan valintasi.</p>
+<p><strong>Jos ”Palauta kuva” -painiketta ei enää näy</strong></p>
+<p>Painike poistuu näkyvistä, kun rutiinin tallennus onnistuu, lopetat
+muokkaamisen tai valitset askeleeseen uuden kuvan.</p>
+<p>Jos et enää muokkaa rutiinia,
+<a href="#guide-edit-routine"><strong>avaa rutiini uudelleen muokattavaksi</strong></a>.
+Tarkista ensin, onko haluamasi kuva jo paikallaan.</p>
+<ul>
+<li>Jos askeleessa ei ole kuvaa, valitse <strong>Lisää kuva</strong>.</li>
+<li>Jos askeleessa on toinen kuva, valitse <strong>Vaihda kuva</strong>.</li>
+</ul>
+<p>Valitse haluamasi kuva. Oman valokuvan voit valita uudelleen, jos se on
+edelleen laitteellasi.</p>
+<p>Vastaa kysymykseen ”<em>Onko kuvassa tärkeää lisätietoa?</em>” Kirjoita
+tarvittaessa kuvalle uusi kuvaus.</p>
+<p>Valitse lopuksi <strong>Tallenna</strong>.</p>
+</div><div class="guide-links">
+      <a href="#guide-recover-image" aria-label="Suora linkki – Poistitko kuvan vahingossa?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-recover-image" lang="en" hreflang="en" aria-describedby="guide-recover-image">In English</a><button hidden type="button" data-print="guide-recover-image" aria-label="Tulosta aihe – Poistitko kuvan vahingossa?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-step-notes"><h3>Askeleen tarkennus – lisää, muokkaa tai poista</h3></summary>
+      <div class="guide-body" data-text><p>Kun teet rutiinia, tarkennus näkyy askelohjeen alla.
+Jos askeleessa on kuva, se säilyy, kun lisäät tarkennuksen.</p>
+<p>Esimerkiksi <em>Kotoa lähtö</em> -rutiinissa tarkennus voi kertoa, mitkä avaimet
+pitää ottaa mukaan.</p>
+<blockquote>
+<p><strong>Ota avaimet mukaan.</strong></p>
+<p>Kotiavain ja pyörän avain.</p>
+</blockquote>
+<ol>
+<li>Jos et vielä muokkaa rutiinia,
+<a href="#guide-edit-routine"><strong>avaa rutiini muokattavaksi</strong></a>.</li>
+<li>Etsi askel, jonka ohjetta haluat tarkentaa. Tässä esimerkissä se on
+<strong>Askel 2</strong>, jonka ohje on <em>Ota avaimet mukaan.</em></li>
+<li>Jos askelohjeen alla ei näy <strong>Tarkennus</strong>-kenttää, valitse
+<strong>Lisää tarkennus</strong>.</li>
+<li>Kirjoita haluamasi teksti kenttään <strong>Tarkennus</strong>. Voit myös muokata
+kentässä jo olevaa tekstiä.</li>
+<li>Valitse <strong>Tallenna</strong>. Jos tallennus onnistuu, palaat sivulle
+<strong>Hallitse rutiineja</strong>.</li>
+</ol>
+<p><strong>Jos haluat poistaa tarkennuksen</strong></p>
+<p>Valitse askeleen kohdalta <strong>Poista tarkennus</strong> ja sitten <strong>Tallenna</strong>.</p>
+<p>Jos pyyhit pelkän tekstin pois, kenttä jää tyhjäksi etkä voi tallentaa
+rutiinia. Valitse silloin <strong>Poista tarkennus</strong> tai kirjoita kenttään uusi
+tarkennus.</p>
+</div><div class="guide-links">
+      <a href="#guide-step-notes" aria-label="Suora linkki – Askeleen tarkennus – lisää, muokkaa tai poista">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-step-notes" lang="en" hreflang="en" aria-describedby="guide-step-notes">In English</a><button hidden type="button" data-print="guide-step-notes" aria-label="Tulosta aihe – Askeleen tarkennus – lisää, muokkaa tai poista">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-add-step"><h3>Lisää rutiiniin uusi askel</h3></summary>
+      <div class="guide-body" data-text><ol>
+<li>
+<p>Jos et vielä muokkaa rutiinia,
+<a href="#guide-edit-routine"><strong>avaa rutiini muokattavaksi</strong></a>.</p>
+</li>
+<li>
+<p>Vieritä tarvittaessa rutiinin loppuun ja valitse <strong>Lisää askel</strong>.
+Rutiinin loppuun ilmestyy tyhjä kenttä uutta askelohjetta varten.</p>
+</li>
+<li>
+<p>Kirjoita uuteen kenttään haluamasi askelohje.</p>
+<p>Jos rutiinissa on ennestään kolme askelta, uuden kentän nimi on
+<strong>Askel 4</strong>. Esimerkiksi <em>Kotoa lähtö</em> -rutiiniin voit kirjoittaa
+ohjeen <em>Ota kirjastokirjat mukaan.</em></p>
+</li>
+</ol>
+<ul>
+<li>Jos haluat jättää uuden askeleen viimeiseksi, valitse <strong>Tallenna</strong>.
+Jos tallennus onnistuu, palaat sivulle <strong>Hallitse rutiineja</strong>.</li>
+<li>Jos haluat siirtää uuden askeleen toiseen kohtaan, jatka ennen
+tallentamista kohdasta <a href="#guide-reorder-steps"><strong>Muuta askelten järjestystä</strong></a>.</li>
+</ul>
+</div><div class="guide-links">
+      <a href="#guide-add-step" aria-label="Suora linkki – Lisää rutiiniin uusi askel">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-add-step" lang="en" hreflang="en" aria-describedby="guide-add-step">In English</a><button hidden type="button" data-print="guide-add-step" aria-label="Tulosta aihe – Lisää rutiiniin uusi askel">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-reorder-steps"><h3>Muuta askelten järjestystä</h3></summary>
+      <div class="guide-body" data-text><p>Jos et vielä muokkaa rutiinia,
+<a href="#guide-edit-routine"><strong>avaa rutiini muokattavaksi</strong></a>.</p>
+<p>Etsi askel, jonka haluat siirtää.</p>
+<ul>
+<li>Jos haluat siirtää askelta aikaisemmaksi, valitse ylöspäin osoittava
+nuolipainike.</li>
+<li>Jos haluat siirtää askelta myöhemmäksi, valitse alaspäin osoittava
+nuolipainike.</li>
+</ul>
+<p>Jokainen painallus siirtää askelta yhden paikan. Myös askeleeseen liitetty
+kuva ja tarkennus siirtyvät mukana.</p>
+<p>Jos haluat siirtää samaa askelta uudelleen, etsi ensin askelohje sen
+uudesta paikasta. Valitse sitten haluamasi nuolipainike.</p>
+<p>Tässä esimerkissä <em>Kotoa lähtö</em> -rutiinin neljäs askel on <em>Ota kirjastokirjat
+mukaan.</em> Kun valitset tämän askeleen kohdalta ylöspäin osoittavan
+nuolipainikkeen kerran, askeleet ovat seuraavassa järjestyksessä.</p>
+<ol>
+<li>Ota puhelin mukaan.</li>
+<li>Ota avaimet mukaan.</li>
+<li>Ota kirjastokirjat mukaan.</li>
+<li>Ota lompakko mukaan.</li>
+</ol>
+<p>Valitse lopuksi <strong>Tallenna</strong>. Jos tallennus onnistuu, palaat sivulle
+<strong>Hallitse rutiineja</strong>.</p>
+</div><div class="guide-links">
+      <a href="#guide-reorder-steps" aria-label="Suora linkki – Muuta askelten järjestystä">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-reorder-steps" lang="en" hreflang="en" aria-describedby="guide-reorder-steps">In English</a><button hidden type="button" data-print="guide-reorder-steps" aria-label="Tulosta aihe – Muuta askelten järjestystä">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-delete-step"><h3>Poista tarpeeton askel</h3></summary>
+      <div class="guide-body" data-text><p>Kun olet palauttanut kirjat kirjastoon, voit esimerkiksi poistaa
+<em>Kotoa lähtö</em> -rutiinista askeleen <em>Ota kirjastokirjat mukaan.</em></p>
+<ol>
+<li>
+<p>Jos et vielä muokkaa rutiinia,
+<a href="#guide-edit-routine"><strong>avaa rutiini muokattavaksi</strong></a>.</p>
+</li>
+<li>
+<p>Etsi askel, jonka haluat poistaa. Tässä esimerkissä askelohje on
+<em>Ota kirjastokirjat mukaan.</em></p>
+</li>
+<li>
+<p>Valitse askeleen kohdalta roskakoripainike. Askel poistuu heti näkyvistä
+ilman erillistä vahvistusta.</p>
+<p>Jos rutiinissa on vain yksi askel, askeleen roskakoripainike ei ole
+käytettävissä.</p>
+</li>
+<li>
+<p>Tarkista, mikä askel poistui. Jos poistit oikean askeleen, valitse
+<strong>Tallenna</strong>.</p>
+</li>
+</ol>
+<p>Jos tallennus onnistuu, palaat sivulle <strong>Hallitse rutiineja</strong>.</p>
+<p><strong>Poistitko väärän askeleen?</strong></p>
+<p>Jos et ole vielä painanut <strong>Tallenna</strong>, voit perua poiston. Samalla menetät
+muutkin tallentamattomat muutokset.</p>
+<p>Jos haluat perua poiston, valitse <strong>Poistu muokkauksesta</strong> ja sen jälkeen
+<strong>Poistu tallentamatta</strong>.</p>
+<p>Jos olet jo painanut <strong>Tallenna</strong>, poisto on voinut tallentua, vaikka
+olisit saanut virheilmoituksen. Voit tarvittaessa
+<a href="#guide-add-step"><strong>lisätä askeleen uudelleen</strong></a>.</p>
+</div><div class="guide-links">
+      <a href="#guide-delete-step" aria-label="Suora linkki – Poista tarpeeton askel">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-delete-step" lang="en" hreflang="en" aria-describedby="guide-delete-step">In English</a><button hidden type="button" data-print="guide-delete-step" aria-label="Tulosta aihe – Poista tarpeeton askel">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-copy-example"><h3>Luo oma rutiini toisen pohjalta</h3></summary>
+      <div class="guide-body" data-text><p>Voit kopioida oman rutiinisi tai esimerkkirutiinin. Saat muokattavaksesi
+kopion kuvineen. Alkuperäinen rutiini säilyy ennallaan.</p>
+<p>Voit kopioida myös rutiinin, jonka suoritus on kesken. Keskeneräinen
+suoritus ja suoritushistoria jäävät alkuperäiseen rutiiniin.</p>
+<p><em>Liinavaatteiden vaihto</em> -esimerkkirutiinissa on kaksi päiväpeitettä
+koskevaa askelta. Jos et käytä päiväpeitettä, voit poistaa molemmat
+askeleet rutiinin kopiosta.</p>
+<p>Jos etusivun yläreunassa ei näy kynäpainiketta, muokkaus on pois päältä.
+Katso silloin ensin kohta <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>.</p>
+<ol>
+<li>Valitse etusivulta <strong>Hallitse rutiineja</strong> (kynäpainike).</li>
+<li>Valitse otsikon <strong>Luo rutiini</strong> alta <strong>Toisen pohjalta</strong>.</li>
+<li>Jos käytät pohjana omaa rutiiniasi, valitse se ryhmästä <strong>Omat rutiinit</strong>.
+Tässä esimerkissä valitse <strong>Esimerkkirutiinit</strong> ja sitten
+<strong>Liinavaatteiden vaihto</strong>. Löydät esimerkkirutiinit täältä myös silloin,
+kun ne on piilotettu etusivulta.</li>
+<li>Kentässä <strong>Rutiinin nimi</strong> lukee valmiiksi <em>Liinavaatteiden vaihto (kopio)</em>.
+Jos nimi on jo käytössä, sovellus lisää siihen numeron. Voit pitää
+ehdotetun nimen tai vaihtaa sen esimerkiksi nimeksi
+<em>Liinavaatteiden vaihto ilman päiväpeitettä</em>.</li>
+<li>Etsi ensimmäinen askel <em>Ota päiväpeite pois sängyltä.</em> Valitse tämän
+askeleen kohdalta roskakoripainike. Askel poistuu heti näkyvistä ilman
+erillistä vahvistusta.</li>
+<li>Vieritä rutiinin loppuun. Poista samalla tavalla viimeinen askel
+<em>Levitä päiväpeite sängylle.</em></li>
+<li>Tarkista, että viimeinen askel on <strong>Askel 7</strong> ja sen ohje on
+<em>Pujota peitto puhtaaseen pussilakanaan.</em> Valitse <strong>Tallenna</strong>.</li>
+</ol>
+<p>Kun kopio on tallennettu, näet uuden rutiinisi aloitusnäkymän.
+Jos haluat ensimmäisen suorituksen mukaan historiaan, ota tallennus
+käyttöön ennen kuin aloitat rutiinin.</p>
+<p>Valitse <strong>Suoritushistoria</strong> ja sitten <strong>Ota tallennus käyttöön</strong>.
+Kun olet valinnut säilytysajan, valitse uudelleen <strong>Ota tallennus käyttöön</strong>.</p>
+</div><div class="guide-links">
+      <a href="#guide-copy-example" aria-label="Suora linkki – Luo oma rutiini toisen pohjalta">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-copy-example" lang="en" hreflang="en" aria-describedby="guide-copy-example">In English</a><button hidden type="button" data-print="guide-copy-example" aria-label="Tulosta aihe – Luo oma rutiini toisen pohjalta">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-reorder-routines"><h3>Muuta rutiinien järjestystä etusivulla</h3></summary>
+      <div class="guide-body" data-text><p>Voit muuttaa omien rutiiniesi järjestystä, kun sinulla on vähintään kaksi
+omaa rutiinia. Esimerkkirutiinien järjestystä ei voi muuttaa.</p>
+<p>Jos etusivun yläreunassa ei näy kynäpainiketta, muokkaus on pois päältä.
+Katso silloin ensin kohta <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>.</p>
+<ol>
+<li>
+<p>Valitse etusivulta <strong>Hallitse rutiineja</strong> (kynäpainike).</p>
+</li>
+<li>
+<p>Valitse sivun yläreunasta <strong>Muuta rutiinien järjestystä</strong>. Painikkeessa
+on kaksi nuolta, joista toinen osoittaa ylöspäin ja toinen alaspäin.</p>
+</li>
+<li>
+<p>Etsi rutiini, jonka haluat siirtää. Rutiinin nimen vieressä on kaksi
+nuolipainiketta.</p>
+<ul>
+<li>Jos haluat siirtää rutiinia lähemmäs luettelon alkua, valitse ylöspäin
+osoittava nuolipainike.</li>
+<li>Jos haluat siirtää rutiinia lähemmäs luettelon loppua, valitse alaspäin
+osoittava nuolipainike.</li>
+</ul>
+<p>Jokainen painallus siirtää rutiinia yhden paikan. Jos haluat siirtää
+samaa rutiinia uudelleen, etsi se ensin uudelta paikaltaan.</p>
+<p>Sovellus tallentaa uuden järjestyksen jokaisen siirron jälkeen.</p>
+<p>Jos ilmoitus alkaa näin, näet edelleen aiemman järjestyksen. Voit
+yrittää samaa siirtoa uudelleen.</p>
+<ul>
+<li>”<em>Sovellus ei pystynyt tallentamaan uutta järjestystä.</em>”</li>
+<li>”<em>Tallennusta ei voitu varmistaa.</em>”</li>
+</ul>
+</li>
+<li>
+<p>Kun rutiinit ovat haluamassasi järjestyksessä, valitse <strong>Takaisin</strong>.
+Palaat sivulle <strong>Hallitse rutiineja</strong>.</p>
+<p>Jos haluat palata etusivulle, valitse uudelleen <strong>Takaisin</strong>.</p>
+</li>
+</ol>
+<p><strong>Miksi rutiinit eivät näy etusivulla siinä järjestyksessä, jonka valitsin?</strong></p>
+<p>Kesken jääneet rutiinit näkyvät etusivulla aina ennen muita rutiineja.
+Tunnistat ne otsikosta <strong>Keskeneräinen suoritus</strong>.</p>
+<p>Tässä esimerkissä olet valinnut rutiineille seuraavan järjestyksen.</p>
+<ol>
+<li>Liinavaatteiden vaihto ilman päiväpeitettä</li>
+<li>Kotoa lähtö</li>
+</ol>
+<p>Jos vain <em>Kotoa lähtö</em> on kesken, se näkyy näistä kahdesta ensimmäisenä.
+Muulloin rutiinit näkyvät valitsemassasi järjestyksessä.</p>
+</div><div class="guide-links">
+      <a href="#guide-reorder-routines" aria-label="Suora linkki – Muuta rutiinien järjestystä etusivulla">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-reorder-routines" lang="en" hreflang="en" aria-describedby="guide-reorder-routines">In English</a><button hidden type="button" data-print="guide-reorder-routines" aria-label="Tulosta aihe – Muuta rutiinien järjestystä etusivulla">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-delete-routine"><h3>Poista oma rutiini</h3></summary>
+      <div class="guide-body" data-text><p><strong>Mitä rutiinin mukana poistuu?</strong></p>
+<p>Tältä laitteelta poistuvat</p>
+<ul>
+<li>rutiini kaikkine askeleineen</li>
+<li>rutiinin koko suoritushistoria</li>
+<li>rutiinin kaikki kirjaamista odottavat suoritukset.</li>
+</ul>
+<p>Muiden rutiinien tiedot säilyvät ennallaan.</p>
+<p><strong>Poistamista ei voi perua.</strong></p>
+<p>Jos haluat säilyttää rutiinin ja poistaa vain sen suoritushistorian,
+katso kohta <a href="#guide-delete-routine-history"><strong>Poista yhden rutiinin suoritushistoria</strong></a>.</p>
+<p><strong>Mitä kuville tapahtuu?</strong></p>
+<p>Kun lisäät rutiiniin oman valokuvan, sovellus tekee siitä kopion.
+Alkuperäinen valokuva säilyy tallennuspaikassaan, vaikka poistat rutiinin.</p>
+<p>Sovellus voi poistaa kopion, jos sitä ei enää tarvita muissa rutiineissa
+tai luonnoksissa.</p>
+<p>Myös sovelluksen mukana tulleet kuvat ovat edelleen käytettävissäsi.</p>
+<p><strong>Näin poistat rutiinin</strong></p>
+<p>Jos etusivun yläreunassa ei näy kynäpainiketta, muokkaus on pois päältä.
+Katso silloin ensin kohta <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>.</p>
+<ol>
+<li>
+<p>Valitse etusivulta <strong>Hallitse rutiineja</strong> (kynäpainike).</p>
+</li>
+<li>
+<p>Etsi rutiini, jonka haluat poistaa. Valitse rutiinin kohdalta
+roskakoripainike.</p>
+<p>Esimerkiksi <em>Kotoa lähtö</em> -rutiinin kohdalla painikkeen nimi on
+<strong>Poista rutiini ”Kotoa lähtö”</strong>.</p>
+</li>
+<li>
+<p>Sovellus kysyy ”<em>Poistetaanko tämä rutiini?</em>” Tarkista, että kysymyksen
+yläpuolella näkyy oikean rutiinin nimi. Jos rutiinilla on kirjattuja tai
+kirjaamista odottavia suorituksia, näet myös niiden lukumäärät.</p>
+</li>
+<li>
+<p>Jos haluat säilyttää rutiinin, valitse <strong>Älä poista</strong>. Jos haluat
+poistaa sen, valitse <strong>Poista rutiini</strong>.</p>
+</li>
+</ol>
+<p><strong>Mitä teen, jos rutiinin poistamisessa on ongelmia?</strong></p>
+<ul>
+<li>
+<p>”<em>Suoritushistoriaa ei nyt voitu tarkistaa. Rutiinia ei ole poistettu.</em>”</p>
+<ul>
+<li>Jos et halua jatkaa, valitse <strong>Sulje</strong>.</li>
+<li>Jos haluat jatkaa, valitse <strong>Yritä uudelleen</strong>. Jos suoritushistorian
+tarkistus onnistuu, sovellus pyytää vielä vahvistamaan poistamisen.</li>
+</ul>
+</li>
+<li>
+<p>”<em>Suoritushistoria on muuttunut. Tarkista tiedot ennen poistamista.</em>”<br />
+Rutiinia ei ole poistettu. Tarkista rutiinin nimi ja näkyvissä olevat
+suoritusten lukumäärät.</p>
+<ul>
+<li>Jos haluat säilyttää rutiinin, valitse <strong>Älä poista</strong>.</li>
+<li>Jos haluat edelleen poistaa rutiinin, valitse <strong>Poista rutiini</strong>.</li>
+</ul>
+</li>
+<li>
+<p>”<em>Sovellus ei pystynyt poistamaan rutiinia. Voit yrittää uudelleen.</em>”</p>
+<ul>
+<li>Jos haluat säilyttää rutiinin, valitse <strong>Älä poista</strong>.</li>
+<li>Jos haluat yrittää poistamista uudelleen, valitse <strong>Poista rutiini</strong>.</li>
+</ul>
+</li>
+<li>
+<p>”<em>Poistamista ei voitu varmistaa. Voit tarkistaa, onko rutiini vielä tallessa.</em>”<br />
+Rutiini on voinut jo poistua. Valitse <strong>Tarkista tilanne</strong>.
+Tarkistus ei poista rutiinia.</p>
+<p>Jos tilanne jää epäselväksi, valitse <strong>Sulje</strong>. Sovellus tarkistaa vielä
+kerran, poistuiko rutiini.</p>
+<p>Jos asia ei vieläkään selviä, palaat etusivulle. Rutiini ei silloin näy
+etusivun rutiiniluettelossa, vaikka se olisi tallessa. Valitse
+<strong>Hallitse rutiineja</strong> (kynäpainike), niin sovellus tarkistaa tilanteen
+uudelleen.</p>
+</li>
+</ul>
+<p>Etusivulla voi näkyä seuraava ilmoitus.</p>
+<blockquote>
+<p>”<em>Rutiinin poistaminen keskeytyi. Jos rutiini poistui, myös sen
+suoritushistoria poistetaan. Jos rutiini säilyi, sen historiakin säilyy.</em>”</p>
+</blockquote>
+<p>Valitse ilmoituksen alapuolelta <strong>Viimeistele suoritushistorian päivitys</strong>.</p>
+<p>Sovellus tarkistaa, poistuiko rutiini.</p>
+<p>Kirjaamista odottavat suoritukset poistuvat vain, jos rutiini poistui.</p>
+<p><a href="#guide-troubleshooting-tips"><strong>Mitä voin itse kokeilla, jos ongelma toistuu?</strong></a></p>
+<p><strong>Miksi roskakoripainiketta ei näy?</strong></p>
+<p>Roskakoripainiketta ei näy, jos rutiinin suoritus on kesken. Voit
+poistaa rutiinin vasta, kun olet tehnyt sen loppuun tai poistanut
+keskeneräisen suorituksen.</p>
+<p>Kun poistat keskeneräisen suorituksen, tämän kerran jatkamiskohta ja
+askelmerkinnät poistuvat. Rutiini ja sen suoritushistoria säilyvät.</p>
+<ol>
+<li>Jos olet sivulla <strong>Hallitse rutiineja</strong>, palaa etusivulle valitsemalla
+<strong>Takaisin</strong>. Etsi rutiini ja valitse sen kohdalta <strong>Poista keskeneräinen
+suoritus</strong>.</li>
+<li>Tarkista rutiinin nimi. Jos valitsit väärän rutiinin tai haluat säilyttää
+keskeneräisen suorituksen, valitse <strong>Älä poista</strong>. Jos haluat vahvistaa
+poiston, valitse uudelleen <strong>Poista keskeneräinen suoritus</strong>.</li>
+<li>Jos haluat poistaa myös rutiinin, valitse etusivulta <strong>Hallitse rutiineja</strong>
+(kynäpainike). Etsi rutiini ja valitse sen kohdalta roskakoripainike.</li>
+</ol>
+<p>Roskakoripainike voi puuttua myös silloin, kun sovellus ei pysty
+tarkistamaan, onko rutiinin suoritus kesken.</p>
+<p>Jos näet jommankumman seuraavista ilmoituksista, valitse <strong>Yritä uudelleen</strong>.
+Tarkistus ei poista rutiinia.</p>
+<ul>
+<li>”<em>Sovellus ei pystynyt lukemaan tallennettuja jatkamiskohtia ja askelmerkintöjä.</em>”</li>
+<li>”<em>Kaikkia keskeytyneitä rutiineja ei voitu näyttää.</em>”</li>
+</ul>
+</div><div class="guide-links">
+      <a href="#guide-delete-routine" aria-label="Suora linkki – Poista oma rutiini">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-delete-routine" lang="en" hreflang="en" aria-describedby="guide-delete-routine">In English</a><button hidden type="button" data-print="guide-delete-routine" aria-label="Tulosta aihe – Poista oma rutiini">Tulosta aihe</button>
+    </div>
+    </details>
+    </details><details class="guide-section" open>
+      <summary id="guide-history"><h2>Suoritushistoria ja kalenterit</h2></summary>
+      <div class="guide-body" data-text></div><div class="guide-links">
+      <a href="#guide-history" aria-label="Suora linkki – Suoritushistoria ja kalenterit">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-history" lang="en" hreflang="en" aria-describedby="guide-history">In English</a>
+    </div><details class="guide-topic" open>
+      <summary id="guide-enable-recording"><h3>Ota suoritusten tallennus käyttöön</h3></summary>
+      <div class="guide-body" data-text><p>Valitset itse, minkä rutiinien suoritukset sovellus tallentaa. Voit ottaa
+tallennuksen käyttöön myös esimerkkirutiineille.</p>
+<p><strong>Ota tallennus käyttöön ennen ensimmäistä suoritusta, jonka haluat
+mukaan historiaan.</strong> Aikaisempia suorituksia ei lisätä historiaan jälkikäteen.</p>
+<p>Jos haluat esimerkiksi pitää kirjaa koirasi ulkoilutuksista, voit
+<a href="#guide-create-routine"><strong>luoda oman rutiinin</strong></a> nimeltä
+<em>Koiran ulkoilutus</em>. Kun tallennus on käytössä, näet rutiinin kalenterista,
+montako ulkoilutusta kullekin päivälle on kirjattu.</p>
+<p>Voit ottaa suoritusten tallennuksen käyttöön vain, jos muokkaus on sallittu.
+Katso tarvittaessa kohta <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>.</p>
+<ol>
+<li>
+<p>Valitse etusivulta rutiini, jonka suoritukset haluat tallentaa.</p>
+<p><a href="#guide-paused-history"><strong>Miten avaan kesken jääneen rutiinin suoritushistorian?</strong></a></p>
+</li>
+<li>
+<p>Valitse <strong>Suoritushistoria</strong>. Painikkeessa voi lukea myös
+<strong>Tallennettuja suorituksia</strong>, vaikka tallennus olisi tällä hetkellä
+pois päältä.</p>
+</li>
+<li>
+<p>Valitse <strong>Ota tallennus käyttöön</strong>.</p>
+<p>Jos rutiinilla on kirjattuja tai kirjaamista odottavia suorituksia,
+painike on kalenterin alapuolella. Muussa tapauksessa se on kalenterin
+yläpuolella.</p>
+<p>Vieritä sivua tarvittaessa alaspäin.</p>
+</li>
+<li>
+<p>Sovellus kysyy ”<em>Kuinka kauan tämän rutiinin suorituksia säilytetään?</em>”</p>
+<p>Valitse säilytysaika.</p>
+<ul>
+<li><strong>30 päivää</strong></li>
+<li><strong>90 päivää</strong></li>
+<li><strong>1 vuosi (365 päivää)</strong></li>
+<li><strong>Kunnes poistan historian</strong></li>
+</ul>
+<p>Ensimmäisellä kerralla sovellus ehdottaa säilytysajaksi <strong>90 päivää</strong>.
+Jos otat tallennuksen uudelleen käyttöön, sovellus ehdottaa tälle
+rutiinille viimeksi valitsemaasi säilytysaikaa. Voit hyväksyä ehdotuksen
+tai valita toisen vaihtoehdon.</p>
+<p>Jos valitset rajatun säilytysajan, sovellus poistaa vanhentuneet
+suoritukset automaattisesti. Sama säilytysaika koskee myös kirjaamista
+odottavia suorituksia.</p>
+<p><a href="#guide-retention-period"><strong>Kuinka kauan sovellus säilyttää tiedot suorituksistani?</strong></a></p>
+</li>
+<li>
+<p>Valitse uudelleen <strong>Ota tallennus käyttöön</strong>.</p>
+<p>Jos säilytysajan lyhentäminen poistaisi suorituksia, sovellus kertoo
+niiden lukumäärän ja pyytää sinulta vahvistuksen.</p>
+<p><strong>Poistamista ei voi perua.</strong></p>
+<ul>
+<li>Jos haluat säilyttää suoritukset, valitse <strong>Peruuta</strong>. Tallennus pysyy
+pois päältä. Voit palata kohtaan 3 ja valita pidemmän säilytysajan.</li>
+<li>Jos hyväksyt poistamisen, valitse <strong>Lyhennä aikaa ja poista suorituksia</strong>.</li>
+</ul>
+</li>
+</ol>
+<p>Kun tallennuksen käyttöönotto onnistuu, palaat rutiinin suoritushistoriaan.
+Näet siellä tekstin ”<em>Tässä rutiinissa tallennus on päällä.</em>”</p>
+<p>Voit muuttaa valintojasi myöhemmin.</p>
+<p><a href="#guide-change-retention"><strong>Muuta suoritusten säilytysaikaa</strong></a></p>
+<p><a href="#guide-disable-recording"><strong>Kytke suoritusten tallennus pois päältä</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-enable-recording" aria-label="Suora linkki – Ota suoritusten tallennus käyttöön">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-enable-recording" lang="en" hreflang="en" aria-describedby="guide-enable-recording">In English</a><button hidden type="button" data-print="guide-enable-recording" aria-label="Tulosta aihe – Ota suoritusten tallennus käyttöön">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-completion-data"><h3>Mitä suorituksesta tallennetaan?</h3></summary>
+      <div class="guide-body" data-text><p>Sovellus tallentaa suoritushistoriaan tiedon siitä, minkä rutiinin teit ja
+mille päivälle suoritus kirjattiin.</p>
+<ul>
+<li>Jos sovellus kirjasi suorituksen automaattisesti, suoritus näkyy
+kalenterissa sen päivän kohdalla, jolloin teit rutiinin loppuun.</li>
+<li>Jos sovellus kysyi kirjaamisesta, suoritus näkyy sen päivän kohdalla,
+jolloin valitsit <strong>Kirjaa suoritus</strong>.</li>
+</ul>
+<p>Suorituksen päivämäärä ei muutu, vaikka yrittäisit kirjaamista uudelleen
+toisena päivänä.</p>
+<p>Jokainen kirjattu suoritus saa oman tunnisteen. Näin sovellus erottaa
+suoritukset toisistaan, vaikka tekisit saman rutiinin monta kertaa samana
+päivänä.</p>
+<p>Suoritushistoriaan ei tallenneta kellonaikaa, suorituksen kestoa eikä
+tietoa siitä, mitkä askeleet teit ja mitkä ohitit.</p>
+<p><strong>Esimerkki kolmesta suorituksesta samana päivänä</strong></p>
+<p>Tässä esimerkissä olet ottanut suoritusten tallennuksen käyttöön
+<em>Koiran ulkoilutus</em> -rutiinille.</p>
+<p>Ulkoilutat koiran lauantaina kolme kertaa. Aloitat rutiinin jokaisen
+lenkin alussa.</p>
+<p>Aamulla ja illalla merkitset kaikki askeleet tehdyiksi, joten sovellus
+kirjaa suoritukset automaattisesti.</p>
+<p>Päivällä ohitat yhden askeleen. Kun sovellus kysyy ”<em>Kirjataanko suoritus
+historiaan?</em>”, valitset <strong>Kirjaa suoritus</strong>.</p>
+<p>Jokaisen ulkoilutuksen jälkeen näet tekstin ”<em>Suoritus kirjattiin historiaan.</em>”</p>
+<p>Kun valitset <em>Koiran ulkoilutus</em> -rutiinin kalenterista kyseisen lauantain,
+näet kalenterin alapuolella päivämäärän ja tekstin ”<em>3 suoritusta</em>”.</p>
+</div><div class="guide-links">
+      <a href="#guide-completion-data" aria-label="Suora linkki – Mitä suorituksesta tallennetaan?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-completion-data" lang="en" hreflang="en" aria-describedby="guide-completion-data">In English</a><button hidden type="button" data-print="guide-completion-data" aria-label="Tulosta aihe – Mitä suorituksesta tallennetaan?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-routine-calendar"><h3>Katso yhden rutiinin suoritukset kalenterista</h3></summary>
+      <div class="guide-body" data-text><p>Voit avata rutiinin oman kalenterin joko rutiinin aloitussivulta tai
+kaikkien rutiinien yhteisestä kalenterista.</p>
+<p><a href="#guide-combined-calendar"><strong>Katso kaikkien rutiinien suoritukset samasta kalenterista</strong></a></p>
+<ol>
+<li>
+<p>Valitse etusivulta rutiini, jonka suorituksia haluat katsoa.</p>
+<p><a href="#guide-paused-history"><strong>Miten avaan kesken jääneen rutiinin suoritushistorian?</strong></a></p>
+</li>
+<li>
+<p>Valitse <strong>Suoritushistoria</strong>. Jos rutiinilla on tallennettuja suorituksia,
+painikkeessa näkyy myös teksti <strong>Tallennettuja suorituksia</strong>.</p>
+<p>Kun avaat suoritushistorian rutiinin aloitussivulta, näet kuluvan
+kuukauden kalenterin. Tämä päivä on valmiiksi valittuna.</p>
+</li>
+<li>
+<p>Voit valita kalenterista myös jonkin muun päivän.</p>
+</li>
+</ol>
+<p>Kalenterin alapuolella näet, mikä päivä on valittuna ja montako suoritusta
+sille päivälle on kirjattu.</p>
+<p>Jos kirjattuja suorituksia ei ole, näet lukumäärän sijasta tekstin
+”<em>Tälle päivälle ei ole kirjattu suorituksia.</em>”</p>
+<p><strong>Mitä päivän numeron alla oleva piste tarkoittaa?</strong></p>
+<p>Piste tarkoittaa, että kyseiselle päivälle on kirjattu vähintään yksi
+suoritus.</p>
+<p>Tässä esimerkissä <em>Koiran ulkoilutus</em> -rutiinista on kirjattu lauantaille
+kolme suoritusta.</p>
+<p>Lauantain kohdalla on silti vain yksi piste. Kun valitset lauantain, näet
+kalenterin alapuolella tekstin ”<em>3 suoritusta</em>”.</p>
+<p><strong>Miten näen aikaisempien kuukausien suoritukset?</strong></p>
+<p>Kalenterin yläreunassa on kaksi nuolipainiketta. Niiden välissä näkyvät
+kuukauden nimi ja vuosiluku.</p>
+<ul>
+<li>Vasemmalle osoittava nuoli vie edelliseen kuukauteen.</li>
+<li>Oikealle osoittava nuoli vie seuraavaan kuukauteen.</li>
+</ul>
+<p>Voit selata kalenteria taaksepäin siihen kuukauteen asti, jolta rutiinin
+vanhin säilynyt suoritus on peräisin. Eteenpäin voit selata kuluvaan
+kuukauteen asti.</p>
+<p>Kun katselet aikaisempaa kuukautta, voit palata suoraan tähän päivään
+valitsemalla <strong>Tänään</strong>.</p>
+</div><div class="guide-links">
+      <a href="#guide-routine-calendar" aria-label="Suora linkki – Katso yhden rutiinin suoritukset kalenterista">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-routine-calendar" lang="en" hreflang="en" aria-describedby="guide-routine-calendar">In English</a><button hidden type="button" data-print="guide-routine-calendar" aria-label="Tulosta aihe – Katso yhden rutiinin suoritukset kalenterista">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-calendar-counts"><h3>Mitä luvut yhden rutiinin kalenterin yläpuolella tarkoittavat?</h3></summary>
+      <div class="guide-body" data-text><p>Kun katsot <a href="#guide-routine-calendar"><strong>yhden rutiinin kalenteria</strong></a>,
+näet kuukauden nimen ja vuosiluvun alapuolella, montako suoritusta
+rutiinista on kirjattu kyseiselle kuukaudelle.</p>
+<p>Jos rutiinilla on tallennettuja suorituksia, näet myös, kuinka monena
+päivänä peräkkäin rutiinista on kirjattu vähintään yksi suoritus.</p>
+<p><strong>Esimerkki suoritusten ja niiden peräkkäisten kirjauspäivien laskemisesta</strong></p>
+<p>Tässä esimerkissä on kuukauden toinen sunnuntai. Otit eilen aamulla
+<em>Koiran ulkoilutus</em> -rutiinin suoritusten tallennuksen käyttöön ensimmäistä
+kertaa.</p>
+<p>Ulkoilutit koiran eilen kolme kertaa, ja kaikki kolme suoritusta kirjattiin
+lauantaille.</p>
+<p>Kun avaat rutiinin kalenterin ennen sunnuntain ensimmäistä ulkoilutusta,
+näet seuraavat tiedot.</p>
+<blockquote>
+<p><strong>3 suoritusta</strong></p>
+<p>Peräkkäisiä kirjattuja päiviä nyt · 1 päivä</p>
+</blockquote>
+<p>Kun sunnuntain ensimmäinen ulkoilutus on kirjattu, luvut muuttuvat näin.</p>
+<blockquote>
+<p><strong>4 suoritusta</strong></p>
+<p>Peräkkäisiä kirjattuja päiviä nyt · 2 päivää</p>
+</blockquote>
+<p>Jos ulkoilutat koiran sunnuntaina vielä kahdesti ja molemmat lenkit
+kirjataan, suoritusten määrä kasvaa kuuteen. Peräkkäisiä kirjattuja päiviä
+on edelleen kaksi.</p>
+<p><strong>Milloin peräkkäisten kirjauspäivien laskeminen alkaa alusta?</strong></p>
+<p>Jos maanantaille ei kirjata yhtään suoritusta, peräkkäisten kirjauspäivien
+määrä pysyy kahdessa maanantain loppuun asti.</p>
+<p>Jos tiistaille ei ole vielä kirjattu yhtään suoritusta, näet rutiinin
+kalenterissa tekstin ”<em>Ei peräkkäisiä kirjattuja päiviä tällä hetkellä.</em>”</p>
+<p>Kun tiistaille kirjataan ensimmäinen suoritus, päivien laskeminen alkaa
+uudelleen yhdestä ja kalenterissa näkyy teksti ”<em>Peräkkäisiä kirjattuja
+päiviä nyt · 1 päivä</em>”.</p>
+<p><strong>Mitä kalenterin luvut kertovat, kun selaan aikaisempia kuukausia?</strong></p>
+<p>Näet, montako suoritusta rutiinista on kirjattu valitsemallesi kuukaudelle.
+Peräkkäisten kirjauspäivien määrä kertoo kuitenkin aina tämänhetkisen
+tilanteen.</p>
+<p><strong>Miksi kirjauspäivien määrän edessä lukee joskus ”Vähintään”?</strong></p>
+<p>Tässä esimerkissä otit rutiinin suoritusten tallennuksen käyttöön neljä
+kuukautta sitten ja valitsit säilytysajaksi 90 päivää. Viimeisten 90 päivän
+aikana rutiinista on kirjattu ainakin yksi suoritus joka päivä, myös tänään.
+Rutiinin kalenterissa lukee ”<em>Peräkkäisiä kirjattuja päiviä nyt · Vähintään
+90 päivää</em>”.</p>
+<p>Sana ”Vähintään” kertoo, että peräkkäisiä kirjauspäiviä voi olla enemmän
+kuin 90. Sovellus ei voi enää laskea niiden tarkkaa määrää, koska vanhempien
+suoritusten säilytysaika on päättynyt.</p>
+</div><div class="guide-links">
+      <a href="#guide-calendar-counts" aria-label="Suora linkki – Mitä luvut yhden rutiinin kalenterin yläpuolella tarkoittavat?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-calendar-counts" lang="en" hreflang="en" aria-describedby="guide-calendar-counts">In English</a><button hidden type="button" data-print="guide-calendar-counts" aria-label="Tulosta aihe – Mitä luvut yhden rutiinin kalenterin yläpuolella tarkoittavat?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-combined-calendar"><h3>Katso kaikkien rutiinien suoritukset samasta kalenterista</h3></summary>
+      <div class="guide-body" data-text><p>Yhteisestä kalenterista voit tarkistaa, montako suoritusta kustakin
+rutiinista on kirjattu valitsemallesi päivälle.</p>
+<ol>
+<li>
+<p>Valitse etusivun yläreunasta painike, jossa on kello ja sitä kiertävä
+nuoli. Se on ensimmäinen painike myös silloin, kun kynäpainiketta ei näy.
+TalkBack lukee painikkeen nimen <strong>Avaa suoritushistoria</strong>.</p>
+<p>Kaikkien rutiinien yhteinen kalenteri avautuu. Kuukauden nimen ja
+vuosiluvun alapuolella näet, kuinka monesta eri rutiinista kuukaudelle
+on kirjattu suorituksia ja montako suoritusta on yhteensä. Jos valitulle
+kuukaudelle ei ole kirjattu yhtään suoritusta, lukujen tilalla on teksti
+”<em>Ei tallennettuja suorituksia</em>”.</p>
+</li>
+<li>
+<p>Valitse kalenterista päivä, jonka suorituksia haluat katsoa.</p>
+</li>
+</ol>
+<p>Valitsemasi päivän tiedot avautuvat omalle sivulleen. Jos valitset päivän,
+jonka numeron alla ei ole pistettä, sivulla lukee ”<em>Tälle päivälle ei ole
+kirjattu suorituksia.</em>”</p>
+<p><strong>Esimerkki kahden rutiinin suorituksista samana päivänä</strong></p>
+<p>Valitset kalenterista viime lauantain. Päivämäärän alapuolella näet
+seuraavat tiedot.</p>
+<blockquote>
+<p><strong>2 eri rutiinia · yhteensä 4 suoritusta</strong></p>
+<p>Koiran ulkoilutus · 3</p>
+<p>Liinavaatteiden vaihto ilman päiväpeitettä · 1</p>
+</blockquote>
+<p>Rutiinit ovat aakkosjärjestyksessä. Nimen jäljessä oleva luku kertoo,
+montako suoritusta rutiinista on kirjattu valitsemallesi päivälle.</p>
+<p><strong>Miten pääsen valitsemani päivän tiedoista yhden rutiinin suoritushistoriaan?</strong></p>
+<p>Jos rivillä lukee <strong>Tarkista nimet</strong>, valitse rivi ja
+<a href="#guide-duplicate-routine-names"><strong>korjaa nimet</strong></a>. Suoritukset
+säilyvät kalenterissa. Avaa sen jälkeen sama päivä uudelleen.</p>
+<p>Voit avata suoritushistorian valitsemalla alleviivatun rutiinin nimen.</p>
+<ol>
+<li>
+<p>Valitse luettelosta haluamasi rutiini. Voit painaa sen riviä mistä
+kohdasta tahansa.</p>
+<p>Jos valitset lauantain luettelosta esimerkiksi <strong>Koiran ulkoilutus</strong>
+-rutiinin, sen oma kalenteri avautuu. Lauantai on valmiiksi valittuna,
+ja kalenterin alapuolella lukee ”<em>3 suoritusta</em>”.</p>
+</li>
+<li>
+<p>Jos haluat palata saman päivän suoritusten luetteloon, valitse <strong>Takaisin</strong>.</p>
+</li>
+<li>
+<p>Luettelosta pääset kaikkien rutiinien yhteiseen kalenteriin
+valitsemalla uudelleen <strong>Takaisin</strong>.</p>
+</li>
+</ol>
+</div><div class="guide-links">
+      <a href="#guide-combined-calendar" aria-label="Suora linkki – Katso kaikkien rutiinien suoritukset samasta kalenterista">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-combined-calendar" lang="en" hreflang="en" aria-describedby="guide-combined-calendar">In English</a><button hidden type="button" data-print="guide-combined-calendar" aria-label="Tulosta aihe – Katso kaikkien rutiinien suoritukset samasta kalenterista">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-paused-history"><h3>Miten avaan kesken jääneen rutiinin suoritushistorian?</h3></summary>
+      <div class="guide-body" data-text><p>Kun rutiini on kesken, et pääse sen aloitussivulle suoraan etusivulta.</p>
+<p>Voit kuitenkin avata rutiinin suoritushistorian yhteisestä kalenterista.
+Siihen riittää, että kalenterissa näkyy yksikin tämän rutiinin suoritus.
+Suoritus voi olla miltä kuukaudelta tahansa. Jatkamiskohta ja askelmerkinnät
+säilyvät.</p>
+<ol>
+<li>
+<p>Valitse etusivun yläreunasta painike, jossa on kello ja sitä kiertävä
+nuoli. Se on ensimmäinen painike myös silloin, kun kynäpainiketta ei näy.
+TalkBack lukee painikkeen nimen <strong>Avaa suoritushistoria</strong>.</p>
+</li>
+<li>
+<p>Valitse yhteisestä kalenterista päivä, jolle on kirjattu etsimäsi rutiinin
+suoritus.</p>
+<p>Jos et muista päivämäärää, kokeile päivää, jonka numeron alla on piste.
+Näet luettelon rutiineista, joista on kirjattu suorituksia valitsemallesi
+päivälle.</p>
+<p>Jos etsimääsi rutiinia ei ole luettelossa, valitse <strong>Takaisin</strong> ja
+kokeile toista päivää. Voit vaihtaa kuukautta kalenterin yläreunassa
+olevilla nuolipainikkeilla.</p>
+<p>Jos rivillä lukee <strong>Tarkista nimet</strong>, valitse rivi ja
+<a href="#guide-duplicate-routine-names"><strong>korjaa nimet</strong></a>.
+Palaa sitten saman päivän luetteloon. Jatkamiskohta säilyy.</p>
+</li>
+<li>
+<p>Valitse luettelosta etsimäsi rutiini. Voit painaa sen riviä mistä
+kohdasta tahansa. Rutiinin oma suoritushistoria avautuu. Kalenterissa
+on valmiiksi valittuna sama päivä kuin yhteisessä kalenterissa.</p>
+</li>
+</ol>
+<p><strong>Entä jos yhteisessä kalenterissa ei näy yhtäkään etsimäni rutiinin
+suoritusta?</strong></p>
+<p>Silloin et pääse rutiinin suoritushistoriaan kesken suorituksen. Kun olet
+tehnyt rutiinin loppuun, pääset taas sen aloitussivulle valitsemalla
+rutiinin etusivulta.</p>
+<p>Voit jatkaa rutiinia siitä, mihin jäit. Jos suoritusten tallennus on pois
+päältä rutiinin päättyessä, suoritusta ei kirjata historiaan eikä sitä voi
+lisätä sinne jälkikäteen.</p>
+<p>Voit <a href="#guide-enable-recording"><strong>ottaa tallennuksen käyttöön</strong></a>
+seuraavia suorituksia varten.</p>
+</div><div class="guide-links">
+      <a href="#guide-paused-history" aria-label="Suora linkki – Miten avaan kesken jääneen rutiinin suoritushistorian?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-paused-history" lang="en" hreflang="en" aria-describedby="guide-paused-history">In English</a><button hidden type="button" data-print="guide-paused-history" aria-label="Tulosta aihe – Miten avaan kesken jääneen rutiinin suoritushistorian?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-completion-states"><h3>Mitä eroa on keskeneräisellä, kirjaamista odottavalla ja kirjatulla suorituksella?</h3></summary>
+      <div class="guide-body" data-text><p>Tässä esimerkissä olet ottanut suoritusten tallennuksen käyttöön
+<em>Koiran ulkoilutus</em> -rutiinille.</p>
+<p><strong>Keskeneräinen suoritus</strong></p>
+<p>Olet aloittanut rutiinin, mutta et ole tehnyt sitä loppuun.</p>
+<p>Lauantaina keskeytät <em>Koiran ulkoilutus</em> -rutiinin toisessa askeleessa ja
+palaat etusivulle. Rutiinin nimen yläpuolella lukee <strong>Keskeneräinen suoritus</strong>.</p>
+<p>Kun haluat jatkaa siitä, mihin jäit, valitse <strong>Jatka askeleesta 2</strong>.</p>
+<p><strong>Kirjaamista odottava suoritus</strong></p>
+<p>Myöhemmin samana lauantaina jatkat rutiinia ja teet sen loppuun.</p>
+<p>Sovellus yrittää kirjata suorituksen historiaan. Jos kirjaaminen ei
+onnistu, saatat nähdä seuraavan ilmoituksen.</p>
+<blockquote>
+<p>”<em>Suorituksen kirjaaminen historiaan ei nyt onnistunut.</em><br />
+<em>Suorituksen tiedot säilyvät säilytysajan loppuun asti. Voit yrittää
+kirjaamista myöhemmin.</em>”</p>
+</blockquote>
+<p>Valitset <strong>Jätä odottamaan ja siirry etusivulle</strong>.</p>
+<p>Sinun ei tarvitse tehdä rutiinia uudelleen.</p>
+<p>Jos et halua kirjata suoritusta historiaan, katso kohta
+<a href="#guide-delete-pending-completions"><strong>Poista kirjaamista odottavia suorituksia</strong></a>.</p>
+<p>Sunnuntaina yrität kirjaamista uudelleen. Esimerkissä lauantain ulkoilutus
+on ainoa kirjaamista odottava suoritus.</p>
+<ol>
+<li>Valitse etusivulta <strong>Kirjaamista odottavat suoritukset (1)</strong>.</li>
+<li>Tarkista, että rutiinin nimi on <em>Koiran ulkoilutus</em> ja että kohdassa
+<strong>Suorituspäivä</strong> näkyy lauantain päivämäärä.</li>
+<li>Valitse <strong>Yritä kirjata suoritus</strong>.</li>
+</ol>
+<p><a href="#guide-troubleshooting-tips"><strong>Mitä voin itse kokeilla, jos ongelma toistuu?</strong></a></p>
+<p><strong>Kirjattu suoritus</strong></p>
+<p>Tässä esimerkissä kirjaaminen onnistuu toisella yrityksellä. Näet seuraavan
+ilmoituksen.</p>
+<blockquote>
+<p>”<em>Suoritus on nyt kirjattu historiaan.</em>”</p>
+</blockquote>
+<p>Suoritus näkyy nyt sekä <em>Koiran ulkoilutus</em> -rutiinin omassa kalenterissa
+että kaikkien rutiinien yhteisessä kalenterissa.</p>
+<p>Vaikka kirjaaminen onnistui vasta sunnuntaina, löydät suorituksen
+kummastakin kalenterista lauantain kohdalta.</p>
+<p><strong>Molemmissa kalentereissa lasketaan mukaan vain historiaan kirjatut
+suoritukset.</strong></p>
+</div><div class="guide-links">
+      <a href="#guide-completion-states" aria-label="Suora linkki – Mitä eroa on keskeneräisellä, kirjaamista odottavalla ja kirjatulla suorituksella?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-completion-states" lang="en" hreflang="en" aria-describedby="guide-completion-states">In English</a><button hidden type="button" data-print="guide-completion-states" aria-label="Tulosta aihe – Mitä eroa on keskeneräisellä, kirjaamista odottavalla ja kirjatulla suorituksella?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-retention-period"><h3>Kuinka kauan sovellus säilyttää tiedot suorituksistani?</h3></summary>
+      <div class="guide-body" data-text><p>Voit valita jokaiselle rutiinille erikseen, kuinka kauan sovellus säilyttää
+tiedot sen suorituksista.</p>
+<p><strong>Säilytysajan vaihtoehdot</strong></p>
+<ul>
+<li><strong>30 päivää</strong></li>
+<li><strong>90 päivää</strong></li>
+<li><strong>1 vuosi (365 päivää)</strong></li>
+<li><strong>Kunnes poistan historian</strong></li>
+</ul>
+<p>Suorituspäivä on ensimmäinen säilytyspäivä.</p>
+<p><strong>Esimerkki 90 päivän säilytysajasta</strong></p>
+<p>Olet valinnut <em>Koiran ulkoilutus</em> -rutiinin suoritusten säilytysajaksi
+90 päivää.</p>
+<p>Lauantaina 12.12.2026 ulkoilutat koiran kolme kertaa, ja kaikki kolme
+suoritusta kirjataan samalle päivälle.</p>
+<ul>
+<li><strong>12.12.2026</strong> on kaikkien kolmen suorituksen ensimmäinen säilytyspäivä.</li>
+<li><strong>11.3.2027</strong> on 90. ja viimeinen säilytyspäivä.</li>
+<li><strong>12.3.2027</strong> on ensimmäinen päivä, jolloin nämä kolme lauantain
+suoritusta eivät enää näy suoritushistoriassa.</li>
+</ul>
+<p>Vaikka suoritukset eivät enää näy suoritushistoriassa, niiden tiedot voivat
+säilyä laitteella vielä jonkin aikaa. Sovellus poistaa tiedot automaattisesti,
+joten sinun ei tarvitse poistaa niitä itse.</p>
+<p><strong>Koskeeko säilytysaika myös kirjaamista odottavia suorituksia?</strong></p>
+<p>Kyllä koskee. Säilytysaika lasketaan aina alkuperäisestä suorituspäivästä.</p>
+<p>Jos esimerkiksi lauantain ulkoilutuksen kirjaaminen onnistuu vasta
+sunnuntaina, lauantai on silti ensimmäinen säilytyspäivä.</p>
+<p>Voit yrittää kirjata odottavan suorituksen historiaan vielä säilytysajan
+viimeisenä päivänä.</p>
+<p>Jos kirjaaminen ei onnistu ennen säilytysajan päättymistä, suoritus
+vanhenee eikä sitä voi enää kirjata historiaan.</p>
+<p><strong>Mistä näen valitsemani säilytysajan?</strong></p>
+<ol>
+<li>
+<p>Valitse etusivulta rutiini, jonka suoritusten säilytysajan haluat
+tarkistaa.</p>
+<p>Jos rutiini on kesken, voit avata sen suoritushistorian yhteisestä
+kalenterista. Siihen riittää, että kalenterissa näkyy yksikin tämän
+rutiinin aikaisempi suoritus.</p>
+<p>Kun avaat suoritushistorian tätä kautta, voit ohittaa kohdan 2. Näet
+säilytysajan rutiinin oman kalenterin alapuolella.</p>
+<p><a href="#guide-paused-history"><strong>Miten avaan kesken jääneen rutiinin suoritushistorian?</strong></a></p>
+</li>
+<li>
+<p>Valitse rutiinin aloitussivulta <strong>Suoritushistoria</strong>.</p>
+</li>
+</ol>
+<p>Kun rutiinilla on kirjattuja suorituksia, näet sen oman kalenterin
+alapuolella esimerkiksi seuraavat tiedot.</p>
+<blockquote>
+<p>Vanhin merkintä 12.12.2026 · Säilytysaika 90 päivää</p>
+</blockquote>
+<p>Jos suoritusten tallennus on käytössä ja muokkaus on sallittu, näet
+säilytysajan silloinkin, kun rutiinilla ei ole yhtään kirjattua suoritusta.</p>
+<p><strong>Entä jos haluan säilyttää rutiinin kaikki suoritukset?</strong></p>
+<p>Valitse säilytysajaksi <strong>Kunnes poistan historian</strong>. Suoritukset eivät
+silloin vanhene automaattisesti.</p>
+<p>Jos haluat säilyttää myös aiemmat suoritukset, muuta säilytysaikaa ennen
+kuin ne vanhenevat. Jo vanhentuneita suorituksia et saa takaisin.</p>
+<p><a href="#guide-change-retention"><strong>Muuta suoritusten säilytysaikaa</strong></a></p>
+</div><div class="guide-links">
+      <a href="#guide-retention-period" aria-label="Suora linkki – Kuinka kauan sovellus säilyttää tiedot suorituksistani?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-retention-period" lang="en" hreflang="en" aria-describedby="guide-retention-period">In English</a><button hidden type="button" data-print="guide-retention-period" aria-label="Tulosta aihe – Kuinka kauan sovellus säilyttää tiedot suorituksistani?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-change-retention"><h3>Muuta suoritusten säilytysaikaa</h3></summary>
+      <div class="guide-body" data-text><p>Voit valita jokaiselle rutiinille oman säilytysajan.</p>
+<p>Voit muuttaa säilytysaikaa vain, jos muokkaus on sallittu.
+Katso tarvittaessa kohta <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>.</p>
+<p>Jos suoritusten tallennus on pois päältä, et näe <strong>Vaihda säilytysaikaa</strong>
+-painiketta. Voit valita uuden säilytysajan, kun
+<a href="#guide-enable-recording"><strong>otat tallennuksen uudelleen käyttöön</strong></a>.</p>
+<ol>
+<li>
+<p>Valitse etusivulta rutiini, jonka suoritusten säilytysaikaa haluat
+muuttaa.</p>
+<p>Jos rutiini on kesken, voit avata sen suoritushistorian yhteisestä
+kalenterista. Siihen riittää, että kalenterissa näkyy yksikin tämän
+rutiinin aikaisempi suoritus.</p>
+<p>Kun avaat suoritushistorian tätä kautta, jatka tämän ohjeen kohdasta 3.</p>
+<p><a href="#guide-paused-history"><strong>Miten avaan kesken jääneen rutiinin suoritushistorian?</strong></a></p>
+</li>
+<li>
+<p>Valitse rutiinin aloitussivulta <strong>Suoritushistoria</strong>.</p>
+</li>
+<li>
+<p>Valitse kalenterin alapuolelta <strong>Vaihda säilytysaikaa</strong>. Vieritä sivua
+tarvittaessa alaspäin.</p>
+</li>
+<li>
+<p>Sovellus kysyy ”<em>Kuinka kauan tämän rutiinin suorituksia säilytetään?</em>”</p>
+<p>Nykyinen säilytysaika on valmiiksi valittuna.</p>
+<p>Valitse uusi säilytysaika.</p>
+<ul>
+<li><strong>30 päivää</strong></li>
+<li><strong>90 päivää</strong></li>
+<li><strong>1 vuosi (365 päivää)</strong></li>
+<li><strong>Kunnes poistan historian</strong></li>
+</ul>
+</li>
+<li>
+<p>Valitse <strong>Tallenna</strong>.</p>
+<p>Jos säilytysajan lyhentäminen poistaisi suorituksia, sovellus kertoo
+niiden lukumäärän ja pyytää sinulta vahvistuksen.</p>
+<p><strong>Poistamista ei voi perua.</strong></p>
+<ul>
+<li>Jos haluat säilyttää suoritukset, valitse <strong>Peruuta</strong>. Säilytysaika
+pysyy ennallaan.</li>
+<li>Jos hyväksyt poistamisen, valitse <strong>Lyhennä aikaa ja poista suorituksia</strong>.</li>
+</ul>
+</li>
+</ol>
+<p>Kun sovellus on tallentanut muutoksen, palaat rutiinin suoritushistoriaan.
+Näet uuden säilytysajan kalenterin alapuolella.</p>
+<p><strong>Esimerkki säilytysajan pidentämisestä</strong></p>
+<p><em>Koiran ulkoilutus</em> -rutiinin suorituksia säilytetään 90 päivää.</p>
+<p>Tammikuussa 2027 pidennät säilytysajan 365 päivään, ennen kuin joulukuun
+suoritukset vanhenevat.</p>
+<p>Näin voit vielä syksyllä 2027 tarkistaa kalenterista, kuinka monta
+ulkoilutusta joulukuulle 2026 on kirjattu.</p>
+<p>Uusi säilytysaika koskee myös aiemmin kirjattuja ja
+<a href="#guide-completion-states"><strong>kirjaamista odottavia suorituksia</strong></a>.</p>
+<p>Säilytysaika lasketaan edelleen alkuperäisestä suorituspäivästä.</p>
+<p><strong>Säilytysajan pidentäminen ei palauta vanhentuneita suorituksia.</strong></p>
+<p><strong>Mitä tapahtuu, jos lyhennän säilytysaikaa?</strong></p>
+<p>On 11.1.2027. <em>Koiran ulkoilutus</em> -rutiinin suorituksia säilytetään vuoden
+ajan.</p>
+<p>Valitset uudeksi säilytysajaksi 30 päivää.</p>
+<p>Näihin 30 päivään lasketaan kuluva päivä eli 11.1.2027 ja sitä edeltävät
+29 päivää.</p>
+<ul>
+<li>Sunnuntai <strong>13.12.2026</strong> kuuluu vielä mukaan.</li>
+<li>Sitä edeltävä lauantai <strong>12.12.2026</strong> jää jakson ulkopuolelle.</li>
+</ul>
+<p>Lauantaille on kirjattu kolme koiran ulkoilutusta.</p>
+<p>Sovellus kertoo, montako suoritusta poistuisi.<br />
+Jos myös kirjaamista odottavia suorituksia poistuisi, näet niiden
+lukumäärän erikseen.</p>
+<p>Sovellus pyytää sinulta vahvistuksen.<br />
+Jos vahvistat muutoksen, kaikki kolme lauantaille kirjattua suoritusta
+poistuvat pysyvästi.</p>
+<p>Jos yhtään suoritusta ei poistu, sovellus ottaa uuden säilytysajan
+käyttöön kysymättä vahvistusta.</p>
+</div><div class="guide-links">
+      <a href="#guide-change-retention" aria-label="Suora linkki – Muuta suoritusten säilytysaikaa">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-change-retention" lang="en" hreflang="en" aria-describedby="guide-change-retention">In English</a><button hidden type="button" data-print="guide-change-retention" aria-label="Tulosta aihe – Muuta suoritusten säilytysaikaa">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-disable-recording"><h3>Kytke suoritusten tallennus pois päältä</h3></summary>
+      <div class="guide-body" data-text><p>Voit edelleen käyttää rutiinia, vaikka kytket suoritusten tallennuksen pois
+päältä. Voit itse valita, säilytätkö vai poistatko tiedot aiemmista
+suorituksista.</p>
+<p>Kun teet rutiinin loppuun, sovellus tarkistaa, onko suoritusten tallennus
+käytössä. Jos tallennus on pois päältä, sovellus ei kirjaa suoritusta
+historiaan.</p>
+<p>Voit kytkeä tallennuksen pois päältä vain, jos muokkaus on sallittu.
+Katso tarvittaessa kohta <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>.</p>
+<p><strong>Tarkista säilytysaika ennen kuin kytket tallennuksen pois päältä</strong></p>
+<p>Näet valitsemasi säilytysajan rutiinin suoritushistoriassa kalenterin
+alapuolella.</p>
+<p>Kun kytket tallennuksen pois päältä, säilytysaika pysyy ennallaan. Jos
+säilytysaika on 30 päivää, 90 päivää tai yksi vuosi, <strong>sovellus poistaa
+suoritukset automaattisesti sitä mukaa kuin ne vanhenevat.</strong></p>
+<p>Tämä koskee sekä kirjattuja että kirjaamista odottavia suorituksia.</p>
+<p><strong>Vaihda säilytysaikaa</strong> -painike katoaa, kun tallennus kytketään pois
+päältä.</p>
+<p>Jos haluat estää suoritusten automaattisen poistamisen, valitse ensin
+säilytysajaksi <strong>Kunnes poistan historian</strong>.</p>
+<p><a href="#guide-change-retention"><strong>Muuta suoritusten säilytysaikaa</strong></a></p>
+<p>Jos olet jo rutiinin suoritushistoriassa, voit siirtyä suoraan kohtaan 3.</p>
+<ol>
+<li>
+<p>Valitse etusivulta rutiini, jonka suorituksia et enää halua tallentaa.</p>
+<p>Jos rutiini on kesken, voit avata sen suoritushistorian yhteisestä
+kalenterista. Siihen riittää, että kalenterissa näkyy yksikin tämän
+rutiinin aikaisempi suoritus.</p>
+<p><a href="#guide-paused-history"><strong>Miten avaan kesken jääneen rutiinin suoritushistorian?</strong></a></p>
+</li>
+<li>
+<p>Valitse rutiinin aloitussivulta <strong>Suoritushistoria</strong>.</p>
+</li>
+<li>
+<p>Valitse kalenterin alapuolelta <strong>Kytke tallennus pois</strong>. Vieritä sivua
+tarvittaessa alaspäin.</p>
+</li>
+</ol>
+<p>Tarkista, että näet tekstin ”<em>Tässä rutiinissa tallennus on pois päältä.</em>”</p>
+<p>Jos rutiinilla on kirjattuja tai kirjaamista odottavia suorituksia, näet
+seuraavan kysymyksen.</p>
+<blockquote>
+<p>”<em>Poistetaanko tämän rutiinin historia?</em>”</p>
+</blockquote>
+<p>Jos haluat säilyttää aikaisemmat suoritukset, valitse <strong>Säilytä historia</strong>.</p>
+<p>Kirjatut suoritukset näkyvät edelleen kalenterissa. Myös kirjaamista
+odottavat suoritukset säilyvät.</p>
+<p><strong>Entä jos valitsen ”Poista historia”?</strong></p>
+<p>Tämän rutiinin kaikki kirjatut ja kirjaamista odottavat suoritukset
+poistuvat pysyvästi tältä laitteelta. Itse rutiini säilyy ennallaan.</p>
+<p><strong>Poistamista ei voi perua.</strong></p>
+<p>Tallennus pysyy pois päältä riippumatta siitä, säilytätkö vai poistatko
+historian.</p>
+<p><strong>Mitä teen, jos saan virheilmoituksen?</strong></p>
+<ul>
+<li>
+<p>”<em>Ei voitu varmistaa, kytkettiinkö tallennus pois.</em>”<br />
+Valitse <strong>Tarkista tallennuksen tila</strong>. Tarkistaminen ei muuta
+tallennuksen tilaa.</p>
+</li>
+<li>
+<p>”<em>Tallennusta ei voitu kytkeä pois. Tallennus on edelleen päällä.</em>”<br />
+Valitse <strong>Yritä uudelleen</strong>.</p>
+</li>
+</ul>
+<p>Kummassakin tilanteessa voit myös valita <strong>Palaa suoritushistoriaan</strong>.</p>
+<p><a href="#guide-troubleshooting-tips"><strong>Mitä voin itse kokeilla, jos ongelma toistuu?</strong></a></p>
+<p><strong>Voinko ottaa tallennuksen myöhemmin uudelleen käyttöön?</strong></p>
+<p>Kyllä. Katso kohta <a href="#guide-enable-recording"><strong>Ota suoritusten tallennus käyttöön</strong></a>.</p>
+<p>Sovellus ehdottaa säilytysaikaa, jonka viimeksi valitsit tälle rutiinille.</p>
+<p>Jos tallennus oli pois päältä rutiinin päättyessä, suoritusta ei voi lisätä
+historiaan jälkikäteen.</p>
+</div><div class="guide-links">
+      <a href="#guide-disable-recording" aria-label="Suora linkki – Kytke suoritusten tallennus pois päältä">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-disable-recording" lang="en" hreflang="en" aria-describedby="guide-disable-recording">In English</a><button hidden type="button" data-print="guide-disable-recording" aria-label="Tulosta aihe – Kytke suoritusten tallennus pois päältä">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-delete-pending-completions"><h3>Poista kirjaamista odottavia suorituksia</h3></summary>
+      <div class="guide-body" data-text><p>Voit poistaa kaikki kirjaamista odottavat suoritukset joko yhdestä
+rutiinista tai kaikista kerralla.</p>
+<p>Itse rutiinit ja jo kirjatut suoritukset säilyvät ennallaan.</p>
+<p><strong>Voinko poistaa vain osan saman rutiinin suorituksista?</strong></p>
+<p>Et, sillä saman rutiinin kaikki kirjaamista odottavat suoritukset
+poistetaan kerralla.</p>
+<p>Tässä esimerkissä kolme suoritusta odottaa kirjaamista. Kaksi niistä on
+<em>Aamukävely</em>-rutiinista ja yksi <em>Iltakävely</em>-rutiinista.</p>
+<p>Voit poistaa molemmat <em>Aamukävelyn</em> suoritukset ja jättää <em>Iltakävelyn</em>
+suorituksen odottamaan kirjaamista.</p>
+<p>Et kuitenkaan voi poistaa vain toista <em>Aamukävelyn</em> suorituksista.</p>
+<p><strong>Poistamista ei voi perua.</strong></p>
+<p><strong>Näin poistat kirjaamista odottavia suorituksia</strong></p>
+<p>Voit poistaa suorituksia vain, jos muokkaus on sallittu. Katso
+tarvittaessa kohta <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>.</p>
+<ol>
+<li>
+<p>Valitse etusivulta <strong>Kirjaamista odottavat suoritukset</strong>. Suluissa
+näkyy odottavien suoritusten määrä.</p>
+</li>
+<li>
+<p>Valitse sivun lopusta <strong>Poista kirjaamista odottava suoritus</strong> tai
+<strong>Poista kirjaamista odottavia suorituksia</strong>. Vieritä sivua tarvittaessa
+alaspäin.</p>
+</li>
+<li>
+<p>Jos odottavia suorituksia on vain yhdestä rutiinista, sovellus pyytää
+vahvistamaan poiston. Siirry kohtaan 4.</p>
+<p>Jos odottavia suorituksia on useasta rutiinista, sovellus kysyy<br />
+”<em>Mitkä kirjaamista odottavat suoritukset poistetaan?</em>”</p>
+<ul>
+<li>Jos haluat poistaa kaikki odottavat suoritukset, valitse
+<strong>Kaikkien rutiinien</strong>.</li>
+<li>Jos haluat poistaa vain yhden rutiinin odottavat suoritukset, valitse
+<strong>Yksittäisen rutiinin</strong> ja sen jälkeen haluamasi rutiini luettelosta.</li>
+</ul>
+<p>Jos sovellus pyytää tarkistamaan nimet, <a href="#guide-duplicate-routine-names"><strong>korjaa nimet</strong></a>.
+Mitään ei poisteta. Jos haluat edelleen poistaa suorituksia, aloita
+uudelleen kohdasta 1. Tämä koskee myös valintaa <strong>Kaikkien rutiinien</strong>.</p>
+</li>
+<li>
+<p>Tarkista, kuinka monta suoritusta poistetaan.</p>
+<ul>
+<li>Jos poistat suorituksia yhdestä rutiinista, tarkista myös sen nimi.</li>
+<li>Jos poistat suorituksia useasta rutiinista, tarkista myös rutiinien
+määrä.</li>
+</ul>
+</li>
+<li>
+<p>Vahvista poistaminen valitsemalla <strong>Poista kirjaamista odottava suoritus</strong>
+tai <strong>Poista kirjaamista odottavat suoritukset</strong>. Jos haluat säilyttää
+suoritukset, valitse <strong>Älä poista</strong>.</p>
+</li>
+</ol>
+<p>Kun poistaminen onnistuu, palaat etusivulle. Siellä näkyy hetken ajan
+ilmoitus poistettujen suoritusten määrästä.</p>
+<p><strong>Mitä teen, jos poistamisessa on ongelmia?</strong></p>
+<ul>
+<li>
+<p>Jos sovellus ilmoittaa, ettei poisto onnistunut, mitään ei poistettu.</p>
+<p>Voit valita <strong>Yritä poistaa uudelleen</strong>. Sovellus ei pyydä uutta
+vahvistusta.</p>
+</li>
+<li>
+<p>”<em>Poiston tulosta ei nyt voitu varmistaa.</em>”<br />
+Valitse <strong>Tarkista poiston tulos</strong>. Tarkistaminen ei poista suorituksia.</p>
+</li>
+<li>
+<p>”<em>Kirjaamista odottavat suoritukset ovat muuttuneet. Tarkista tilanne
+etusivulta.</em>”<br />
+Valitse <strong>Siirry etusivulle</strong>. Jos suorituksia on vielä odottamassa ja
+haluat poistaa niitä, palaa kohtaan 1.</p>
+</li>
+</ul>
+<p>Myös kahdessa ensimmäisessä tilanteessa voit valita <strong>Siirry etusivulle</strong>.</p>
+</div><div class="guide-links">
+      <a href="#guide-delete-pending-completions" aria-label="Suora linkki – Poista kirjaamista odottavia suorituksia">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-delete-pending-completions" lang="en" hreflang="en" aria-describedby="guide-delete-pending-completions">In English</a><button hidden type="button" data-print="guide-delete-pending-completions" aria-label="Tulosta aihe – Poista kirjaamista odottavia suorituksia">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-delete-routine-history"><h3>Poista yhden rutiinin suoritushistoria</h3></summary>
+      <div class="guide-body" data-text><p>Voit poistaa rutiinin suoritushistorian esimerkiksi silloin, kun haluat
+aloittaa suoritusten laskemisen nollasta.</p>
+<p>Haluatko poistaa vain ne suoritukset, jotka odottavat kirjaamista?</p>
+<p>Katso silloin kohta
+<a href="#guide-delete-pending-completions"><strong>Poista kirjaamista odottavia suorituksia</strong></a>.
+Jo kirjatut suoritukset säilyvät ennallaan.</p>
+<p><strong>Mitä tapahtuu, jos poistan rutiinin suoritushistorian?</strong></p>
+<p>Tältä laitteelta poistuvat valitsemasi rutiinin</p>
+<ul>
+<li>kaikki kirjatut suoritukset</li>
+<li>kaikki kirjaamista odottavat suoritukset.</li>
+</ul>
+<p>Itse rutiini säilyy ennallaan. Jos sen suoritus on kesken, voit jatkaa
+siitä, mihin jäit.</p>
+<p>Muiden rutiinien suoritushistoria ei muutu.</p>
+<p><strong>Poistamista ei voi perua.</strong></p>
+<p><strong>Näin poistat suoritushistorian</strong></p>
+<p>Voit poistaa suoritushistorian vain, jos muokkaus on sallittu.
+Katso tarvittaessa kohta <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>.</p>
+<ol>
+<li>
+<p>Valitse etusivulta rutiini, jonka suoritushistorian haluat poistaa.</p>
+<p>Jos rutiinin tilalla näkyy <strong>Tarkista nimet</strong>, <a href="#guide-duplicate-routine-names"><strong>korjaa nimet</strong></a>
+ja valitse rutiini uudelleen. Nimen vaihtaminen säilyttää historian.</p>
+<p>Jos rutiini on kesken, voit avata sen suoritushistorian yhteisestä
+kalenterista. Siihen riittää, että kalenterissa näkyy yksikin tämän
+rutiinin aikaisempi suoritus.</p>
+<p>Kun avaat suoritushistorian tätä kautta, jatka tämän ohjeen kohdasta 3.</p>
+<p><a href="#guide-paused-history"><strong>Miten avaan kesken jääneen rutiinin suoritushistorian?</strong></a></p>
+</li>
+<li>
+<p>Valitse rutiinin aloitussivulta <strong>Suoritushistoria</strong>.</p>
+</li>
+<li>
+<p>Valitse kalenterin alapuolelta <strong>Poista tämän rutiinin historia</strong>.
+Vieritä sivua tarvittaessa alaspäin.</p>
+<p>Painike näkyy, jos rutiinilla on vähintään yksi kirjattu tai
+kirjaamista odottava suoritus.</p>
+</li>
+<li>
+<p>Sovellus kysyy ”<em>Poistetaanko tämän rutiinin historia?</em>” Tarkista
+rutiinin nimi sekä kirjattujen ja kirjaamista odottavien suoritusten
+lukumäärät.</p>
+<p>Jos et ole varma, minkä rutiinin historiaa olet poistamassa, valitse
+<strong>Säilytä historia</strong>. Mitään ei poisteta.</p>
+</li>
+<li>
+<p>Vahvista poistaminen valitsemalla <strong>Poista historia</strong>.</p>
+</li>
+</ol>
+<p>Kun poistaminen onnistuu, kalenterin yläpuolella näkyy hetken ajan ilmoitus
+”<em>Tämän rutiinin historia on poistettu.</em>”</p>
+<p><strong>Pitääkö minun ottaa suoritusten tallennus uudelleen käyttöön?</strong></p>
+<p>Ei, suoritushistorian poistaminen ei muuta tallennusasetusta.</p>
+<p><strong>Mitä teen, jos poistamisessa on ongelmia?</strong></p>
+<ul>
+<li>
+<p>”<em>Tämän rutiinin historian poisto ei onnistunut.</em>”<br />
+Voit valita <strong>Yritä poistaa uudelleen</strong>. Sovellus ei pyydä uutta
+vahvistusta.</p>
+</li>
+<li>
+<p>”<em>Ei voitu varmistaa, poistettiinko tämän rutiinin historia.</em>”<br />
+Valitse <strong>Tarkista, poistettiinko historia</strong>. Tarkistaminen ei poista
+suorituksia.</p>
+</li>
+</ul>
+<p>Kummassakin tilanteessa voit myös valita <strong>Palaa suoritushistoriaan</strong>.</p>
+<p>Kalenterin yläpuolella voi näkyä myös ilmoitus ”<em>Suoritushistoria on
+muuttunut. Tarkista tiedot ennen kuin yrität uudelleen.</em>”</p>
+<p>Tarkista, onko rutiinilla vielä kirjattuja tai kirjaamista odottavia
+suorituksia. Jos haluat poistaa ne, jatka tämän ohjeen kohdasta 3.</p>
+</div><div class="guide-links">
+      <a href="#guide-delete-routine-history" aria-label="Suora linkki – Poista yhden rutiinin suoritushistoria">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-delete-routine-history" lang="en" hreflang="en" aria-describedby="guide-delete-routine-history">In English</a><button hidden type="button" data-print="guide-delete-routine-history" aria-label="Tulosta aihe – Poista yhden rutiinin suoritushistoria">Tulosta aihe</button>
+    </div>
+    </details>
+    </details><details class="guide-section" open>
+      <summary id="guide-preferences"><h2>Esimerkkirutiinien näkyvyys, teema, kieli ja TalkBack</h2></summary>
+      <div class="guide-body" data-text></div><div class="guide-links">
+      <a href="#guide-preferences" aria-label="Suora linkki – Esimerkkirutiinien näkyvyys, teema, kieli ja TalkBack">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-preferences" lang="en" hreflang="en" aria-describedby="guide-preferences">In English</a>
+    </div><details class="guide-topic" open>
+      <summary id="guide-example-visibility"><h3>Piilota tai näytä esimerkkirutiinit</h3></summary>
+      <div class="guide-body" data-text><p>Voit valita, näkyvätkö sovelluksen mukana tulleet esimerkkirutiinit
+etusivulla.</p>
+<p>Esimerkkirutiinien piilottaminen ei poista niitä eikä niiden
+suoritushistoriaa.</p>
+<p>Kohta <strong>Etusivu</strong> näkyy asetuksissa vain, jos muokkaus on sallittu.
+Katso tarvittaessa kohta <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>.</p>
+<ol>
+<li>Valitse etusivulta <strong>Asetukset</strong> (hammasratas).</li>
+<li>Valitse <strong>Asetukset</strong>-sivulta <strong>Etusivu</strong>.</li>
+<li>Jos haluat piilottaa esimerkkirutiinit, kytke <strong>Näytä esimerkkirutiinit</strong>
+pois päältä. Jos haluat ne näkyviin, kytke asetus päälle.</li>
+<li>Palaa sovelluksen etusivulle valitsemalla <strong>Takaisin</strong> kahdesti.</li>
+</ol>
+<p><strong>Mitä omille rutiineilleni tapahtuu, jos piilotan esimerkkirutiinit?</strong></p>
+<p>Omat rutiinisi näkyvät edelleen etusivulla. Tämä koskee myös rutiineja,
+jotka olet luonut esimerkkirutiinien pohjalta.</p>
+<p>Voit <a href="#guide-copy-example"><strong>luoda oman rutiinin myös piilotetun esimerkkirutiinin pohjalta</strong></a>.</p>
+<p><strong>Miksi jokin esimerkkirutiini näkyy edelleen etusivulla?</strong></p>
+<p>Jos esimerkkirutiinin suoritus on kesken, rutiini jää näkyviin etusivulle.
+Näin voit jatkaa sitä myöhemmin.</p>
+<p>Kun teet rutiinin loppuun tai poistat keskeneräisen suorituksen, rutiini
+katoaa etusivulta.</p>
+</div><div class="guide-links">
+      <a href="#guide-example-visibility" aria-label="Suora linkki – Piilota tai näytä esimerkkirutiinit">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-example-visibility" lang="en" hreflang="en" aria-describedby="guide-example-visibility">In English</a><button hidden type="button" data-print="guide-example-visibility" aria-label="Tulosta aihe – Piilota tai näytä esimerkkirutiinit">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-theme"><h3>Vaihda sovelluksen teema</h3></summary>
+      <div class="guide-body" data-text><p>Teema vaikuttaa esimerkiksi sovelluksen taustan ja tekstin väreihin.</p>
+<p>Voit vaihtaa sovelluksen teeman myös silloin, kun muokkaus on pois päältä.</p>
+<ol>
+<li>
+<p>Valitse etusivulta <strong>Asetukset</strong> (hammasratas).</p>
+</li>
+<li>
+<p>Valitse <strong>Asetukset</strong>-sivulta <strong>Ulkoasu</strong>.</p>
+</li>
+<li>
+<p>Valitse <strong>Ulkoasu</strong>-sivun kohdasta <strong>Teema</strong> yksi seuraavista.</p>
+<ul>
+<li><strong>Seuraa laitteen teemaa</strong> – Sovellus käyttää vaaleaa tai tummaa
+teemaa laitteesi asetusten mukaan.</li>
+<li><strong>Vaalea</strong> – Sovellus käyttää aina vaaleaa teemaa.</li>
+<li><strong>Tumma</strong> – Sovellus käyttää aina tummaa teemaa.</li>
+</ul>
+</li>
+</ol>
+<p>Valintasi tallentuu automaattisesti.</p>
+<p><strong>Mitä eroa on tumman teeman tyyleillä?</strong></p>
+<p><strong>Ulkoasu</strong>-sivun kohdassa <strong>Tumman teeman tyyli</strong> on kaksi vaihtoehtoa.</p>
+<ul>
+<li><strong>Tavallinen</strong> – Tausta on tummanharmaa.</li>
+<li><strong>Täysmusta</strong> – Tausta on musta.</li>
+</ul>
+<p>Voit valita tumman teeman tyylin myös silloin, kun käytössä on vaalea
+teema. Näet valitsemasi tyylin, kun tumma teema tulee seuraavan kerran
+käyttöön.</p>
+<p>Jos haluat nähdä tyylin heti, valitse kohdasta <strong>Teema</strong> vaihtoehto
+<strong>Tumma</strong>.</p>
+<p><strong>Voiko sovelluksen teema vaihtua automaattisesti?</strong></p>
+<p>Kyllä. Valitse kohdasta <strong>Teema</strong> vaihtoehto <strong>Seuraa laitteen teemaa</strong>.</p>
+<p>Jos olet ajastanut teeman vaihtumisen laitteesi asetuksissa, sovellus
+noudattaa samaa aikataulua.</p>
+</div><div class="guide-links">
+      <a href="#guide-theme" aria-label="Suora linkki – Vaihda sovelluksen teema">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-theme" lang="en" hreflang="en" aria-describedby="guide-theme">In English</a><button hidden type="button" data-print="guide-theme" aria-label="Tulosta aihe – Vaihda sovelluksen teema">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-app-language"><h3>Vaihda sovelluksen kieli</h3></summary>
+      <div class="guide-body" data-text><p>Oletuksena sovellus seuraa laitteen kieliasetuksia. Voit kuitenkin valita
+sovellukselle oman kielen muuttamatta laitteen kieltä.</p>
+<p>Voit vaihtaa sovelluksen kielen myös silloin, kun muokkaus on pois päältä.</p>
+<p><strong>Näin vaihdat sovelluksen kielen englanniksi</strong></p>
+<ol>
+<li>
+<p>Valitse etusivulta <strong>Asetukset</strong> (hammasratas).</p>
+</li>
+<li>
+<p>Valitse <strong>Asetukset</strong>-sivulta <strong>Ulkoasu</strong>.</p>
+</li>
+<li>
+<p>Valitse <strong>Ulkoasu</strong>-sivulta <strong>Sovelluksen kieli</strong>. Vieritä sivua
+tarvittaessa alaspäin.</p>
+<p>Kielivalinta avautuu Android-version mukaan joko sovelluksessa tai
+laitteen asetuksissa.</p>
+</li>
+<li>
+<p>Valitse <strong>English</strong> tai haluamasi englannin kieliversio, esimerkiksi
+<strong>English (Finland)</strong>.</p>
+</li>
+</ol>
+<p>Jos valitset <strong>English</strong>, laite saattaa vielä kysyä, minkä maan tai
+alueen englantia haluat käyttää.</p>
+<p><strong>Miten vaihdan sovelluksen kielen englannista suomeksi?</strong></p>
+<ol>
+<li>Valitse etusivulta <strong>Settings</strong> (hammasratas).</li>
+<li>Valitse <strong>Settings</strong>-sivulta <strong>Appearance</strong>.</li>
+<li>Valitse <strong>Appearance</strong>-sivulta <strong>App language</strong>. Vieritä sivua
+tarvittaessa alaspäin.</li>
+<li>Valitse <strong>Suomi</strong>. Laitteen asetuksissa vaihtoehdon nimi voi olla
+esimerkiksi <strong>Suomi (Suomi)</strong>.</li>
+</ol>
+<p><strong>Miten saan sovelluksen seuraamaan laitteen kieltä?</strong></p>
+<p>Valitse edellä olevista ohjeista se, jossa painikkeiden nimet ovat
+samalla kielellä kuin sovelluksessasi. Avaa kielivalinta ohjeen kohtien
+1–3 mukaan.</p>
+<ul>
+<li>Jos kielivalinta avautuu sovelluksessa, valitse <strong>Laitteen kieli</strong>.
+Englanniksi vaihtoehdon nimi on <strong>Device language</strong>.</li>
+<li>Jos kielivalinta avautuu laitteen asetuksissa, valitse järjestelmän
+oletuskieli. Vaihtoehdon nimi voi olla suomeksi esimerkiksi
+<strong>Järjestelmän oletusarvo</strong> ja englanniksi <strong>System default</strong>.</li>
+</ul>
+<p><strong>Mitä omille rutiineilleni tapahtuu, jos vaihdan sovelluksen kielen?</strong></p>
+<p>Omien rutiiniesi nimet, askelohjeet ja muut kirjoittamasi tekstit säilyvät
+ennallaan. Sovellus ei käännä niitä toiselle kielelle.</p>
+<p><strong>Entä esimerkkirutiineille?</strong></p>
+<p>Kun aloitat esimerkkirutiinin, sen nimi ja askelohjeet ovat sovelluksen
+kielellä.</p>
+<p>Aloitat esimerkiksi <em>Liinavaatteiden vaihto</em> -rutiinin suomeksi. Kesken
+suorituksen vaihdat sovelluksen kielen englanniksi. Painikkeiden tekstit
+vaihtuvat samalla, mutta askelohjeet säilyvät suomenkielisinä suorituksen
+loppuun asti.</p>
+<p>Jos aloitat myöhemmin saman esimerkkirutiinin alusta ja sovelluksen kieli
+on edelleen englanti, myös askelohjeet ovat englanniksi.</p>
+</div><div class="guide-links">
+      <a href="#guide-app-language" aria-label="Suora linkki – Vaihda sovelluksen kieli">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-app-language" lang="en" hreflang="en" aria-describedby="guide-app-language">In English</a><button hidden type="button" data-print="guide-app-language" aria-label="Tulosta aihe – Vaihda sovelluksen kieli">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-talkback-language"><h3>Valitse askelohjeiden lukukieli (TalkBack)</h3></summary>
+      <div class="guide-body" data-text><p>TalkBack on Androidin ruudunlukija. Se lukee ääneen näytöllä olevia tekstejä.</p>
+<p>Voit ottaa TalkBackin käyttöön laitteesi asetuksista. Lukukielen
+valitseminen Visual Routinesissa ei kytke TalkBackia päälle.</p>
+<p>Lukukieli kertoo TalkBackille, millä kielellä sen on tarkoitus lukea ääneen
+askelohjeet, niiden tarkennukset ja kuvien kuvaukset.</p>
+<p>Voit valita lukukielen jokaiselle omalle rutiinillesi erikseen.</p>
+<p><strong>Milloin lukukieltä kannattaa vaihtaa?</strong></p>
+<p>Esimerkiksi silloin, kun käytät Visual Routinesia suomeksi mutta olet
+kirjoittanut yhden rutiinisi askelohjeet englanniksi.</p>
+<p>Rutiinin nimi on <em>Leaving home</em> (Kotoa lähtö). Sen ensimmäinen askelohje
+on <em>Take your phone with you.</em> Suomeksi se tarkoittaa ”Ota puhelin mukaan.”</p>
+<p>Jos TalkBack ääntää askelohjeen sanat väärin, kokeile valita rutiinin
+lukukieleksi <strong>Englanti</strong>.</p>
+<p><strong>Näin vaihdat askelohjeiden lukukielen</strong></p>
+<p>Voit vaihtaa lukukielen vain, jos muokkaus on sallittu.
+Katso tarvittaessa kohta <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>.</p>
+<ol>
+<li>
+<p>Valitse etusivulta <strong>Hallitse rutiineja</strong> (kynäpainike).</p>
+</li>
+<li>
+<p>Etsi luettelosta rutiini, jonka lukukielen haluat vaihtaa. Valitse
+rutiinin kohdalta kynäpainike.</p>
+<p>Esimerkiksi <em>Leaving home</em> -rutiinin kohdalla painikkeen nimi on
+<strong>Muokkaa rutiinia ”Leaving home”</strong>.</p>
+</li>
+<li>
+<p>Valitse rutiinin nimen alapuolelta <strong>Askelohjeiden lukukieli (TalkBack)</strong>.</p>
+</li>
+<li>
+<p>Valitse kieli, jolla askelohjeet on kirjoitettu. Valitse tässä
+esimerkissä <strong>Englanti (English)</strong>. Kun valikko sulkeutuu, näet
+nimen <strong>Englanti</strong>.</p>
+</li>
+<li>
+<p>Valitse <strong>Tallenna</strong>. Jos tallennus onnistuu, palaat sivulle
+<strong>Hallitse rutiineja</strong>.</p>
+</li>
+</ol>
+<p>Jos kynäpainiketta ei näy etusivulla tai rutiinin kohdalla, katso kohta
+<a href="#guide-cannot-edit"><strong>Miksi en voi muokata rutiinia?</strong></a></p>
+<p>Valitsemasi lukukieli koskee rutiinin kaikkia askelia, myös myöhemmin
+lisäämiäsi. Se koskee myös itse kirjoittamiasi kuvien kuvauksia. Jos
+käytät kuvan valmista kuvausta, saat sen valitsemallasi kielellä.</p>
+<p>Lukukielen vaihtaminen ei muuta sovelluksen kieltä eikä käännä
+rutiinin tekstejä.</p>
+<p><strong>Mitä vaihtoehto ”TalkBackin oletus” tarkoittaa?</strong></p>
+<p>Sovellus jättää lukukielen valinnan TalkBackille.</p>
+<p><strong>Entä jos TalkBack ääntää sanat edelleen väärin?</strong></p>
+<p>Kun TalkBack lukee tekstiä ääneen, se käyttää laitteen asetuksissa
+valittua puheääntä.</p>
+<p>Voit valita Visual Routinesissa lukukieleksi <strong>Englanti</strong>, vaikka
+TalkBackin käytettävissä ei olisi englanninkielistä puheääntä.</p>
+<p>Lukukielen vaihtaminen Visual Routinesissa ei asenna laitteelle uusia
+puheääniä.</p>
+<p>Tarkista laitteen puheasetuksista, mitä puheääniä TalkBack voi käyttää.</p>
+<p><strong>Voinko valita lukukielen, vaikka TalkBack ei ole käytössä?</strong></p>
+<p>Kyllä. Voit esimerkiksi valmistella rutiinin toiselle henkilölle, joka
+käyttää TalkBackia.</p>
+</div><div class="guide-links">
+      <a href="#guide-talkback-language" aria-label="Suora linkki – Valitse askelohjeiden lukukieli (TalkBack)">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-talkback-language" lang="en" hreflang="en" aria-describedby="guide-talkback-language">In English</a><button hidden type="button" data-print="guide-talkback-language" aria-label="Tulosta aihe – Valitse askelohjeiden lukukieli (TalkBack)">Tulosta aihe</button>
+    </div>
+    </details>
+    </details><details class="guide-section" open>
+      <summary id="guide-privacy"><h2>Tietosuoja, tekninen virheloki ja palaute</h2></summary>
+      <div class="guide-body" data-text></div><div class="guide-links">
+      <a href="#guide-privacy" aria-label="Suora linkki – Tietosuoja, tekninen virheloki ja palaute">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-privacy" lang="en" hreflang="en" aria-describedby="guide-privacy">In English</a>
+    </div><details class="guide-topic" open>
+      <summary id="guide-offline-use"><h3>Tarvitsenko käyttäjätilin tai verkkoyhteyden?</h3></summary>
+      <div class="guide-body" data-text><p>Et tarvitse kumpaakaan Visual Routinesin käyttämiseen.</p>
+<p>Ilman verkkoyhteyttä voit luoda, muokata ja käyttää rutiineja sekä
+tarkastella suoritushistoriaasi.</p>
+<p>Visual Routinesilla ei ole lupaa käyttää internetiä.</p>
+<p>Sovelluksessa ei ole mainoksia eikä käyttäjien seurantaa.</p>
+<p>Jos haluat <a href="#guide-feedback"><strong>lähettää palautetta sähköpostitse</strong></a>,
+laitteesi sähköpostisovellus tarvitsee verkkoyhteyden.</p>
+</div><div class="guide-links">
+      <a href="#guide-offline-use" aria-label="Suora linkki – Tarvitsenko käyttäjätilin tai verkkoyhteyden?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-offline-use" lang="en" hreflang="en" aria-describedby="guide-offline-use">In English</a><button hidden type="button" data-print="guide-offline-use" aria-label="Tulosta aihe – Tarvitsenko käyttäjätilin tai verkkoyhteyden?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-storage-and-backups"><h3>Tietojen tallennus, varmuuskopiointi ja laitteen vaihto</h3></summary>
+      <div class="guide-body" data-text><p><strong>Mihin tietoni tallennetaan?</strong></p>
+<p>Visual Routines tallentaa tietosi käyttämällesi laitteelle.</p>
+<p>Kun lisäät rutiiniin oman kuvan, sovellus tallentaa siitä kopion omaan
+tallennustilaansa. Kuva näkyy rutiinissa myös ilman verkkoyhteyttä.</p>
+<p>Alkuperäinen kuva säilyy ennallaan siellä, mistä sovellus sen kopioi.</p>
+<p>Sovellus ei lähetä kehittäjilleen rutiineja, kuvia eikä suoritushistoriaa.</p>
+<p><strong>Varmuuskopioidaanko tiedot automaattisesti pilveen?</strong></p>
+<p>Ei varmuuskopioida. Sana ”pilvi” tarkoittaa tässä laitteen ulkopuolella
+olevaa tallennustilaa, jota käytetään internetin kautta.</p>
+<p><strong>Voinko tehdä varmuuskopion itse?</strong></p>
+<p>Et voi tehdä varmuuskopiota tällä Visual Routinesin versiolla.</p>
+<p><strong>Jos vaihdan laitetta, siirtyvätkö tiedot mukana?</strong></p>
+<p>Jos käytät Androidin tiedonsiirtoa, myös Visual Routinesin tiedot voivat
+siirtyä vanhasta laitteesta uuteen. Molempien laitteiden on tuettava siirtoa.</p>
+<p>Sovellus voi siirtyä ilman tietojasi.</p>
+<p>Tarkista uudella laitteella, että omat rutiinit, kuvat ja suoritushistoria
+ovat siirtyneet. Tarkista myös, että voit jatkaa kesken jääneitä rutiineja.</p>
+<p>Tee nämä tarkistukset <strong>ennen kuin</strong> tyhjennät vanhan laitteen tai poistat
+siitä Visual Routinesin.</p>
+<p><strong>Mistä löydän tietosuojaselosteen?</strong></p>
+<ol>
+<li>Valitse etusivulta <strong>Asetukset</strong> (hammasratas).</li>
+<li>Valitse <strong>Asetukset</strong>-sivulta <strong>Tietosuoja</strong>.</li>
+</ol>
+<p>Voit lukea tietosuojaselosteen myös ilman verkkoyhteyttä.</p>
+</div><div class="guide-links">
+      <a href="#guide-storage-and-backups" aria-label="Suora linkki – Tietojen tallennus, varmuuskopiointi ja laitteen vaihto">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-storage-and-backups" lang="en" hreflang="en" aria-describedby="guide-storage-and-backups">In English</a><button hidden type="button" data-print="guide-storage-and-backups" aria-label="Tulosta aihe – Tietojen tallennus, varmuuskopiointi ja laitteen vaihto">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-error-log"><h3>Mihin teknistä virhelokia käytetään?</h3></summary>
+      <div class="guide-body" data-text><p>Jos sovellus ei toimi niin kuin pitäisi, virhelokiin tallentuneet tiedot
+voivat auttaa selvittämään syyn.</p>
+<p>Virheloki on oletuksena pois päältä. Sen käyttö on vapaaehtoista.</p>
+<p>Voit aina <a href="#guide-feedback">ilmoittaa ongelmasta omin sanoin</a> <strong>ilman lokitietoja.</strong></p>
+<p>Kun käynnistät sovelluksen ensimmäisen kerran, näkyviin voi tulla
+<strong>Tekninen virheloki</strong> -sivu. Voit silloin valita <strong>Ota virheloki käyttöön</strong>
+tai <strong>Älä ota virhelokia käyttöön</strong>.</p>
+<p>Voit ottaa virhelokin käyttöön tai poistaa sen käytöstä myöhemmin asetuksissa.</p>
+<p><strong>Mitä virhelokiin tallennetaan?</strong></p>
+<p>Tässä esimerkissä muokkaat rutiinia, mutta sovellus ei pysty tallentamaan
+muutoksia.</p>
+<p>Jos virheloki on käytössä, sovellus voi tehdä virheestä merkinnän laitteen
+Android-lokiin. Merkinnästä voi selvitä, missä vaiheessa tallennusta virhe
+ilmeni.</p>
+<p>Sovellus ei tallenna lokiin rutiinien nimiä, tekstejä eikä kuvia. Se ei
+lähetä lokitietoja minnekään.</p>
+<p><strong>Selviääkö virheen syy automaattisesti, jos otan virhelokin käyttöön?</strong></p>
+<p>Ei, lokitietoja pitää ensin tutkia. Sovelluksen kehittäjät eivät pääse
+lukemaan laitteen Android-lokia.</p>
+<p>Jos haluat lähettää lokitietoja kehittäjille, poimi Android-lokista vain
+kyseiseen virheeseen liittyvät merkinnät. Niiden löytäminen vaatii teknistä
+osaamista, joten saatat tarvita apua.</p>
+<p>Virheen syy ei aina selviä edes lokitietojen avulla.</p>
+<p><strong>Voinko ottaa virhelokin käyttöön, jos ongelma on jo ilmennyt?</strong></p>
+<p>Kyllä voit. Jos virheloki oli pois päältä virheen sattuessa, sovellus ei
+kuitenkaan voi kirjata virhettä lokiin jälkikäteen.</p>
+<p>Ongelman selvittämiseksi voi olla tarpeen toistaa samat vaiheet, kun
+virheloki on käytössä.</p>
+<p><strong>Älä kuitenkaan toista niitä, jos vaarana on tietojen menettäminen.</strong>
+Voit ilmoittaa ongelmasta omin sanoin.</p>
+<p><strong>Näin kytket virhelokin päälle tai pois päältä</strong></p>
+<p>Voit muuttaa virhelokin asetusta vain, jos muokkaus on sallittu.
+Katso tarvittaessa kohta <a href="#guide-allow-editing"><strong>Salli muokkaus</strong></a>.</p>
+<ol>
+<li>Valitse etusivulta <strong>Asetukset</strong> (hammasratas).</li>
+<li>Valitse <strong>Asetukset</strong>-sivulta <strong>Tekninen virheloki</strong>.</li>
+<li>Vieritä tarvittaessa sivun loppuun. Kytke <strong>Ota virheloki käyttöön</strong>
+-asetus päälle tai pois päältä.</li>
+</ol>
+<p>Jos kytket virhelokin pois päältä, sovellus ei enää kirjaa virheitä
+Android-lokiin. Se ei poista aiempia merkintöjä.</p>
+</div><div class="guide-links">
+      <a href="#guide-error-log" aria-label="Suora linkki – Mihin teknistä virhelokia käytetään?">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-error-log" lang="en" hreflang="en" aria-describedby="guide-error-log">In English</a><button hidden type="button" data-print="guide-error-log" aria-label="Tulosta aihe – Mihin teknistä virhelokia käytetään?">Tulosta aihe</button>
+    </div>
+    </details><details class="guide-topic" open>
+      <summary id="guide-feedback"><h3>Anna palautetta tai ilmoita virheestä</h3></summary>
+      <div class="guide-body" data-text><p>Voit lähettää Visual Routinesin kehittäjille sähköpostia, kun haluat</p>
+<ul>
+<li>ehdottaa uusia ominaisuuksia</li>
+<li>ilmoittaa virheestä</li>
+<li>antaa muuta palautetta.</li>
+</ul>
+<p><strong>Jätä aina henkilökohtaiset ja arkaluonteiset tiedot pois viestistäsi.</strong></p>
+<p>Jos lähetät viestin, vastaanottaja näkee käyttämäsi sähköpostiosoitteen.</p>
+<p>Vastausta ei voida luvata.</p>
+<p><strong>Näin lähetät viestin kehittäjille</strong></p>
+<ol>
+<li>
+<p>Valitse etusivulta <strong>Asetukset</strong> (hammasratas).</p>
+</li>
+<li>
+<p>Valitse <strong>Asetukset</strong>-sivulta <strong>Palaute</strong>.</p>
+</li>
+<li>
+<p>Valitse <strong>Palaute</strong>-sivulta <strong>Avaa sähköpostisovellus</strong>.</p>
+<p>Jos näet luettelon sovelluksista, valitse haluamasi sähköpostisovellus.</p>
+<p>Sähköpostisovellus avaa viestiluonnoksen.</p>
+<p>Jos näin ei käy, katso tämän ohjeen lopusta kohta <strong>Entä jos
+viestiluonnos ei avaudu?</strong></p>
+</li>
+<li>
+<p>Tarkista, että vastaanottajan kohdalla on tämä sähköpostiosoite.</p>
+<p><strong>visual-routines@oikumene.works</strong></p>
+<p>Katso tarvittaessa tämän ohjeen lopusta kohta <strong>Entä jos vastaanottajan
+osoite puuttuu tai on väärä?</strong></p>
+</li>
+<li>
+<p>Jos aihekenttä on tyhjä, voit kirjoittaa
+siihen esimerkiksi <em>Visual Routines – palaute</em>.</p>
+</li>
+<li>
+<p>Kirjoita viesti ja lähetä se, kun olet valmis.</p>
+</li>
+</ol>
+<p>Visual Routines ei lähetä viestiä puolestasi eikä liitä siihen rutiinien
+tietoja, kuvia tai lokitietoja.</p>
+<p><strong>Mitä kerron virheestä?</strong></p>
+<p>Kerro omin sanoin, mitä olit tekemässä, mitä odotit tapahtuvan ja mitä
+tapahtui sen sijaan.</p>
+<p>Voit kirjoittaa esimerkiksi näin.</p>
+<blockquote>
+<p>Lisäsin rutiiniin neljännen askeleen ja valitsin <strong>Tallenna</strong>. Kun avasin
+rutiinin uudelleen, siinä oli edelleen vain kolme askelta.</p>
+</blockquote>
+<p>Sinun ei tarvitse tietää, mistä virhe johtuu. Voit ilmoittaa ongelmasta
+ilman virhelokin tietoja.</p>
+<p><strong>Entä jos viestiluonnos ei avaudu?</strong></p>
+<p>Valitse Visual Routinesin <strong>Palaute</strong>-sivulta <strong>Kopioi sähköpostiosoite</strong>.</p>
+<p>Aloita uusi viesti sähköpostisovelluksessa tai selaimessa. Liitä kopioimasi
+osoite vastaanottajan kohdalle.</p>
+<p>Voit myös kirjoittaa osoitteen itse. Löydät sen <strong>Palaute</strong>-sivulta.</p>
+<p>Kun olet lisännyt osoitteen, jatka tämän ohjeen kohdasta 4.</p>
+<p><strong>Entä jos vastaanottajan osoite puuttuu tai on väärä?</strong></p>
+<p>Valitse Visual Routinesin <strong>Palaute</strong>-sivulta <strong>Kopioi sähköpostiosoite</strong>.</p>
+<p>Palaa viestiluonnokseen. Poista mahdollinen väärä osoite ja liitä
+kopioimasi osoite vastaanottajan kohdalle.</p>
+<p>Jatka sitten tämän ohjeen kohdasta 5.</p>
+</div><div class="guide-links">
+      <a href="#guide-feedback" aria-label="Suora linkki – Anna palautetta tai ilmoita virheestä">Suora linkki</a>
+      <a href="/en/projects/visual-routines/guide/#guide-feedback" lang="en" hreflang="en" aria-describedby="guide-feedback">In English</a><button hidden type="button" data-print="guide-feedback" aria-label="Tulosta aihe – Anna palautetta tai ilmoita virheestä">Tulosta aihe</button>
+    </div>
+    </details>
+    </details></div>
+    </div>
+    </article>
+    <div class="guide-meta"><p><a href="https://github.com/oikumene-works/visual-routines/blob/6ac513c8fc9a0254885b921ba74b2480a66db38d/docs/guide/fi.md">Ohjeen lähde</a> · <a href="https://github.com/oikumene-works/visual-routines/blob/6ac513c8fc9a0254885b921ba74b2480a66db38d/LICENSE">GPL-3.0-or-later</a></p><a href="https://github.com/oikumene-works/visual-routines/releases">Julkaisut GitHubissa</a></div>
+    <a class="guide-back" href="/fi/projektit/visual-routines/">Takaisin sovelluksen esittelyyn</a></div></main>
+<footer><div class="wrap"><p>Oikumene</p><nav aria-label="Sivuston tiedot" class="footer-nav"><ul class="footer-links"><li><a href="/fi/tietoa/">Tietoa Oikumenesta</a></li><li><a href="/fi/yksityisyys/">Tietosuoja</a></li><li><a href="/fi/kayttooikeudet/">Käyttöoikeudet</a></li><li><a href="/fi/palaute/">Yhteydenotto</a></li></ul></nav></div></footer>
+</body></html>

@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "versionName": "0.0.0-demo",
+  "versionCode": 1,
+  "sections": [
+    {
+      "id": "practice",
+      "anchors": {
+        "fi": "harjoitus",
+        "en": "practice"
+      },
+      "topics": [
+        {
+          "id": "choose-color",
+          "anchors": {
+            "fi": "valitse-väri",
+            "en": "choose-a-colour"
+          }
+        },
+        {
+          "id": "try-again",
+          "anchors": {
+            "fi": "kokeile-uudelleen",
+            "en": "try-again"
+          }
+        }
+      ]
+    }
+  ]
+}

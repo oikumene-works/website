@@ -1,0 +1,198 @@
+<!doctype html>
+<!-- Technical template source: MPL-2.0. Source: https://github.com/oikumene-works/website/tree/preview/integrated-site ; scope: https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md . Editorial content and brand are separately governed. -->
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Syvätutkimusohjeen muodostaja | Oikumene</title>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/prompt-builder.css">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=f534e4fbbacf">
+<link rel="alternate" hreflang="en" href="/en/research-prompt/">
+<script defer src="/assets/language.js"></script>
+<script defer src="/assets/prompt-builder.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Siirry sisältöön</a>
+<div class="preview">Kehitysversio · <a href="https://oikumene.works/fi/">Siirry julkaistulle sivustolle</a></div>
+<header><div class="wrap header-row"><a href="/fi/" class="brand"><img class="brand-mark" src="/assets/brand-mark.svg?v=31cc7c9ebfd3" width="36" height="36" alt="" decoding="async"><span>Oikumene</span></a><nav class="main-nav" aria-label="Päävalikko"><ul class="nav-list"><li><a href="/fi/">Etusivu</a></li><li><a href="/fi/tietoa/">Tietoa</a></li><li><a href="/fi/palaute/">Yhteydenotto</a></li></ul></nav><nav class="language-choice" aria-label="Kieli"><a href="/fi/tutkimusohje/" lang="fi" hreflang="fi" aria-label="FI – Suomi" data-language-choice="fi" aria-current="true">FI</a><span aria-hidden="true">/</span><a href="/en/research-prompt/" lang="en" hreflang="en" aria-label="EN – English" data-language-choice="en">EN</a></nav></div></header>
+<main id="content" class="wrap builder-page"><div class="builder-container">
+<svg aria-hidden="true" width="0" height="0" class="icons" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.2"/><path d="M15.5 5V4.5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4.5M12 17h.01"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3a1 1 0 0 1 1-1h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM14 2v6h5M8.8 12H15M8.8 16H15"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 5v5h5m-4.5-.5a8.6 8.6 0 1 1 1.4 8"/></symbol>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="m5 14 10-11a1.7 1.7 0 0 1 2.4 0l3.5 3.5a1.7 1.7 0 0 1 0 2.4L10 19zm-1 1 5 5m-3-3-3 3M13 21h8"/></symbol>
+</svg>
+<div class="intro">
+ <div class="row heading-row">
+  <h1>Syvä&shy;tutkimus&shy;ohjeen muodos&shy;taja</h1>
+  <button class="action plain" id="openGuide" aria-haspopup="dialog" data-interactive hidden><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>Käyttöohje</button>
+ </div>
+ <p data-interactive hidden>Kirjoita oma aihe tai kokeile esimerkkiä. Näet heti, miten valintasi muuttavat tekoälylle annettavaa ohjetta.</p>
+ <p id="fallback">Valinnat tarvitsevat JavaScriptiä. Voit myös kopioida alla olevan perusohjeen käsin, kirjoittaa aiheesi hakasulkeissa olevan tekstin tilalle ja muokata ohjetta vapaasti.</p>
+</div>
+<a class="skip" href="#paper" data-interactive hidden>Siirry tutkimusohjeeseen</a>
+<div class="builder" data-messages="{&quot;clear&quot;:&quot;Tyhjennä esimerkki&quot;,&quot;example&quot;:&quot;Käytä esimerkkiä&quot;,&quot;missing&quot;:&quot;[Aihe tai kysymys puuttuu]&quot;,&quot;empty&quot;:&quot;Aihe puuttuu&quot;,&quot;needTopic&quot;:&quot;Kirjoita aihe tai kysymys, niin voit kopioida ohjeen.&quot;,&quot;topic&quot;:&quot;Tutkittava aihe päivitettiin.&quot;,&quot;context&quot;:&quot;Taustatiedot päivitettiin.&quot;,&quot;noContext&quot;:&quot;Taustatiedot poistettiin.&quot;,&quot;language&quot;:&quot;Vastauksen kieli päivitettiin.&quot;,&quot;show&quot;:&quot;Näytä ohje&quot;,&quot;back&quot;:&quot;Palaa valintoihin&quot;,&quot;words&quot;:&quot;sanaa&quot;,&quot;copied&quot;:&quot;Tutkimusohje kopioitiin leikepöydälle.&quot;,&quot;reset&quot;:&quot;Oletusvalinnat palautettiin. Kirjoittamasi tiedot säilyivät.&quot;,&quot;initial&quot;:&quot;Valintasi vaikutus näkyy tässä tekstissä.&quot;,&quot;newStart&quot;:&quot;Aloitusohje vaihtui&quot;,&quot;added&quot;:&quot;Ohjeeseen lisättiin&quot;,&quot;removed&quot;:&quot;Ohjeesta poistettiin&quot;,&quot;reminder&quot;:&quot;Pyyntö jää pois. Tekoäly voi silti tehdä tämän oma-aloitteisesti.&quot;,&quot;mode&quot;:&quot;Uusi aloitusohje näkyy korostettuna kohdassa 1.&quot;,&quot;addition&quot;:&quot;Lisätty pyyntö näkyy korostettuna kohdassa 6.&quot;,&quot;deletion&quot;:&quot;Pyyntö poistui kohdasta 6. Muut pyynnöt säilyivät.&quot;}">
+ <div class="settings" id="settings" tabindex="-1" data-interactive hidden>
+  <div class="question">
+   <div class="row"><label for="topic">Mitä haluat tutkia?</label><button class="link" id="sample">Tyhjennä esimerkki</button></div>
+   <textarea id="topic" rows="2" placeholder="Pelkkä aihekin riittää." required aria-describedby="problem" autocomplete="off">Miten Uuden testamentin kirjakokoelma muotoutui eri kristillisissä yhteisöissä?</textarea>
+   <p id="problem" class="problem" hidden>Kirjoita ensin aihe tai kysymys. Pelkkä aihekin riittää.</p>
+  </div>
+  <details id="extra">
+   <summary><span class="name">Taustatiedot ja kieli</span><span id="languageValue">Suomi</span></summary>
+   <div class="fields">
+    <label for="context">Taustatiedot ja erityiset kiinnostuksen kohteet <span class="small">(vapaaehtoinen)</span></label>
+    <textarea id="context" rows="3" autocomplete="off" placeholder="Mitä haluaisit erityisesti ymmärtää?"></textarea>
+    <label for="language">Millä kielellä haluat vastauksen?</label>
+    <input id="language" type="text" value="Suomi" placeholder="Suomi" autocomplete="off" aria-describedby="langHint">
+    <p class="small" id="langHint">Jos jätät kentän tyhjäksi, ohje pyytää vastausta suomeksi.</p>
+   </div>
+  </details>
+  <details id="options" open>
+   <summary><span class="name">Muokkaa tutkimusohjetta</span></summary>
+   <fieldset id="starts"><legend>Miten haluat tutkimuksen alkavan?</legend><div class="choice">
+      <div class="pickrow">
+       <label class="pick"><input type="radio" id="clarify" name="start" value="clarify" autocomplete="off" checked><span>Auta minua tarvittaessa rajaamaan aihetta.</span></label>
+       <button class="why link" aria-label="Miksi? Auta minua tarvittaessa rajaamaan aihetta." aria-controls="why-clarify" aria-expanded="false">Miksi?</button>
+      </div>
+      <p class="reason" id="why-clarify" hidden>Pelkästä aiheesta voi lähteä moneen suuntaan. Saat ensin muutaman ehdotuksen, jos tekoäly joutuisi muuten valitsemaan suunnan puolestasi. Jos kysymys on jo riittävän tarkka, tutkimus voi alkaa heti.</p>
+     </div>
+<div class="choice">
+      <div class="pickrow">
+       <label class="pick"><input type="radio" id="overview" name="start" value="overview" autocomplete="off"><span>Anna ensin yleiskuva aiheesta.</span></label>
+       <button class="why link" aria-label="Miksi? Anna ensin yleiskuva aiheesta." aria-controls="why-overview" aria-expanded="false">Miksi?</button>
+      </div>
+      <p class="reason" id="why-overview" hidden>Yleiskuva voi auttaa sinua löytämään kysymyksen, jota et vielä osannut muotoilla. Saat tilaisuuden valita suunnan ennen perusteellisempaa tutkimusta. Tämä edellyttää, että voit jatkaa keskustelua palvelussa.</p>
+     </div>
+<div class="choice">
+      <div class="pickrow">
+       <label class="pick"><input type="radio" id="direct" name="start" value="direct" autocomplete="off"><span>Aloita tutkimus suoraan.</span></label>
+       <button class="why link" aria-label="Miksi? Aloita tutkimus suoraan." aria-controls="why-direct" aria-expanded="false">Miksi?</button>
+      </div>
+      <p class="reason" id="why-direct" hidden>Tämä sopii esimerkiksi tilanteeseen, jossa haluat selvityksen yhdellä pyynnöllä. Jos aihe on laaja, tekoäly joutuu valitsemaan, mitä se käsittelee. Ohje pyytää sitä perustelemaan valintansa.</p>
+     </div></fieldset>
+   <fieldset id="wishes"><legend>Muita toiveita</legend><div class="choice">
+      <div class="pickrow">
+       <label class="pick"><input type="checkbox" id="terms" name="terms" value="terms" autocomplete="off" checked><span>Selitä käyttämäsi erikoiskäsitteet.</span></label>
+       <button class="why link" aria-label="Miksi? Selitä käyttämäsi erikoiskäsitteet." aria-controls="why-terms" aria-expanded="false">Miksi?</button>
+      </div>
+      <p class="reason" id="why-terms" hidden>Tutkimuksessa voi tulla vastaan sanoja, joita et vielä tunne. Myös tavallisella sanalla voi olla tutkimusalalla oma, arkikielestä poikkeava merkityksensä.</p>
+     </div>
+<div class="choice">
+      <div class="pickrow">
+       <label class="pick"><input type="checkbox" id="further" name="further" value="further" autocomplete="off" checked><span>Ehdota tutkimuksen lopuksi uusia tutkimuskysymyksiä.</span></label>
+       <button class="why link" aria-label="Miksi? Ehdota tutkimuksen lopuksi uusia tutkimuskysymyksiä." aria-controls="why-further" aria-expanded="false">Miksi?</button>
+      </div>
+      <p class="reason" id="why-further" hidden>Selvitys voi avata uusia näkökulmia alkuperäiseen aiheeseen. Jatkokysymykset auttavat sinua päättämään, mihin mahdollisesti haluat perehtyä seuraavaksi.</p>
+     </div>
+<div class="choice">
+      <div class="pickrow">
+       <label class="pick"><input type="checkbox" id="search" name="search" value="search" autocomplete="off"><span>Anna hakulauseita omaa tiedonhakuani varten.</span></label>
+       <button class="why link" aria-label="Miksi? Anna hakulauseita omaa tiedonhakuani varten." aria-controls="why-search" aria-expanded="false">Miksi?</button>
+      </div>
+      <p class="reason" id="why-search" hidden>Omilla hauilla voit tarkistaa, mitä lähteitä tekoälyltä on ehkä jäänyt huomaamatta. Vieraskieliset hakusanat voivat auttaa löytämään esimerkiksi alkuperäislähteitä.</p>
+     </div></fieldset>
+   <div class="row resetrow">
+    <button id="reset" class="link" aria-describedby="resetHint"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Palauta oletusvalinnat</button>
+    <p class="small" id="resetHint">Kirjoittamasi tiedot säilyvät.</p>
+   </div>
+  </details>
+  <details id="core">
+   <summary><span class="name">Miksi osa ohjeesta pysyy samana?</span></summary>
+   <p>Nämä pyynnöt ovat mukana jokaisessa versiossa, jotta voit arvioida, mihin tekoälyn vastaus perustuu.</p>
+   <ul><li><strong>Lähdekritiikki.</strong> Lähde voi kuvata hyvin yhteisön omia käsityksiä, vaikka se ei pystyisi osoittamaan niitä oikeiksi.</li><li><strong>Tarkistettavat viitteet.</strong> Tarkan viitteen avulla voit lukea itse, mitä lähteessä sanotaan.</li><li><strong>Epävarmuudet.</strong> On hyvä tietää, mikä jää avoimeksi ja mihin aineistoon tekoäly ei päässyt käsiksi.</li><li><strong>Tosiasioiden ja tulkintojen erottaminen.</strong> Samoista havainnoista voidaan tehdä erilaisia päätelmiä.</li><li><strong>Tasapuolinen arviointi.</strong> Eri näkemyksiä arvioidaan samoin perustein. Niitä tukeva näyttö voi silti olla hyvin erivahvuista.</li></ul>
+   <p>Voit muokata myös näitä kohtia kopioituasi ohjeen.</p>
+  </details>
+ </div>
+ <section class="paper" id="paper" aria-labelledby="paperTitle" tabindex="-1">
+  <div class="row paperTop">
+   <h2 id="paperTitle">Ohje tekoälylle</h2>
+   <div data-interactive hidden><button class="action primary" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Kopioi ohje</button></div>
+  </div>
+  <div id="paperInfo" data-interactive hidden><span><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg><span id="message">Valintasi vaikutus näkyy tässä tekstissä.</span></span></div>
+  <div tabindex="0" id="promptText" translate="no" role="region" aria-label="Kopioitava tutkimusohje">
+<h3>Tutkimuksen lähtökohdat</h3>
+<h4>Tutkittava aihe tai kysymys</h4><p data-field="topic">[Kirjoita tähän aihe tai kysymys]</p>
+<h4 data-context hidden>Taustatiedot ja erityiset kiinnostuksen kohteet</h4><p data-field="context" hidden></p>
+<h4>Tutkimusvastauksen kieli</h4><p data-field="language">Suomi</p>
+<h3>Tavoite</h3>
+<p>Haluan perehtyä aiheeseen perusteellisesti ja muodostaa siitä oman käsitykseni.</p>
+<p>Haluan ymmärtää, mitä asiasta tiedetään, millä perusteella se tiedetään, millaisia erilaisia tulkintoja ja selityksiä on esitetty sekä mitä emme vielä tiedä.</p>
+<p>Haluan myös saada tietää sellaisista asian ymmärtämisen kannalta olennaisista seikoista, joita en ole itse tullut ajatelleeksi tai osannut kysyä.</p>
+<h3 data-section="start">1. Tutkimuskysymyksen muodostaminen ja rajaaminen</h3>
+<p data-option="clarify">Jos antamani aihe tai kysymys on niin laaja, että joutuisit tekemään puolestani tutkimuksen sisältöön olennaisesti vaikuttavia valintoja, auta minua ensin rajaamaan tutkimusta.</p>
+<p data-option="clarify">Ehdota muutamaa keskenään erilaista tutkimussuuntaa. Kerro kustakin lyhyesti, mitä sen avulla voisi saada selville. Ota mukaan myös näkökulmia, joita aiheeseen perehtymätön ei ehkä tulisi ajatelleeksi.</p>
+<p data-option="clarify">Kysy, mihin suuntaan haluaisin lähteä. Kerro, että voin yhdistellä ehdotuksiasi, ehdottaa muuta suuntaa tai pyytää ensin yleiskuvaa. Odota silloin vastaustani ennen varsinaisen tutkimuksen aloittamista.</p>
+<p data-option="clarify">Jos olen jo pyytänyt laajaa yleiskuvaa tai rajannut aiheen riittävästi, aloita tutkimus suoraan.</p>
+<p data-option="overview" hidden>Anna ensin lyhyt, yleiskielinen yleiskuva aiheesta. Avaa olennaiset käsitteet ja tuo esiin muutama erilainen näkökulma, josta aihetta voisi tutkia.</p>
+<p data-option="overview" hidden>Kysy sitten, mitä haluaisin selvittää tarkemmin. Odota vastaustani ennen kuin aloitat perusteellisemman tutkimuksen.</p>
+<p data-option="direct" hidden>Aloita tutkimus suoraan odottamatta minulta tarkennuksia. Jos aihe on hyvin laaja, anna siitä ensin jäsennelty yleiskuva ja keskity tutkimuksessa olennaisimpiin kysymyksiin.</p>
+<p data-option="direct" hidden>Kerro, miten rajasit tutkimuksen, miksi valitsit juuri nämä näkökulmat ja mitä olennaista jäi rajauksen ulkopuolelle.</p>
+<p>Jos olen antanut pelkän aiheen, muodosta sen ymmärtämisen kannalta keskeiset tutkimuskysymykset. Ota mahdolliset tarkennukseni huomioon.</p>
+<p>Tunnista monitulkintaiset käsitteet, piilevät oletukset ja kysymyksenasettelun ongelmat. Arvioi, onko kysymykseni lähtöoletuksille riittäviä perusteita.</p>
+<p>Säilytä alkuperäisen kysymykseni tarkoitus, rajaukset ja epävarmuutta ilmaisevat sanavalinnat. Tuo tekemäsi olennaiset tulkinnat ja rajaukset näkyviin.</p>
+<h3>2. Tutkimuksen toteuttaminen</h3>
+<p>Valitse tutkimusmenetelmät ja lähteet tutkittavan asian luonteen perusteella.</p>
+<p>Selvitä asian ymmärtämisen kannalta olennaiset taustat, käsitteet, tapahtumat, ilmiöt ja niiden väliset yhteydet.</p>
+<p>Erota tarvittaessa toisistaan havainnot, tosiasiaväitteet, tulkinnat, oletukset, arvostelmat ja johtopäätökset.</p>
+<p>Tutki myös oman alustavan käsityksesi kanssa ristiriidassa olevaa aineistoa. Arvioi, antavatko tutkimuksen aikana tekemäsi havainnot aihetta tarkistaa alkuperäistä kysymyksenasettelua tai tutkimuksesi suuntaa.</p>
+<h3>3. Erilaiset näkemykset ja selitykset</h3>
+<p>Jos asiasta on olennaisesti erilaisia perusteltuja näkemyksiä tai kilpailevia selityksiä, esittele ne sellaisessa muodossa, jonka niiden asiantuntevat kannattajat voisivat tunnistaa omakseen.</p>
+<p>Selvitä niiden vahvimmat perustelut, keskeiset vastaväitteet ja mahdolliset vastaukset vastaväitteisiin.</p>
+<p>Arvioi eri näkemyksiä johdonmukaisin perustein. Suhteuta niille antamasi painoarvo niitä tukevan näytön vahvuuteen.</p>
+<p>Selvitä, mistä olennaiset erimielisyydet johtuvat ja millaiset havainnot voisivat auttaa niiden ratkaisemisessa.</p>
+<h3>4. Lähteet ja lähdekritiikki</h3>
+<p>Käytä mahdollisuuksien mukaan alkuperäislähteitä ja luotettavaa tutkimuskirjallisuutta. Hyödynnä myös muilla kielillä julkaistua aineistoa.</p>
+<p>Arvioi kunkin lähteen soveltuvuutta juuri sen asian selvittämiseen, johon sitä käytät.</p>
+<p>Selvitä olennaisten tietojen alkuperä ja lähteiden keskinäinen riippumattomuus. Saman alkuperäisen tiedon toistuminen useissa lähteissä ei itsessään vahvista sen paikkansapitävyyttä.</p>
+<p>Tarkastele lähteitä asiayhteydessään. Erota lähteissä suoraan ilmaistut tiedot omista tulkinnoistasi ja päätelmistäsi.</p>
+<p>Anna olennaisille väitteille mahdollisimman täsmälliset lähdeviitteet ja mahdollisuuksien mukaan suorat linkit tarkistettaviin lähteisiin.</p>
+<p>Älä keksi lähteitä, viitteitä, lainauksia tai tutkimustuloksia.</p>
+<h3>5. Johtopäätökset ja epävarmuudet</h3>
+<p>Kerro, millaisiin johtopäätöksiin tutkimuksesi perusteella voidaan päätyä ja kuinka vahvat perusteet niille on. Tee näkyväksi tie lähteistä johtopäätöksiin.</p>
+<p>Tuo esiin olennaiset epävarmuudet, ristiriitaiset tiedot, puutteet tutkimusaineistossa ja vaihtoehtoiset selitykset.</p>
+<p>Selvitä myös, missä määrin johtopäätökset riippuvat lähtöoletuksista, tulkintaperiaatteista tai arvovalinnoista.</p>
+<p>Älä tee oletuksia vakaumuksestani, mielipiteistäni tai siitä, millaisia tutkimustuloksia mahdollisesti toivon.</p>
+<h3 data-section="presentation">6. Tutkimuksen esittäminen</h3>
+<p>Aloita varsinainen tutkimusvastaus lyhyellä, yleiskielisellä yhteenvedolla. Esitä sen jälkeen perusteellinen, selkeästi jäsennelty tutkimuksesi valitsemallani kielellä.</p>
+<p data-option="terms">Selitä käyttämäsi erikoiskäsitteet yleiskielellä, kun ne tulevat ensimmäisen kerran esiin.</p>
+<p>Kerro lopuksi, mitkä olennaiset kysymykset jäivät avoimiksi, mistä lähteistä voin itse tarkistaa keskeiset tulokset ja miten voisin jatkaa asian tutkimista itsenäisesti.</p>
+<p data-option="further">Ehdota tutkimuksen lopuksi uusia tutkimisen arvoisia kysymyksiä, jotka nousivat esiin selvityksen aikana. Kerro lyhyesti, mitä niiden avulla voisi saada selville.</p>
+<p data-option="search" hidden>Ehdota tutkimuksen lopuksi hakulauseita, joiden avulla voin etsiä itsenäisesti lisätietoa aiheesta. Käytä tarvittaessa myös muita kieliä kuin tutkimusvastauksen kieltä.</p>
+<h3>7. Tutkimuksen tekniset rajoitukset</h3>
+<p>Ilmoita, mitä lähteitä olet itse pystynyt avaamaan ja tarkistamaan. Kerro, miten mahdolliset tiedonsaannin rajoitukset vaikuttavat tutkimuksesi tuloksiin.</p>
+<p>Jos et pysty lainkaan tarkistamaan lähteitä, kerro siitä heti aluksi. Jäsennä siinä tapauksessa tutkimuskysymys, laadi tutkimussuunnitelma ja ehdota soveltuvia lähdetyyppejä itsenäistä tutkimusta varten.</p>
+<p>Älä esitä tekemätöntä lähdetutkimusta tehdyksi.</p>
+  </div>
+  <div class="row paperFoot" data-interactive hidden>
+   <span id="length"></span>
+   <button id="top" class="link">Ohjeen alkuun</button>
+   <button id="save" class="action plain" data-filename="Tutkimusohje.txt"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Tallenna .txt</button>
+  </div>
+ </section>
+</div>
+<p class="builder-note">Ohje muodostuu omassa selaimessasi. Työkalu ei tallenna syötteitäsi eikä lähetä niitä tekoälypalveluun.</p>
+<div id="mobile" data-interactive hidden>
+ <button class="action secondary" id="jump">Näytä ohje</button>
+ <button class="action primary" id="copyMobile"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Kopioi ohje</button>
+</div>
+<div role="status" id="toast" aria-atomic="true"></div>
+<div class="visually-hidden" id="announce" role="status" aria-atomic="true"></div>
+<dialog id="instructions" aria-labelledby="instructionsTitle">
+ <h2 id="instructionsTitle">Näin käytät muodostajaa</h2>
+ <ol><li>Kirjoita aihe tai kysymys esimerkin tilalle. Voit halutessasi antaa lisätietoja tai vaihtaa vastauksen kielen.</li><li>Oletusvalinnoilla pääset alkuun. Jos muutat valintoja, näet samalla, miten tutkimusohje muuttuu. <strong>Miksi?</strong> avaa valinnan perustelun.</li><li>Lue valmis ohje. Voit kopioida sen leikepöydälle tai tallentaa sen tekstitiedostona. Voit muokata tekstiä vapaasti esimerkiksi omassa tekstieditorissasi. Kopioi silloin lopuksi muokkaamasi versio.</li><li>Aloita uusi keskustelu valitsemassasi tekoälypalvelussa. Tarkista ennen ohjeen liittämistä, ettei siinä ole tietoja, joita et halua antaa tekoälypalvelulle. Napsauta viestikenttää ja paina <strong>Ctrl+V</strong> (Macissa <strong>⌘+V</strong>). Puhelimessa paina kenttää hetken ajan ja valitse <strong>Liitä</strong>.</li><li>Kun olet valmis, lähetä viesti.</li></ol>
+ <p>Tekoälypalvelut voivat toteuttaa saman pyynnön eri tavoin. Itsellesi tärkeät väitteet kannattaa tarkistaa alkuperäisistä lähteistä.</p>
+ <div class="actions"><button class="action primary" data-close>Sulje</button></div>
+</dialog>
+<dialog id="manual" aria-labelledby="manualTitle">
+ <h2 id="manualTitle">Kopioi ohje käsin</h2>
+ <p id="manualHint">Selain ei sallinut suoraa kopiointia. Kopioi valittu teksti painamalla <strong>Ctrl+C</strong> (Macissa <strong>⌘+C</strong>). Puhelimessa paina tekstiä pitkään ja valitse <strong>Kopioi</strong>.</p>
+ <textarea readonly aria-label="Tutkimusohje" aria-describedby="manualHint" id="plainText" translate="no"></textarea>
+ <div class="actions"><button class="action secondary" id="selectAll">Valitse koko teksti</button><button class="action primary" data-close>Sulje</button></div>
+</dialog></div></main>
+<footer><div class="wrap"><p>Oikumene</p><nav aria-label="Sivuston tiedot" class="footer-nav"><ul class="footer-links"><li><a href="/fi/tietoa/">Tietoa Oikumenesta</a></li><li><a href="/fi/yksityisyys/">Tietosuoja</a></li><li><a href="/fi/kayttooikeudet/">Käyttöoikeudet</a></li><li><a href="/fi/palaute/">Yhteydenotto</a></li></ul></nav></div></footer>
+</body></html>
