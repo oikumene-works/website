@@ -479,3 +479,33 @@ their text and addresses.
   hosts. The checks covered 390 CSS pixels with 150% text and 320 CSS
   pixels with 200% text and JavaScript disabled. They did not cover
   screen reader pronunciation.
+
+## How to work with AI — 23 December 2026
+
+The maintainer wrote [Ohje tekoälyn kanssa toimimiseen](https://oikumene.works/fi/kirjoitukset/ohje-tekoalyn-kanssa-toimimiseen/).
+CG translated it as [How to work with AI](https://oikumene.works/en/articles/how-to-work-with-ai/).
+Codex prepared the pages and compared both versions
+with the approved originals, including the second paragraph in point 3.
+With the maintainer’s approval, Codex published both versions at 09:40
+Finnish time. The bylines link to the author and translator separately.
+
+- Two local builds, [GitHub checks](https://github.com/oikumene-works/website/actions/runs/51276737348) and Workers Builds
+  matched the 83-file manifest for [979ac00](https://github.com/oikumene-works/website/commit/979ac0079b9e9af2e1b6d0b8df3962544413ae64). Its SHA-256 digest was
+  `3f75b896b2f37f78f0d83b7e0f716af52c0cac2d72a62001c15ca137c7fe9e32`.
+  All 36 site tests and four production tests passed. Each output
+  passed 188 automated scans and 760 layout checks. Separate contrast
+  checks resolved all items flagged for review.
+- Worker `website` version `f14e6090-c4ba-4b12-bfa4-37347fa0b6ce` received 100% of traffic
+  in deployment `d39d1a01-d228-4821-bbee-5e48d8b1bef7`. The [previous release](#two-unnecessary-words--22-december-2026)
+  remains available for rollback. The domain, DNS, eight mail records and
+  automatic production build exclusion stayed unchanged.
+- Nine responses differed in the first seconds after deployment.
+  Codex checked those pages again, then repeated the full comparison.
+  All 72 HTML responses including a real 404 and ten assets matched
+  byte for byte on each host. All 52 preview and 47 production external
+  URLs responded, including the Ewoc link on a separate check after a
+  preview timeout. All 12 HTTP checks preserved the paths on redirect.
+- Codex checked keyboard navigation, the language switch, the home and
+  author lists and both credits on each host in Chromium at 390 CSS pixels
+  with 150% text and 320 CSS pixels with 200% text and JavaScript disabled.
+  These were browser checks.
