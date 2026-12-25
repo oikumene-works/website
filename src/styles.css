@@ -26,8 +26,10 @@ footer{border-top:1px solid var(--border);padding-block:1.6rem;background:var(--
 .project-list{list-style:none;padding:0;margin:0}
 .project-list li{border-top:1px solid var(--border);padding:1rem 0}
 .project-list li:last-child{border-bottom:1px solid var(--border)}
-.project-list h2,.project-list h3{font-size:1.15rem;line-height:1.4;margin:0 0 .3rem;font-weight:650;overflow-wrap:anywhere}
-#articles-heading h2{text-wrap:balance}
+.project-list :is(h2,h3,h4){font-size:1.15rem;line-height:1.4;margin:0 0 .3rem;font-weight:650;overflow-wrap:anywhere}
+.latest-articles{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.45rem 1rem;margin-bottom:.75rem}
+.latest-articles h2{margin:0;font-size:1.1rem}
+#articles-heading h3{text-wrap:balance}
 .article-entry a{display:block;text-decoration:none}
 .article-title{text-decoration:underline;text-underline-offset:.2em}
 .article-entry a:hover .article-title{text-decoration-thickness:2px}

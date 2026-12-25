@@ -9,6 +9,7 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
+import { site } from '../../src/content.mjs';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
 const began = Date.now();
@@ -538,6 +539,44 @@ async function keyboard(page,route) {
   }
 }
 
+// Follow the folder and archive links with the keyboard in the script-free context.
+async function checkArchive(page,origin,c){
+  const record={route:c.paths.home,steps:[]};
+  report.keyboard.push(record);
+  const press=key=>page.keyboard.press(key);
+  const open=async path=>{
+    assert.equal(await page.evaluate(()=>document.activeElement.pathname),path);
+    await Promise.all([page.waitForURL(origin+path),press('Enter')]);
+    await page.evaluate(()=>{document.documentElement.style.fontSize='200%';});
+  };
+  await load(page,origin,c.paths.home,narrow);
+  await page.evaluate(()=>{document.documentElement.style.fontSize='200%';});
+  await press('Tab');
+  await press('Enter');
+  for(let n=0;n<3;n++)await press('Tab');
+  assert.ok(await page.locator('#articles-heading > summary').evaluate(el=>document.activeElement===el));
+  await press('Space');
+  await press('Tab');
+  await open(c.paths.archive);
+  const links=page.getByRole('main').getByRole('link');
+  assert.equal(await links.count(),c.articles.length);
+  record.steps.push('At 320px and 200% text without JavaScript, the first link opens the complete archive');
+  const words=c.locale==='fi'?'tarpeetonta':'unnecessary';
+  const match=links.filter({hasText:words});
+  assert.equal(await match.count(),1);
+  const path=c.paths['two-unnecessary-words'];
+  assert.equal(await match.getAttribute('href'),path);
+  await press('Tab');
+  await press('Enter');
+  for(let i=0;i<c.articles.length;i++){
+    await press('Tab');
+    if(await match.evaluate(el=>document.activeElement===el))break;
+  }
+  await open(path);
+  assert.ok((await page.locator('article h1').textContent()).includes(words));
+  record.steps.push('Reached the title containing “'+words+'” by Tab and opened it with Enter');
+}
+
 async function verifyLanguage(browser,origin){
   const c=await browser.newContext({locale:'en-GB',viewport:normal});
   try {
@@ -567,6 +606,9 @@ async function verifyLanguage(browser,origin){
     await page.getByRole('link',{name:'Suomi',exact:true}).click();await page.waitForURL(origin+'/fi/');
     await page.getByRole('link',{name:'EN – English',exact:true}).click();await page.waitForURL(origin+'/en/');
     report.language.noJavaScript='pass';
+    for(const locale of Object.values(site)){
+      try{await checkArchive(page,origin,locale);}catch(e){problems(locale.paths.archive,'archive navigation',e);}
+    }
   }finally{await noJs.close();}
 }
 

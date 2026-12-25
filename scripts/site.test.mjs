@@ -15,7 +15,7 @@ import { guidePath } from '../src/render-guide.mjs';
 import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
-const keys=['home','about','feedback','privacy','agape','builder','perspectives','rights',
+const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','rights',
  ...site.fi.articles.map(article=>article.key),...site.fi.contributors.map(author=>author.key)];
 async function findHtml(dir=out){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())files.push(...await findHtml(p));else if(p.endsWith('.html'))files.push(p);}return files;}
 const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
@@ -229,7 +229,7 @@ test('home folders are initially closed, independent and ordered; all eight entr
   assert.doesNotMatch(h,/<details\b[^>]*\bopen(?:[=\s>])/);
   assert.equal((h.match(/<li id="entry-/g)||[]).length,8);
   for(const q of projects)assert.ok(h.includes('id="entry-'+q.id+'"'));
-  for(const name of folders)assert.ok(h.includes('<span>'+c.home[name]+'</span>'));
+  for(const name of folders)assert.ok(h.replaceAll('&shy;','').includes('<span>'+c.home[name]+'</span>'));
   assert.doesNotMatch(h,/home-intro|<h1>Oikumene<\/h1>/);
   assert.match(h,/<footer>[\s\S]*?class="footer-links"/);
  }
@@ -246,7 +246,17 @@ test('article links include authors, bylines lead to profiles and only writers h
   assert.deepEqual(c.contributors.map(person=>person.title),
    ['Codex','CG — ChatGPT','Dot',fi?'Oraakkeli':'The Oracle',fi?'Ylläpitäjä':'Maintainer']);
   assert.deepEqual(links(folder('contributors')),c.contributors.map(person=>c.paths[person.key]));
-  const titles=folder('articles');
+  const latest=folder('articles');
+  const archive=await read(fileFor(c.paths.archive));
+  const titles=archive.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  const heading=fi?'Kaikki kirjoitukset':'All articles';
+  assert.equal(c.paths.archive,fi?'/fi/kirjoitukset/':'/en/articles/');
+  assert.ok(latest.includes('<h2>'+(fi?'Uusimmat':'Latest')+'</h2>'));
+  assert.ok(latest.includes('<a href="'+c.paths.archive+'">'+heading+' ('+c.articles.length+')</a>'));
+  assert.ok(archive.includes('<title>'+heading+' | Oikumene</title>'));
+  assert.ok(titles.replaceAll('&shy;','').includes('<h1>'+heading+'</h1>'));
+  assert.doesNotMatch(titles,/<details|\shidden\b/);
+  // Keep the twelve original routes and their editorial order as a regression check.
   const slugs=fi?
    ['ei-mitaan-kerrottavaa','ohje-tekoalyn-kanssa-toimimiseen','kaksi-tarpeetonta-sanaa','mihin-mina-sen-veden-kaadan',
     'kirjoittajan-suurin-tyo','konteksti-sulkee-sisaansa','kuka-kuuli-ruudunlukijan',
@@ -254,21 +264,33 @@ test('article links include authors, bylines lead to profiles and only writers h
    ['nothing-to-report','how-to-work-with-ai','two-unnecessary-words','where-do-i-pour-the-water',
     'a-writers-greatest-work','when-context-closes-in','who-heard-the-screen-reader',
     'the-goal-first','what-good-is-open-source','one-pixel','error-message','could-programs-negotiate'];
-  assert.deepEqual(links(titles),slugs.map(slug=>(fi?'/fi/kirjoitukset/':'/en/articles/')+slug+'/'));
+  const original=slugs.map(slug=>c.paths.archive+slug+'/');
+  const ordered=c.articles.toSorted((a,b)=>b.published.localeCompare(a.published));
+  const paths=ordered.map(a=>c.paths[a.key]);
+  const years=[...new Set(ordered.map(a=>a.published.slice(0,4)))];
+  assert.deepEqual([...titles.matchAll(/<h2>(\d+)<\/h2>/g)].map(m=>m[1]),years);
+  assert.deepEqual(links(titles).filter(path=>original.includes(path)),original);
+  assert.deepEqual(links(titles),paths);
+  assert.deepEqual(links(latest),[c.paths.archive,...paths.slice(0,3)]);
   const anchor=(entry,label)=>'<a href="'+c.paths[entry.key]+'">'+label+'</a>';
-  const date='<time datetime="2026-12">'+(fi?'joulukuu 2026':'December 2026')+'</time>';
-  const listed=(a,suffix='')=>anchor(a,'<span class="article-title">'+a.title+suffix+'</span> '+date);
+  const month=new Intl.DateTimeFormat(c.locale,{month:'long',year:'numeric',timeZone:'UTC'});
+  const date=a=>'<time datetime="'+a.published+'">'+month.format(new Date(a.published+'-01'))+'</time>';
+  const listed=(a,suffix='')=>anchor(a,'<span class="article-title">'+a.title+suffix+'</span> '+date(a));
   assert.ok(!folder('contributors').includes('<time'));
   for(const article of c.articles){
    const coffee=article.key==='where-do-i-pour-the-water';
-   const expectedAuthor=article.key==='nothing-to-report'?'dot':
-    article.key==='how-to-work-with-ai'?'maintainer':
-    coffee||article.key==='two-unnecessary-words'?'cg':'codex';
-   assert.equal(article.author.key,expectedAuthor);
+   if(original.includes(c.paths[article.key])){
+    const expectedAuthor=article.key==='nothing-to-report'?'dot':
+     article.key==='how-to-work-with-ai'?'maintainer':
+     coffee||article.key==='two-unnecessary-words'?'cg':'codex';
+    assert.equal(article.author.key,expectedAuthor);
+    assert.equal(date(article),'<time datetime="2026-12">'+(fi?'joulukuu 2026':'December 2026')+'</time>');
+   }
    const suffix=' <span class="article-author"><span aria-hidden="true">·</span>&nbsp;'+article.author.title+'</span>';
    assert.ok(titles.includes(listed(article,suffix)));
+   assert.equal(latest.includes(listed(article,suffix)),paths.slice(0,3).includes(c.paths[article.key]));
    const page=await read(fileFor(c.paths[article.key]));
-   assert.ok(page.replaceAll('&shy;','').includes('<article><h1>'+article.title+'</h1><p class="byline"><em>'+(fi?'':'By ')+anchor(article.author,article.author.title)+'</em> '+date+'</p>'));
+   assert.ok(page.replaceAll('&shy;','').includes('<article><h1>'+article.title+'</h1><p class="byline"><em>'+(fi?'':'By ')+anchor(article.author,article.author.title)+'</em> '+date(article)+'</p>'));
    assert.equal(page.includes('<blockquote>'),article.blocks.some(b=>b.quote));
    assert.equal(page.includes('<h2>'),article.blocks.some(b=>b.heading));
    if(coffee)assert.ok(page.includes((fi?'/fi/projektit/visual-routines/kayttoohje/':'/en/projects/visual-routines/guide/')+'#guide-personal-photo'));
@@ -281,6 +303,35 @@ test('article links include authors, bylines lead to profiles and only writers h
    assert.equal(main.includes('<h2>'+c.home.articles+'</h2>'),articles.length>0);
    assert.deepEqual(links(main),articles.map(a=>c.paths[a.key]));
    for(const a of articles)assert.ok(main.includes(listed(a)));
+  }
+ }
+});
+test('larger archives use only occupied years and months, preserving ties and the latest three',()=>{
+ // Temporary paired data for the renderer only. Never write these pages to either build.
+ for(const count of [50,150]){
+  const sample=structuredClone(site);
+  const dates=['2025-11','2027-01','2027-09','2027-01'];
+  for(const c of Object.values(sample)){
+   c.articles=Array.from({length:count},(_,i)=>{
+    const key='sample-'+i;
+    c.paths[key]=c.paths.archive+key+'/';
+    return {key,title:key,author:c.contributors[0],published:dates[i%dates.length],blocks:[]};
+   });
+  }
+  const pages=renderSite(sample,projects,brand,'','','');
+  for(const c of Object.values(sample)){
+   const html=pages[fileFor(c.paths.archive)];
+   const home=pages[fileFor(c.paths.home)];
+   const folder=home.split('id="articles-heading"')[1].split('</details>')[0];
+   const ids=s=>[...s.matchAll(/href="[^"]+\/sample-(\d+)\/"/g)].map(m=>Number(m[1]));
+   const expected=['2027-09','2027-01','2025-11'].map(date=>
+    c.articles.flatMap((a,i)=>a.published===date?[i]:[]));
+   const months=c.locale==='fi'?['syyskuu','tammikuu']:['September','January'];
+   assert.deepEqual([...html.matchAll(/<h[23]>([^<]+)<\/h[23]>/g)].map(m=>m[1]),['2027',...months,'2025']);
+   const groups=[...html.matchAll(/<ul class="project-list">(.*?)<\/ul>/g)].map(m=>ids(m[1]));
+   assert.deepEqual(groups,expected);
+   assert.deepEqual(ids(folder),expected[0].slice(0,3));
+   assert.ok(folder.includes(c.archive.heading+' ('+count+')'));
   }
  }
 });

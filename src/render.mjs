@@ -24,12 +24,13 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  // Suggest word breaks in visible headings even without a Finnish dictionary.
  // Keep titles, links and the editorial source free of soft hyphens.
  const breaks=new Map(['Syvä-tutkimus-ohjeen','muodos-taja','Sähkö-posti-yhteyden-otot',
-   'Kir-joit-ta-jan','lu-ke-mat-ta','ruudun-lukijan','lähde-koodista','kahvin-keitintä','vas-tauk-seni']
+   'Kir-joit-ta-jan','lu-ke-mat-ta','ruudun-lukijan','lähde-koodista','kahvin-keitintä','vas-tauk-seni',
+   'kir-joi-tuk-set','Kir-joi-tuk-set']
    .map(word=>[word.replaceAll('-',''),word.replaceAll('-','&shy;')]));
  const heading=s=>t(s).replace(/\p{L}+/gu,word=>breaks.get(word)??word);
  const p=(s,cls='')=>`<p${cls?` class="${cls}"`:''}>${t(s)}</p>`;
  const link=(url,label,attrs='')=>`<a href="${t(url)}"${attrs?' '+attrs:''}>${t(label)}</a>`;
- const keys=['home','about','feedback','privacy','agape','builder','perspectives','rights'];
+ const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','rights'];
  const footerKeys=['about','privacy','rights','feedback'];
  const navKeys=['home','about','feedback'];
  const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
@@ -62,20 +63,36 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
   return a.length?`<div class="project-actions${extra?' '+extra:''}">${a.map(x=>link(x.href,x.label)).join('')}</div>`:'';
  }
  // Native, independent disclosure elements; no JavaScript needed to expand them.
- function directory(c){
+ function directory(c,newest){
   const rows=area=>`<ul class="project-list">${projects.filter(q=>(q.area??'software')===area).map(q=>{
    const d=q[c.locale];
    const notes=(d.metadata??[]).filter(x=>x.showOnHome).map(x=>`<p><em>${t(x.value)}</em></p>`).join('');
    return `<li id="entry-${t(q.id)}"><h3>${link(projectPath(c,q.id),d.name)}</h3>${d.description?p(d.description):''}${notes}${actions(q,c)}</li>`;
   }).join('')}</ul>`;
-  const folder=(id,label,body,cls='')=>`<details id="${id}" class="folder ${cls}"><summary><svg class="folder-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="folder-closed" d="M3 6h7l2 2h9v12H3z"/><path class="folder-open" d="M3 19V6h7l2 2h9v3M3 19l4-8h15l-3 8z"/></svg><span>${t(label)}</span></summary><div class="folder-body">${body}</div></details>`;
+  const folder=(id,label,body,cls='')=>`<details id="${id}" class="folder ${cls}"><summary><svg class="folder-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="folder-closed" d="M3 6h7l2 2h9v12H3z"/><path class="folder-open" d="M3 19V6h7l2 2h9v3M3 19l4-8h15l-3 8z"/></svg><span>${heading(label)}</span></summary><div class="folder-body">${body}</div></details>`;
   const groups=[
    ['reflection-heading',c.home.reflection,rows('reflection')],
    ['projects-heading',c.home.projects,folder('software-heading',c.home.software,rows('software'))+folder('tools-heading',c.home.tools,rows('tools'))],
-   ['articles-heading',c.home.articles,readingList(c,c.articles,{showAuthor:true})],
+   ['articles-heading',c.home.articles,
+    '<div class="latest-articles"><h2>'+t(c.home.latest)+'</h2>'
+    +link(c.paths.archive,c.archive.heading+' ('+newest.length+')')+'</div>'
+    +readingList(c,newest.slice(0,3),{level:'h3',showAuthor:true})],
    ['contributors-heading',c.home.contributors,readingList(c,c.contributors)]
   ];
   return `<h1 class="visually-hidden">${t(c.home.heading)}</h1><div class="home-directory">${groups.map(([id,label,body])=>folder(id,label,body,'top-folder')).join('')}</div>`;
+ }
+ function archive(c,newest){
+  let html='<h1>'+heading(c.archive.heading)+'</h1>';
+  const monthName=new Intl.DateTimeFormat(c.locale,{month:'long',timeZone:'UTC'});
+  for(const [year,entries] of Map.groupBy(newest,a=>a.published.slice(0,4))){
+   html+='<h2>'+t(year)+'</h2>';
+   const months=Map.groupBy(entries,a=>a.published);
+   for(const [month,items] of months){
+    if(months.size>1)html+='<h3>'+t(monthName.format(new Date(month+'-01')))+'</h3>';
+    html+=readingList(c,items,{level:months.size>1?'h4':'h3',showAuthor:true});
+   }
+  }
+  return html;
  }
  function publicationMonth(c,article){
   const month=article.published;
@@ -251,7 +268,9 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  function feedback(c){const d=c.feedback;return `<h1>${t(d.heading)}</h1>${p(d.lead,'lead')}<p class="feedback-address">${link("mailto:"+d.address,d.address)}</p>${sections(d.sections,c.paths)}`;}
  function info(c,d){return `<h1>${t(d.heading)}</h1><p class="lead">${inlineText(d.lead)}</p>${sections(d.sections,c.paths)}`;}
  for(const c of Object.values(site)){
-  const bodies={home:()=>directory(c),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),builder:()=>renderBuilder(c.builder,{t,heading,inlineText}),perspectives:()=>perspectives(c),rights:()=>info(c,c.rights)};
+  // Only months are recorded. Keep the editorial order within each month.
+  const newest=c.articles.toSorted((a,b)=>b.published.localeCompare(a.published));
+  const bodies={home:()=>directory(c,newest),archive:()=>archive(c,newest),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),builder:()=>renderBuilder(c.builder,{t,heading,inlineText}),perspectives:()=>perspectives(c),rights:()=>info(c,c.rights)};
   for(const key of keys)out[c.paths[key].slice(1)+'index.html']=shell(c,key,c[key].heading,bodies[key]());
   for(const [entries,render] of [[c.articles,articlePage],[c.contributors,contributorPage]]){
    for(const entry of entries){
