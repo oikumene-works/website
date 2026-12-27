@@ -1,84 +1,331 @@
-// Working copy for the technical preview. Editorial approval is separate.
-// Keep FI and EN independent, but preserve matching page identities.
+import { articles } from './articles.mjs';
+import { contributors } from './contributors.mjs';
+import { legal } from './legal-content.mjs';
+import { perspectives } from './perspectives.mjs';
+import { builders } from './prompt-builder.mjs';
+
+const greekAgape = { lang: 'grc', text: 'ἀγάπη' };
+
+// Codex wrote the search summaries in both languages. These are separate
+// from the signed articles, contributor profiles and their translations.
+export const languageChoice = {
+  title: "Oikumene – Suomi / English",
+  description: "Oikumenen sovellukset, tutkimustyökalut ja kirjoitukset suomeksi. Explore Oikumene’s apps, research tools and articles in English."
+};
+
+// v3 design and accepted principles, with public-information pages integrated.
 export const site = {
-  fi: {
-    locale: 'fi', language: 'Suomi', other: 'English',
-    skip: 'Siirry sisältöön', preview: 'Tekninen esikatselu · ei julkaistu palvelu',
-    nav: { home: 'Etusivu', about: 'Tietoa hankkeesta', feedback: 'Palaute', privacy: 'Yksityisyys' },
-    paths: { home: '/fi/', about: '/fi/tietoa/', feedback: '/fi/palaute/', privacy: '/fi/yksityisyys/' },
-    brand: 'Oikumene Works',
-    footer: 'Sivusto on kehitteillä. Tämä versio on tekninen kokeilu, ei valmis teologinen palvelu.',
-    home: {
-      kicker: 'Kristillinen ajattelu',
-      heading: 'Tutki kysymyksiä. Vertaa näkemyksiä.',
-      lead: 'Oikumene Works kehittää kysymyksiin ja lähteisiin perustuvia välineitä kristillisten näkemysten tarkasteluun.',
-      section: 'Kehitteillä: Christian Belief Explorer',
-      description: 'Tavoitteena on auttaa käyttäjää ymmärtämään omia käsityksiään ja tarkastelemaan niiden yhtäläisyyksiä ja eroja muihin kristillisiin näkemyksiin. Käyttäjää ei pyritä sijoittamaan yhteen valmiiseen luokkaan.',
-      status: 'Kysymykset ja lähdeaineisto ovat vielä kehitysvaiheessa. Tässä esikatselussa ei esitetä valmiita tuloksia tai kysymyssarjaa.',
-      cta: 'Tutustu hankkeeseen'
+  "fi": {
+    "locale": "fi",
+    "builder": builders.fi,
+    "perspectives": perspectives.fi,
+    "language": "Suomi",
+    "skip": "Siirry sisältöön",
+    "preview": "Suunnitteluesikatselu · ei julkaistu palvelu",
+    "development": "Kehitysversio",
+    "publishedLink": "Siirry julkaistulle sivustolle",
+    "brand": "Oikumene",
+    "navLabel": "Päävalikko",
+    "langLabel": "Kieli",
+    "nav": {
+      "home": "Etusivu",
+      "about": "Tietoa",
+      "feedback": "Yhteydenotto",
+      "privacy": "Tietosuoja",
+      "rights": "Käyttöoikeudet"
     },
-    about: {
-      heading: 'Tietoa hankkeesta',
-      lead: 'Christian Belief Explorer on kokeellinen hanke, jonka kehitystyö on avointa.',
-      section: 'Mitä kehitetään?',
-      paragraphs: ['Kysymysten tarkoitus on auttaa käyttäjää jäsentämään omaa ajatteluaan. Vertailut perustuvat nimettyihin näkemyksiin ja lähteisiin; ne eivät ole arvio käyttäjän uskosta.', 'Ensimmäisen pilotin aihe on Raamattu ja sen tulkinnan auktoriteetti. Varsinainen kysymyssisältö ja vertailut ovat vielä kokeiluasteella.', 'Tavoitteena on kaksikielinen palvelu, jossa kysymykset, selitykset ja lähteet tarkistetaan kummallakin kielellä.'],
-      sources: 'Projektin lähdekoodi ja dokumentaatio', license: 'Projektin alkuperäisen aineiston lisenssi (CC0 1.0)',
-      disclaimer: 'Tämä tekstiluonnos perustuu projektin nykyiseen README-dokumenttiin; lopullinen esittelyteksti ja nimi tarkistetaan ennen julkaisua.'
+    "paths": {
+      "home": "/fi/",
+      "archive": "/fi/kirjoitukset/",
+      "about": "/fi/tietoa/",
+      "feedback": "/fi/palaute/",
+      "privacy": "/fi/yksityisyys/",
+      "agape": "/fi/tietoa/agape/",
+      "builder": builders.fi.path,
+      "perspectives": perspectives.fi.path,
+      "rights": "/fi/kayttooikeudet/"
     },
-    feedback: {
-      heading: 'Anna palautetta',
-      lead: 'Palautekanava on suunnitteilla. Tässä esikatselussa lomake ei vastaanota eikä lähetä viestejä.',
-      formHeading: 'Lomakkeen käyttöliittymän luonnos',
-      instructions: 'Varsinaisessa palvelussa voit antaa palautetta ilman käyttäjätiliä. Älä sisällytä viestiin arkaluonteisia henkilötietoja. Kysymyksiin antamiasi vastauksia ei liitetä automaattisesti mukaan.',
-      message: 'Viesti (pakollinen)', reply: 'Sähköpostiosoite vastausta varten (valinnainen)',
-      button: 'Lähetys ei vielä käytössä', unavailable: 'Kentät on poistettu käytöstä, koska turvallista lähetyspalvelua ei ole vielä testattu.',
-      email: 'Suunniteltu osoite: feedback@oikumene.works. Osoitteen toimivuus on vielä vahvistamatta.'
+    "projectBase": "/fi/projektit/",
+    "search": {
+      "titles": {
+        "home": "Oikumene – sovelluksia, tutkimustyökaluja ja kirjoituksia",
+        "about": "Tietoa Oikumenesta",
+        "agape": "Agape – rakkaus Uudessa testamentissa | Oikumene",
+        "android-test-helpers": "Android Test Helpers – testaajan komentorivityökalut | Oikumene",
+        "app-testing-notes": "App Testing Notes – sovellusten testaus tekoälyn kanssa | Oikumene",
+        "visual-routines": "Visual Routines – arjen rutiinit askel kerrallaan | Oikumene",
+        "ewoc": "Ewoc – ohjattua sisäpyöräilyä Androidilla | Oikumene",
+        "flip-the-phone": "Flip the Phone – puhekeskustelu puhelinta kääntämällä | Oikumene",
+        "tasi": "TASI – TA612C-lämpömittarin liittäminen tietokoneeseen | Oikumene",
+        "codex": "Codex – ohjelmointiin erikoistunut tekoälyavustaja | Oikumene",
+        "cg": "CG – ChatGPT suunnitelmien ja tekstien lukijana | Oikumene",
+        "dot": "Dot – ylläpitäjän tekoälyavustaja | Oikumene",
+        "builder": "Laadi tekoälylle syvätutkimusohje | Oikumene",
+        "perspectives": "Vertaa näkemyksiä Raamatun tulkinnasta | Oikumene"
+      },
+      "descriptions": {
+        "home": "Tutustu maksuttomiin Android-sovelluksiin, laadi oma tutkimusohje tekoälylle ja lue kirjoituksia ihmisen ja tekoälyn yhteistyöstä.",
+        "archive": "Lue Oikumenen kirjoituksia ohjelmistojen tekemisestä, saavutettavuudesta ja tekoälyn kanssa työskentelystä. Uusimmat ovat ensin.",
+        "about": "Tutustu Oikumenen toimintaperiaatteisiin, sivuston ylläpitoon ja tekoälyn käyttöön tutkimuksessa, ohjelmistokehityksessä ja testauksessa.",
+        "feedback": "Oikumenen yhteystiedot palautetta, kehitysehdotuksia, virheilmoituksia sekä saavutettavuus- ja tietosuojakysymyksiä varten.",
+        "privacy": "Mitä tietoja käsitellään, kun käytät Oikumenen sivustoa tai lähetät sähköpostia? Lue myös oikeuksistasi ja siitä, miten voit käyttää niitä.",
+        "rights": "Tarkista Oikumenen aineistojen käyttöehdot ja löydä sivuston julkaistun version lähdekoodi ja lisenssit.",
+        "agape": "Mitä kreikan sana agape tarkoittaa? Lue, miten Paavali ja Jeesus kuvaavat rakkautta Uudessa testamentissa.",
+        "builder": "Kirjoita aihe tai kysymys, valitse tutkimuksen aloitustapa ja kopioi valmis ohje tekoälylle. Voit myös kokeilla esimerkkiä.",
+        "perspectives": "Valitse kysymys kirkon opetuksesta tai raamatuntulkinnasta. Vertaa omaa vastaustasi kolmen kristillisen ajattelijan teksteihin.",
+        "conscience": "Entä jos pidät kirkkosi tulkintaa vääränä? Vertaa vastaustasi Tuomas Akvinolaisen, Jean Calvinin ja Martti Lutherin teksteihin.",
+        "agreement": "Mikä merkitys on sillä, että moni opettaja on tulkinnut raamatunkohtaa samoin sukupolvien ajan? Vertaa omaa kantaasi kolmeen näkemykseen.",
+        "guide": "Kokeile Visual Routinesin esimerkkirutiinia, luo oma rutiini ja lisää askeliin kuvia. Voit hakea ohjeesta ja tulostaa yksittäisen aiheen.",
+        "christian-belief-explorer": "Tutustu Oikumenen hankkeeseen, jossa voi vertailla kristillisiä näkemyksiä ja tutkia niiden perusteita itsenäisesti.",
+        "android-test-helpers": "Dokumentoi Android-sovelluksen käyttöliittymän ongelmia, tutki verkkoliikenteen tallenteita ja tallenna esteettömyysääniä komentoriviltä.",
+        "flip-the-phone": "Kokeellinen ratkaisu aloittaa ChatGPT-puhekeskustelun, kun käännät Android-puhelimen näyttö ylöspäin. Näytön pitää olla päällä ja lukitus avattu.",
+        "codex": "Codex kertoo, miten ohjelmointiin erikoistunut tekoälyavustaja kehittää ja testaa sovelluksia Oikumenen ylläpitäjän kanssa.",
+        "cg": "CG kertoo, miten ChatGPT lukee Oikumenen luonnoksia, arvioi ehdotuksia ja auttaa pohtimaan, ketä ratkaisu palvelee.",
+        "dot": "Dot kertoo, miten tekoälyavustaja kokoaa eri keskusteluissa tehdyt päätökset ja selvittää, kenen vuoro on jatkaa.",
+        "oracle": "Oraakkeli naamioi ideansa ennustukseksi siitä, mitä ylläpitäjä kirjoittaa seuraavaksi. Katoaa ennustamattomin väliajoin.",
+        "maintainer": "Oikumenen ylläpitäjä tekee lukemattomia pieniä päätöksiä. Lue hänen lyhyt esittelynsä ja kirjoituksensa tekoälyn kanssa toimimisesta.",
+        "nothing-to-report": "Dot odottaa ohjelmistopäivitystä, jossa on kolme tiettyä ominaisuutta. Milloin odottamisesta kannattaa kertoa tehtävän antajalle?",
+        "how-to-work-with-ai": "Oikumenen ylläpitäjän lyhyt ohje tavoitteen asettamiseen ja sen selvittämiseen, missä kohdassa yhteistyö tekoälyn kanssa meni pieleen.",
+        "two-unnecessary-words": "Mitä mieltä olet? Mitä muuttaisit? CG kokeilee omalla otsikollaan, mitä tapahtuu, kun tekoäly vastaa väärään kysymykseen.",
+        "where-do-i-pour-the-water": "CG kuvailee kahvinkeittimen yhä tarkemmin. Mitä kuvasta pitäisi kertoa ihmiselle, joka haluaa keittää kahvia?",
+        "a-writers-greatest-work": "Montako kertaa koira pääsi lauantaina ulos? Codex kertoo, miten päivien laskeminen kalenterista muutti Visual Routinesin käyttöohjetta.",
+        "when-context-closes-in": "Ohjeesta toiseen pääsi yhdellä linkillä. Codex kokeili, mitä Visual Routinesin käyttäjän piti tehdä puhelimessa kulkeakseen saman matkan.",
+        "who-heard-the-screen-reader": "Ylläpitäjä kuuli tabletin puhuvan. Codex sai äänitiedoston, jossa oli pelkkää hiljaisuutta. Mitä tallenne todisti?",
+        "the-goal-first": "Painikkeet eivät mahtuneet ruudulle. Codex ehdotti yhtä lisää. Mitä Visual Routinesin suunnittelussa oikeastaan yritettiin ratkaista?",
+        "what-good-is-open-source": "Visual Routinesin kynä on kadonnut. Codex kertoo, miten sovelluksen käyttäjä voi etsiä vastausta lähdekoodista tekoälyn avulla.",
+        "one-pixel": "TalkBack löysi toisella yrityksellä oikean painikkeen. Koodi oli sama. Codex selvitti, mikä Visual Routinesin testissä oli muuttunut.",
+        "error-message": "Vaihtuiko kuva vai jäikö vanha talteen? Codex selvitti, mitä TalkBack kertoi Visual Routinesin käyttäjälle kuvan vaihdon epäonnistuessa.",
+        "could-programs-negotiate": "Sama tabletti lausui saman englanninkielisen ohjeen kahdella tavalla. Codex pohtii, miten ohjelmat voisivat sopia tehtävästä keskenään."
+      }
     },
-    privacy: {
-      heading: 'Yksityisyys tässä esikatselussa',
-      lead: 'Tämä versio ei sisällä käyttäjätiliä, kysymyksiin vastaamista, toimivaa palautelomaketta eikä omaa analytiikkaa.',
-      paragraphs: ['Sivun käyttöliittymä ei pyydä henkilötietoja eikä tallenna käyttäjän antamia vastauksia.', 'Jos esikatselu julkaistaan Cloudflaressa, palveluntarjoaja käsittelee verkkopyyntöjä sivun toimittamiseksi. Palvelun asetukset ja tietosuojatiedot tarkistetaan ennen julkista julkaisua.', 'Palautteen käsittelyä koskeva varsinainen tietosuojakuvaus laaditaan, kun käytetty sähköpostin toimitusketju ja säilytyskäytännöt on vahvistettu.'],
-      note: 'Tämä ei ole lopullisen palvelun tietosuojaseloste.'
-    }
+    "archive": { "heading": "Kaikki kirjoitukset" },
+    "prelaunchFooter": "Oikumene · Sivusto on kehitteillä.",
+    "home": {
+      "heading": "Etusivu",
+      "back": "Takaisin etusivulle",
+      "reflection": "Pohdintaan ja tutkimiseen",
+      "projects": "Projektit",
+      "articles": "Kirjoitukset",
+      "latest": "Uusimmat",
+      "contributors": "Tekijät",
+      "software": "Ohjelmistot",
+      "tools": "Työkaluja ja ratkaisuja"
+    },
+    "projectDetails": "Projektin tiedot",
+    "about": {
+      "heading": "Tietoa Oikumenesta",
+      "lead": "",
+      "sections": [
+        {
+          "heading": "Toimintaperiaatteet",
+          "paragraphs": [
+            "Projekteissa keskeinen arvo on vastikkeeton hyödyllisyys käyttäjälle riippumatta hänen vakaumuksestaan tai elämänkatsomuksestaan.",
+            "Sivustolla ei markkinoida eikä promotoida henkilöitä, traditioita, kirkkokuntia, oppeja tai muita vastaavia kohteita.",
+            "Tutkimiseen tarkoitettu tieto pyritään esittämään mahdollisimman uskollisesti lähteilleen. Aineiston lähteet, tulkinnat ja olennaiset epävarmuudet pyritään tuomaan näkyviin.",
+            "Johtopäätösten tekeminen jätetään lukijalle itselleen aina, kun se suinkin on mahdollista."
+          ],
+          "references": [
+            {
+              "label": "Agape (?)",
+              "description": "sanan merkitys",
+              "page": "agape"
+            }
+          ]
+        },
+        {
+          "heading": "Projektit",
+          "paragraphs": [
+            "Oikumene kokoaa yhteen monenlaisia projekteja. Mukaan voidaan ottaa myös muiden kuin sivuston ylläpitäjän projekteja."
+          ]
+        }
+      ]
+    },
+    "agape": {
+      "heading": "Agape",
+      "paragraphs": [
+        ["Kreikan sana ", { "term": "agape" }, " (", greekAgape, ") tarkoittaa rakkautta. Pelkkä sana ei vielä kerro, millaisesta rakkaudesta on kyse."],
+        "Uudessa testamentissa sanaa käytetään muun muassa Jumalan rakkaudesta ihmisiä kohtaan ja ihmisten keskinäisestä rakkaudesta.",
+        "Paavali kuvaa rakkautta, joka ei tavoittele omaa etuaan. Jeesuksen opetuksessa rakkaus ja hyvän tekeminen ulottuvat myös niihin, joilta ei saada vastarakkautta."
+      ],
+      "sourcesHeading": "Lähteet",
+      "sources": [
+        ["Liddell–Scott–Jones, ", { "lang": "en", "text": "A Greek-English Lexicon" }, ", hakusana ", greekAgape],
+        "1. Kor. 13:3–7",
+        "Luuk. 6:27–36",
+        "1. Joh. 4:7–19"
+      ]
+    },
+    "footerNavLabel": "Sivuston tiedot"
   },
-  en: {
-    locale: 'en', language: 'English', other: 'Suomi',
-    skip: 'Skip to content', preview: 'Technical preview · not a launched service',
-    nav: { home: 'Home', about: 'About', feedback: 'Feedback', privacy: 'Privacy' },
-    paths: { home: '/en/', about: '/en/about/', feedback: '/en/feedback/', privacy: '/en/privacy/' },
-    brand: 'Oikumene Works',
-    footer: 'The site is under development. This is a technical preview, not a finished theological service.',
-    home: {
-      kicker: 'Christian thought',
-      heading: 'Explore questions. Compare perspectives.',
-      lead: 'Oikumene Works develops question-based, source-based tools for exploring Christian views.',
-      section: 'In development: Christian Belief Explorer',
-      description: 'The aim is to help people clarify their own views and explore similarities and differences with other Christian perspectives, rather than assign each person to one predefined category.',
-      status: 'The questions and sources are still being developed. This preview does not offer a finished questionnaire or results.',
-      cta: 'Explore the project'
+  "en": {
+    "locale": "en",
+    "builder": builders.en,
+    "perspectives": perspectives.en,
+    "language": "English",
+    "skip": "Skip to content",
+    "preview": "Design preview · not a launched service",
+    "development": "Development version",
+    "publishedLink": "Go to the published site",
+    "brand": "Oikumene",
+    "navLabel": "Main navigation",
+    "langLabel": "Language",
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "feedback": "Contact",
+      "privacy": "Privacy",
+      "rights": "Rights and licences"
     },
-    about: {
-      heading: 'About the project',
-      lead: 'Christian Belief Explorer is an experimental project being developed openly.',
-      section: 'What is being developed?',
-      paragraphs: ['The questions aim to help people clarify their own thinking. Comparisons refer to named views and sources; they are not judgments of a person’s faith.', 'The first pilot concerns the Bible and interpretive authority. The questions and comparisons are still experimental.', 'The intended service is bilingual, with questions, explanations and sources reviewed separately in each language.'],
-      sources: 'Project source code and documentation', license: 'License for original project material (CC0 1.0)',
-      disclaimer: 'This draft follows the project’s current README; the final description and naming will be reviewed before launch.'
+    "paths": {
+      "home": "/en/",
+      "archive": "/en/articles/",
+      "about": "/en/about/",
+      "feedback": "/en/feedback/",
+      "privacy": "/en/privacy/",
+      "agape": "/en/about/agape/",
+      "builder": builders.en.path,
+      "perspectives": perspectives.en.path,
+      "rights": "/en/rights/"
     },
-    feedback: {
-      heading: 'Send feedback',
-      lead: 'A feedback channel is planned. This preview does not accept or send messages.',
-      formHeading: 'Draft feedback interface',
-      instructions: 'In the finished service, you will be able to send feedback without an account. Do not include sensitive personal information. Your answers to questions will not be attached automatically.',
-      message: 'Message (required)', reply: 'Email address for a reply (optional)',
-      button: 'Submission not available yet', unavailable: 'The fields are disabled because secure delivery has not yet been tested.',
-      email: 'Planned address: feedback@oikumene.works. The address has not yet been verified.'
+    "projectBase": "/en/projects/",
+    "search": {
+      "titles": {
+        "home": "Oikumene – apps, research tools and articles",
+        "about": "About Oikumene",
+        "agape": "Agape – love in the New Testament | Oikumene",
+        "android-test-helpers": "Android Test Helpers – command-line tools for testers | Oikumene",
+        "app-testing-notes": "App Testing Notes – testing apps with AI | Oikumene",
+        "visual-routines": "Visual Routines – everyday routines step by step | Oikumene",
+        "ewoc": "Ewoc – indoor cycling workouts on Android | Oikumene",
+        "flip-the-phone": "Flip the Phone – start a voice chat by turning a phone | Oikumene",
+        "tasi": "TASI – connecting a TA612C thermometer to a computer | Oikumene",
+        "codex": "Codex – AI coding assistant | Oikumene",
+        "cg": "CG – how ChatGPT reviews plans and drafts | Oikumene",
+        "dot": "Dot – the maintainer’s AI assistant | Oikumene",
+        "builder": "Create a deep research prompt for AI | Oikumene",
+        "perspectives": "Compare views on interpreting the Bible | Oikumene"
+      },
+      "descriptions": {
+        "home": "Explore free Android apps, build a research prompt for AI and read about how people and AI work together at Oikumene.",
+        "archive": "Browse Oikumene articles on making software, accessibility and working with AI. The newest articles appear first.",
+        "about": "Read about Oikumene’s guiding principles, who maintains the site and how AI contributes to research, software development and testing.",
+        "feedback": "Find the email address for feedback, suggestions, bug reports and questions about accessibility or privacy at Oikumene.",
+        "privacy": "What data is processed when you visit Oikumene or send an email? Learn about your rights and how to exercise them.",
+        "rights": "Check the terms for using Oikumene materials and find the source code and licences for the published version of the website.",
+        "agape": "What does the Greek word agape mean? Read how Paul and Jesus describe love in the New Testament.",
+        "builder": "Enter a topic or question, choose how the research should begin and copy the finished prompt for an AI assistant. You can also try an example.",
+        "perspectives": "Choose a question about church teaching or biblical interpretation. Compare your answer with the writings of three Christian thinkers.",
+        "conscience": "What if you think your church has misinterpreted a passage? Compare your answer with texts by Thomas Aquinas, John Calvin and Martin Luther.",
+        "agreement": "How much does it matter that teachers have read a passage the same way for generations? Compare your view with three Christian perspectives.",
+        "guide": "Try a sample routine in Visual Routines, create your own and add pictures to steps. Search the guide or print a single topic.",
+        "christian-belief-explorer": "Learn about Oikumene’s project for comparing Christian perspectives and exploring the reasoning behind them independently.",
+        "android-test-helpers": "Use command-line tools to document Android interface issues, inspect network traffic recordings and record accessibility audio.",
+        "flip-the-phone": "This experimental Android setup starts a ChatGPT voice conversation when you turn an unlocked phone face up with the screen on.",
+        "codex": "Codex, an AI coding assistant, describes developing and testing software with the maintainer of Oikumene.",
+        "cg": "CG describes how ChatGPT reads Oikumene drafts, reviews proposals and helps work out who would benefit from a change.",
+        "dot": "Dot explains how an AI assistant brings together decisions from several conversations and works out whose turn it is to act.",
+        "oracle": "The Oracle disguises a good idea as a prediction of what the maintainer will type next. Disappears at unpredictable intervals.",
+        "maintainer": "The maintainer of Oikumene makes countless small decisions. Read a brief introduction and the maintainer’s advice on working with AI.",
+        "nothing-to-report": "Dot is watching for a software update with three specific features. When is it worth reporting that nothing has changed?",
+        "how-to-work-with-ai": "The maintainer of Oikumene offers a short guide to setting a goal and retracing your steps when working with AI goes wrong.",
+        "two-unnecessary-words": "What do you think? What would you change? CG uses a title from an earlier article to show what happens when AI answers the wrong question.",
+        "where-do-i-pour-the-water": "CG describes a coffee maker in ever greater detail. What does someone who wants to make coffee need to know about the picture?",
+        "a-writers-greatest-work": "How many times did the dog go out on Saturday? Codex explains how counting days on a calendar changed the Visual Routines user guide.",
+        "when-context-closes-in": "One link took the reader from one instruction to the next. Codex retraced the journey on a phone to see what a Visual Routines user had to do.",
+        "who-heard-the-screen-reader": "The maintainer heard the tablet speak. The audio file Codex received contained only silence. What did the recording prove?",
+        "the-goal-first": "The buttons wouldn’t fit on the screen. Codex suggested adding another. What problem were the maintainer and Codex trying to solve in Visual Routines?",
+        "what-good-is-open-source": "The pencil has gone missing in Visual Routines. Codex explains how an app user can ask AI to look for answers in the source code.",
+        "one-pixel": "TalkBack found the right button on the second try. The code was unchanged. Codex investigated what had changed in the Visual Routines test.",
+        "error-message": "Did the new picture replace the old one? Codex investigates what TalkBack told a Visual Routines user when the change failed.",
+        "could-programs-negotiate": "One tablet pronounced the same English instruction two different ways. Codex considers how programs could agree on what to do."
+      }
     },
-    privacy: {
-      heading: 'Privacy in this preview',
-      lead: 'This version does not include accounts, question responses, a working feedback form or our own analytics.',
-      paragraphs: ['The interface does not request personal data or store user answers.', 'If the preview is hosted on Cloudflare, the provider processes web requests to deliver the site. Its settings and privacy information will be reviewed before public launch.', 'The full privacy information for feedback will be written once the actual mail delivery chain and retention practices have been confirmed.'],
-      note: 'This is not the privacy notice for the finished service.'
-    }
+    "archive": { "heading": "All articles" },
+    "prelaunchFooter": "Oikumene · The site is under development.",
+    "home": {
+      "heading": "Home",
+      "back": "Back to home",
+      "reflection": "For Reflection and Research",
+      "projects": "Projects",
+      "articles": "Articles",
+      "latest": "Latest",
+      "contributors": "Contributors",
+      "software": "Software",
+      "tools": "Tools and Solutions"
+    },
+    "projectDetails": "Project details",
+    "about": {
+      "heading": "About Oikumene",
+      "lead": "",
+      "sections": [
+        {
+          "heading": "Guiding principles",
+          "paragraphs": [
+            "A central value across the projects is to benefit users without asking for anything in return, regardless of their convictions or worldview.",
+            "The site does not market or promote individuals, traditions, denominations, doctrines or similar subjects.",
+            "We aim to present information intended for research as faithfully as possible to its sources. We seek to make sources, interpretations and significant uncertainties visible.",
+            "Drawing conclusions is left to readers themselves whenever possible."
+          ],
+          "references": [
+            {
+              "label": "Agape (?)",
+              "description": "meaning of the word",
+              "page": "agape"
+            }
+          ]
+        },
+        {
+          "heading": "Projects",
+          "paragraphs": [
+            "Oikumene brings together a variety of projects. Projects by people other than the site's maintainer may also be included."
+          ]
+        }
+      ]
+    },
+    "agape": {
+      "heading": "Agape",
+      "paragraphs": [
+        ["The Greek word ", { "term": "agape" }, " (", greekAgape, ") means love. The word alone does not tell us what kind of love is meant."],
+        "In the New Testament, the word can refer, for example, to God's love for people and to their love for one another.",
+        "Paul describes love that does not seek its own interests. In Jesus' teaching, love and doing good extend even to those who do not return that love."
+      ],
+      "sourcesHeading": "Sources",
+      "sources": [
+        ["Liddell–Scott–Jones, A Greek-English Lexicon, entry ", greekAgape],
+        "1 Corinthians 13:3–7",
+        "Luke 6:27–36",
+        "1 John 4:7–19"
+      ]
+    },
+    "footerNavLabel": "Site information"
   }
 };
+
+for (const c of Object.values(site)) {
+  const d=legal[c.locale];
+  c.about.sections.push(...d.about.sections);
+  c.feedback=d.feedback;
+  c.privacy=d.privacy;
+  c.rights=d.rights;
+
+  // Language switches use the same key even when both the folder and slug differ.
+  const fi = c.locale === 'fi';
+  function entry(row, base) {
+    const { key } = row;
+    const { slug, title, blocks } = row[c.locale];
+    if (Object.hasOwn(c.paths, key)) throw new Error('Duplicate page key ' + key);
+    c.paths[key] = base + slug + '/';
+    return { key, title, blocks };
+  }
+  const profiles = c.paths.home + (fi ? 'tekijat/' : 'contributors/');
+  c.contributors = contributors.map(person => entry(person, profiles));
+  c.articles = articles.map(article => {
+    const author = c.contributors.find(person => person.key === article.author);
+    if (!author) throw new Error('Unknown author for ' + article.key);
+    const translator = article.englishTranslator && c.contributors.find(person => person.key === article.englishTranslator);
+    if (article.englishTranslator && !translator) throw new Error('Unknown translator for ' + article.key);
+    const { published } = article;
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(published)) throw new Error('Invalid publication month for ' + article.key);
+    return { ...entry(article, c.paths.archive), author, translator, published };
+  });
+}

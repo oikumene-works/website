@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:production": "node scripts/build.mjs --production",
     "test": "npm run build && node --test scripts/site.test.mjs",
+    "test:production": "node --test scripts/production.test.mjs",
+    "check:release": "npm test && npm run build:production && npm run test:production",
     "preview": "python3 -m http.server 8080 --bind 127.0.0.1 --directory public"
   },
   "engines": { "node": ">=22.18.0" }
