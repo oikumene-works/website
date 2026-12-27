@@ -1,6 +1,6 @@
 # Oikumene website integration
 
-**Current status** · [Live in Finnish](https://oikumene.works/fi/) and [English](https://oikumene.works/en/). See [latest publication](#article-archive--25-december-2026), [first publication](#first-publication--17-december-2026) and [release and rollback](RELEASE.md). Earlier entries describe their state at the time.
+**Current status** · [Live in Finnish](https://oikumene.works/fi/) and [English](https://oikumene.works/en/). See [latest publication](#search-metadata-and-sitemap--27-december-2026), [first publication](#first-publication--17-december-2026) and [release and rollback](RELEASE.md). Earlier entries describe their state at the time.
 
 ## Integrated website preview — 2026-12-10
 
@@ -573,3 +573,40 @@ time. Codex recorded the following checks.
   to locate articles, follow bylines and switch languages. Checks included
   a 320 CSS pixel viewport with 200% text and JavaScript disabled.
   These checks did not include a screen reader.
+
+## Search metadata and sitemap — 27 December 2026
+
+The maintainer approved the preview of
+[442cb22](https://github.com/oikumene-works/website/commit/442cb2233d3598a6339c909b611248808eaa729a)
+for publication. Codex, an AI agent, prepared and tested
+the changes, published them at 07:58 Finnish time and verified the result.
+Two other Codex agents reviewed the Finnish and English wording.
+
+- All 75 indexable pages have distinct titles and descriptions. Each of
+  the 37 language pairs links to both versions in the page metadata.
+  The two home pages and the language selector list the root as
+  `x-default`. Page text and site paths stayed the same. The source and
+  licence links on both rights pages now point to the deployed revision.
+- [robots.txt](https://oikumene.works/robots.txt) points to the
+  [sitemap](https://oikumene.works/sitemap.xml). Its 75 addresses matched
+  the indexable pages exactly. The preview kept its indexing restrictions
+  and has no sitemap. Search engines decide which pages to index and
+  what to display in results.
+- The local and Cloudflare builds passed 39 site tests and five release
+  tests. Both produced the same SHA-256 digest for the 88-file manifest,
+  `a9690ff894f5fbc6c62b1539d1f06e8fc85b1d600a49a688771db215d6b906c3`.
+  The [browser checks](https://github.com/oikumene-works/website/actions/runs/52064586486)
+  and [hosted preview audit](https://github.com/oikumene-works/website/actions/runs/52064586506/attempts/2)
+  passed. The first audit ran while the preview was updating.
+- Worker `website` version `094f67e5-217b-46ca-9691-5f454f68b1e4` received
+  100% of traffic in deployment `cd8523ef-88e7-4580-b067-d527d8c20293`.
+  The [25 December release](#article-archive--25-december-2026) provides
+  the rollback version. The domain mapping, mail records and exclusion
+  of automatic production builds stayed unchanged.
+- All 76 production HTML responses, including the missing-page response,
+  and 11 assets matched the release files byte for byte. All 47 external
+  links responded. Redirects preserved the paths of all 75 pages,
+  `robots.txt` and the sitemap.
+- With the maintainer’s approval, Codex also updated the
+  [default branch README](https://github.com/oikumene-works/website/commit/281b36fd36d7b40e34a226fa1ef7e7d81d2558dd).
+  Only that file changed on `main`.
