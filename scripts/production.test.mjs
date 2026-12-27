@@ -33,13 +33,14 @@ test('dist is complete, reproducible from HEAD and separate from the tracked pre
  assert.ok((await lstat(dist)).isDirectory(),'Expected a real dist/ directory');
  const paths=await inventory(dist);
  assert.deepEqual(paths,Object.keys(production).sort());
- assert.deepEqual(paths,Object.keys(preview).sort());
+ assert.deepEqual(paths,[...Object.keys(preview),'sitemap.xml'].sort());
+ assert.deepEqual(await inventory(join(root,'public')),Object.keys(preview).sort());
  const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
  const manifest=[];
  for(const path of paths){
   const bytes=await readFile(join(dist,path));
   assert.equal(sha256(bytes),sha256(production[path]),'Stale or changed release file: '+path);
-  assert.equal(sha256(await readFile(join(root,'public',path))),sha256(preview[path]),'Preview changed: '+path);
+  if(path!=='sitemap.xml')assert.equal(sha256(await readFile(join(root,'public',path))),sha256(preview[path]),'Preview changed: '+path);
   manifest.push(sha256(bytes)+'  '+path+'\n');
  }
  assert.equal(execFileSync('git',['status','--porcelain','--untracked-files=all','--','public'],{cwd:root,encoding:'utf8'}),'');
@@ -71,12 +72,29 @@ test('only the production 404 opts out of indexing, with the other headers prese
  assert.equal(headers,preview._headers.replace('  X-Robots-Tag: noindex, nofollow\n',''));
  assert.doesNotMatch(headers,/X-Robots-Tag/i);
  assert.match(headers,/Content-Security-Policy:.*form-action 'none'; frame-ancestors 'none'/);
- assert.equal(await read('robots.txt'),'User-agent: *\nAllow: /\n');
+ assert.equal(await read('robots.txt'),'User-agent: *\nAllow: /\nSitemap: https://oikumene.works/sitemap.xml\n');
  for(const path of routes){
   const tags=(await read(path)).match(/<meta name="robots"[^>]*>/g)??[];
   assert.deepEqual(tags,path==='404.html'?['<meta name="robots" content="noindex, nofollow">']:[],path);
   assert.match(preview[path],/<meta name="robots" content="noindex, nofollow">/,path);
  }
+});
+
+test('the production sitemap lists every indexable page exactly once at its public URL',async()=>{
+ const expected=[];
+ for(const path of routes){
+  const html=await read(path);
+  if(html.includes('name="robots" content="noindex'))continue;
+  assert.ok(path.endsWith('index.html'),path);
+  expected.push('https://oikumene.works/'+path.slice(0,-'index.html'.length));
+ }
+ const xml=await read('sitemap.xml');
+ const entries=[...xml.matchAll(/<url><loc>([^<]+)<\/loc><\/url>/g)].map(m=>m[1]);
+ assert.deepEqual(entries,expected.sort());
+ assert.equal(new Set(entries).size,entries.length);
+ assert.match(xml,/^<\?xml version="1.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">\n/);
+ assert.ok(xml.endsWith('</urlset>\n'));
+ assert.doesNotMatch(xml,/404\.html|\.workers\.dev|index\.html|[?#].*<\/loc>/);
 });
 
 test('production links, assets and local fragments resolve inside the release',async t=>{

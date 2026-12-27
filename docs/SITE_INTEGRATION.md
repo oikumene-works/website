@@ -1,6 +1,6 @@
 # Oikumene website integration
 
-**Current status** · [Live in Finnish](https://oikumene.works/fi/) and [English](https://oikumene.works/en/). See [latest publication](#visual-routines-guide--22-december-2026), [first publication](#first-publication--17-december-2026) and [release and rollback](RELEASE.md). Earlier entries describe their state at the time.
+**Current status** · [Live in Finnish](https://oikumene.works/fi/) and [English](https://oikumene.works/en/). See [latest publication](#article-archive--25-december-2026), [first publication](#first-publication--17-december-2026) and [release and rollback](RELEASE.md). Earlier entries describe their state at the time.
 
 ## Integrated website preview — 2026-12-10
 
@@ -542,3 +542,34 @@ link to the new article.
   or *now* appeared in italics. The signature stayed bold on its own line.
   Codex tested both hosts at 390 CSS pixels with 150% text and at 320
   CSS pixels with 200% text and JavaScript disabled.
+
+## Article archive — 25 December 2026
+
+The [Finnish home page](https://oikumene.works/fi/) and
+[English home page](https://oikumene.works/en/) now list the three newest
+articles and link to [Kaikki kirjoitukset](https://oikumene.works/fi/kirjoitukset/)
+and [All articles](https://oikumene.works/en/articles/). Each archive
+opened with 12 articles in a single list, newest first. The article
+and contributor URLs stayed the same.
+
+With the maintainer’s approval, Codex, an AI agent, implemented the
+archive, tested it and published the approved revision at 03:16 Finnish
+time. Codex recorded the following checks.
+
+- [Revision 28409cd](https://github.com/oikumene-works/website/commit/28409cd2859376a93241b3ddd7ed0c414a800e7f)
+  passed 38 site tests and four production tests. See the
+  [GitHub checks](https://github.com/oikumene-works/website/actions/runs/51698021621).
+  The SHA-256 digest of the 87-file release manifest was
+  `10938b2fdb8a369fb3a676f73087db8c7f2ee39ef215daf7136c0a49cf2005b3`.
+- Worker `website` version `db031134-f0ba-4902-8c30-2dff5e86220e` received
+  100% of traffic in deployment `53c79a59-683f-42a4-92a7-1355f645f701`.
+  The [previous release](#nothing-to-report--23-december-2026) provides the
+  rollback version. Automatic production builds remained excluded.
+- The 76 HTML responses, including the missing-page response, and ten
+  assets matched the release files byte for byte. All 28 home, archive
+  and article paths survived the redirect to HTTPS. The DataExplorer
+  download link timed out. Its address stayed unchanged.
+- In both languages, Codex used the keyboard and Chromium’s Find command
+  to locate articles, follow bylines and switch languages. Checks included
+  a 320 CSS pixel viewport with 200% text and JavaScript disabled.
+  These checks did not include a screen reader.

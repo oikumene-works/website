@@ -28,6 +28,25 @@ The website combines the third design with the approved public information. The 
 - The named preview uses `development` mode and links to the published home in the corresponding language. Its `public/` directory is only for preview.
 - The [release procedure](docs/RELEASE.md) builds a separate `dist/` directory. Production uses the approved launch wording, allows indexing of normal pages and pins the source and licence links to the full Git commit. The 404 page retains its indexing restriction.
 
+## Search results and language versions
+
+Codex, an AI agent, wrote the search summaries and implemented the language
+links and sitemap. The maintainer decides which revision to publish.
+
+- Use the page key or project ID in the Finnish and English `search`
+  sections of [the site content](src/content.mjs). Write a short description
+  for each new page. A project can use its existing description. Use a
+  title override when the heading alone would be ambiguous. This leaves
+  article titles, author credits and page headings intact.
+- Check the title, description and language links in the page source of
+  the development preview. Both versions list their own URL and the other
+  language on the live domain. The two home pages and the language selector
+  also list the root as `x-default`. The preview keeps its indexing restrictions.
+- Run `npm run check:release` on a clean commit. Only the production build
+  creates `dist/sitemap.xml` and lists it in `dist/robots.txt`. The sitemap
+  follows the indexable pages, including the language selector. The 404
+  page is excluded.
+
 ## Local development
 
 The [Visual Routines guide](docs/VR_GUIDE.md) uses a reviewed bilingual snapshot from a specific GitHub release. The site build reads it locally from `src/vr-guide.json`. The importer and its tests have separate dependencies.

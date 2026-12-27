@@ -45,7 +45,7 @@ async function check(path,isPage){
   if(!item.identical)fail(route+' body differs from checked-out static asset');
   if(item.cookies.length)review(route+' Set-Cookie names: '+item.cookies.join(', '));
   const type=item.headers['content-type']?.split(';')[0].trim().toLowerCase();
-  const acceptable=isPage?['text/html']:({css:['text/css'],js:['text/javascript','application/javascript'],svg:['image/svg+xml'],txt:['text/plain']})[rel.split('.').at(-1)];
+  const acceptable=isPage?['text/html']:({css:['text/css'],js:['text/javascript','application/javascript'],svg:['image/svg+xml'],txt:['text/plain'],xml:['application/xml','text/xml']})[rel.split('.').at(-1)];
   if(acceptable&&!acceptable.includes(type))fail(route+' unexpected content type '+type);
   if(isPage){
    const h=item.headers;
@@ -60,7 +60,10 @@ async function check(path,isPage){
    const csp=h['content-security-policy']?.split(';').map(d=>d.trim())??[];
    for(const directive of ["default-src 'none'","script-src 'self'","style-src 'self'","img-src 'self'","font-src 'self'","base-uri 'none'","form-action 'none'","frame-ancestors 'none'"])if(!csp.includes(directive))fail(route+' CSP missing '+directive);
    for(const feature of ['camera','microphone','geolocation'])if(!h['permissions-policy']?.includes(feature+'=()'))fail(route+' missing '+feature+' restriction');
-   for(const m of expected.toString('utf8').matchAll(/\bhref="(https?:\/\/[^"]+)"/g))seenLinks.add(escapeDecode(m[1]));
+   // The release tests resolve hreflang against the candidate. A new
+   // preview page can legitimately have no live counterpart yet.
+   const html=expected.toString('utf8').replace(/<link rel="alternate" hreflang="[^"]+" [^>]+>/g,'');
+   for(const m of html.matchAll(/\bhref="(https?:\/\/[^"]+)"/g))seenLinks.add(escapeDecode(m[1]));
   }
  }catch(e){fail(route+' '+String(e.message));}
 }

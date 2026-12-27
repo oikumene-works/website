@@ -1,8 +1,11 @@
 # Website release and rollback
 
-**Release on 23 December 2026.** [Production](https://oikumene.works/) serves [3a7ade0](https://github.com/oikumene-works/website/commit/3a7ade062321b026a868dc28206045ebea683b9c).
-The [article release record](SITE_INTEGRATION.md#nothing-to-report--23-december-2026)
+**Release on 25 December 2026.** [Production](https://oikumene.works/) serves [28409cd](https://github.com/oikumene-works/website/commit/28409cd2859376a93241b3ddd7ed0c414a800e7f).
+The [article archive release record](SITE_INTEGRATION.md#article-archive--25-december-2026)
 identifies the deployment, checks and previous working version.
+The [live rights page](https://oikumene.works/en/rights/) links to the
+source revision of the deployed site. Codex, an AI agent, checked the
+release against the deployment record and updated this summary.
 The [operating record](LEGAL_AND_COMPLIANCE.md) covers data handling.
 Future publication requires a new release decision. A preview update
 leaves the live site unchanged.

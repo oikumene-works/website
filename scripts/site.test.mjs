@@ -56,7 +56,7 @@ test('Finnish heading breaks preserve the words and stay out of the page title',
  assert.ok(guide.replaceAll('&shy;','').includes('<h1>Syvätutkimusohjeen muodostaja</h1>'));
  assert.ok(privacy.replaceAll('&shy;','').includes('<h2>Sähköpostiyhteydenotot</h2>'));
 });
-test('local links and assets resolve, every paired language page points to its counterpart',async()=>{
+test('local links resolve and each language pair shares both absolute alternates',async()=>{
  for(const file of await findHtml()){
   const h=await readFile(file,'utf8');
   for(const m of h.matchAll(/\b(?:href|src)="(\/[^"?#]*)(?:[?#][^"]*)?"/g)){
@@ -64,6 +64,12 @@ test('local links and assets resolve, every paired language page points to its c
    assert.ok(dest.startsWith(out),href);assert.ok((await stat(dest)).isFile(),href);
   }
  }
+ const origin='https://oikumene.works';
+ const alternates=html=>html.split('</head>')[0].match(/<link rel="alternate"[^>]*>/g)??[];
+ const tag=(lang,path)=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+path+'">';
+ const homes=[tag('fi','/fi/'),tag('en','/en/'),tag('x-default','/')];
+ assert.deepEqual(alternates(await read('index.html')),homes);
+ assert.deepEqual(alternates(await read('404.html')),[]);
  for(const c of Object.values(site)){
   const other=otherOf(c);
   const pairs=[...keys.map(k=>[c.paths[k],other.paths[k]]),...c.perspectives.topics.map(id=>[questionPath(c,id),questionPath(other,id)]),...projects.map(q=>[pathFor(c,q.id),pathFor(other,q.id)])];
@@ -71,9 +77,31 @@ test('local links and assets resolve, every paired language page points to its c
   for(const [here,there] of pairs){
    const h=await read(fileFor(here));
    assert.ok(h.includes('href="'+there+'"'),here);
-   assert.ok(h.includes('hreflang="'+other.locale+'" href="'+there+'"'),here);
+   const [fi,en]=c.locale==='fi'?[here,there]:[there,here];
+   assert.deepEqual(alternates(h),here===c.paths.home?homes:[tag('fi',fi),tag('en',en)],here);
   }
  }
+});
+test('each published route has a distinct title and description in the preview',async()=>{
+ const titles=new Set(),descriptions=new Set();
+ for(const file of await findHtml()){
+  const head=(await readFile(file,'utf8')).split('</head>')[0];
+  const tags=[...head.matchAll(/<meta name="description" content="([^"]*)">/g)];
+  if(file===join(out,'404.html')){
+   assert.equal(tags.length,0);
+   continue;
+  }
+  const names=[...head.matchAll(/<title>([^<]*)<\/title>/g)];
+  assert.equal(names.length,1,file);
+  assert.equal(tags.length,1,'Provide a search description for '+file);
+  for(const [text,seen] of [[names[0][1],titles],[tags[0][1],descriptions]]){
+   assert.ok(text.trim()&&!seen.has(text),file+' empty or duplicate: '+text);
+   assert.doesNotMatch(text,/undefined|&shy;|\u00ad|\.workers\.dev|[<>]/);
+   seen.add(text);
+  }
+ }
+ assert.equal(titles.has('Oikumene | Oikumene'),false);
+ for(const c of Object.values(site))assert.ok(titles.has(c.search.titles.home));
 });
 test('Visual Routines links to the same guide from home and project in each language',async()=>{
  for(const c of Object.values(site)){
@@ -193,15 +221,20 @@ test('banners, footers, public notices and indexing match each launch stage',asy
      assert.deepEqual(links,[c.paths.about,c.paths.privacy,c.paths.rights,c.paths.feedback],path);
     }
    }
-   assert.equal(development[path].replace(banner,''),body,path);
+   const reviewed=development[path].replace(banner,'');
+   assert.equal(reviewed.replace(/<link rel="alternate" [^>]+>\n/g,''),body,path);
    const repo='https://github.com/oikumene-works/website';
-   const release=body.replaceAll('preview/integrated-site',sourceRevision)
+   const release=reviewed.replaceAll('preview/integrated-site',sourceRevision)
      .replace('/LICENSES/README.md . Editorial','/LICENSES/README.md ; licence: '+repo+'/blob/'+sourceRevision+'/LICENSES/MPL-2.0.txt . Editorial');
    assert.equal(indexed[path],path==='404.html'?release:release.replace(robots,''),path);
    assert.doesNotMatch(indexed[path],/class="preview"/,path);
    if(path!=='404.html')assert.doesNotMatch(indexed[path],/<meta name="robots"/i,path);
+  }else if(path==='robots.txt'){
+   assert.equal(indexed[path],data+'Sitemap: https://oikumene.works/sitemap.xml\n');
   }else assert.equal(indexed[path],data,path);
  }
+ for(const build of [preview,development])assert.ok(!Object.hasOwn(build,'sitemap.xml'));
+ assert.ok(!(await readdir(out)).includes('sitemap.xml'));
  assert.ok(indexed['404.html'].includes(robots));
  // The tracked build is always a preview, with the banner selected at launch.
  assert.ok(['prelaunch','development'].includes(previewMode));

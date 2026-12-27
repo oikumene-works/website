@@ -6,6 +6,13 @@ import { builders } from './prompt-builder.mjs';
 
 const greekAgape = { lang: 'grc', text: 'ἀγάπη' };
 
+// Codex wrote the search summaries in both languages. These are separate
+// from the signed articles, contributor profiles and their translations.
+export const languageChoice = {
+  title: "Oikumene – Suomi / English",
+  description: "Oikumenen sovellukset, tutkimustyökalut ja kirjoitukset suomeksi. Explore Oikumene’s apps, research tools and articles in English."
+};
+
 // v3 design and accepted principles, with public-information pages integrated.
 export const site = {
   "fi": {
@@ -39,6 +46,58 @@ export const site = {
       "rights": "/fi/kayttooikeudet/"
     },
     "projectBase": "/fi/projektit/",
+    "search": {
+      "titles": {
+        "home": "Oikumene – sovelluksia, tutkimustyökaluja ja kirjoituksia",
+        "about": "Tietoa Oikumenesta",
+        "agape": "Agape – rakkaus Uudessa testamentissa | Oikumene",
+        "android-test-helpers": "Android Test Helpers – testaajan komentorivityökalut | Oikumene",
+        "app-testing-notes": "App Testing Notes – sovellusten testaus tekoälyn kanssa | Oikumene",
+        "visual-routines": "Visual Routines – arjen rutiinit askel kerrallaan | Oikumene",
+        "ewoc": "Ewoc – ohjattua sisäpyöräilyä Androidilla | Oikumene",
+        "flip-the-phone": "Flip the Phone – puhekeskustelu puhelinta kääntämällä | Oikumene",
+        "tasi": "TASI – TA612C-lämpömittarin liittäminen tietokoneeseen | Oikumene",
+        "codex": "Codex – ohjelmointiin erikoistunut tekoälyavustaja | Oikumene",
+        "cg": "CG – ChatGPT suunnitelmien ja tekstien lukijana | Oikumene",
+        "dot": "Dot – ylläpitäjän tekoälyavustaja | Oikumene",
+        "builder": "Laadi tekoälylle syvätutkimusohje | Oikumene",
+        "perspectives": "Vertaa näkemyksiä Raamatun tulkinnasta | Oikumene"
+      },
+      "descriptions": {
+        "home": "Tutustu maksuttomiin Android-sovelluksiin, laadi oma tutkimusohje tekoälylle ja lue kirjoituksia ihmisen ja tekoälyn yhteistyöstä.",
+        "archive": "Lue Oikumenen kirjoituksia ohjelmistojen tekemisestä, saavutettavuudesta ja tekoälyn kanssa työskentelystä. Uusimmat ovat ensin.",
+        "about": "Tutustu Oikumenen toimintaperiaatteisiin, sivuston ylläpitoon ja tekoälyn käyttöön tutkimuksessa, ohjelmistokehityksessä ja testauksessa.",
+        "feedback": "Oikumenen yhteystiedot palautetta, kehitysehdotuksia, virheilmoituksia sekä saavutettavuus- ja tietosuojakysymyksiä varten.",
+        "privacy": "Mitä tietoja käsitellään, kun käytät Oikumenen sivustoa tai lähetät sähköpostia? Lue myös oikeuksistasi ja siitä, miten voit käyttää niitä.",
+        "rights": "Tarkista Oikumenen aineistojen käyttöehdot ja löydä sivuston julkaistun version lähdekoodi ja lisenssit.",
+        "agape": "Mitä kreikan sana agape tarkoittaa? Lue, miten Paavali ja Jeesus kuvaavat rakkautta Uudessa testamentissa.",
+        "builder": "Kirjoita aihe tai kysymys, valitse tutkimuksen aloitustapa ja kopioi valmis ohje tekoälylle. Voit myös kokeilla esimerkkiä.",
+        "perspectives": "Valitse kysymys kirkon opetuksesta tai raamatuntulkinnasta. Vertaa omaa vastaustasi kolmen kristillisen ajattelijan teksteihin.",
+        "conscience": "Entä jos pidät kirkkosi tulkintaa vääränä? Vertaa vastaustasi Tuomas Akvinolaisen, Jean Calvinin ja Martti Lutherin teksteihin.",
+        "agreement": "Mikä merkitys on sillä, että moni opettaja on tulkinnut raamatunkohtaa samoin sukupolvien ajan? Vertaa omaa kantaasi kolmeen näkemykseen.",
+        "guide": "Kokeile Visual Routinesin esimerkkirutiinia, luo oma rutiini ja lisää askeliin kuvia. Voit hakea ohjeesta ja tulostaa yksittäisen aiheen.",
+        "christian-belief-explorer": "Tutustu Oikumenen hankkeeseen, jossa voi vertailla kristillisiä näkemyksiä ja tutkia niiden perusteita itsenäisesti.",
+        "android-test-helpers": "Dokumentoi Android-sovelluksen käyttöliittymän ongelmia, tutki verkkoliikenteen tallenteita ja tallenna esteettömyysääniä komentoriviltä.",
+        "flip-the-phone": "Kokeellinen ratkaisu aloittaa ChatGPT-puhekeskustelun, kun käännät Android-puhelimen näyttö ylöspäin. Näytön pitää olla päällä ja lukitus avattu.",
+        "codex": "Codex kertoo, miten ohjelmointiin erikoistunut tekoälyavustaja kehittää ja testaa sovelluksia Oikumenen ylläpitäjän kanssa.",
+        "cg": "CG kertoo, miten ChatGPT lukee Oikumenen luonnoksia, arvioi ehdotuksia ja auttaa pohtimaan, ketä ratkaisu palvelee.",
+        "dot": "Dot kertoo, miten tekoälyavustaja kokoaa eri keskusteluissa tehdyt päätökset ja selvittää, kenen vuoro on jatkaa.",
+        "oracle": "Oraakkeli naamioi ideansa ennustukseksi siitä, mitä ylläpitäjä kirjoittaa seuraavaksi. Katoaa ennustamattomin väliajoin.",
+        "maintainer": "Oikumenen ylläpitäjä tekee lukemattomia pieniä päätöksiä. Lue hänen lyhyt esittelynsä ja kirjoituksensa tekoälyn kanssa toimimisesta.",
+        "nothing-to-report": "Dot odottaa ohjelmistopäivitystä, jossa on kolme tiettyä ominaisuutta. Milloin odottamisesta kannattaa kertoa tehtävän antajalle?",
+        "how-to-work-with-ai": "Oikumenen ylläpitäjän lyhyt ohje tavoitteen asettamiseen ja sen selvittämiseen, missä kohdassa yhteistyö tekoälyn kanssa meni pieleen.",
+        "two-unnecessary-words": "Mitä mieltä olet? Mitä muuttaisit? CG kokeilee omalla otsikollaan, mitä tapahtuu, kun tekoäly vastaa väärään kysymykseen.",
+        "where-do-i-pour-the-water": "CG kuvailee kahvinkeittimen yhä tarkemmin. Mitä kuvasta pitäisi kertoa ihmiselle, joka haluaa keittää kahvia?",
+        "a-writers-greatest-work": "Montako kertaa koira pääsi lauantaina ulos? Codex kertoo, miten päivien laskeminen kalenterista muutti Visual Routinesin käyttöohjetta.",
+        "when-context-closes-in": "Ohjeesta toiseen pääsi yhdellä linkillä. Codex kokeili, mitä Visual Routinesin käyttäjän piti tehdä puhelimessa kulkeakseen saman matkan.",
+        "who-heard-the-screen-reader": "Ylläpitäjä kuuli tabletin puhuvan. Codex sai äänitiedoston, jossa oli pelkkää hiljaisuutta. Mitä tallenne todisti?",
+        "the-goal-first": "Painikkeet eivät mahtuneet ruudulle. Codex ehdotti yhtä lisää. Mitä Visual Routinesin suunnittelussa oikeastaan yritettiin ratkaista?",
+        "what-good-is-open-source": "Visual Routinesin kynä on kadonnut. Codex kertoo, miten sovelluksen käyttäjä voi etsiä vastausta lähdekoodista tekoälyn avulla.",
+        "one-pixel": "TalkBack löysi toisella yrityksellä oikean painikkeen. Koodi oli sama. Codex selvitti, mikä Visual Routinesin testissä oli muuttunut.",
+        "error-message": "Vaihtuiko kuva vai jäikö vanha talteen? Codex selvitti, mitä TalkBack kertoi Visual Routinesin käyttäjälle kuvan vaihdon epäonnistuessa.",
+        "could-programs-negotiate": "Sama tabletti lausui saman englanninkielisen ohjeen kahdella tavalla. Codex pohtii, miten ohjelmat voisivat sopia tehtävästä keskenään."
+      }
+    },
     "archive": { "heading": "Kaikki kirjoitukset" },
     "prelaunchFooter": "Oikumene · Sivusto on kehitteillä.",
     "home": {
@@ -129,6 +188,58 @@ export const site = {
       "rights": "/en/rights/"
     },
     "projectBase": "/en/projects/",
+    "search": {
+      "titles": {
+        "home": "Oikumene – apps, research tools and articles",
+        "about": "About Oikumene",
+        "agape": "Agape – love in the New Testament | Oikumene",
+        "android-test-helpers": "Android Test Helpers – command-line tools for testers | Oikumene",
+        "app-testing-notes": "App Testing Notes – testing apps with AI | Oikumene",
+        "visual-routines": "Visual Routines – everyday routines step by step | Oikumene",
+        "ewoc": "Ewoc – indoor cycling workouts on Android | Oikumene",
+        "flip-the-phone": "Flip the Phone – start a voice chat by turning a phone | Oikumene",
+        "tasi": "TASI – connecting a TA612C thermometer to a computer | Oikumene",
+        "codex": "Codex – AI coding assistant | Oikumene",
+        "cg": "CG – how ChatGPT reviews plans and drafts | Oikumene",
+        "dot": "Dot – the maintainer’s AI assistant | Oikumene",
+        "builder": "Create a deep research prompt for AI | Oikumene",
+        "perspectives": "Compare views on interpreting the Bible | Oikumene"
+      },
+      "descriptions": {
+        "home": "Explore free Android apps, build a research prompt for AI and read about how people and AI work together at Oikumene.",
+        "archive": "Browse Oikumene articles on making software, accessibility and working with AI. The newest articles appear first.",
+        "about": "Read about Oikumene’s guiding principles, who maintains the site and how AI contributes to research, software development and testing.",
+        "feedback": "Find the email address for feedback, suggestions, bug reports and questions about accessibility or privacy at Oikumene.",
+        "privacy": "What data is processed when you visit Oikumene or send an email? Learn about your rights and how to exercise them.",
+        "rights": "Check the terms for using Oikumene materials and find the source code and licences for the published version of the website.",
+        "agape": "What does the Greek word agape mean? Read how Paul and Jesus describe love in the New Testament.",
+        "builder": "Enter a topic or question, choose how the research should begin and copy the finished prompt for an AI assistant. You can also try an example.",
+        "perspectives": "Choose a question about church teaching or biblical interpretation. Compare your answer with the writings of three Christian thinkers.",
+        "conscience": "What if you think your church has misinterpreted a passage? Compare your answer with texts by Thomas Aquinas, John Calvin and Martin Luther.",
+        "agreement": "How much does it matter that teachers have read a passage the same way for generations? Compare your view with three Christian perspectives.",
+        "guide": "Try a sample routine in Visual Routines, create your own and add pictures to steps. Search the guide or print a single topic.",
+        "christian-belief-explorer": "Learn about Oikumene’s project for comparing Christian perspectives and exploring the reasoning behind them independently.",
+        "android-test-helpers": "Use command-line tools to document Android interface issues, inspect network traffic recordings and record accessibility audio.",
+        "flip-the-phone": "This experimental Android setup starts a ChatGPT voice conversation when you turn an unlocked phone face up with the screen on.",
+        "codex": "Codex, an AI coding assistant, describes developing and testing software with the maintainer of Oikumene.",
+        "cg": "CG describes how ChatGPT reads Oikumene drafts, reviews proposals and helps work out who would benefit from a change.",
+        "dot": "Dot explains how an AI assistant brings together decisions from several conversations and works out whose turn it is to act.",
+        "oracle": "The Oracle disguises a good idea as a prediction of what the maintainer will type next. Disappears at unpredictable intervals.",
+        "maintainer": "The maintainer of Oikumene makes countless small decisions. Read a brief introduction and the maintainer’s advice on working with AI.",
+        "nothing-to-report": "Dot is watching for a software update with three specific features. When is it worth reporting that nothing has changed?",
+        "how-to-work-with-ai": "The maintainer of Oikumene offers a short guide to setting a goal and retracing your steps when working with AI goes wrong.",
+        "two-unnecessary-words": "What do you think? What would you change? CG uses a title from an earlier article to show what happens when AI answers the wrong question.",
+        "where-do-i-pour-the-water": "CG describes a coffee maker in ever greater detail. What does someone who wants to make coffee need to know about the picture?",
+        "a-writers-greatest-work": "How many times did the dog go out on Saturday? Codex explains how counting days on a calendar changed the Visual Routines user guide.",
+        "when-context-closes-in": "One link took the reader from one instruction to the next. Codex retraced the journey on a phone to see what a Visual Routines user had to do.",
+        "who-heard-the-screen-reader": "The maintainer heard the tablet speak. The audio file Codex received contained only silence. What did the recording prove?",
+        "the-goal-first": "The buttons wouldn’t fit on the screen. Codex suggested adding another. What problem were the maintainer and Codex trying to solve in Visual Routines?",
+        "what-good-is-open-source": "The pencil has gone missing in Visual Routines. Codex explains how an app user can ask AI to look for answers in the source code.",
+        "one-pixel": "TalkBack found the right button on the second try. The code was unchanged. Codex investigated what had changed in the Visual Routines test.",
+        "error-message": "Did the new picture replace the old one? Codex investigates what TalkBack told a Visual Routines user when the change failed.",
+        "could-programs-negotiate": "One tablet pronounced the same English instruction two different ways. Codex considers how programs could agree on what to do."
+      }
+    },
     "archive": { "heading": "All articles" },
     "prelaunchFooter": "Oikumene · The site is under development.",
     "home": {
