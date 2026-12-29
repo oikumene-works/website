@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import { guidePath, guideAction, renderGuide } from './render-guide.mjs';
 import { renderBuilder } from './render-builder.mjs';
+import { renderWording } from './render-wording.mjs';
 import { renderWhatIf } from './render-what-if.mjs';
 import { languageChoice } from './content.mjs';
 
@@ -9,7 +10,8 @@ import { languageChoice } from './content.mjs';
 export const previewMode='development';
 export function renderSite(site,projects,brand,css,language,headers,{
  mode=previewMode,sourceRevision,perspectivesScript='',builderScript='',builderStyle='',
- experimentScript='',experimentText='',experimentStyle='',guide=null,guideScript='',guideStyle=''
+ experimentScript='',experimentText='',experimentStyle='',
+ wordingScript='',wordingText='',wordingStyle='',guide=null,guideScript='',guideStyle=''
 }={}){
  if(!['prelaunch','development','production'].includes(mode))throw new TypeError('Unknown site mode');
  const indexable=mode==='production';
@@ -37,7 +39,7 @@ export function renderSite(site,projects,brand,css,language,headers,{
  const heading=s=>t(s).replace(/\p{L}+/gu,word=>breaks.get(word)??word);
  const p=(s,cls='')=>`<p${cls?` class="${cls}"`:''}>${t(s)}</p>`;
  const link=(url,label,attrs='')=>`<a href="${t(url)}"${attrs?' '+attrs:''}>${t(label)}</a>`;
- const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','whatIf','rights'];
+ const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','whatIf','wording','rights'];
  const footerKeys=['about','privacy','rights','feedback'];
  const navKeys=['home','about','feedback'];
  const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
@@ -64,9 +66,9 @@ export function renderSite(site,projects,brand,css,language,headers,{
 ${canIndex?'':'<meta name="robots" content="noindex, nofollow">\n'}<meta name="referrer" content="no-referrer">
 <title>${t(title)}</title>
 ${description?`<meta name="description" content="${t(description)}">\n`:''}<link rel="stylesheet" href="/assets/site.css">
-${key==='guide'?'<link rel="stylesheet" href="/assets/guide.css">\n':''}${key==='builder'?'<link rel="stylesheet" href="/assets/prompt-builder.css">\n':''}${key==='whatIf'?'<link rel="stylesheet" href="/assets/what-if.css">\n':''}<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">
+${key==='guide'?'<link rel="stylesheet" href="/assets/guide.css">\n':''}${key==='builder'?'<link rel="stylesheet" href="/assets/prompt-builder.css">\n':''}${key==='whatIf'?'<link rel="stylesheet" href="/assets/what-if.css">\n':''}${key==='wording'?'<link rel="stylesheet" href="/assets/wording.css">\n':''}<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">
 ${links}<script defer src="/assets/language.js"></script>
-${(key==='question'||key==='whatIf')&&perspectivesScript?'<script defer src="/assets/perspectives.js"></script>\n':''}${key==='whatIf'?'<script type="module" src="/assets/what-if.js"></script>\n':''}${key==='builder'?'<script defer src="/assets/prompt-builder.js"></script>\n':''}${key==='guide'?'<script defer src="/assets/guide.js"></script>\n':''}</head>
+${(key==='question'||key==='whatIf')&&perspectivesScript?'<script defer src="/assets/perspectives.js"></script>\n':''}${key==='whatIf'?'<script type="module" src="/assets/what-if.js"></script>\n':''}${key==='wording'?'<script type="module" src="/assets/wording.js"></script>\n':''}${key==='builder'?'<script defer src="/assets/prompt-builder.js"></script>\n':''}${key==='guide'?'<script defer src="/assets/guide.js"></script>\n':''}</head>
 `;
  }
  function banner(c){
@@ -311,6 +313,7 @@ ${(key==='question'||key==='whatIf')&&perspectivesScript?'<script defer src="/as
   // Only months are recorded. Keep the editorial order within each month.
   const newest=c.articles.toSorted((a,b)=>b.published.localeCompare(a.published));
   const bodies={home:()=>directory(c,newest),archive:()=>archive(c,newest),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),builder:()=>renderBuilder(c.builder,{t,heading,inlineText}),perspectives:()=>perspectives(c),rights:()=>info(c,c.rights)};
+  bodies.wording=()=>renderWording(c,{t,link});
   bodies.whatIf=()=>renderWhatIf(c,{t,link,promptTools,contactLink});
   for(const key of keys)out[c.paths[key].slice(1)+'index.html']=shell(c,key,c[key].heading,bodies[key]());
   for(const [entries,render] of [[c.articles,articlePage],[c.contributors,contributorPage]]){
@@ -339,6 +342,9 @@ ${(key==='question'||key==='whatIf')&&perspectivesScript?'<script defer src="/as
   out['assets/guide.css']=guideStyle;
  }
  out['assets/prompt-builder.js']=builderScript;
+ out['assets/wording.js']=wordingScript;
+ out['assets/wording-text.js']=wordingText;
+ out['assets/wording.css']=wordingStyle;
  out['assets/what-if.js']=experimentScript;
  out['assets/what-if-text.js']=experimentText;
  out['assets/what-if.css']=experimentStyle;

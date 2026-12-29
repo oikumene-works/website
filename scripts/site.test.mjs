@@ -11,12 +11,14 @@ import { projects } from '../src/projects.mjs';
 import { brand } from '../src/brand.mjs';
 import { beforePaste } from '../src/research-prompts.mjs';
 import { assess, example, research } from '../src/what-if.js';
+import { wording } from '../src/wording-text.js';
+import { assess as assessWording, initial as firstWording, promptFor } from '../src/wording.js';
 import { installedGuide, root } from './site-files.mjs';
 import { guidePath } from '../src/render-guide.mjs';
 import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
-const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','whatIf','rights',
+const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','whatIf','wording','rights',
  ...site.fi.articles.map(article=>article.key),...site.fi.contributors.map(author=>author.key)];
 async function findHtml(dir=out){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())files.push(...await findHtml(p));else if(p.endsWith('.html'))files.push(p);}return files;}
 const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
@@ -151,12 +153,15 @@ test('email-only contact, no submitting forms, external scripts or indexing',asy
   const question=Object.values(site).some(c=>c.perspectives.topics.some(id=>f===join(out,fileFor(questionPath(c,id)))));
   const manual=guide && Object.values(site).some(c=>f===join(out,fileFor(guidePath(c))));
   const experiment=Object.values(site).some(c=>f===join(out,fileFor(c.paths.whatIf)));
-  if(!builder&&!question&&!manual&&!experiment)assert.doesNotMatch(h,/<fieldset\b|<textarea\b|<input\b/i,f);
+  const wording=Object.values(site).some(c=>f===join(out,fileFor(c.paths.wording)));
+  if(!builder&&!question&&!manual&&!experiment&&!wording)assert.doesNotMatch(h,/<fieldset\b|<textarea\b|<input\b/i,f);
   if(question)assert.doesNotMatch(h.replace(/<details class="folder prompt-custom"[^>]*>[\s\S]*?<\/details>/,''),/<fieldset\b|<textarea\b|<input\b/i,f);
   const scripts=['<script defer src="/assets/language.js">'];
   if(question||experiment)scripts.push('<script defer src="/assets/perspectives.js">');
   if(experiment)scripts.push('<script type="module" src="/assets/what-if.js">');
   assert.equal(h.includes('href="/assets/what-if.css"'),experiment);
+  if(wording)scripts.push('<script type="module" src="/assets/wording.js">');
+  assert.equal(h.includes('href="/assets/wording.css"'),wording);
   if(manual)scripts.push('<script defer src="/assets/guide.js">');
   if(builder)scripts.push('<script defer src="/assets/prompt-builder.js">');
   assert.equal(h.includes('href="/assets/prompt-builder.css"'),builder);
@@ -172,6 +177,7 @@ test('crawlers can read preview noindex and security headers remain staged',asyn
 test('banners, footers, public notices and indexing match each launch stage',async()=>{
  const args=[site,projects,brand,await read('assets/site.css'),await read('assets/language.js'),await read('_headers')];
  const scripts={perspectivesScript:await read('assets/perspectives.js'),builderScript:await read('assets/prompt-builder.js'),builderStyle:await read('assets/prompt-builder.css')};
+ Object.assign(scripts,{wordingScript:await read('assets/wording.js'),wordingText:await read('assets/wording-text.js'),wordingStyle:await read('assets/wording.css')});
  Object.assign(scripts,{experimentScript:await read('assets/what-if.js'),experimentText:await read('assets/what-if-text.js'),experimentStyle:await read('assets/what-if.css')});
  if(guide)Object.assign(scripts,{guide,guideStyle:await read('assets/guide.css'),guideScript:await read('assets/guide.js')});
  const preview=renderSite(...args,{mode:'prelaunch',...scripts});
@@ -950,5 +956,58 @@ test('all prompts ask for independent reasoning, with choices, 4′ and extra te
     }
    }
   }
+ }
+});
+
+test('the wording comparison has an independent route and the same readable example without JS',async()=>{
+ assert.deepEqual(firstWording,{alt:true,dec:false,vals:[1,1,1,1]});
+ for(const c of Object.values(site)){
+  const h=await read(fileFor(c.paths.wording));
+  const d=wording[c.locale];
+  assert.ok(c.paths.wording!==c.paths.whatIf);
+  assert.ok(h.includes('href="'+c.paths.whatIf+'"'));
+  assert.ok(!h.includes('undefined'));
+  assert.equal((h.match(/type="radio"/g)??[]).length,16);
+  assert.equal((h.match(/type="radio"[^>]+ checked/g)??[]).length,6);
+  assert.ok(h.includes(assessWording(d,firstWording).title));
+  assert.ok(h.includes(promptFor(d,firstWording).replaceAll('&','&amp;').replaceAll("'",'&#39;')));
+  assert.ok(!h.includes('style=')&&!h.includes('<style'));
+  assert.doesNotMatch(await read(fileFor(c.paths.whatIf)),/wording\.js|wording\.css|oj-states/);
+ }
+ for(const file of ['wording.js','wording-text.js','wording.css']){
+  const code=await read('assets/'+file);
+  assert.equal(code,await readFile(join(root,'src',file),'utf8'));
+  assert.equal(code.includes('SPDX-License-Identifier: MPL-2.0'),file!=='wording-text.js');
+  assert.doesNotMatch(code,/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|cookie|history|location|innerHTML)\b/);
+ }
+});
+
+test('both wordings vary independently across all 324 cases per language',()=>{
+ for(const d of Object.values(wording)){
+  let count=0;
+  for(const alt of [false,true])for(const dec of [false,true])for(let n=0;n<81;n++){
+   const vals=Array.from({length:4},(_,i)=>Math.floor(n/3**i)%3-1);
+   const s=Object.freeze({alt,dec,vals:Object.freeze(vals)});
+   const r=assessWording(d,s);
+   const trues=vals.slice(1).filter(x=>x===1).length;
+   assert.equal(r.kind,dec?'decision':trues<2?'open':alt?'readings':trues===3?'conflict':'forced');
+   assert.ok(r.title&&r.top&&r.lines.length&&r.lines.every(line=>line[1]));
+   if(r.kind==='readings')assert.equal(r.lines.length,3);
+   const numbers=['1',alt?'2′':'2','3',dec?'4′':'4'];
+   const prompt=promptFor(d,s,{compare:false,extra:'a < b'});
+   assert.ok(prompt.endsWith('a < b'));
+   assert.ok(!prompt.includes(r.title));
+   assert.doesNotMatch(JSON.stringify(r)+prompt,/undefined|NaN/);
+   for(const [i,num] of numbers.entries()){
+    assert.ok(prompt.includes(num+'. '+d.claims[num]+' ('+d.labels[1-vals[i]]+')'));
+   }
+   for(const other of [alt?'2':'2′',dec?'4':'4′']){
+    assert.ok(!prompt.includes(d.claims[other]));
+    assert.ok(promptFor(d,s).includes(d.claims[other]));
+   }
+   assert.equal(promptFor(d,s,{include:false}),promptFor(d,{...s,vals:[0,0,0,0]},{include:false}));
+   count++;
+  }
+  assert.equal(count,324);
  }
 });

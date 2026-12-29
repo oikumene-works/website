@@ -3,6 +3,7 @@ import { contributors } from './contributors.mjs';
 import { legal } from './legal-content.mjs';
 import { perspectives } from './perspectives.mjs';
 import { builders } from './prompt-builder.mjs';
+import { wording } from './wording-text.js';
 import { whatIf } from './what-if-text.js';
 
 const greekAgape = { lang: 'grc', text: 'ἀγάπη' };
@@ -303,6 +304,11 @@ export const site = {
 };
 
 for (const c of Object.values(site)) {
+  const trial = wording[c.locale];
+  c.wording = {heading: trial.heading};
+  c.paths.wording = c.locale === 'fi' ? '/fi/nakemyksia/enta-jos/sanamuodot/' : '/en/perspectives/what-if/wording/';
+  c.search.titles.wording = trial.pageTitle + ' | ' + c.brand;
+  c.search.descriptions.wording = trial.description;
   c.whatIf = whatIf[c.locale];
   c.paths.whatIf = c.whatIf.path;
   c.search.titles.whatIf = c.whatIf.topic + ' | ' + c.brand;
