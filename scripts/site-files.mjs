@@ -30,6 +30,9 @@ export async function siteFiles(options={}){
   guideScript:await source('guide.js'),
   ...options,
   perspectivesScript:await source('perspectives.js'),
+  experimentScript:await source('what-if.js'),
+  experimentText:await source('what-if-text.js'),
+  experimentStyle:await source('what-if.css'),
   builderScript:await source('prompt-builder.js'),
   builderStyle:await source('prompt-builder.css')
  });

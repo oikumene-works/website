@@ -17,6 +17,19 @@ The website combines the third design with the approved public information. The 
 
 ## Scope
 
+- The Christian Belief Explorer preview adds a separate thought experiment in
+  [Finnish](https://preview-integrated-site-website.oikumene.workers.dev/fi/nakemyksia/enta-jos/)
+  and [English](https://preview-integrated-site-website.oikumene.workers.dev/en/perspectives/what-if/).
+  CG prepared the bilingual prototype. Codex, an AI agent, integrated and
+  tested the website version using GPT-6.3 Astra with Max reasoning effort.
+  Edit the wording in `src/what-if-text.js`. The renderer and browser share
+  `src/what-if.js` for the worked example and all 81 combinations. Each
+  statement has its own assumption. The research prompt includes the
+  assumptions by default. Readers can omit them, request a separate
+  comparison with 4′ and add their own question. The page never copies
+  its deduction into the prompt. Without JavaScript, the example and
+  its prompt remain readable. Changing languages opens a fresh example.
+  The maintainer decides separately whether to publish this version on the live site.
 - Bilingual static landing, four-folder home, about, Agape, a local research prompt builder, a question index and two question pages in each language, email-only contact, updated privacy, rights and licences, eight detail pages and 404 page.
 - Articles and Contributors follow the two original home folders. Edit the paired texts in `src/articles.mjs` and `src/contributors.mjs`. Each entry has a stable key and a slug in each language. An article's `author` points to a contributor key. This supplies the linked byline, the name in both article lists and the matching titles on the profile. See [editorial credits](docs/SITE_INTEGRATION.md#articles-and-contributors--22-december-2026).
 - In this preview, the Articles folder links to the full archive and lists the three newest articles. The build groups [Finnish](https://preview-integrated-site-website.oikumene.workers.dev/fi/kirjoitukset/) and [English](https://preview-integrated-site-website.oikumene.workers.dev/en/articles/) entries by year, adding month headings only within years that span multiple publication months. Set `published` once per pair as `YYYY-MM`. Put the newest entry first within its month. The build preserves that order for both languages. Codex implemented and tested the archive for review.

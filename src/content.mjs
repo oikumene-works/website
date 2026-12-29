@@ -3,6 +3,7 @@ import { contributors } from './contributors.mjs';
 import { legal } from './legal-content.mjs';
 import { perspectives } from './perspectives.mjs';
 import { builders } from './prompt-builder.mjs';
+import { whatIf } from './what-if-text.js';
 
 const greekAgape = { lang: 'grc', text: 'ἀγάπη' };
 
@@ -72,7 +73,7 @@ export const site = {
         "rights": "Tarkista Oikumenen aineistojen käyttöehdot ja löydä sivuston julkaistun version lähdekoodi ja lisenssit.",
         "agape": "Mitä kreikan sana agape tarkoittaa? Lue, miten Paavali ja Jeesus kuvaavat rakkautta Uudessa testamentissa.",
         "builder": "Kirjoita aihe tai kysymys, valitse tutkimuksen aloitustapa ja kopioi valmis ohje tekoälylle. Voit myös kokeilla esimerkkiä.",
-        "perspectives": "Valitse kysymys kirkon opetuksesta tai raamatuntulkinnasta. Vertaa omaa vastaustasi kolmen kristillisen ajattelijan teksteihin.",
+        "perspectives": "Vertaa näkemyksiä kirkon opetuksesta ja raamatuntulkinnasta tai kokeile ajatuskoetta Jumalan tahdosta ja kaikkien pelastumisesta.",
         "conscience": "Entä jos pidät kirkkosi tulkintaa vääränä? Vertaa vastaustasi Tuomas Akvinolaisen, Jean Calvinin ja Martti Lutherin teksteihin.",
         "agreement": "Mikä merkitys on sillä, että moni opettaja on tulkinnut raamatunkohtaa samoin sukupolvien ajan? Vertaa omaa kantaasi kolmeen näkemykseen.",
         "guide": "Kokeile Visual Routinesin esimerkkirutiinia, luo oma rutiini ja lisää askeliin kuvia. Voit hakea ohjeesta ja tulostaa yksittäisen aiheen.",
@@ -214,7 +215,7 @@ export const site = {
         "rights": "Check the terms for using Oikumene materials and find the source code and licences for the published version of the website.",
         "agape": "What does the Greek word agape mean? Read how Paul and Jesus describe love in the New Testament.",
         "builder": "Enter a topic or question, choose how the research should begin and copy the finished prompt for an AI assistant. You can also try an example.",
-        "perspectives": "Choose a question about church teaching or biblical interpretation. Compare your answer with the writings of three Christian thinkers.",
+        "perspectives": "Compare views on church teaching and biblical interpretation or try a thought experiment about God’s will and the salvation of all.",
         "conscience": "What if you think your church has misinterpreted a passage? Compare your answer with texts by Thomas Aquinas, John Calvin and Martin Luther.",
         "agreement": "How much does it matter that teachers have read a passage the same way for generations? Compare your view with three Christian perspectives.",
         "guide": "Try a sample routine in Visual Routines, create your own and add pictures to steps. Search the guide or print a single topic.",
@@ -302,6 +303,10 @@ export const site = {
 };
 
 for (const c of Object.values(site)) {
+  c.whatIf = whatIf[c.locale];
+  c.paths.whatIf = c.whatIf.path;
+  c.search.titles.whatIf = c.whatIf.topic + ' | ' + c.brand;
+  c.search.descriptions.whatIf = c.whatIf.description;
   const d=legal[c.locale];
   c.about.sections.push(...d.about.sections);
   c.feedback=d.feedback;

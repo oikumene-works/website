@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: MPL-2.0
 import { guidePath, guideAction, renderGuide } from './render-guide.mjs';
 import { renderBuilder } from './render-builder.mjs';
+import { renderWhatIf } from './render-what-if.mjs';
 import { languageChoice } from './content.mjs';
 
 // Static renderer; directory, project data and page shell are independent.
 // The separate development preview links to the published home in each language.
 export const previewMode='development';
-export function renderSite(site,projects,brand,css,language,headers,{mode=previewMode,sourceRevision,perspectivesScript='',builderScript='',builderStyle='',guide=null,guideScript='',guideStyle=''}={}){
+export function renderSite(site,projects,brand,css,language,headers,{
+ mode=previewMode,sourceRevision,perspectivesScript='',builderScript='',builderStyle='',
+ experimentScript='',experimentText='',experimentStyle='',guide=null,guideScript='',guideStyle=''
+}={}){
  if(!['prelaunch','development','production'].includes(mode))throw new TypeError('Unknown site mode');
  const indexable=mode==='production';
  if(indexable && (typeof sourceRevision!=='string'||!/^[a-f0-9]{40}$/.test(sourceRevision)||/^0+$/.test(sourceRevision))){
@@ -33,7 +37,7 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
  const heading=s=>t(s).replace(/\p{L}+/gu,word=>breaks.get(word)??word);
  const p=(s,cls='')=>`<p${cls?` class="${cls}"`:''}>${t(s)}</p>`;
  const link=(url,label,attrs='')=>`<a href="${t(url)}"${attrs?' '+attrs:''}>${t(label)}</a>`;
- const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','rights'];
+ const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','whatIf','rights'];
  const footerKeys=['about','privacy','rights','feedback'];
  const navKeys=['home','about','feedback'];
  const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
@@ -60,9 +64,9 @@ export function renderSite(site,projects,brand,css,language,headers,{mode=previe
 ${canIndex?'':'<meta name="robots" content="noindex, nofollow">\n'}<meta name="referrer" content="no-referrer">
 <title>${t(title)}</title>
 ${description?`<meta name="description" content="${t(description)}">\n`:''}<link rel="stylesheet" href="/assets/site.css">
-${key==='guide'?'<link rel="stylesheet" href="/assets/guide.css">\n':''}${key==='builder'?'<link rel="stylesheet" href="/assets/prompt-builder.css">\n':''}<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">
+${key==='guide'?'<link rel="stylesheet" href="/assets/guide.css">\n':''}${key==='builder'?'<link rel="stylesheet" href="/assets/prompt-builder.css">\n':''}${key==='whatIf'?'<link rel="stylesheet" href="/assets/what-if.css">\n':''}<link rel="icon" type="image/svg+xml" sizes="any" href="${t(brand.faviconUrl)}">
 ${links}<script defer src="/assets/language.js"></script>
-${key==='question'&&perspectivesScript?'<script defer src="/assets/perspectives.js"></script>\n':''}${key==='builder'?'<script defer src="/assets/prompt-builder.js"></script>\n':''}${key==='guide'?'<script defer src="/assets/guide.js"></script>\n':''}</head>
+${(key==='question'||key==='whatIf')&&perspectivesScript?'<script defer src="/assets/perspectives.js"></script>\n':''}${key==='whatIf'?'<script type="module" src="/assets/what-if.js"></script>\n':''}${key==='builder'?'<script defer src="/assets/prompt-builder.js"></script>\n':''}${key==='guide'?'<script defer src="/assets/guide.js"></script>\n':''}</head>
 `;
  }
  function banner(c){
@@ -205,7 +209,9 @@ ${key==='question'&&perspectivesScript?'<script defer src="/assets/perspectives.
   const d=c.perspectives;
   const entries=d.topics.map(id=>`<li id="${t(id)}">${link(questionPath(c,id),d[id].title)}</li>`);
   return `<div class="perspectives"><h1>${heading(d.heading)}</h1>`+p(d.intro,'lead')
-   +p(d.privacy,'aside')+`<ul class="topic-list">${entries.join('')}</ul>`+contactLink(c)+'</div>';
+   +p(d.privacy,'aside')+`<ul class="topic-list">${entries.join('')}</ul>`
+   +`<h2>${t(c.whatIf.type)}</h2><ul class="topic-list"><li>${link(c.paths.whatIf,c.whatIf.topic)}</li></ul>`
+   +contactLink(c)+'</div>';
  }
  function promptHelp(help){
   return `<details class="folder prompt-help"><summary><span>${t(help.title)}</span></summary><ol>`
@@ -253,11 +259,14 @@ ${key==='question'&&perspectivesScript?'<script defer src="/assets/perspectives.
   const text=t(question)+'<mark class="prompt-additions"></mark>\n\n'+t(parts.join('\n\n'));
   return `<section class="research" id="${t(r.anchor)}"><h2>${t(r.heading)}</h2>`+p(r.intro)+p(r.editing)
    +promptOptions(r.customise,q.researchOptions)
-   +`<div class="copy-row"><button type="button" class="copy-prompt" hidden data-copied="${t(r.copied)}" data-manual="${t(r.manual)}">${t(r.copy)}</button>`
+   +promptTools(r,text)+'</section>';
+ }
+ function promptTools(r,text){
+  return `<div class="copy-row"><button type="button" class="copy-prompt" hidden data-copied="${t(r.copied)}" data-manual="${t(r.manual)}">${t(r.copy)}</button>`
    +'<span class="aside" role="status" aria-atomic="true"></span></div>'
    +promptHelp(r.help)
    +`<details class="folder prompt-text"><summary><span>${t(r.show)}</span></summary><pre translate="no">${text}</pre></details>`
-   +'<div class="prompt-notice aside">'+r.notice.map(line=>p(line)).join('')+'</div></section>';
+   +'<div class="prompt-notice aside">'+r.notice.map(line=>p(line)).join('')+'</div>';
  }
  function question(c,id){
   const d=c.perspectives,q=d[id];
@@ -302,6 +311,7 @@ ${key==='question'&&perspectivesScript?'<script defer src="/assets/perspectives.
   // Only months are recorded. Keep the editorial order within each month.
   const newest=c.articles.toSorted((a,b)=>b.published.localeCompare(a.published));
   const bodies={home:()=>directory(c,newest),archive:()=>archive(c,newest),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),builder:()=>renderBuilder(c.builder,{t,heading,inlineText}),perspectives:()=>perspectives(c),rights:()=>info(c,c.rights)};
+  bodies.whatIf=()=>renderWhatIf(c,{t,link,promptTools,contactLink});
   for(const key of keys)out[c.paths[key].slice(1)+'index.html']=shell(c,key,c[key].heading,bodies[key]());
   for(const [entries,render] of [[c.articles,articlePage],[c.contributors,contributorPage]]){
    for(const entry of entries){
@@ -329,6 +339,9 @@ ${key==='question'&&perspectivesScript?'<script defer src="/assets/perspectives.
   out['assets/guide.css']=guideStyle;
  }
  out['assets/prompt-builder.js']=builderScript;
+ out['assets/what-if.js']=experimentScript;
+ out['assets/what-if-text.js']=experimentText;
+ out['assets/what-if.css']=experimentStyle;
  out['assets/prompt-builder.css']=builderStyle;
  if(perspectivesScript)out['assets/perspectives.js']=perspectivesScript;
  out['assets/site.css']=css;out['assets/language.js']=language;out[brand.markPath]=brand.markSvg;out[brand.faviconPath]=brand.faviconSvg;

@@ -1,6 +1,7 @@
 // Stable entry IDs, area placement and optional localized metadata/action lists.
 import { perspectives } from './perspectives.mjs';
 import { builders } from './prompt-builder.mjs';
+import { whatIf } from './what-if-text.js';
 
 const androidGuides = 'https://github.com/oikumene-works/android-test-helpers/blob/main/docs/';
 
@@ -72,6 +73,9 @@ export const projects = [
     "actions": [{
       "fi": {"label": perspectives.fi.action, "href": perspectives.fi.path},
       "en": {"label": perspectives.en.action, "href": perspectives.en.path}
+    }, {
+      "fi": {"label": whatIf.fi.topic, "href": whatIf.fi.path},
+      "en": {"label": whatIf.en.topic, "href": whatIf.en.path}
     }],
     "area": "reflection"
   },

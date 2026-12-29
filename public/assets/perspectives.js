@@ -2,6 +2,8 @@
 // The native disclosures work on their own. Keep the active control in view
 // when the list folds, and clear the follow-up when its parent is deselected.
 (() => {
+  const research = document.querySelector('.research');
+  if (research) enableCopy(research);
   const questions = document.querySelector('.questions');
   if (!questions) return;
   questions.addEventListener('toggle', ({target}) => {
@@ -21,12 +23,9 @@
 
   // The prompt is independent of the answers above. Only the empty slot
   // between the question and its instructions is editable by these controls.
-  const research = document.querySelector('.research');
   if (!research) return;
-  const button = research.querySelector('.copy-prompt');
-  const status = research.querySelector('[role="status"]');
+  const status = research.querySelector('.copy-row [role="status"]');
   const text = research.querySelector('pre');
-  const preview = text.closest('details');
   const custom = research.querySelector('.prompt-custom');
   const count = custom.querySelector('.request-count');
   const own = custom.querySelector('textarea');
@@ -66,26 +65,36 @@
   own.addEventListener('input', updatePrompt);
   updatePrompt();
   custom.hidden = false;
-  function showCopyStep(useButton) {
-    research.querySelector('.copy-by-hand').hidden = useButton;
-    research.querySelector('.copy-with-button').hidden = !useButton;
-  }
-  button.addEventListener('click', async () => {
-    status.textContent = '';
-    const snapshot = text.textContent;
-    try {
-      await navigator.clipboard.writeText(snapshot);
-      if (text.textContent !== snapshot) return;
-      status.textContent = button.dataset.copied;
-      showCopyStep(true);
-    } catch {
-      if (text.textContent !== snapshot) return;
-      showCopyStep(false);
-      preview.open = true;
-      status.textContent = button.dataset.manual;
-      window.getSelection()?.selectAllChildren(text);
+
+  // Shared by the historical questions and the separate thought experiment.
+  function enableCopy(research) {
+    const button = research.querySelector('.copy-prompt');
+    const status = research.querySelector('.copy-row [role="status"]');
+    const text = research.querySelector('pre');
+    const preview = text.closest('details');
+    function showCopyStep(useButton) {
+      research.querySelector('.copy-by-hand').hidden = useButton;
+      research.querySelector('.copy-with-button').hidden = !useButton;
     }
-  });
-  button.hidden = false;
-  showCopyStep(true);
+    button.addEventListener('click', async () => {
+      status.textContent = '';
+      const snapshot = text.textContent;
+      try {
+        await navigator.clipboard.writeText(snapshot);
+        if (text.textContent !== snapshot) return;
+        status.textContent = button.dataset.copied;
+        showCopyStep(true);
+      } catch {
+        if (text.textContent !== snapshot) return;
+        showCopyStep(false);
+        preview.open = true;
+        status.textContent = button.dataset.manual;
+        text.tabIndex = -1;
+        text.focus();
+        window.getSelection()?.selectAllChildren(text);
+      }
+    });
+    button.hidden = false;
+    showCopyStep(true);
+  }
 })();

@@ -6,6 +6,7 @@ This is a scoped licence notice, not a licence for the whole repository. It impl
 
 - `src/render.mjs`, `src/styles.css`, `src/language.js`, `src/perspectives.js`
 - `src/render-builder.mjs`, `src/prompt-builder.js`, `src/prompt-builder.css`
+- `src/render-what-if.mjs`, `src/what-if.js`, `src/what-if.css` and the copies of the latter two under `assets/`
 - `src/render-guide.mjs`, `src/guide.js`, `src/guide.css`, `tools/accessibility/guide.test.mjs`
 - `tools/guide-import/import.mjs`, `tools/guide-import/markdown.mjs`, `tools/guide-import/source.mjs`, `tools/guide-import/validate.mjs`, `tools/guide-import/guide.test.mjs`
 - `scripts/build.mjs`, `scripts/site-files.mjs`, `scripts/site.test.mjs`, `scripts/production.test.mjs`
@@ -19,6 +20,7 @@ The preferred source form is available in this repository. In the tracked previe
 
 ## Not covered by this notice
 
+- The bilingual statements, explanations and research prompts in `src/what-if-text.js` and its copy in `assets/what-if-text.js` are editorial material.
 - `src/content.mjs`, `src/articles.mjs`, `src/contributors.mjs`, `src/legal-content.mjs`, `src/projects.mjs`, `src/perspectives.mjs`, `src/research-prompts.mjs`, `src/prompt-builder.mjs`, their editorial output, the site's explanatory prose, research material and separate project contents. Editorial examples quoted in tests or identifiers used in templates are not a grant over the corresponding original works.
 - `src/brand.mjs` (mixed technical and logo design material), SVG marks, favicon, name and other brand material. Exclusion is not a claim of registered trade mark or copyright in every element.
 - General documentation, legal record, dependency lock, third-party material, packages and services. Dependency licences remain their own; in particular Playwright is Apache-2.0, axe packages MPL-2.0, as recorded in the lock. The packages are development-only, not part of public/.

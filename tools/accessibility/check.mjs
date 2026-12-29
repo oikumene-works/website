@@ -249,6 +249,85 @@ async function checkBuilder(page,route){
   }
 }
 
+async function checkWhatIf(page,route){
+  const record={route,steps:[]};
+  report.keyboard.push(record);
+  const selected=()=>page.locator('.assumption input:checked').evaluateAll(nodes=>nodes.map(el=>Number(el.value)));
+  const prompt=()=>page.locator('.prompt-text pre').textContent();
+  const example=await prompt();
+  const state=()=>page.evaluate(()=>[location.href,history.length,localStorage.length,sessionStorage.length,document.cookie]);
+  const before=await state();
+  const requests=[];
+  const observed=r=>requests.push(r.url());
+  page.on('request',observed);
+  try{
+    await page.setViewportSize({width:320,height:780});
+    assert.deepEqual(await selected(),[1,1,1,0]);
+    assert.equal(await page.locator('.finding').getAttribute('data-case'),'forced');
+    await page.locator('.meaning summary').press('Enter');
+    assert.ok(await page.locator('.meaning p').first().isVisible());
+    await page.keyboard.press('Space');
+    for(let i=1;i<=4;i++){
+      await page.keyboard.press('Tab');
+      const focused=page.locator('.assumption input:focus-visible');
+      assert.equal(await focused.getAttribute('name'),'claim-'+i);
+      assert.notEqual(await focused.evaluate(el=>getComputedStyle(el.nextElementSibling).outlineStyle),'none');
+    }
+    await page.keyboard.press('ArrowLeft');
+    assert.deepEqual(await selected(),[1,1,1,1]);
+    assert.equal(await page.locator('.finding').getAttribute('data-case'),'conflict');
+    assert.ok(!(await prompt()).includes(await page.locator('.conclusion').textContent()));
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    assert.ok(await page.locator('.comparison-result').isVisible());
+    const alt=await page.locator('.variant-claim').textContent();
+    assert.ok(!(await prompt()).includes(alt));
+    await scan(page,route,'contradiction-and-decisions');
+    record.steps.push('separate radio groups, unchanged open choice, minimal conflict, independent 4′ comparison');
+    await page.locator('#include-choices').press('Space');
+    const without=await prompt();
+    await page.locator('[name="claim-4"]:checked').press('ArrowRight');
+    assert.equal(await prompt(),without);
+    assert.equal(await page.locator('.finding').getAttribute('data-case'),'forced');
+    await page.locator('#include-variant').press('Space');
+    assert.ok((await prompt()).includes(alt));
+    const input=page.locator('#own-request');
+    const own='Ω & <test>\nÄä?';
+    await input.fill(own);
+    const expected=await prompt();
+    assert.ok(expected.includes(own));
+    assert.equal(await page.locator('.research pre test').count(),0);
+    await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{async writeText(value){window.sample=value;}}}));
+    const copy=page.locator('.copy-prompt');
+    await copy.press('Enter');
+    assert.equal(await page.evaluate(()=>window.sample),expected);
+    const status=page.locator('.copy-row [role="status"]');
+    assert.equal(await status.textContent(),await copy.getAttribute('data-copied'));
+    await input.fill('');
+    assert.equal(await status.textContent(),'');
+    await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('test denial');};});
+    await copy.press('Enter');
+    assert.ok(await page.locator('.prompt-text pre').isVisible());
+    assert.equal(await status.textContent(),await copy.getAttribute('data-manual'));
+    assert.equal(await page.evaluate(()=>window.getSelection().toString()),await prompt());
+    await geometry(page,route,'what-if-manual-copy');
+    await scan(page,route,'what-if-manual-copy');
+    assert.deepEqual(await state(),before);
+    assert.deepEqual(requests,[]);
+    record.steps.push('omit choices, optional 4′ and literal question, exact copy and fallback, no requests or stored state');
+  }finally{page.off('request',observed);}
+  const script='**/assets/what-if.js';
+  await page.route(script,r=>r.abort());
+  try{
+    await page.reload();
+    assert.ok(!await page.locator('.options').first().isVisible());
+    assert.ok(await page.locator('.assumption .static-example').first().isVisible());
+    await page.locator('.prompt-text summary').press('Enter');
+    assert.equal(await prompt(),example);
+    record.steps.push('the initial example and prompt remain readable without the experiment script');
+  }finally{await page.unroute(script);}
+}
+
 async function checkQuestions(page,route){
   const record={route,steps:[]};
   report.keyboard.push(record);
@@ -651,6 +730,10 @@ try {
       const disclosures=await page.locator('details').count()>0;
       if(await page.locator('.builder').count()){
         try{await checkBuilder(page,route);}catch(e){problems(route,'prompt builder',e);}
+        await load(page,origin,route,normal);
+      }
+      if(await page.locator('.what-if').count()){
+        try{await checkWhatIf(page,route);}catch(e){problems(route,'thought experiment',e);}
         await load(page,origin,route,normal);
       }
       if(await page.locator('.question-page').count()){

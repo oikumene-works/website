@@ -10,12 +10,13 @@ import { site } from '../src/content.mjs';
 import { projects } from '../src/projects.mjs';
 import { brand } from '../src/brand.mjs';
 import { beforePaste } from '../src/research-prompts.mjs';
-import { installedGuide } from './site-files.mjs';
+import { assess, example, research } from '../src/what-if.js';
+import { installedGuide, root } from './site-files.mjs';
 import { guidePath } from '../src/render-guide.mjs';
 import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
-const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','rights',
+const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','whatIf','rights',
  ...site.fi.articles.map(article=>article.key),...site.fi.contributors.map(author=>author.key)];
 async function findHtml(dir=out){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())files.push(...await findHtml(p));else if(p.endsWith('.html'))files.push(p);}return files;}
 const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
@@ -149,10 +150,13 @@ test('email-only contact, no submitting forms, external scripts or indexing',asy
   assert.doesNotMatch(h,/wennström\.fi\/syvatutkimus|syvatutkimus\//i);
   const question=Object.values(site).some(c=>c.perspectives.topics.some(id=>f===join(out,fileFor(questionPath(c,id)))));
   const manual=guide && Object.values(site).some(c=>f===join(out,fileFor(guidePath(c))));
-  if(!builder&&!question&&!manual)assert.doesNotMatch(h,/<fieldset\b|<textarea\b|<input\b/i,f);
+  const experiment=Object.values(site).some(c=>f===join(out,fileFor(c.paths.whatIf)));
+  if(!builder&&!question&&!manual&&!experiment)assert.doesNotMatch(h,/<fieldset\b|<textarea\b|<input\b/i,f);
   if(question)assert.doesNotMatch(h.replace(/<details class="folder prompt-custom"[^>]*>[\s\S]*?<\/details>/,''),/<fieldset\b|<textarea\b|<input\b/i,f);
   const scripts=['<script defer src="/assets/language.js">'];
-  if(question)scripts.push('<script defer src="/assets/perspectives.js">');
+  if(question||experiment)scripts.push('<script defer src="/assets/perspectives.js">');
+  if(experiment)scripts.push('<script type="module" src="/assets/what-if.js">');
+  assert.equal(h.includes('href="/assets/what-if.css"'),experiment);
   if(manual)scripts.push('<script defer src="/assets/guide.js">');
   if(builder)scripts.push('<script defer src="/assets/prompt-builder.js">');
   assert.equal(h.includes('href="/assets/prompt-builder.css"'),builder);
@@ -168,6 +172,7 @@ test('crawlers can read preview noindex and security headers remain staged',asyn
 test('banners, footers, public notices and indexing match each launch stage',async()=>{
  const args=[site,projects,brand,await read('assets/site.css'),await read('assets/language.js'),await read('_headers')];
  const scripts={perspectivesScript:await read('assets/perspectives.js'),builderScript:await read('assets/prompt-builder.js'),builderStyle:await read('assets/prompt-builder.css')};
+ Object.assign(scripts,{experimentScript:await read('assets/what-if.js'),experimentText:await read('assets/what-if-text.js'),experimentStyle:await read('assets/what-if.css')});
  if(guide)Object.assign(scripts,{guide,guideStyle:await read('assets/guide.css'),guideScript:await read('assets/guide.js')});
  const preview=renderSite(...args,{mode:'prelaunch',...scripts});
  const development=renderSite(...args,{mode:'development',...scripts});
@@ -853,5 +858,97 @@ test('general research prompts are bilingual, readable offline and separate from
   }
   assert.ok(h.includes('id="manual"') && h.includes('data-filename="'+d.filename+'"'));
   assert.doesNotMatch(h,/\bundefined\b|\bnull\b|\son[a-z]+="|\sstyle="/i);
+ }
+});
+
+test('CBE thought experiment has paired links, a static example and isolated local controls',async()=>{
+ for(const c of Object.values(site)){
+  const d=c.whatIf;
+  for(const src of [c.paths.home,pathFor(c,'christian-belief-explorer'),c.paths.perspectives]){
+   const page=await read(fileFor(src));
+   assert.ok(page.includes('<a href="'+d.path+'">'+d.topic+'</a>'));
+  }
+  const html=await read(fileFor(d.path));
+  assert.ok(html.includes('<h1>'+d.heading+'</h1>'));
+  assert.ok(html.includes('href="'+c.paths.perspectives+'">'+c.perspectives.heading+'</a>'));
+  assert.equal(html.match(/role="radiogroup"/g).length,4);
+  assert.equal(html.match(/type="radio"/g).length,12);
+  assert.equal(html.match(/type="checkbox"/g).length,2);
+  assert.deepEqual([...html.matchAll(/type="radio"[^>]+value="(-?\d)" checked/g)].map(m=>Number(m[1])),[1,1,1,0]);
+  assert.ok(html.includes(d.example)&&html.includes(d.static)&&html.includes(d.alternative));
+  assert.ok(html.includes(beforePaste[c.locale]));
+  assert.ok(html.includes(assess(example,d).finding));
+  assert.ok(html.includes('<pre translate="no">'+research(example,d).text+'</pre>'));
+  assert.doesNotMatch(html,/<form\b|<iframe\b|\son[a-z]+="|\bundefined\b|\bnull\b/i);
+ }
+ for(const file of ['what-if.js','what-if.css','what-if-text.js']){
+  const code=await read('assets/'+file);
+  assert.equal(code,await readFile(join(root,'src',file),'utf8'));
+  assert.equal(code.includes('SPDX-License-Identifier: MPL-2.0'),file!=='what-if-text.js');
+ }
+ assert.doesNotMatch(await read('assets/what-if.js'),/\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|cookie|history|location|innerHTML|clipboard)\b/);
+});
+
+test('each of the 81 assumptions respects the minimal contradiction and never changes the controls',()=>{
+ // Enumerate complete assignments independently. Open assumptions accept either value.
+ const assignments=Array.from({length:16},(_,i)=>[1,2,4,8].map(bit=>i&bit?1:-1))
+  .filter(([,w,l,a])=>!(w===1 && a===1 && l===1));
+ for(const {whatIf:d} of Object.values(site)){
+  const counts={};
+  for(let i=0;i<81;i++){
+   const choices=Object.freeze([1,3,9,27].map(base=>Math.floor(i/base)%3-1));
+   const matches=assignments.filter(row=>choices.every((value,k)=>!value||value===row[k]));
+   const forced=choices.findIndex((value,k)=>value===0 && matches.every(row=>row[k]===-1));
+   const answer=assess(choices,d);
+   counts[answer.kind]=(counts[answer.kind]??0)+1;
+   assert.equal(answer.kind==='conflict',matches.length===0);
+   if(matches.length){
+    assert.equal(answer.kind==='forced',forced!==-1);
+    if(forced!==-1)assert.equal(answer.finding,d.result.forced.replace('{n}',forced+1));
+    for(const k of choices.keys())if(choices[k]===0)assert.ok(matches.some(row=>row[k]===-1));
+   }
+   const [,w,l]=choices;
+   assert.equal(answer.compare,assess([0,w,l,0],d).compare);
+   assert.ok(answer.basis&&answer.finding&&answer.compare);
+   assert.equal(Boolean(answer.why),choices.some(Boolean));
+   if(answer.kind==='agrees'){
+    const n=choices.indexOf(-1,1)+1;
+    assert.ok(answer.why.startsWith(d.result.already.replace('{n}',n)));
+   }
+  }
+  assert.deepEqual(counts,{empty:1,compatible:59,agrees:9,forced:9,conflict:3});
+  assert.equal(assess([1,0,0,0],d).why,d.result.omnipotent);
+  assert.equal(assess(example,d).compare,d.compare.wantAndLost);
+ }
+});
+
+test('all prompts ask for independent reasoning, with choices, 4′ and extra text independently optional',()=>{
+ for(const {whatIf:d} of Object.values(site)){
+  for(let i=0;i<81;i++){
+   const choices=Object.freeze([1,3,9,27].map(base=>Math.floor(i/base)%3-1));
+   const answer=assess(choices,d);
+   for(const include of [false,true])for(const variant of [false,true])for(const extra of ['  ','  <b>Ω</b>\n Ää?  ']){
+    const result=research(choices,d,{include,variant,extra});
+    const {text,focus,follow,further}=result;
+    if(!include)assert.deepEqual(result,research([0,0,0,0],d,{variant,extra}));
+    assert.ok(text.includes(focus+' '+follow));
+    assert.ok(text.includes(d.prompt.logic)&&text.endsWith(d.prompt.answer));
+    assert.ok(!text.includes(answer.finding)&&!text.includes(answer.compare));
+    if(answer.why)assert.ok(!text.includes(answer.why));
+    assert.doesNotMatch(text,/undefined|\{n\}|\{pair\}/);
+    assert.equal(text.includes(d.alternative),variant);
+    assert.equal(further.includes(d.alternative),variant);
+    assert.equal(text.includes(d.prompt.extra+'\n'),!!extra.trim());
+    if(extra.trim())assert.ok(text.includes('\n'+extra.trim()+'\n\n'));
+    const assumed=include&&choices.some(Boolean);
+    assert.equal(text.includes(d.prompt.each),assumed);
+    assert.equal(text.includes(d.prompt.noChoices),!assumed);
+    for(const [k,v] of choices.entries()){
+     assert.ok(text.includes((k+1)+'. '+d.claims[k]));
+     const label=v===1?d.prompt.true:v===-1?d.prompt.false:d.prompt.open;
+     assert.equal(text.includes(label.replace('{n}',k+1)),assumed);
+    }
+   }
+  }
  }
 });
