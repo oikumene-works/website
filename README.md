@@ -17,6 +17,24 @@ The website combines the third design with the approved public information. The 
 
 ## Scope
 
+- Christian Belief Explorer includes a preview in
+  [Finnish](https://preview-integrated-site-website.oikumene.workers.dev/fi/nakemyksia/tutki-raamatunkohtaa/) and
+  [English](https://preview-integrated-site-website.oikumene.workers.dev/en/perspectives/explore-a-bible-passage/)
+  for preparing a Bible study prompt. A reference is enough to start.
+  The basic and in-depth views share the reference and core options.
+  Only the in-depth view uses its extra settings. The reader chooses what to copy.
+  Without JavaScript, the page offers a complete example to adapt by hand.
+  This change is for preview. Production requires a separate decision.
+- CG supplied the Finnish prototype and the requested refinements.
+  Codex, an AI agent, adapted the tool, translated it into English and
+  tested both versions using GPT-6.3 Astra with Max reasoning effort.
+  The [renderer](src/render-passage.mjs) and [wording](src/passage-text.js)
+  supply the interface and prompts. The [reader](src/passage-reader.js)
+  uses [local numbering tables](LICENSES/README.md#bible-passage-numbering).
+  It checks numbers without identifying verse text across editions.
+  The [browser code](src/passage.js) keeps drafts in memory for the
+  current page. No study data is sent to a service by the page.
+
 - The Christian Belief Explorer preview adds a separate thought experiment in
   [Finnish](https://preview-integrated-site-website.oikumene.workers.dev/fi/nakemyksia/enta-jos/)
   and [English](https://preview-integrated-site-website.oikumene.workers.dev/en/perspectives/what-if/).

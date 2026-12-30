@@ -11,14 +11,16 @@ import { projects } from '../src/projects.mjs';
 import { brand } from '../src/brand.mjs';
 import { beforePaste } from '../src/research-prompts.mjs';
 import { assess, example, research } from '../src/what-if.js';
+import { referenceReader } from '../src/passage-reader.js';
+import { limits } from '../src/passage-numbers.js';
 import { wording } from '../src/wording-text.js';
 import { assess as assessWording, initial as firstWording, promptFor } from '../src/wording.js';
-import { installedGuide, root } from './site-files.mjs';
+import { installedGuide, passageFiles, root } from './site-files.mjs';
 import { guidePath } from '../src/render-guide.mjs';
 import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
-const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','whatIf','wording','rights',
+const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','whatIf','wording','passage','rights',
  ...site.fi.articles.map(article=>article.key),...site.fi.contributors.map(author=>author.key)];
 async function findHtml(dir=out){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())files.push(...await findHtml(p));else if(p.endsWith('.html'))files.push(p);}return files;}
 const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
@@ -154,12 +156,15 @@ test('email-only contact, no submitting forms, external scripts or indexing',asy
   const manual=guide && Object.values(site).some(c=>f===join(out,fileFor(guidePath(c))));
   const experiment=Object.values(site).some(c=>f===join(out,fileFor(c.paths.whatIf)));
   const wording=Object.values(site).some(c=>f===join(out,fileFor(c.paths.wording)));
-  if(!builder&&!question&&!manual&&!experiment&&!wording)assert.doesNotMatch(h,/<fieldset\b|<textarea\b|<input\b/i,f);
+  const passage=Object.values(site).some(c=>f===join(out,fileFor(c.paths.passage)));
+  if(!builder&&!question&&!manual&&!experiment&&!wording&&!passage)assert.doesNotMatch(h,/<fieldset\b|<textarea\b|<input\b/i,f);
   if(question)assert.doesNotMatch(h.replace(/<details class="folder prompt-custom"[^>]*>[\s\S]*?<\/details>/,''),/<fieldset\b|<textarea\b|<input\b/i,f);
   const scripts=['<script defer src="/assets/language.js">'];
   if(question||experiment)scripts.push('<script defer src="/assets/perspectives.js">');
   if(experiment)scripts.push('<script type="module" src="/assets/what-if.js">');
   assert.equal(h.includes('href="/assets/what-if.css"'),experiment);
+  if(passage)scripts.push('<script type="module" src="/assets/passage.js">');
+  assert.equal(h.includes('href="/assets/passage.css"'),passage);
   if(wording)scripts.push('<script type="module" src="/assets/wording.js">');
   assert.equal(h.includes('href="/assets/wording.css"'),wording);
   if(manual)scripts.push('<script defer src="/assets/guide.js">');
@@ -177,6 +182,7 @@ test('crawlers can read preview noindex and security headers remain staged',asyn
 test('banners, footers, public notices and indexing match each launch stage',async()=>{
  const args=[site,projects,brand,await read('assets/site.css'),await read('assets/language.js'),await read('_headers')];
  const scripts={perspectivesScript:await read('assets/perspectives.js'),builderScript:await read('assets/prompt-builder.js'),builderStyle:await read('assets/prompt-builder.css')};
+ scripts.passageAssets=Object.fromEntries(await Promise.all(passageFiles.map(async name=>[name,await read('assets/'+name)])));
  Object.assign(scripts,{wordingScript:await read('assets/wording.js'),wordingText:await read('assets/wording-text.js'),wordingStyle:await read('assets/wording.css')});
  Object.assign(scripts,{experimentScript:await read('assets/what-if.js'),experimentText:await read('assets/what-if-text.js'),experimentStyle:await read('assets/what-if.css')});
  if(guide)Object.assign(scripts,{guide,guideStyle:await read('assets/guide.css'),guideScript:await read('assets/guide.js')});
@@ -1009,5 +1015,95 @@ test('both wordings vary independently across all 324 cases per language',()=>{
    count++;
   }
   assert.equal(count,324);
+ }
+});
+
+test('passage study has paired entry points, local assets, help before copy and a script-free example',async()=>{
+ for(const c of Object.values(site)){
+  const entry='<a href="'+c.paths.passage+'">'+c.passage.heading+'</a>';
+  for(const src of [c.paths.home,pathFor(c,'christian-belief-explorer'),c.paths.perspectives]){
+   assert.ok((await read(fileFor(src))).includes(entry),src);
+  }
+  const html=await read(fileFor(c.paths.passage));
+  assert.ok(html.includes('<h1>'+c.passage.heading+'</h1>'));
+  assert.ok(html.includes(beforePaste[c.locale]));
+  assert.match(html,/<div id="vj-enhanced" hidden>/);
+  assert.match(html,/<pre translate="no">[^<]+2:4 [^<]+<\/pre>/);
+  assert.doesNotMatch(html,/<form\b|<iframe\b|\son[a-z]+="|\bundefined\b|\bnull\b/i);
+  assert.deepEqual([...html.matchAll(/data-search="([a-z]+)"/g)].map(r=>r[1]),c.locale==='fi'?['fi','en']:['en','fi']);
+  for(const term of ['ilmainen tekoälychat ilman kirjautumista suomeksi','free AI chat online without registration or login']){
+   assert.ok(html.includes(term)&&html.indexOf(term)<html.indexOf('id="vj-primary-output"'));
+  }
+  assert.ok(html.includes(c.locale==='fi'?'(voit jättää tyhjäksi)':'(you can leave this blank)'));
+  assert.ok(html.includes(c.locale==='fi'?'<option value="kr92" selected>':'<option value="eng" selected>'));
+ }
+ for(const file of passageFiles){
+  const code=await read('assets/'+file);
+  assert.equal(code,await readFile(join(root,'src',file),'utf8'));
+  assert.doesNotMatch(code,/\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|document\.cookie|innerHTML|eval|readText)\b/);
+  assert.equal(code.includes('SPDX-License-Identifier: MPL-2.0'),!['passage-numbers.js','passage-text.js'].includes(file));
+ }
+ assert.match(await read('assets/passage-numbers.js'),/Copyright \(c\) 2007-2026 SIL Global/);
+});
+
+test('both readers recognise references in either language and ask about uncertain parts',()=>{
+ for(const locale of ['fi','en']){
+  const {analyze,partition,catalog}=referenceReader(locale);
+  const parse=text=>{
+   let ctx=null;
+   return partition(text).map(({raw,sep,base})=>{
+    const row=analyze(raw,ctx,sep,base);
+    ctx=row.ctx;
+    return row;
+   });
+  };
+  for(const ref of ['John 3:16','Joh. 3:16','Jn3:16','John chapter 3, verse 16','Johanneksen evankeliumi 3:16']){
+   const [r]=parse(ref);
+   assert.equal(r.tag,locale==='fi'?'Joh. 3:16':'John 3:16',ref);
+  }
+  assert.deepEqual(parse('1tim2:4; 2 piet 3:9 and 1 John 2:1').map(r=>r.id),['1TI','2PE','1JN']);
+  assert.deepEqual(parse('Joh. 3:16,18–21; 4:1–3').map(r=>[r.x.c,r.x.v,r.x.w]),[[3,16,16],[3,18,21],[4,1,3]]);
+  for(const input of ['1 Moos – Esra','Genesis – Ezra']){
+   const [x]=parse(input);
+   assert.equal(x.offers.length,2);
+   const full=x.offers[0].run(),ends=x.offers[1].run();
+   assert.equal(full.series.split(', ').length,15);
+   assert.equal(full.big,true);
+   assert.deepEqual(ends.members.map(r=>r.id),['GEN','EZR']);
+   assert.equal(ends.big,true);
+  }
+  for(const [name,count] of [['Old Testament',39],['Uusi testamentti',27],['New Testament',27],['Raamattu',66]]){
+   assert.equal(parse(name)[0].offers[0].run().series.split(', ').length,count,name);
+  }
+  const [yes,no]=parse('Joh. 3:16 ja Valitut Palat');
+  assert.equal(yes.id,'JHN'); assert.equal(no.type,'unknown');
+  for(const text of ['Jhon 3:16','John 3,16','Johannes','John 3:18–16','Jude 1','Ps. 151','John 3:37','John 22','John 0:1','Jude 26','Not a Bible reference']){
+   assert.ok(!parse(text)[0].ok,text);
+  }
+  assert.ok(parse('Jude 25')[0].ok);
+  assert.equal(parse('Ps 151')[0].offers.find(o=>o.label.includes('LXX')).run().s,'lxx');
+  assert.equal(parse('Joh 3:18–16')[0].offers[0].run().x.v,16);
+  assert.ok(parse('Joh 3:16a')[0].note);
+  assert.equal(parse('KR 1933/38 John 3:16')[0].s,'kr38');
+  for(const [id,b] of catalog){
+   const row=parse(b.abbr+' 1:1')[0];
+   assert.ok(row.id===id||row.type==='version',b.abbr);
+  }
+ }
+});
+
+test('chapter maxima for the 66 shared books respect each selected Finnish and English table',()=>{
+ const {analyze,catalog}=referenceReader('en');
+ for(const scheme of ['kr92','kr38','eng']){
+  for(const id of Object.keys(limits.kr92)){
+   const book=catalog.get(id).abbr,chapters=limits[scheme][id];
+   for(const [i,last] of chapters.entries()){
+    const check=n=>analyze(book+' '+(i+1)+':'+n,null,'',scheme);
+    const valid=check(last);
+    assert.ok(valid.ok&&valid.id===id&&valid.s===scheme,scheme+' '+book+' '+(i+1)+':'+last);
+    assert.ok(!check(last+1).ok);
+   }
+   if(chapters.length>1)assert.ok(!analyze(book+' '+(chapters.length+1),null,'',scheme).ok);
+  }
  }
 });

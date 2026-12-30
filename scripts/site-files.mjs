@@ -23,12 +23,15 @@ export async function installedGuide(){
  }
 }
 
+export const passageFiles=['passage.js','passage-text.js','passage-reader.js','passage-numbers.js','passage.css'];
+
 export async function siteFiles(options={}){
  return renderSite(site,projects,brand,await source('styles.css'),await source('language.js'),await source('preview-headers.txt'),{
   guide:await installedGuide(),
   guideStyle:await source('guide.css'),
   guideScript:await source('guide.js'),
   ...options,
+  passageAssets:Object.fromEntries(await Promise.all(passageFiles.map(async name=>[name,await source(name)]))),
   perspectivesScript:await source('perspectives.js'),
   wordingScript:await source('wording.js'),
   wordingText:await source('wording-text.js'),

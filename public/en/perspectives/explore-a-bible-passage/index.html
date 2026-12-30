@@ -1,0 +1,207 @@
+<!doctype html>
+<!-- Technical template source: MPL-2.0. Source: https://github.com/oikumene-works/website/tree/preview/integrated-site ; scope: https://github.com/oikumene-works/website/blob/preview/integrated-site/LICENSES/README.md . Editorial content and brand are separately governed. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Explore a Bible passage | Oikumene</title>
+<meta name="description" content="Create a study prompt for an AI chat from a Bible reference, an excerpt or a topic. Explore the original language, translations and interpretations.">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/passage.css">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=f534e4fbbacf">
+<link rel="alternate" hreflang="fi" href="https://oikumene.works/fi/nakemyksia/tutki-raamatunkohtaa/">
+<link rel="alternate" hreflang="en" href="https://oikumene.works/en/perspectives/explore-a-bible-passage/">
+<script defer src="/assets/language.js"></script>
+<script type="module" src="/assets/passage.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="preview">Development version · <a href="https://oikumene.works/en/">Go to the published site</a></div>
+<header><div class="wrap header-row"><a href="/en/" class="brand"><img class="brand-mark" src="/assets/brand-mark.svg?v=31cc7c9ebfd3" width="36" height="36" alt="" decoding="async"><span>Oikumene</span></a><nav class="main-nav" aria-label="Main navigation"><ul class="nav-list"><li><a href="/en/">Home</a></li><li><a href="/en/about/">About</a></li><li><a href="/en/feedback/">Contact</a></li></ul></nav><nav class="language-choice" aria-label="Language"><a href="/fi/nakemyksia/tutki-raamatunkohtaa/" lang="fi" hreflang="fi" aria-label="FI – Suomi" data-language-choice="fi">FI</a><span aria-hidden="true">/</span><a href="/en/perspectives/explore-a-bible-passage/" lang="en" hreflang="en" aria-label="EN – English" data-language-choice="en" aria-current="true">EN</a></nav></div></header>
+<main id="content" class="wrap"><div class="prose"><div class="passage" data-depth="basic">
+  <p class="question-back"><a href="/en/perspectives/">Explore Christian Perspectives</a></p>
+  <h1>Explore a Bible passage</h1>
+  <div id="vj-fallback">
+    <p>Reference checks and custom options need JavaScript. You can copy this example by hand and replace the reference with your own.</p>
+    <pre translate="no">Help me understand the following Bible passage.
+1 Timothy 2:4 (English numbering)
+
+Reply in English. Use plain language.
+
+Locate the text using the numbering given. If your edition uses different numbering, verify the correspondence. Ask for clarification if the passage remains unclear.
+
+Explain who is speaking or writing, to whom and under what circumstances, as far as we know. Read each passage in its own context first. If there is more than one, compare them afterwards.
+
+Distinguish what the text says from what readers infer. Where there are several well-supported readings, explain how they differ. Do not assume my position.
+
+Name the Bible translation you use. Give sources I can check and identify remaining uncertainties. Say what you couldn’t verify.</pre>
+    <p>Before you paste the prompt, check that it contains only information you’re willing to share with the AI service.</p>
+  </div>
+  <div id="vj-enhanced" hidden>
+    <div id="vj-form" class="vj-screen">
+      <p class="vj-intro vj-basic">A single reference is enough. Create a study prompt you can copy into an AI chat.</p>
+      <div class="vj-deep">
+        <button type="button" class="vj-link" id="vj-basic">Back to basic study</button>
+        <h2>In-depth Bible study</h2>
+        <p>You can create your prompt now. Open only the sections that interest you.</p>
+      </div>
+      <div class="vj-line vj-start"><details id="vj-how" class="folder">
+    <summary><span>How does this work?</span></summary>
+    <div class="vj-inside">
+    <p>You don’t need any experience with AI. Enter a Bible reference or try the example. If you remember only a few words, a story or a topic, choose “I don’t know the reference”.</p>
+    <p>Choose “Create a study prompt”. You’ll get a request you can give to an AI to explore the passage. You can edit it before copying it. The next step also shows you how to find an AI chat service.</p>
+    <p>This page processes your entries in your browser. It neither saves them nor sends them to an AI service. Changing the page language or reloading starts a new study.</p></div>
+  </details><button type="button" class="vj-link" id="vj-returning">Already have an answer?</button></div>
+      <div class="vj-field" id="vj-ref-group">
+        <div class="vj-line">
+          <label id="vj-ref-label" for="vj-ref">Bible passage</label>
+          <button type="button" class="vj-link vj-small" id="vj-example">Try an example</button>
+          <button type="button" class="vj-link vj-small" id="vj-clear" hidden>Clear field</button>
+        </div>
+        <textarea id="vj-ref" rows="1" autocomplete="off" spellcheck="false" placeholder="Try John 3:16 or 1 Timothy 2:4 and 2 Peter 3:9" required aria-describedby="vj-error vj-mode-memo vj-readout"></textarea>
+        <p id="vj-error" class="vj-error" role="alert" hidden></p>
+        <p id="vj-mode-memo" class="vj-note" hidden></p>
+        <div id="vj-readout"></div>
+        <div id="vj-under" class="vj-under">
+          <button type="button" class="vj-link vj-small" id="vj-no-ref" aria-expanded="false" aria-controls="vj-readout">I don’t know the reference</button>
+          <button type="button" class="vj-link vj-small" id="vj-change-mode" hidden>I’ll enter a reference</button>
+        </div>
+      </div>
+      <div class="vj-field">
+        <label for="vj-question"><span id="vj-question-label">What would you like to know?</span> <span id="vj-optional">(you can leave this blank)</span></label>
+        <textarea id="vj-question" rows="1" spellcheck="false" autocomplete="off" aria-describedby="vj-askerr" placeholder="For example, who is being addressed here?"></textarea>
+        <p class="vj-error" id="vj-askerr" role="alert" hidden>Enter a topic or choose another way to explore these passages.</p>
+      </div>
+      <div class="vj-folds vj-basic">
+        <details id="vj-preferences" class="folder">
+    <summary><span>Customise your study<small id="vj-short"></small></span></summary>
+    <div class="vj-inside"><div id="vj-quick"></div><div id="vj-numbers"><details id="vj-config" class="folder">
+    <summary><span>References and numbering</span></summary>
+    <div class="vj-inside">
+    <label for="vj-version">Check chapter and verse numbers against</label>
+    <select id="vj-version" autocomplete="off">
+    <option value="kr92">Finnish 1992 (GetBible)</option>
+<option value="kr38">Finnish 1933/38 (FABC 2020.3)</option>
+<option value="eng" selected>English numbering (SIL)</option>
+<option value="lxx">Septuagint (SIL)</option>
+<option value="vul">Vulgate (SIL)</option>
+<option value="rso">Russian Orthodox numbering (SIL)</option>
+    </select>
+    <p>You can use Finnish or English book names and abbreviations. Separate passages with a semicolon. If a reference is unclear, you can choose a reading or correct it.</p>
+    <details id="vj-trials" class="folder">
+    <summary><span>Try more examples</span></summary>
+    <div class="vj-inside"><div id="vj-samples" class="vj-samples"></div></div>
+  </details>
+    <p>The tool checks book names and the limits of chapter and verse numbers. The same number can refer to different text in different editions. Check your edition for the wording, whether a verse is present and how it is divided.</p>
+    <p>The Finnish tables cover 66 books. The other tables also include additional books. Some names may be unrecognised. Ranges of books here follow the 66-book list. Numbering does not determine which books a church includes in its Bible.</p>
+    <p>Numbering data come from GetBible’s Finnish 1992 edition, HELFI’s FABC 2020.3 Text Edition and the SIL.Scripture tables. The tool includes no Bible text.</p></div>
+  </details></div><button type="button" class="vj-link vj-small" data-close>Close options</button></div>
+  </details>
+      </div>
+      <div class="vj-folds vj-deep">
+        <details id="vj-text" class="folder">
+    <summary><span>Text and background<small id="vj-text-hint"></small></span></summary>
+    <div class="vj-inside"><div id="vj-text-list"></div><div id="vj-numbers-deep"></div><button type="button" class="vj-link vj-small" data-close>Close options</button></div>
+  </details>
+        <details id="vj-interpret" class="folder">
+    <summary><span>Different interpretations<small id="vj-interpret-hint"></small></span></summary>
+    <div class="vj-inside"><div id="vj-interpret-list"></div><button type="button" class="vj-link vj-small" data-close>Close options</button></div>
+  </details>
+        <details id="vj-thinking" class="folder">
+    <summary><span>Conclusions and my assumptions<small id="vj-thinking-hint"></small></span></summary>
+    <div class="vj-inside"><div id="vj-thinking-list"></div><button type="button" class="vj-link vj-small" data-close>Close options</button></div>
+  </details>
+        <details id="vj-format" class="folder">
+    <summary><span>Sources and response<small id="vj-format-hint"></small></span></summary>
+    <div class="vj-inside"><label class="vj-field">Which sources would you like to use or exclude?
+    <textarea id="vj-sources" rows="2" spellcheck="false" autocomplete="off" placeholder="For example, primary sources and scholarly studies"></textarea></label>
+    <label class="vj-field">What kind of answer would you like?
+    <select id="vj-style" autocomplete="off">
+    <option value="plain">Thorough and accessible</option>
+    <option value="short">Concise, key findings first</option>
+    <option value="academic">Academic, with references for each claim</option>
+    </select></label>
+    <label class="vj-field">Answer language
+    <select id="vj-lang" autocomplete="off"><option value="English">English</option><option value="Finnish">Finnish</option><option value="Swedish">Swedish</option><option value="German">German</option></select></label>
+    <label class="vj-choice"><input type="checkbox" autocomplete="off" id="vj-checks"><span>End with a list of things I should check myself.</span></label><button type="button" class="vj-link vj-small" data-close>Close options</button></div>
+  </details>
+      </div>
+      <label class="vj-choice vj-learn">
+        <input type="checkbox" id="vj-guide" autocomplete="off">
+        <span>I want to work it out for myself.<small>Ask the AI to guide me one question at a time.</small></span>
+      </label>
+      <p class="vj-note vj-basic" id="vj-parked" hidden>Your extra in-depth choices will be there when you return. They are left out of this prompt.</p>
+      <div class="vj-actions">
+        <button type="button" class="vj-primary" id="vj-build">Create a study prompt</button>
+        <button type="button" class="vj-link vj-basic" id="vj-advanced">Switch to in-depth study</button>
+      </div>
+      <p class="vj-note vj-local">Your entries stay in this browser. You decide what to share.</p>
+    </div>
+    <div class="vj-screen" id="vj-receipt" hidden>
+      <button type="button" class="vj-link" id="vj-backform">Change my choices</button>
+      <h2 id="vj-ready-title" tabindex="-1">Your study prompt is ready</h2>
+      <p id="vj-ready-intro"></p>
+      <p class="vj-note" id="vj-ready-info"></p>
+      <p class="vj-memo" id="vj-own-reminder" hidden>As requested, your interpretation is left out of this prompt. You can compare it with the answer later.</p>
+      <details id="vj-service" class="folder">
+    <summary><span>Where can I find an AI chat service?</span></summary>
+    <div class="vj-inside">
+    <p>You can search the web for a free AI chat service you can use without registering or signing in. Copy either search query and paste it into a search engine in a new tab.</p>
+    <div class="vj-query">
+    <label for="vj-query-en">Search in English</label>
+    <textarea id="vj-query-en" readonly rows="2" lang="en" spellcheck="false" translate="no">free AI chat online without registration or login</textarea>
+    <button type="button" class="vj-option" id="vj-copy-en" data-search="en" aria-describedby="vj-query-en">Copy search query</button>
+    <p role="status" class="vj-status"></p></div><div class="vj-query">
+    <label for="vj-query-fi">Search in Finnish</label>
+    <textarea id="vj-query-fi" readonly rows="2" lang="fi" spellcheck="false" translate="no">ilmainen tekoälychat ilman kirjautumista suomeksi</textarea>
+    <button type="button" class="vj-option" id="vj-copy-fi" data-search="fi" aria-describedby="vj-query-fi">Copy search query</button>
+    <p role="status" class="vj-status"></p></div>
+    <p>Open the service in a new tab. If it asks you to sign in or provide payment details, you can try the next search result.</p>
+    <p>Then return here to copy your study prompt. This way the search query won’t replace the prompt on your clipboard. Share only information you want the service to have.</p></div>
+  </details>
+      <ol class="vj-steps">
+    <li>Read the prompt. You can edit it before copying it.</li>
+    <li>Copy the prompt. Open your chosen AI chat service or switch to its tab.</li>
+    <li>Start a new chat and paste the prompt into the message box.</li>
+    <li>Review the message, send it and wait for an answer. Check important claims and sources yourself.</li>
+  </ol>
+  <p class="vj-note">Before you paste the prompt, check that it contains only information you’re willing to share with the AI service.</p>
+  <details id="vj-paste" class="folder">
+    <summary><span>How do I copy and paste?</span></summary>
+    <div class="vj-inside">
+    <p><strong>On a phone</strong> Tap the copy button. If the browser blocks copying, touch and hold the text, choose “Select all” if needed, then “Copy”. Touch and hold the message box and choose “Paste”.</p>
+    <p><strong>On a computer</strong> Click the copy button. If the text remains selected, press Ctrl+C (⌘+C on a Mac). Click the message box and press Ctrl+V (⌘+V on a Mac).</p></div>
+  </details>
+      <div id="vj-primary-output"></div>
+      <div id="vj-found-line" hidden><button type="button" class="vj-link" id="vj-found">I found the reference. Keep my choices and continue.</button></div>
+      <button type="button" class="vj-link vj-basic" id="vj-fromresult">Keep my choices for an in-depth study</button>
+      <div class="vj-sep"><button type="button" class="vj-option" id="vj-next">Already have an answer?</button></div>
+    </div>
+    <div class="vj-screen" id="vj-after" hidden>
+      <button type="button" class="vj-link" id="vj-backresult"><span id="vj-backlabel"></span></button>
+      <h2 tabindex="-1">How would you like to continue?</h2>
+      <p id="vj-after-intro"></p>
+      <div class="vj-menu"><button type="button" class="vj-option" id="vj-after-own" data-action="own">Compare the answer with my interpretation</button>
+<button type="button" class="vj-option" id="vj-after-audit" data-action="audit">Check whether I can trust the answer</button>
+<button type="button" class="vj-option" id="vj-after-compare" data-action="compare">Compare two or more answers</button>
+<button type="button" class="vj-option" id="vj-after-other" data-action="other">Ask for a second opinion</button>
+<button type="button" class="vj-option" id="vj-after-talk" data-action="talk">Explore the passage with another person</button>
+<button type="button" class="vj-option" id="vj-after-more" data-action="more">Find new questions</button>
+<button type="button" class="vj-option" id="vj-after-notes" data-action="notes">Keep a record of my study</button></div>
+    </div>
+    <div class="vj-screen" id="vj-continue" hidden>
+      <button type="button" class="vj-link" id="vj-backafter">Other ways to continue</button>
+      <h2 id="vj-subtitle" tabindex="-1"></h2>
+      <p id="vj-blurb"></p>
+      <div id="vj-branch-fields"></div>
+      <div id="vj-extra-output"></div>
+    </div>
+    <div id="vj-alert" role="status" aria-live="polite" class="visually-hidden"></div>
+  </div>
+  <p class="vj-note vj-credit"><a href="/en/contributors/cg/">CG</a> created the Finnish prototype. <a href="/en/contributors/codex/">Codex</a>, an AI agent, adapted it for this site, translated it into English and tested both versions (GPT-6.3 Astra, Max reasoning effort).</p>
+  <div class="question-contact"><a href="/en/feedback/">Give feedback on the questions</a><p class="aside">You don’t need to share your answer.</p></div>
+</div></div></main>
+<footer><div class="wrap"><p>Oikumene</p><nav aria-label="Site information" class="footer-nav"><ul class="footer-links"><li><a href="/en/about/">About Oikumene</a></li><li><a href="/en/privacy/">Privacy</a></li><li><a href="/en/rights/">Rights and licences</a></li><li><a href="/en/feedback/">Contact</a></li></ul></nav></div></footer>
+</body></html>

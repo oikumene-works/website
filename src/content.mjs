@@ -3,6 +3,7 @@ import { contributors } from './contributors.mjs';
 import { legal } from './legal-content.mjs';
 import { perspectives } from './perspectives.mjs';
 import { builders } from './prompt-builder.mjs';
+import { passagePages } from './passage-text.js';
 import { wording } from './wording-text.js';
 import { whatIf } from './what-if-text.js';
 
@@ -304,6 +305,16 @@ export const site = {
 };
 
 for (const c of Object.values(site)) {
+  const fi = c.locale === 'fi';
+  c.passage = {
+    heading: passagePages[c.locale].label,
+    section: fi ? 'Tutkimusohje tekoälylle' : 'Study prompt for an AI chat'
+  };
+  c.paths.passage = passagePages[c.locale].href;
+  c.search.titles.passage = c.passage.heading + ' | ' + c.brand;
+  c.search.descriptions.passage = fi
+    ? 'Muodosta tekoälylle tutkimusohje raamatunviitteestä, tekstikatkelmasta tai aiheesta. Voit tutkia alkukieltä, käännöksiä ja eri tulkintoja.'
+    : 'Create a study prompt for an AI chat from a Bible reference, an excerpt or a topic. Explore the original language, translations and interpretations.';
   const trial = wording[c.locale];
   c.wording = {heading: trial.heading};
   c.paths.wording = c.locale === 'fi' ? '/fi/nakemyksia/enta-jos/sanamuodot/' : '/en/perspectives/what-if/wording/';
@@ -320,7 +331,6 @@ for (const c of Object.values(site)) {
   c.rights=d.rights;
 
   // Language switches use the same key even when both the folder and slug differ.
-  const fi = c.locale === 'fi';
   function entry(row, base) {
     const { key } = row;
     const { slug, title, blocks } = row[c.locale];

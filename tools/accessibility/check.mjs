@@ -140,6 +140,8 @@ async function expand(page){
   // A named answer group has mutually exclusive branches. Exercise each
   // separately below and keep one long result per question open for reflow.
   for(const item of await page.locator('details:not(.answer)').all()){
+    // Passage study has separate steps, each with its own disclosures.
+    if(await item.evaluate(el=>el.closest('.passage') && !el.getClientRects().length))continue;
     if(!await item.evaluate(el=>el.open)) await item.locator(':scope > summary').click();
   }
   if(await page.locator('.question-page').count()){
@@ -326,6 +328,70 @@ async function checkWhatIf(page,route){
     assert.equal(await prompt(),example);
     record.steps.push('the initial example and prompt remain readable without the experiment script');
   }finally{await page.unroute(script);}
+}
+
+async function checkPassage(page,route){
+  const record={route,steps:[]};
+  report.keyboard.push(record);
+  const el=id=>page.locator('#vj-'+id);
+  const press=id=>el(id).press('Enter');
+  const fi=route.startsWith('/fi/');
+  const state=()=>page.evaluate(()=>[location.href,history.length,localStorage.length,sessionStorage.length,document.cookie]);
+  const before=await state();
+  const requests=[];
+  const observed=r=>requests.push(r.url());
+  page.on('request',observed);
+  try{
+    await page.setViewportSize(narrow);
+    await el('ref').fill(fi?'1 Moos – Esra':'Genesis – Ezra');
+    await press('ref');
+    assert.equal(await page.locator('.vj-wait .vj-option').count(),2);
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('[data-scope]:focus').getAttribute('data-scope'),'summary');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    assert.ok(await el('optional').isHidden());
+    await press('build');
+    assert.ok(await el('askerr').isVisible());
+    await scan(page,route,'passage-topic-required');
+    await press('clear');
+    await el('ref').fill(fi?'Joh. 3:16 ja Valitut Palat':'John 3:16 and Valitut Palat');
+    await press('ref');
+    await page.locator('.vj-wait button').last().press('Enter');
+    await el('question').fill('Question <test> & Ω');
+    await press('advanced');
+    await el('thinking').locator('summary').press('Enter');
+    await el('top-mine').press('Space');
+    await el('field-opinion').fill('Deferred view');
+    await el('sub-mine').locator('textarea').last().fill('Private note');
+    await geometry(page,route,'passage-deep');
+    await scan(page,route,'passage-deep');
+    await press('build');
+    const prompt=await el('main-edit').inputValue();
+    assert.match(prompt,/Question <test> & Ω/);
+    assert.doesNotMatch(prompt,/Valitut Palat|Deferred view|Private note/);
+    await el('service').locator('summary').press('Enter');
+    await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));
+    const selection=()=>page.evaluate(()=>{const a=document.activeElement;return a.value.slice(a.selectionStart,a.selectionEnd);});
+    await press('copy-'+(fi?'fi':'en'));
+    assert.equal(await selection(),await el('query-'+(fi?'fi':'en')).inputValue());
+    await press('main-copy');
+    assert.equal(await selection(),prompt);
+    await geometry(page,route,'passage-manual-copy');
+    await scan(page,route,'passage-manual-copy');
+    await el('main-edit').fill(prompt.replace('Question <test> & Ω','Updated'));
+    await press('next');
+    await press('after-own');
+    assert.match(await el('more-edit').inputValue(),/Deferred view/);
+    assert.doesNotMatch(await el('more-edit').inputValue(),/Valitut Palat|Private note|Question <test>/);
+    await press('backafter');
+    await press('after-talk');
+    assert.doesNotMatch(await el('more-edit').inputValue(),/Valitut Palat|Private note|Deferred view|Question <test>/);
+    await scan(page,route,'passage-discussion');
+    assert.deepEqual(await state(),before);
+    assert.deepEqual(requests,[]);
+    record.steps.push('range, required topic, explicit omission, deferred view, private note, query and prompt fallback, edited follow-ups');
+  }finally{page.off('request',observed);}
 }
 
 async function checkQuestions(page,route){
@@ -730,6 +796,10 @@ try {
       const disclosures=await page.locator('details').count()>0;
       if(await page.locator('.builder').count()){
         try{await checkBuilder(page,route);}catch(e){problems(route,'prompt builder',e);}
+        await load(page,origin,route,normal);
+      }
+      if(await page.locator('.passage').count()){
+        try{await checkPassage(page,route);}catch(e){problems(route,'passage study',e);}
         await load(page,origin,route,normal);
       }
       if(await page.locator('.what-if').count()){

@@ -4,6 +4,7 @@ This is a scoped licence notice, not a licence for the whole repository. It impl
 
 ## Covered source
 
+- `src/render-passage.mjs`, `src/passage.js`, `src/passage-reader.js` and `src/passage.css`, including the browser copies of the latter three in `assets/`
 - `src/render.mjs`, `src/styles.css`, `src/language.js`, `src/perspectives.js`
 - `src/render-builder.mjs`, `src/prompt-builder.js`, `src/prompt-builder.css`
 - `src/render-wording.mjs`, `src/wording.js`, `src/wording.css` and the copies of the latter two under `assets/`
@@ -21,6 +22,7 @@ The preferred source form is available in this repository. In the tracked previe
 
 ## Not covered by this notice
 
+- The editorial labels, prompts and examples in `src/passage-text.js`, the separate numbering data in `src/passage-numbers.js` and their copies under `assets/`.
 - The bilingual wording comparison, readings and research prompts in `src/wording-text.js` and its copy in `assets/wording-text.js` are editorial material.
 - The bilingual statements, explanations and research prompts in `src/what-if-text.js` and its copy in `assets/what-if-text.js` are editorial material.
 - `src/content.mjs`, `src/articles.mjs`, `src/contributors.mjs`, `src/legal-content.mjs`, `src/projects.mjs`, `src/perspectives.mjs`, `src/research-prompts.mjs`, `src/prompt-builder.mjs`, their editorial output, the site's explanatory prose, research material and separate project contents. Editorial examples quoted in tests or identifiers used in templates are not a grant over the corresponding original works.
@@ -28,6 +30,31 @@ The preferred source form is available in this repository. In the tracked previe
 - General documentation, legal record, dependency lock, third-party material, packages and services. Dependency licences remain their own; in particular Playwright is Apache-2.0, axe packages MPL-2.0, as recorded in the lock. The packages are development-only, not part of public/.
 - The guide examples, imported Visual Routines text and accompanying guide data. See [guide provenance](../docs/VR_GUIDE.md) for the roles of CG and Codex. The import tool's Markdown dependencies retain the licences listed in its lockfile.
 - All separately licensed projects and rights already granted elsewhere. No project licence is replaced, and MPL code is not subject to the separate commercial disclosure condition.
+
+## Bible passage numbering
+
+CG supplied the Finnish prototype with numerical limits and gaps.
+Codex, an AI agent, adapted it and checked the source notices using
+GPT-6.3 Astra with Max reasoning effort. The [tables](../src/passage-numbers.js)
+give the highest verse number in each chapter and selected gaps. The preview distributes
+no Bible text, concordance, alignment, morphology or verse mappings.
+The checks cannot establish whether a verse is printed in a specific
+edition or whether two references identify equivalent passages.
+
+- Finnish 1992 via [GetBible](https://github.com/getbible/Unbound-Biola/blob/master/Finnish__Pyha_Raamattu_%281992%29__pyharaamattu1992__LTR-copyright.html).
+  The notice identifies Kirkon keskusrahasto as the copyright holder of the
+  translation and restricts redistribution of its text. Only numerical facts
+  are used here. No permission to reproduce that translation is implied.
+- Finnish 1933/38 via the [HELFI FABC 2020.3 Text Edition](https://github.com/amikael/HELFI/blob/master/LICENSES.md),
+  credited to the Finnish Analytical Bible Concordance Project of
+  Aika[media] Oy and Anssi Yli-Jyrä. HELFI identifies this text edition
+  as public domain and gives separate terms for other corpus components.
+- English, Septuagint, Vulgate and Russian Orthodox numbering derived from
+  [SIL.Scripture resources](https://github.com/sillsdev/libpalaso/tree/11235ab2861c5d66e1595ac654557d21d30687ee/SIL.Scripture/Resources).
+  The [MIT notice](https://github.com/sillsdev/libpalaso/blob/11235ab2861c5d66e1595ac654557d21d30687ee/LICENSE)
+  for SIL Global is included in the source and served copies of the tables.
+  These links identify the notices checked for this preview. The prototype
+  did not pin the revisions used to compile the counts.
 
 ## Provenance and limitations
 

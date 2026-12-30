@@ -1,0 +1,97 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+main:has(.passage){padding-block:clamp(1.45rem,4vw,3rem)}
+.passage{container-type:inline-size}
+.passage [hidden],.passage[data-depth=basic] .vj-deep,.passage[data-depth=deep] .vj-basic{display:none}
+.passage .question-back{margin-bottom:1.1rem}
+.passage h1{max-width:none;font-size:clamp(2rem,4.6vw,3.2rem);margin-bottom:.65rem}
+.passage h2{margin:.5rem 0 .85rem;font-size:1.38rem;scroll-margin-block:1rem}
+.vj-intro{font-size:1.08rem;margin-bottom:.3rem;color:var(--ink);text-wrap:pretty}
+.passage :is(button,input,summary,select,textarea){
+  scroll-margin-block:1.5rem;max-width:100%;min-width:0;font:inherit;color:var(--ink)
+}
+.passage :is(select,summary,h2):focus-visible{outline:3px solid #a64c0c;outline-offset:3px}
+.passage :is(button,summary,.vj-choice,select,input){cursor:pointer}
+.passage button{
+  display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;line-height:1.38;
+  border:1px solid transparent;border-radius:.34rem;background:none;font-weight:600;
+  padding:.52rem .88rem;white-space:normal;overflow-wrap:anywhere;hyphens:auto
+}
+.passage .vj-primary{background:var(--accent-dark);color:var(--paper);padding:.72rem 1.15rem}
+.passage .vj-primary:hover{background:#0e3631}
+.passage .vj-option{color:var(--accent-dark);background:var(--paper);border-color:#6c837b}
+.passage .vj-option:hover{background:#edf4ee}
+.passage .vj-option[aria-pressed=true]{color:white;background:var(--accent-dark)}
+.passage .vj-option[aria-pressed=true]::before{content:"";flex:none;width:.6em;height:.32em;transform:rotate(-45deg);border:solid currentColor;border-width:0 0 .14em .14em;margin:-.16em .5em 0 0}
+.passage .vj-link{padding:.32rem 0;color:var(--accent-dark);text-decoration:underline;text-underline-offset:.2em;text-align:left}
+.passage .vj-link:hover{text-decoration-thickness:2px}
+.passage .vj-small{font-size:.94rem}
+.passage label{margin:0;line-height:1.45;font-weight:630;hyphens:auto}
+.passage :is(textarea,select){
+  display:block;width:100%;margin-top:.35rem;padding:.62rem .72rem;line-height:1.45;
+  background:var(--paper);border:1px solid #70847d;border-radius:.35rem;font-weight:400
+}
+.passage textarea{min-height:2.85rem;resize:vertical;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.passage textarea::placeholder{opacity:1;color:#586965}
+.passage .vj-editor{min-height:7rem;max-height:62vh}
+.passage select{white-space:normal;text-overflow:ellipsis;min-height:2.85rem}
+.passage #vj-ref{margin-top:0}
+.vj-line,.vj-under,.vj-actions,.vj-editbar,.vj-options{display:flex;flex-wrap:wrap;align-items:center;gap:.32rem 1rem}
+.vj-line,.vj-actions{justify-content:space-between}
+.vj-line>*{min-width:0}
+.vj-under{justify-content:flex-start;gap:.1rem .9rem}
+.vj-options{gap:.55rem;margin-top:.5rem}
+.vj-field,.vj-folds{margin:1rem 0}
+#vj-ref-group{margin:.4rem 0 .8rem}
+#vj-ref-group+.vj-field{margin-top:.5rem}
+.vj-line.vj-start{margin-top:.22rem;gap:.2rem 1rem;border-bottom:1px solid var(--border)}
+.passage .folder>summary{color:var(--accent-dark);font-weight:650;line-height:1.45;min-height:2.75rem}
+.vj-start .folder>summary{padding-left:0;font-weight:600}
+.vj-start .folder:not([open])>summary::after{margin-left:.3rem}
+.vj-start .folder[open]{flex-basis:100%}
+.passage .folder[open]>summary{color:var(--accent-dark)}
+.vj-folds>.folder,.vj-nest,.vj-sep,#vj-service,#vj-paste{border-top:1px solid var(--border)}
+.vj-folds>.folder:last-child,#vj-service,#vj-paste{border-bottom:1px solid var(--border)}
+.vj-inside{padding:.2rem .25rem .6rem}
+.vj-inside :is(p,select){margin-bottom:.7rem}
+.passage .vj-choice{display:flex;gap:.7rem;align-items:flex-start;font-weight:500;min-height:2.75rem;padding:.56rem 0}
+.passage .vj-choice input{width:1.25rem;height:1.25rem;flex:none;margin:.12rem 0 0;padding:0;accent-color:var(--accent-dark)}
+.vj-choice span{min-width:0}
+.vj-nest{background:var(--hint);border-left:.21rem solid var(--accent);border-top:none;padding:.55rem 1rem;margin:.15rem 0 .7rem}
+.vj-nest .vj-field{margin-block:.45rem}
+.vj-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:0 .6rem}
+.vj-learn{margin-bottom:.85rem!important}
+.vj-learn>span{font-weight:600}
+.passage small,.vj-note,#vj-optional{font-size:.94rem;font-weight:400;line-height:1.5;color:var(--muted)}
+.passage small{display:block;margin-top:.14rem}
+.vj-local{margin-top:.85rem}
+.vj-good,.vj-status{font-size:.95rem;font-weight:600;color:var(--accent-dark);margin:.42rem 0}
+.vj-status:empty,.vj-note:empty{display:none}
+.vj-statusbox,.vj-memo,.vj-query{background:var(--hint);border-left:.22rem solid var(--accent);margin-top:.65rem;padding:.85rem 1rem}
+.vj-statusbox p,.vj-under p,.vj-query p{margin:0}
+.vj-statusbox p+p,.vj-statusbox details,.vj-statusbox .vj-options+p{margin-top:.5rem}
+.vj-statushead{font-weight:640;line-height:1.45}
+.vj-wait{background:#fbf0df;border-color:#88511c}
+.vj-error{color:#892a18;font-weight:600;margin:.45rem 0}
+.passage textarea[aria-invalid=true]{border:2px solid #892a18}
+.vj-samples,.vj-menu{display:grid;gap:.45rem;justify-items:start}
+.vj-samples button,.vj-menu .vj-option{justify-content:flex-start;width:100%;text-align:left}
+.vj-query{margin:.5rem 0 1rem}
+.vj-query textarea{margin:.4rem 0 .6rem;resize:none}
+.vj-steps{padding-left:1.45rem}
+.vj-steps li+li{margin-top:.35rem}
+.vj-out,.passage pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--paper);border:1px solid var(--border);border-radius:.4rem;margin:1rem 0;padding:.9rem 1rem}
+.vj-excerpt{margin-bottom:.35rem}
+.vj-editbar{white-space:normal}
+.vj-actions{margin:.55rem 0}
+.vj-sep{margin-top:.9rem;padding-top:1rem}
+.vj-credit{margin:2rem 0 1rem;border-top:1px solid var(--border);padding-top:1rem}
+@container (max-width:30rem){
+  .vj-actions .vj-primary,.vj-actions .vj-link,.vj-menu button,.vj-sep button{width:100%;text-align:center}
+  .vj-statusbox,.vj-nest,.vj-out,.vj-query{padding:.7rem}
+  .vj-options{gap:.55rem}
+  .vj-options>.vj-option{flex:1 1 10rem}
+  .vj-line.vj-start{gap:0 1rem}
+}
+@media (forced-colors:active){
+  .vj-option[aria-pressed=true],.passage .vj-primary{border-color:ButtonText}
+}
