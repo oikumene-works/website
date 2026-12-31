@@ -17,6 +17,20 @@ The website combines the third design with the approved public information. The 
 
 ## Scope
 
+- [Apua kääntämiseen](https://preview-integrated-site-website.oikumene.workers.dev/fi/nakemyksia/apua-kaantamiseen/)
+  and [Help with translation](https://preview-integrated-site-website.oikumene.workers.dev/en/perspectives/help-with-translation/)
+  are previews in Christian Belief Explorer. Readers prepare a prompt to
+  check a translation or translate a text. They add their own source text
+  in an AI service of their choice. The [example](src/render-translation.mjs)
+  uses Psalm 115:3. The exercise translation deliberately adds a word
+  expressing ability. The [prompt](src/translation-text.js) excludes the
+  reference, word notes and comparisons. The [browser code](src/translation.js)
+  sends no entries to a service. Without JavaScript, two basic prompts
+  are available for manual copying. Publishing requires a separate decision.
+  CG supplied the Finnish prototype and some English wording. Codex, an
+  AI agent, adapted the tool, translated it into English and tested both
+  languages using GPT-6.3 Astra with Max reasoning effort.
+
 - Christian Belief Explorer includes a preview in
   [Finnish](https://preview-integrated-site-website.oikumene.workers.dev/fi/nakemyksia/tutki-raamatunkohtaa/) and
   [English](https://preview-integrated-site-website.oikumene.workers.dev/en/perspectives/explore-a-bible-passage/)

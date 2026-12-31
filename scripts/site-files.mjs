@@ -23,6 +23,7 @@ export async function installedGuide(){
  }
 }
 
+export const translationFiles=['translation.js','translation-text.js','translation.css'];
 export const passageFiles=['passage.js','passage-text.js','passage-reader.js','passage-numbers.js','passage.css'];
 
 export async function siteFiles(options={}){
@@ -31,6 +32,7 @@ export async function siteFiles(options={}){
   guideStyle:await source('guide.css'),
   guideScript:await source('guide.js'),
   ...options,
+  translationAssets:Object.fromEntries(await Promise.all(translationFiles.map(async name=>[name,await source(name)]))),
   passageAssets:Object.fromEntries(await Promise.all(passageFiles.map(async name=>[name,await source(name)]))),
   perspectivesScript:await source('perspectives.js'),
   wordingScript:await source('wording.js'),

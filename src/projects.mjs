@@ -2,6 +2,7 @@
 import { perspectives } from './perspectives.mjs';
 import { builders } from './prompt-builder.mjs';
 import { passagePages } from './passage-text.js';
+import { translationPages } from './translation-text.js';
 import { whatIf } from './what-if-text.js';
 
 const androidGuides = 'https://github.com/oikumene-works/android-test-helpers/blob/main/docs/';
@@ -77,7 +78,7 @@ export const projects = [
     }, {
       "fi": {"label": whatIf.fi.topic, "href": whatIf.fi.path},
       "en": {"label": whatIf.en.topic, "href": whatIf.en.path}
-    }, passagePages],
+    }, passagePages, translationPages],
     "area": "reflection"
   },
   {

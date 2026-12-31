@@ -4,6 +4,7 @@ This is a scoped licence notice, not a licence for the whole repository. It impl
 
 ## Covered source
 
+- `src/render-translation.mjs`, `src/translation.js` and `src/translation.css`, including the browser copies of the latter two in `assets/`
 - `src/render-passage.mjs`, `src/passage.js`, `src/passage-reader.js` and `src/passage.css`, including the browser copies of the latter three in `assets/`
 - `src/render.mjs`, `src/styles.css`, `src/language.js`, `src/perspectives.js`
 - `src/render-builder.mjs`, `src/prompt-builder.js`, `src/prompt-builder.css`
@@ -22,6 +23,7 @@ The preferred source form is available in this repository. In the tracked previe
 
 ## Not covered by this notice
 
+- The translation prompts and editorial text in `src/translation-text.js` and its browser copy, the exercise, artwork and quoted texts embedded in the translation renderer and both language versions. Only the technical code in the files listed under Covered source is covered by this notice.
 - The editorial labels, prompts and examples in `src/passage-text.js`, the separate numbering data in `src/passage-numbers.js` and their copies under `assets/`.
 - The bilingual wording comparison, readings and research prompts in `src/wording-text.js` and its copy in `assets/wording-text.js` are editorial material.
 - The bilingual statements, explanations and research prompts in `src/what-if-text.js` and its copy in `assets/what-if-text.js` are editorial material.
@@ -31,20 +33,35 @@ The preferred source form is available in this repository. In the tracked previe
 - The guide examples, imported Visual Routines text and accompanying guide data. See [guide provenance](../docs/VR_GUIDE.md) for the roles of CG and Codex. The import tool's Markdown dependencies retain the licences listed in its lockfile.
 - All separately licensed projects and rights already granted elsewhere. No project licence is replaced, and MPL code is not subject to the separate commercial disclosure condition.
 
+## Translation exercise
+
+The [translation example](../src/render-translation.mjs) quotes Psalm 115:3
+to compare specific wording. CG supplied the Hebrew text with vowel points,
+the Finnish quotations and the practice translation. The Hebrew follows the
+[Westminster Leningrad Codex](https://www.studylight.org/interlinear-study-bible/hebrew/psalms/115-3.html)
+without cantillation or meteg marks. The two Finnish quotations come from
+the [1933](https://www.raamattu.fi/raamattu/KR38/PSA.115) and
+[1992](https://www.raamattu.fi/raamattu/KR92/PSA.115) editions. The English
+comparisons use the [World English Bible Updated](https://ebible.org/engwebp/PSA115.htm)
+and the [Berean Standard Bible](https://biblehub.com/bsb/psalms/115.htm).
+The page identifies each edition and marks emphasis added for comparison.
+Codex, an AI agent, checked the sources and integrated the example using
+GPT-6.3 Astra with Max reasoning effort.
+
 ## Bible passage numbering
 
 CG supplied the Finnish prototype with numerical limits and gaps.
 Codex, an AI agent, adapted it and checked the source notices using
 GPT-6.3 Astra with Max reasoning effort. The [tables](../src/passage-numbers.js)
-give the highest verse number in each chapter and selected gaps. The preview distributes
+give the highest verse number in each chapter and selected gaps. These tables contain
 no Bible text, concordance, alignment, morphology or verse mappings.
 The checks cannot establish whether a verse is printed in a specific
 edition or whether two references identify equivalent passages.
 
 - Finnish 1992 via [GetBible](https://github.com/getbible/Unbound-Biola/blob/master/Finnish__Pyha_Raamattu_%281992%29__pyharaamattu1992__LTR-copyright.html).
   The notice identifies Kirkon keskusrahasto as the copyright holder of the
-  translation and restricts redistribution of its text. Only numerical facts
-  are used here. No permission to reproduce that translation is implied.
+  translation and restricts redistribution of its text. The numbering tables use only numerical facts
+  from that source. No permission to reproduce that translation is implied.
 - Finnish 1933/38 via the [HELFI FABC 2020.3 Text Edition](https://github.com/amikael/HELFI/blob/master/LICENSES.md),
   credited to the Finnish Analytical Bible Concordance Project of
   Aika[media] Oy and Anssi Yli-Jyrä. HELFI identifies this text edition

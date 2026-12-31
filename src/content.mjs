@@ -4,6 +4,7 @@ import { legal } from './legal-content.mjs';
 import { perspectives } from './perspectives.mjs';
 import { builders } from './prompt-builder.mjs';
 import { passagePages } from './passage-text.js';
+import { translationPages } from './translation-text.js';
 import { wording } from './wording-text.js';
 import { whatIf } from './what-if-text.js';
 
@@ -308,13 +309,19 @@ for (const c of Object.values(site)) {
   const fi = c.locale === 'fi';
   c.passage = {
     heading: passagePages[c.locale].label,
-    section: fi ? 'Tutkimusohje tekoälylle' : 'Study prompt for an AI chat'
+    section: fi ? 'Ohjeita tekoälylle' : 'Prompts for an AI chat'
   };
   c.paths.passage = passagePages[c.locale].href;
   c.search.titles.passage = c.passage.heading + ' | ' + c.brand;
   c.search.descriptions.passage = fi
     ? 'Muodosta tekoälylle tutkimusohje raamatunviitteestä, tekstikatkelmasta tai aiheesta. Voit tutkia alkukieltä, käännöksiä ja eri tulkintoja.'
     : 'Create a study prompt for an AI chat from a Bible reference, an excerpt or a topic. Explore the original language, translations and interpretations.';
+  c.translation = {heading: translationPages[c.locale].label};
+  c.paths.translation = translationPages[c.locale].href;
+  c.search.titles.translation = c.translation.heading + ' | ' + c.brand;
+  c.search.descriptions.translation = fi
+    ? 'Muodosta tekoälylle ohje käännöksen tarkistamiseen tai tekstin kääntämiseen. Kokeile psalminjaetta ja vertaa vastausta kahteen suomennokseen.'
+    : 'Create a prompt to check a translation or translate a text with AI. Try a verse from the Psalms and compare the result with two English translations.';
   const trial = wording[c.locale];
   c.wording = {heading: trial.heading};
   c.paths.wording = c.locale === 'fi' ? '/fi/nakemyksia/enta-jos/sanamuodot/' : '/en/perspectives/what-if/wording/';

@@ -11,16 +11,17 @@ import { projects } from '../src/projects.mjs';
 import { brand } from '../src/brand.mjs';
 import { beforePaste } from '../src/research-prompts.mjs';
 import { assess, example, research } from '../src/what-if.js';
+import { translationPrompt, translationSteps, practice } from '../src/translation-text.js';
 import { referenceReader } from '../src/passage-reader.js';
 import { limits } from '../src/passage-numbers.js';
 import { wording } from '../src/wording-text.js';
 import { assess as assessWording, initial as firstWording, promptFor } from '../src/wording.js';
-import { installedGuide, passageFiles, root } from './site-files.mjs';
+import { installedGuide, passageFiles, translationFiles, root } from './site-files.mjs';
 import { guidePath } from '../src/render-guide.mjs';
 import { previewMode,renderSite } from '../src/render.mjs';
 const out=fileURLToPath(new URL('../public/',import.meta.url));
 const read=p=>readFile(join(out,p),'utf8');
-const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','whatIf','wording','passage','rights',
+const keys=['home','archive','about','feedback','privacy','agape','builder','perspectives','whatIf','wording','passage','translation','rights',
  ...site.fi.articles.map(article=>article.key),...site.fi.contributors.map(author=>author.key)];
 async function findHtml(dir=out){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())files.push(...await findHtml(p));else if(p.endsWith('.html'))files.push(p);}return files;}
 const questionPath=(c,id)=>c.paths.perspectives+c.perspectives[id].slug+'/';
@@ -157,12 +158,15 @@ test('email-only contact, no submitting forms, external scripts or indexing',asy
   const experiment=Object.values(site).some(c=>f===join(out,fileFor(c.paths.whatIf)));
   const wording=Object.values(site).some(c=>f===join(out,fileFor(c.paths.wording)));
   const passage=Object.values(site).some(c=>f===join(out,fileFor(c.paths.passage)));
-  if(!builder&&!question&&!manual&&!experiment&&!wording&&!passage)assert.doesNotMatch(h,/<fieldset\b|<textarea\b|<input\b/i,f);
+  const translation=Object.values(site).some(c=>f===join(out,fileFor(c.paths.translation)));
+  if(!builder&&!question&&!manual&&!experiment&&!wording&&!passage&&!translation)assert.doesNotMatch(h,/<fieldset\b|<textarea\b|<input\b/i,f);
   if(question)assert.doesNotMatch(h.replace(/<details class="folder prompt-custom"[^>]*>[\s\S]*?<\/details>/,''),/<fieldset\b|<textarea\b|<input\b/i,f);
   const scripts=['<script defer src="/assets/language.js">'];
   if(question||experiment)scripts.push('<script defer src="/assets/perspectives.js">');
   if(experiment)scripts.push('<script type="module" src="/assets/what-if.js">');
   assert.equal(h.includes('href="/assets/what-if.css"'),experiment);
+  if(translation)scripts.push('<script type="module" src="/assets/translation.js">');
+  assert.equal(h.includes('href="/assets/translation.css"'),translation);
   if(passage)scripts.push('<script type="module" src="/assets/passage.js">');
   assert.equal(h.includes('href="/assets/passage.css"'),passage);
   if(wording)scripts.push('<script type="module" src="/assets/wording.js">');
@@ -182,6 +186,7 @@ test('crawlers can read preview noindex and security headers remain staged',asyn
 test('banners, footers, public notices and indexing match each launch stage',async()=>{
  const args=[site,projects,brand,await read('assets/site.css'),await read('assets/language.js'),await read('_headers')];
  const scripts={perspectivesScript:await read('assets/perspectives.js'),builderScript:await read('assets/prompt-builder.js'),builderStyle:await read('assets/prompt-builder.css')};
+ scripts.translationAssets=Object.fromEntries(await Promise.all(translationFiles.map(async name=>[name,await read('assets/'+name)])));
  scripts.passageAssets=Object.fromEntries(await Promise.all(passageFiles.map(async name=>[name,await read('assets/'+name)])));
  Object.assign(scripts,{wordingScript:await read('assets/wording.js'),wordingText:await read('assets/wording-text.js'),wordingStyle:await read('assets/wording.css')});
  Object.assign(scripts,{experimentScript:await read('assets/what-if.js'),experimentText:await read('assets/what-if-text.js'),experimentStyle:await read('assets/what-if.css')});
@@ -1104,6 +1109,65 @@ test('chapter maxima for the 66 shared books respect each selected Finnish and E
     assert.ok(!check(last+1).ok);
    }
    if(chapters.length>1)assert.ok(!analyze(book+' '+(chapters.length+1),null,'',scheme).ok);
+  }
+ }
+});
+
+test('translation help has paired local pages, a manual alternative and separate comparison sources',async()=>{
+ for(const c of Object.values(site)){
+  const entry='<a href="'+c.paths.translation+'">'+c.translation.heading+'</a>';
+  for(const src of [c.paths.home,pathFor(c,'christian-belief-explorer'),c.paths.perspectives]){
+   const page=await read(fileFor(src));
+   assert.ok(page.includes(entry)&&page.indexOf(c.paths.passage)<page.indexOf(entry),src);
+  }
+  const h=await read(fileFor(c.paths.translation));
+  assert.doesNotMatch(h,/<form\b|<iframe\b|\son[a-z]+="|\bundefined\b|\bnull\b|Kokeilu 3/i);
+  assert.match(h,/<input name="task" type="radio" value="check" [^>]+ checked>/);
+  assert.ok(h.includes('<h1 id="title" tabindex="-1">'+c.translation.heading+'</h1>'));
+  assert.ok(h.includes('<p id="psalm" lang="he" dir="rtl" translate="no">'));
+  assert.ok(h.includes(practice.verse.join('</span> <span>')));
+  assert.ok(h.includes(practice[c.locale].draft));
+  const manual=h.split('id="manual"')[1].split('id="start"')[0];
+  assert.equal((manual.match(/<pre translate="no">/g)||[]).length,2);
+  assert.doesNotMatch(manual,/115:3/);
+  const comparison=h.split('<details id="after"><summary>')[1].split('</details>')[0];
+  assert.equal((comparison.match(/<blockquote cite=/g)||[]).length,2);
+  for(const url of c.locale==='fi'?['KR38/PSA.115','KR92/PSA.115']:['engwebp/PSA115.htm','bsb/psalms/115.htm']){
+   assert.equal(comparison.split(url).length,3);
+  }
+ }
+ for(const file of translationFiles){
+  const code=await read('assets/'+file);
+  assert.equal(code,await readFile(join(root,'src',file),'utf8'));
+  assert.doesNotMatch(code,/\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|document\.cookie|innerHTML|eval|readText)\b/);
+  assert.equal(code.includes('SPDX-License-Identifier: MPL-2.0'),file!=='translation-text.js');
+ }
+});
+
+test('translation prompts keep the example, private inputs and follow-ups distinct',()=>{
+ for(const lang of ['fi','en']){
+  const fi=lang==='fi';
+  for(const check of [true,false])for(const example of [true,false])for(const long of [true,false]){
+   const s={source:'Source X',target:'Target Y',check,example,long};
+   const prompt=translationPrompt(lang,s);
+   assert.equal(prompt.includes('Source X'),!example);
+   assert.equal(prompt.includes('Target Y'),!example);
+   assert.equal(prompt.includes(practice.verse.join(' ')),example);
+   assert.equal(prompt.includes(practice[lang].draft),example&&check);
+   assert.equal(prompt.includes(fi?'perustele kukin niistä erikseen':'explain each one separately'),check);
+   assert.equal(prompt.includes(fi?'aikamuotoihin ja tapaluokkiin':'verb tense and mood'),!check);
+   assert.equal(prompt.includes(fi?'jatkomuistio':'separate set of notes'),long);
+   assert.doesNotMatch(prompt,/115:3|Psalmi|Psalm |Wêlōhênū|https:|he has done|hän on tehnyt|taivaissa|in the heavens|He does/);
+   if(!example)assert.ok(prompt.endsWith((fi?'ALKUTEKSTI':'SOURCE TEXT')+(check?'\n\n\n'+(fi?'KÄÄNNÖS':'TRANSLATION'):'')+'\n\n'));
+   const extra=translationPrompt(lang,{...s,own:'Example <x>',other:true,customGenre:'Genre Z',theology:true,terms:true,voice:true});
+   for(const phrase of ['Example <x>','Genre Z',fi?'Teologinen':'Theological',fi?'sanasto':'glossary',fi?'sanaleik':check?'play on words':'wordplay']){
+    assert.ok(extra.includes(phrase),phrase);
+   }
+   const {questions,review,steps}=translationSteps(lang,s);
+   assert.equal(questions.length,3);
+   assert.equal(steps.length,3);
+   assert.equal(review.length,long?4:3);
+   for(const q of questions)assert.ok(!prompt.includes(q));
   }
  }
 });

@@ -140,8 +140,8 @@ async function expand(page){
   // A named answer group has mutually exclusive branches. Exercise each
   // separately below and keep one long result per question open for reflow.
   for(const item of await page.locator('details:not(.answer)').all()){
-    // Passage study has separate steps, each with its own disclosures.
-    if(await item.evaluate(el=>el.closest('.passage') && !el.getClientRects().length))continue;
+    // The passage and translation tools have separate steps, each with its own disclosures.
+    if(await item.evaluate(el=>el.closest('.passage,.translation') && !el.getClientRects().length))continue;
     if(!await item.evaluate(el=>el.open)) await item.locator(':scope > summary').click();
   }
   if(await page.locator('.question-page').count()){
@@ -328,6 +328,70 @@ async function checkWhatIf(page,route){
     assert.equal(await prompt(),example);
     record.steps.push('the initial example and prompt remain readable without the experiment script');
   }finally{await page.unroute(script);}
+}
+
+async function checkTranslation(page,route){
+  const record={route,steps:[]};
+  report.keyboard.push(record);
+  const el=id=>page.locator('#'+id);
+  const press=id=>el(id).press('Enter');
+  const storage=()=>page.evaluate(()=>[location.href,history.length,localStorage.length,sessionStorage.length,document.cookie]);
+  const before=await storage();
+  const requests=[];
+  const observed=r=>requests.push(r.url());
+  const toggle=id=>el(id).locator(':scope > summary').press('Enter');
+  const icon=id=>el(id).locator(':scope > summary').evaluate(e=>getComputedStyle(e,'::after').backgroundSize);
+  const focused=id=>el(id).evaluate(e=>e===document.activeElement);
+  page.on('request',observed);
+  try{
+    await page.setViewportSize(narrow);
+    assert.ok(await el('srcOther').isHidden()&&await el('dstOther').isHidden());
+    const plus=await icon('help');
+    await toggle('help');
+    const minus=await icon('help');
+    assert.notEqual(plus,minus);
+    assert.equal(await icon('findAI'),plus);
+    await toggle('findAI');
+    assert.equal(await icon('findAI'),minus);
+    await toggle('help');
+    await toggle('more');
+    await el('long').press('Space');
+    await el('own').fill('Test <text> & Ω');
+    // Simulate denied clipboard access without writing to the system clipboard.
+    await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw Error('denied')}}}));
+    await press('try');
+    assert.ok(await focused('outTitle'));
+    assert.equal(await el('answer').isVisible(),false);
+    assert.equal(await el('draftBlock').isVisible(),true);
+    assert.ok((await el('prompt').inputValue()).includes('Test <text> & Ω'));
+    await press('copy');
+    assert.ok(await el('prompt').evaluate(e=>e.selectionStart===0 && e.selectionEnd===e.value.length));
+    await expand(page);
+    assert.equal(await el('answer').isVisible(),true);
+    assert.equal(await el('questions').locator('button').count(),3);
+    await el('questions').locator('button').first().press('Enter');
+    assert.ok(await focused('fallbackText'));
+    await geometry(page,route,'translation-comparison');
+    await scan(page,route,'translation-comparison');
+    await press('closeFallback');
+    await el('prompt').fill('Edited');
+    await press('back');
+    assert.ok(await focused('stay'));
+    await press('stay');
+    assert.equal(await el('prompt').inputValue(),'Edited');
+    await press('back');
+    await press('discard');
+    await page.locator('input[value=check]').press('ArrowRight');
+    await press('generate');
+    assert.equal(await el('examples').isVisible(),false);
+    await toggle('after');
+    assert.equal(await el('answer').isVisible(),false);
+    await scan(page,route,'translation-own');
+    await geometry(page,route,'translation-own');
+    assert.deepEqual(await storage(),before);
+    assert.deepEqual(requests,[]);
+    record.steps.push('nested disclosure signs, sample, long text, both copy fallbacks, edit warning and translation');
+  }finally{page.off('request',observed);}
 }
 
 async function checkPassage(page,route){
@@ -796,6 +860,10 @@ try {
       const disclosures=await page.locator('details').count()>0;
       if(await page.locator('.builder').count()){
         try{await checkBuilder(page,route);}catch(e){problems(route,'prompt builder',e);}
+        await load(page,origin,route,normal);
+      }
+      if(await page.locator('.translation').count()){
+        try{await checkTranslation(page,route);}catch(e){problems(route,'translation help',e);}
         await load(page,origin,route,normal);
       }
       if(await page.locator('.passage').count()){

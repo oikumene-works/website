@@ -1,0 +1,182 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+main:has(.translation){padding-block:clamp(1.35rem,3.8vw,3rem)}
+.translation{
+  --edge:#708b83;--light:#eff4ed;--pale:#e1eee6;--green:var(--accent);
+  --gold:#b96b35;--honeypaper:#f9ebd7;--white:var(--paper);
+  container-type:inline-size;hyphens:auto
+}
+.translation [hidden]{display:none!important}
+.translation .question-back{margin-bottom:1rem}
+.tr-hero{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.35rem}
+.tr-hero h1{max-width:none;font-size:clamp(2rem,4.6vw,3.1rem);margin:0}
+.tr-hero h1:focus{outline:none}
+.tr-hero .art{width:22%;flex:none;color:var(--accent)}
+.tr-hero:has(#intro[hidden]) .art{display:none}
+.tr-hero:has(#intro[hidden]){margin-bottom:.5rem}
+.translation #intro{margin:.65rem 0 0;font-size:1.075rem;line-height:1.55;text-wrap:pretty}
+.translation h2{margin:.28rem 0 .7rem;font-size:1.48rem}
+.translation h3{margin:1rem 0 .55rem;font-size:1.23rem;line-height:1.32}
+.translation h4{margin:1.12rem 0 .42rem;font-size:1.08rem;line-height:1.35}
+.translation p{margin:0;text-wrap:pretty}
+.translation p+p{margin-top:.65rem}
+.translation ol{margin:.35rem 0 .85rem;padding-left:1.45rem}
+.translation li+li{margin-top:.42rem}
+.translation li::marker{font-weight:600;color:var(--accent)}
+.translation .hint,.translation small,.translation .optional{color:var(--muted);font-size:.94rem;font-weight:400;line-height:1.5}
+.translation .hint{margin-top:.48rem}
+.translation small{display:block;margin-top:.18rem}
+.translation :is(button,input,summary,select,textarea,h2){
+  scroll-margin-block:1.2rem;max-width:100%;min-width:0
+}
+.translation :is(button,input,select,textarea){font:inherit;color:var(--ink)}
+.translation :is(legend,label){font-weight:630;line-height:1.42;margin:0;padding:0}
+.translation fieldset{margin:0;padding:0;border:none;background:none;min-inline-size:0}
+.translation legend{margin-bottom:.55rem;max-width:100%}
+.tr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
+.translation .modes label,.tr-check{display:flex;align-items:flex-start;gap:.68rem;cursor:pointer;min-height:2.75rem}
+.translation .modes label{
+  align-items:center;background:var(--paper);border:1px solid var(--edge);
+  padding:.75rem .84rem;min-height:3.55rem;border-radius:.42rem;font-weight:600
+}
+.translation .modes label:has(:checked){
+  color:var(--accent-dark);background:var(--pale);border-color:var(--accent);
+  box-shadow:inset 0 0 0 1px var(--accent)
+}
+.translation input:is([type=checkbox],[type=radio]){
+  flex:none;accent-color:var(--accent-dark);width:1.2rem;height:1.2rem;
+  padding:0;margin:0;cursor:pointer
+}
+.translation .langs{margin:1.1rem 0 1.3rem;row-gap:.9rem}
+.translation :is(select,input[type=text],textarea){
+  border-radius:.35rem;background:var(--paper);border:1px solid var(--edge);
+  padding:.65rem .72rem;display:block;width:100%;margin-top:.4rem;line-height:1.5
+}
+.translation select{cursor:pointer;min-height:2.95rem;text-overflow:ellipsis}
+.translation select+label{margin-top:.75rem}
+.translation textarea{min-height:5rem}
+.translation ::placeholder{color:var(--muted);opacity:1}
+.translation :is(select,summary,h2):focus-visible{outline:3px solid #a64c0c;outline-offset:3px}
+.translation #error{margin-top:.75rem;font-weight:600;color:#852718}
+.translation [aria-invalid=true]{border:2px solid #852718}
+.translation details{border-block:1px solid var(--border)}
+.translation details[open]{padding-bottom:1rem}
+.translation summary{
+  display:flex;align-items:center;justify-content:space-between;gap:.72rem;
+  min-height:3.2rem;line-height:1.45;padding:.74rem .1rem;
+  list-style:none;cursor:pointer;color:var(--accent-dark);font-weight:630
+}
+.translation summary::-webkit-details-marker{display:none}
+.translation summary:hover{text-decoration:underline;text-underline-offset:.2em}
+.translation summary::after{
+  content:"";width:.93rem;height:.93rem;flex:none;margin-right:.25rem;
+  background:linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,
+             linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat
+}
+/* Only a disclosure's own state changes its sign. */
+.translation details[open]>summary::after{background-size:100% 2px,0 0}
+.translation #help{margin-bottom:1.1rem}
+.translation #help>summary span{display:inline-flex;align-items:center;gap:.56rem}
+.translation #help>summary svg,.translation button svg{width:1.3rem;flex:none}
+.translation #findAI{padding-inline:.88rem;margin-top:.75rem;background:var(--hint);border:0;border-radius:.4rem}
+.translation #more[open]>summary small{display:none}
+.translation #genre{border-bottom:1px solid var(--border);padding:.25rem 0 .65rem;margin-bottom:.3rem}
+.translation #genre legend{margin:0}
+.translation #genreHelp{margin:.1rem 0 .24rem}
+.translation .tr-check{padding:.55rem 0;font-weight:470}
+.translation .tr-check input{margin-top:.14rem}
+.translation .tr-check b{font-weight:620}
+.translation .tr-check:has(:checked) b{color:var(--accent-dark)}
+.translation #theologyNote{padding:.65rem .85rem;background:var(--hint);border-left:3px solid var(--accent)}
+.translation [for=own]{margin-top:.7rem}
+.translation #longGuide{margin:.45rem 0}
+.tr-actions{display:flex;align-items:center;gap:.45rem 1.2rem;flex-wrap:wrap;margin-top:1.05rem}
+.translation button{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.95rem;
+  font-weight:610;background:var(--accent-dark);color:var(--paper);border:1px solid transparent;
+  border-radius:.4rem;line-height:1.4;padding:.66rem 1.1rem;cursor:pointer;overflow-wrap:anywhere;hyphens:auto
+}
+.translation button:hover{background:#0e3631}
+.translation button.tr-link{
+  padding:.48rem 0;min-height:2.75rem;background:none;color:var(--accent-dark);
+  font-weight:600;text-decoration:underline;text-underline-offset:.22em;text-align:left
+}
+.translation .tr-link:hover{text-decoration-thickness:2px}
+.translation .tr-caption{font-weight:640;color:var(--accent-dark);font-size:.96rem}
+.translation #examples,.translation #answer,.translation #warn{
+  margin:.85rem 0 1rem;background:var(--light);border:1px solid var(--border);
+  padding:1rem 1.15rem;border-radius:.55rem
+}
+.translation #warn{background:var(--honeypaper)}
+.translation #warn .tr-actions{margin-top:.65rem}
+.translation #back{scroll-margin-block-start:.4rem}
+.translation #prompt{
+  unicode-bidi:plaintext;hyphens:none;min-height:12rem;height:clamp(13rem,30vh,22rem);
+  margin-top:.54rem;padding:.84rem;line-height:1.55
+}
+.translation #manual pre{
+  background:var(--paper);border:1px solid var(--border);border-radius:.4rem;font:inherit;
+  white-space:pre-wrap;overflow-wrap:anywhere;padding:.8rem
+}
+.translation #manual details+details,.translation #after,.translation #longAfter #longGuide{margin:0;border-top:0}
+.translation #howto{margin-top:1rem}
+.translation #template,.translation .tr-card,.translation #fallback{
+  background:var(--paper);border:1px solid var(--border);
+  padding:.78rem .96rem;margin-top:.65rem;border-radius:.4rem
+}
+.translation #template .tr-caption{margin-bottom:.55rem}
+.translation #template b{font-size:.88rem;letter-spacing:.03em}
+.translation #template p:not(.tr-caption){font-style:italic;color:var(--muted);margin:0 0 .5rem}
+.translation .tr-card .tr-link{font-size:.94rem}
+.translation [role=status]{display:block;color:var(--accent-dark);font-size:.94rem;font-weight:600}
+.translation #copied:not(:empty){margin-top:.55rem}
+.translation #safety{margin-top:.86rem}
+.translation .tr-credit{margin-top:2rem;font-size:.9rem}
+
+.translation [lang=he]{
+  font-family:"Noto Serif Hebrew","SBL Hebrew","Ezra SIL","David Libre","Times New Roman","DejaVu Sans",serif;
+  font-weight:400;line-height:1.55;letter-spacing:normal;word-break:normal;hyphens:none;font-size:1.38rem
+}
+.translation #psalm{margin:.45rem 0 .76rem;line-height:1.75;font-size:clamp(1.7rem,4.35vw,2.1rem);text-align:center;word-spacing:.05em}
+.translation #psalm span{display:inline-block;max-width:100%}
+.translation #draftBlock{padding:.75rem 0 .95rem;border-top:1px solid var(--border)}
+.translation #draft,.translation .latin,.translation blockquote{font:1.2rem/1.53 Georgia,serif;hyphens:none}
+.translation #draft{margin-top:.3rem}
+.translation #examples details{border:0;border-top:1px solid var(--border)}
+.translation #examples summary{min-height:2.9rem;font-weight:580}
+.translation .words{margin:.65rem 0}
+.translation .words div{display:grid;grid-template-columns:30% 1fr;gap:.9rem;align-items:center;border-top:1px solid var(--border);padding:.43rem 0}
+.translation .words div:last-child{border-bottom:1px solid var(--border)}
+.translation .words bdi{font-size:1.55rem}
+.translation .words dt small{font:1.075rem/1.35 Georgia,serif;hyphens:none}
+.translation .words dd{margin:0;line-height:1.45}
+.translation #answer h3{margin-top:0}
+.translation figure{margin:.96rem 0 .65rem;border-left:3px solid var(--edge);padding:.04rem 0 .04rem .9rem}
+.translation figcaption{font-size:.94rem;font-weight:600;line-height:1.48}
+.translation blockquote{margin:.36rem 0 0}
+.translation blockquote em{font-weight:bold;font-style:normal;color:var(--accent-dark)}
+.translation #assessment{font-weight:620}
+@container (max-width:36rem){
+  .tr-hero .art{display:none}
+  .translation .modes{grid-template-columns:1fr;gap:.55rem}
+  .translation .modes label{min-height:3rem;padding:.7rem}
+  .translation #psalm span{display:block}
+  .translation :is(#examples,#answer,#warn,.tr-card,#fallback){padding:.77rem}
+}
+@container (max-width:30rem){
+  .tr-grid,.tr-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  .tr-actions{gap:.15rem}
+  .translation button{padding-inline:.65rem;text-align:center}
+  .translation #tryNote{margin-top:.1rem;text-align:center}
+  .translation .words div{grid-template-columns:1fr;gap:.22rem}
+  .translation .words dt{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
+}
+@container (max-width:20rem){
+  .translation :is(#examples,#answer,#warn,.tr-card,#fallback,#findAI){padding-inline:.45rem}
+  .translation #psalm{font-size:1.55rem}
+  .translation .tr-hero h1{font-size:1.8rem}
+  .translation figure{padding-left:.5rem}
+}
+@media (forced-colors:active){
+  .translation summary{display:list-item;list-style:revert}
+  .translation summary::after{display:none}
+}
