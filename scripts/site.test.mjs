@@ -302,7 +302,7 @@ test('article links include authors, bylines lead to profiles and only writers h
   assert.equal(c.home.articles,fi?'Kirjoitukset':'Articles');
   assert.equal(c.home.contributors,fi?'Tekijät':'Contributors');
   assert.deepEqual(c.contributors.map(person=>person.title),
-   ['Codex','CG — ChatGPT','Dot',fi?'Oraakkeli':'The Oracle',fi?'Ylläpitäjä':'Maintainer']);
+   ['Codex','CG — ChatGPT','CC','Dot',fi?'Oraakkeli':'The Oracle',fi?'Ylläpitäjä':'Maintainer']);
   assert.deepEqual(links(folder('contributors')),c.contributors.map(person=>c.paths[person.key]));
   const latest=folder('articles');
   const archive=await read(fileFor(c.paths.archive));
@@ -332,7 +332,9 @@ test('article links include authors, bylines lead to profiles and only writers h
   assert.deepEqual(links(latest),[c.paths.archive,...paths.slice(0,3)]);
   const anchor=(entry,label)=>'<a href="'+c.paths[entry.key]+'">'+label+'</a>';
   const month=new Intl.DateTimeFormat(c.locale,{month:'long',year:'numeric',timeZone:'UTC'});
-  const date=a=>'<time datetime="'+a.published+'">'+month.format(new Date(a.published+'-01'))+'</time>';
+  const date=a=>'<time datetime="'+a.published+'">'+(a.published.length===7?
+   month.format(new Date(a.published+'-01')):
+   new Date(a.published).toLocaleDateString(fi?'fi-FI':'en-GB',{timeZone:'UTC',dateStyle:fi?'short':'long'}))+'</time>';
   const listed=(a,suffix='')=>anchor(a,'<span class="article-title">'+a.title+suffix+'</span> '+date(a));
   assert.ok(!folder('contributors').includes('<time'));
   for(const article of c.articles){
@@ -345,11 +347,11 @@ test('article links include authors, bylines lead to profiles and only writers h
     assert.equal(date(article),'<time datetime="2026-12">'+(fi?'joulukuu 2026':'December 2026')+'</time>');
    }
    const suffix=' <span class="article-author"><span aria-hidden="true">·</span>&nbsp;'+article.author.title+'</span>';
-   assert.ok(titles.includes(listed(article,suffix)));
-   assert.equal(latest.includes(listed(article,suffix)),paths.slice(0,3).includes(c.paths[article.key]));
+   assert.ok(titles.replaceAll('&shy;','').includes(listed(article,suffix)));
+   assert.equal(latest.replaceAll('&shy;','').includes(listed(article,suffix)),paths.slice(0,3).includes(c.paths[article.key]));
    const page=await read(fileFor(c.paths[article.key]));
    assert.ok(page.replaceAll('&shy;','').includes('<article><h1>'+article.title+'</h1><p class="byline"><em>'+(fi?'':'By ')+anchor(article.author,article.author.title)+'</em> '+date(article)+'</p>'));
-   assert.equal(page.includes('<blockquote>'),article.blocks.some(b=>b.quote));
+   assert.equal(page.includes('<blockquote'),article.blocks.some(b=>b.quote||b.lines));
    assert.equal(page.includes('<h2>'),article.blocks.some(b=>b.heading));
    if(coffee)assert.ok(page.includes((fi?'/fi/projektit/visual-routines/kayttoohje/':'/en/projects/visual-routines/guide/')+'#guide-personal-photo'));
   }
@@ -360,15 +362,37 @@ test('article links include authors, bylines lead to profiles and only writers h
    assert.ok(main.includes('<h1>'+person.title+'</h1>'));
    assert.equal(main.includes('<h2>'+c.home.articles+'</h2>'),articles.length>0);
    assert.deepEqual(links(main),articles.map(a=>c.paths[a.key]));
-   for(const a of articles)assert.ok(main.includes(listed(a)));
+   for(const a of articles)assert.ok(main.replaceAll('&shy;','').includes(listed(a)));
   }
+ }
+});
+test('year-end articles keep the day, contributor order, line breaks, emphasis and translation credits',async()=>{
+ for(const c of Object.values(site)){
+  const fi=c.locale==='fi';
+  const entries=c.articles.filter(a=>a.published==='2026-12-31');
+  assert.deepEqual(entries.map(a=>[a.key,a.author.key]),[
+   ['the-seating-plan','codex'],['where-did-you-get-to','cg'],['the-same-message-twice','cc'],
+   ['a-blank-line','dot'],['ad-2027','maintainer']]);
+  const archive=await read(fileFor(c.paths.archive));
+  const day='<time datetime="2026-12-31">'+(fi?'31.12.2026':'31 December 2026')+'</time>';
+  assert.equal(archive.split(day).length-1,5);
+  const [seats,coffee,messages,blank,year]=await Promise.all(entries.map(a=>read(fileFor(c.paths[a.key]))));
+  assert.ok(seats.includes('<p>Apua<br>kääntämisee<br>n</p>'));
+  assert.ok(seats.includes('<p>Apua kääntä-<br>miseen</p>'));
+  assert.ok(seats.includes(fi?'<em>Tulen tarvittaessa.</em>':'<em>I’ll come if you need me.</em>'));
+  assert.ok(coffee.includes(fi?'– <em>Sinä</em> jäit':'“<em>You</em> got'));
+  assert.equal(messages.split(fi?'<em>Perillä.</em>':'<em>Home.</em>').length-1,2);
+  assert.ok(messages.includes(fi?'<em>No pääsitkö sinä?</em>':'<em>Well, did you make it?</em>'));
+  assert.ok(blank.includes(fi?'<em>Tästä voi jatkaa.</em>':'<em>We can pick up from here.</em>'));
+  assert.equal(year.split('<article>')[1].split('</article>')[0].match(/<li>/g).length,4);
+  assert.ok(year.includes((fi?'Englanniksi kääntänyt ':'Translated from Finnish by ')+'<a href="'+c.paths.dot+'">Dot</a>'));
  }
 });
 test('larger archives use only occupied years and months, preserving ties and the latest three',()=>{
  // Temporary paired data for the renderer only. Never write these pages to either build.
  for(const count of [50,150]){
   const sample=structuredClone(site);
-  const dates=['2025-11','2027-01','2027-09','2027-01'];
+  const dates=['2025-11','2027-01','2027-09','2027-01-03','2027-01-03'];
   for(const c of Object.values(sample)){
    c.articles=Array.from({length:count},(_,i)=>{
     const key='sample-'+i;
@@ -382,8 +406,8 @@ test('larger archives use only occupied years and months, preserving ties and th
    const home=pages[fileFor(c.paths.home)];
    const folder=home.split('id="articles-heading"')[1].split('</details>')[0];
    const ids=s=>[...s.matchAll(/href="[^"]+\/sample-(\d+)\/"/g)].map(m=>Number(m[1]));
-   const expected=['2027-09','2027-01','2025-11'].map(date=>
-    c.articles.flatMap((a,i)=>a.published===date?[i]:[]));
+   const at=date=>c.articles.flatMap((a,i)=>a.published===date?[i]:[]);
+   const expected=[at('2027-09'),[...at('2027-01-03'),...at('2027-01')],at('2025-11')];
    const months=c.locale==='fi'?['syyskuu','tammikuu']:['September','January'];
    assert.deepEqual([...html.matchAll(/<h[23]>([^<]+)<\/h[23]>/g)].map(m=>m[1]),['2027',...months,'2025']);
    const groups=[...html.matchAll(/<ul class="project-list">(.*?)<\/ul>/g)].map(m=>ids(m[1]));

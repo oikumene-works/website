@@ -37,7 +37,7 @@ export function renderSite(site,projects,brand,css,language,headers,{
  // Keep titles, links and the editorial source free of soft hyphens.
  const breaks=new Map(['Syvä-tutkimus-ohjeen','muodos-taja','kään-tä-mi-seen','Sähkö-posti-yhteyden-otot',
    'Kir-joit-ta-jan','lu-ke-mat-ta','ruudun-lukijan','lähde-koodista','kahvin-keitintä','vas-tauk-seni',
-   'kir-joi-tuk-set','Kir-joi-tuk-set']
+   'kir-joi-tuk-set','Kir-joi-tuk-set','Istuma-jär-jestys','Uuden-vuoden-aatto','Puhelin-tuki','Tilin-päätös']
    .map(word=>[word.replaceAll('-',''),word.replaceAll('-','&shy;')]));
  const heading=s=>t(s).replace(/\p{L}+/gu,word=>breaks.get(word)??word);
  const p=(s,cls='')=>`<p${cls?` class="${cls}"`:''}>${t(s)}</p>`;
@@ -130,7 +130,7 @@ ${(key==='question'||key==='whatIf')&&perspectivesScript?'<script defer src="/as
   const monthName=new Intl.DateTimeFormat(c.locale,{month:'long',timeZone:'UTC'});
   for(const [year,entries] of Map.groupBy(newest,a=>a.published.slice(0,4))){
    html+='<h2>'+t(year)+'</h2>';
-   const months=Map.groupBy(entries,a=>a.published);
+   const months=Map.groupBy(entries,a=>a.published.slice(0,7));
    for(const [month,items] of months){
     if(months.size>1)html+='<h3>'+t(monthName.format(new Date(month+'-01')))+'</h3>';
     html+=readingList(c,items,{level:months.size>1?'h4':'h3',showAuthor:true});
@@ -138,17 +138,19 @@ ${(key==='question'||key==='whatIf')&&perspectivesScript?'<script defer src="/as
   }
   return html;
  }
- function publicationMonth(c,article){
-  const month=article.published;
-  const label=new Intl.DateTimeFormat(c.locale,{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(month+'-01'));
-  return '<time datetime="'+month+'">'+t(label)+'</time>';
+ function publicationDate(c,{published}){
+  const exact=published.length===10;
+  const locale=c.locale==='fi'?'fi-FI':'en-GB';
+  const options=exact?{dateStyle:locale==='fi-FI'?'short':'long'}:{month:'long',year:'numeric'};
+  const label=new Intl.DateTimeFormat(locale,{...options,timeZone:'UTC'}).format(new Date(published));
+  return '<time datetime="'+published+'">'+t(label)+'</time>';
  }
  function readingList(c,entries,{level='h2',showAuthor=false}={}){
   return '<ul class="project-list">'+entries.map(item=>{
    // Keep the separator with the name and the whole entry in one focus stop.
    const suffix=showAuthor?` <span class="article-author"><span aria-hidden="true">·</span>&nbsp;${t(item.author.title)}</span>`:'';
    const label=item.published
-    ? '<span class="article-title">'+t(item.title)+suffix+'</span> '+publicationMonth(c,item)
+    ? '<span class="article-title">'+(breaks.get(item.title)??t(item.title))+suffix+'</span> '+publicationDate(c,item)
     : t(item.title);
    const cls=item.published?' class="article-entry"':'';
    return `<li${cls}><${level}><a href="${t(c.paths[item.key])}">${label}</a></${level}></li>`;
@@ -173,6 +175,8 @@ ${(key==='question'||key==='whatIf')&&perspectivesScript?'<script defer src="/as
   return blocks.map(block=>{
    if(typeof block==='string'||Array.isArray(block))return paragraph(block);
    if(block.heading)return '<h2>'+heading(block.heading)+'</h2>';
+   if(block.divider)return '<hr>';
+   if(block.lines)return '<blockquote class="quoted-lines" lang="'+t(block.lang)+'"><p>'+block.lines.map(t).join('<br>')+'</p></blockquote>';
    if(block.quote)return '<blockquote>'+block.quote.map(paragraph).join('')+'</blockquote>';
    if(block.ordered)return '<ol>'+block.ordered.map(item=>'<li>'+item.map(paragraph).join('')+'</li>').join('')+'</ol>';
    if(block.items)return '<ul>'+block.items.map(item=>'<li>'+inlineText(item)+'</li>').join('')+'</ul>';
@@ -182,7 +186,7 @@ ${(key==='question'||key==='whatIf')&&perspectivesScript?'<script defer src="/as
  function articlePage(c,article){
   const author=article.author;
   const byline=(c.locale==='en'?'By ':'')+link(c.paths[author.key],author.title);
-  const credit='<p class="byline"><em>'+byline+'</em> '+publicationMonth(c,article)+'</p>';
+  const credit='<p class="byline"><em>'+byline+'</em> '+publicationDate(c,article)+'</p>';
   const translator=article.translator;
   const translation=translator?'<p><em>'+(c.locale==='en'?'Translated from Finnish by ':'Englanniksi kääntänyt ')+link(c.paths[translator.key],translator.title)+'</em></p>':'';
   return '<article><h1>'+heading(article.title)+'</h1>'+credit+translation+readingBlocks(article.blocks)+'</article>';

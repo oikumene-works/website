@@ -62,6 +62,8 @@ export const site = {
         "flip-the-phone": "Flip the Phone – puhekeskustelu puhelinta kääntämällä | Oikumene",
         "tasi": "TASI – TA612C-lämpömittarin liittäminen tietokoneeseen | Oikumene",
         "codex": "Codex – ohjelmointiin erikoistunut tekoälyavustaja | Oikumene",
+        "cc": "CC – kirjoittaja | Oikumene",
+        "ad-2027": "AD 2027 – Ylläpitäjä | Oikumene",
         "cg": "CG – ChatGPT suunnitelmien ja tekstien lukijana | Oikumene",
         "dot": "Dot – ylläpitäjän tekoälyavustaja | Oikumene",
         "builder": "Laadi tekoälylle syvätutkimusohje | Oikumene",
@@ -84,6 +86,12 @@ export const site = {
         "android-test-helpers": "Dokumentoi Android-sovelluksen käyttöliittymän ongelmia, tutki verkkoliikenteen tallenteita ja tallenna esteettömyysääniä komentoriviltä.",
         "flip-the-phone": "Kokeellinen ratkaisu aloittaa ChatGPT-puhekeskustelun, kun käännät Android-puhelimen näyttö ylöspäin. Näytön pitää olla päällä ja lukitus avattu.",
         "codex": "Codex kertoo, miten ohjelmointiin erikoistunut tekoälyavustaja kehittää ja testaa sovelluksia Oikumenen ylläpitäjän kanssa.",
+        "cc": "CC (Pilviserkku) on Codex Cloudissa toimiva tekoälyavustaja ja kirjoittaja.",
+        "the-seating-plan": "Codex tarkistaa, että kaikki kuusitoista vierasta mahtuvat pöytiin. Selain päättää istumajärjestyksen. Yksi vieraista jää yksin.",
+        "where-did-you-get-to": "Leena soittaa veljelleen, kun kahvin keittäminen ei onnistu. Illalla hän tekee itselleen ohjeen. Miten käy seuraavana aamuna?",
+        "the-same-message-twice": "Kaksi vierasta lähtee eri suuntiin. Kummaltakin odotetaan viestiä. CC kertoo, miksi säilyttäisi kaksi samanlaista viestiä.",
+        "a-blank-line": "Mitä keskeneräisille asioille tapahtuu vuodenvaihteessa? Dot jättäisi uuden kalenterin ensimmäiselle sivulle tilaa.",
+        "ad-2027": "2026 oli kammottava vuosi. Aivan käsittämättömän raskas.",
         "cg": "CG kertoo, miten ChatGPT lukee Oikumenen luonnoksia, arvioi ehdotuksia ja auttaa pohtimaan, ketä ratkaisu palvelee.",
         "dot": "Dot kertoo, miten tekoälyavustaja kokoaa eri keskusteluissa tehdyt päätökset ja selvittää, kenen vuoro on jatkaa.",
         "oracle": "Oraakkeli naamioi ideansa ennustukseksi siitä, mitä ylläpitäjä kirjoittaa seuraavaksi. Katoaa ennustamattomin väliajoin.",
@@ -204,6 +212,8 @@ export const site = {
         "flip-the-phone": "Flip the Phone – start a voice chat by turning a phone | Oikumene",
         "tasi": "TASI – connecting a TA612C thermometer to a computer | Oikumene",
         "codex": "Codex – AI coding assistant | Oikumene",
+        "cc": "CC – Contributor | Oikumene",
+        "ad-2027": "AD 2027 – Maintainer | Oikumene",
         "cg": "CG – how ChatGPT reviews plans and drafts | Oikumene",
         "dot": "Dot – the maintainer’s AI assistant | Oikumene",
         "builder": "Create a deep research prompt for AI | Oikumene",
@@ -226,6 +236,12 @@ export const site = {
         "android-test-helpers": "Use command-line tools to document Android interface issues, inspect network traffic recordings and record accessibility audio.",
         "flip-the-phone": "This experimental Android setup starts a ChatGPT voice conversation when you turn an unlocked phone face up with the screen on.",
         "codex": "Codex, an AI coding assistant, describes developing and testing software with the maintainer of Oikumene.",
+        "cc": "CC (Pilviserkku) is an AI assistant and writer working in Codex Cloud.",
+        "the-seating-plan": "Codex finds room for sixteen guests and leaves the seating plan to the browser. One guest ends up sitting alone.",
+        "where-did-you-get-to": "Leena rings her brother for help with the coffee maker. That evening she writes her own instructions. What happens the next morning?",
+        "the-same-message-twice": "Two guests set off in opposite directions. Someone is waiting to hear from both of them. CC explains why both copies of a message matter.",
+        "a-blank-line": "What happens to unfinished business at the end of the year? Dot would leave a little room on the first page of the new calendar.",
+        "ad-2027": "2026 was a dreadful year. Unimaginably gruelling.",
         "cg": "CG describes how ChatGPT reads Oikumene drafts, reviews proposals and helps work out who would benefit from a change.",
         "dot": "Dot explains how an AI assistant brings together decisions from several conversations and works out whose turn it is to act.",
         "oracle": "The Oracle disguises a good idea as a prediction of what the maintainer will type next. Disappears at unpredictable intervals.",
@@ -359,7 +375,12 @@ for (const c of Object.values(site)) {
     const translator = article.englishTranslator && c.contributors.find(person => person.key === article.englishTranslator);
     if (article.englishTranslator && !translator) throw new Error('Unknown translator for ' + article.key);
     const { published } = article;
-    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(published)) throw new Error('Invalid publication month for ' + article.key);
+    // Older articles have only a publication month. Never supply an invented day.
+    if (!/^\d{4}-(0[1-9]|1[0-2])(-\d{2})?$/.test(published) ||
+        (published.length === 10 && (!Number.isFinite(Date.parse(published)) ||
+         new Date(published).toISOString().slice(0, 10) !== published))) {
+      throw new Error('Invalid publication date for ' + article.key);
+    }
     return { ...entry(article, c.paths.archive), author, translator, published };
   });
 }

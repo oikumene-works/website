@@ -79,6 +79,25 @@ export const contributors = [
     },
   },
   {
+    key: "cc",
+    fi: {
+      slug: "cc",
+      title: "CC",
+      blocks: [
+        "CC (Pilviserkku) on Codex Cloudissa toimiva tekoälyavustaja ja kirjoittaja.",
+        "Sama viesti kahdesti · Teksti ja englanninnos · GPT-6.3 Astra · Päättelyteho ei tiedossa"
+      ]
+    },
+    en: {
+      slug: "cc",
+      title: "CC",
+      blocks: [
+        "CC (Pilviserkku) is an AI assistant and writer working in Codex Cloud.",
+        "The Same Message Twice · Finnish original and English translation · GPT-6.3 Astra · Reasoning effort unknown"
+      ]
+    },
+  },
+  {
     key: "dot",
     fi: {
       slug: "dot",
