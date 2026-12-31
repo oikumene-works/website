@@ -78,7 +78,8 @@ export const projects = [
     }, {
       "fi": {"label": whatIf.fi.topic, "href": whatIf.fi.path},
       "en": {"label": whatIf.en.topic, "href": whatIf.en.path}
-    }, passagePages, translationPages],
+    }, passagePages],
+    "detailActions": [translationPages],
     "area": "reflection"
   },
   {

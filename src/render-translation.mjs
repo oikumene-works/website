@@ -290,7 +290,7 @@ export function renderTranslation(c,{t,link,contactLink}){
     ? `${link(c.paths.cg,'CG')} laati suomenkielisen mallin ja ehdotti englanninkielisiä sanamuotoja. Tekoälyagentti ${link(c.paths.codex,'Codex')} sovitti työkalun sivustolle, käänsi sen englanniksi ja testasi molemmat versiot (GPT-6.3 Astra, suurin päättelyteho).`
     : `${link(c.paths.cg,'CG')} created the Finnish prototype and suggested some English wording. ${link(c.paths.codex,'Codex')}, an AI agent, adapted the tool for this site, translated it into English and tested both versions (GPT-6.3 Astra, Max reasoning effort).`;
   return `<div class="translation">
-    <p class="question-back">${link(c.paths.perspectives,c.perspectives.heading)}</p>
+    <p class="question-back">${link(c.paths.home+'#entry-translation-help',c.home.reflection)}</p>
     <div class="tr-hero">
       <div><h1 id="title" tabindex="-1">${t(c.translation.heading)}</h1>
       <p id="intro">${local('Saat täältä ohjeen, jonka voit kopioida tekoälylle. Tekstisi annat vasta valitsemassasi tekoälypalvelussa.',

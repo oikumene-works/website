@@ -316,7 +316,13 @@ for (const c of Object.values(site)) {
   c.search.descriptions.passage = fi
     ? 'Muodosta tekoälylle tutkimusohje raamatunviitteestä, tekstikatkelmasta tai aiheesta. Voit tutkia alkukieltä, käännöksiä ja eri tulkintoja.'
     : 'Create a study prompt for an AI chat from a Bible reference, an excerpt or a topic. Explore the original language, translations and interpretations.';
-  c.translation = {heading: translationPages[c.locale].label};
+  c.translation = {
+    heading: translationPages[c.locale].label,
+    description: fi
+      ? 'Muodosta tekoälylle ohje tekstin kääntämiseen tai jo tehdyn käännöksen tarkistamiseen.'
+      : 'Create a prompt for an AI to translate a text or check an existing translation.',
+    action: fi ? 'Haluan kääntää tai tarkistaa tekstin' : 'I want to translate a text or check a translation'
+  };
   c.paths.translation = translationPages[c.locale].href;
   c.search.titles.translation = c.translation.heading + ' | ' + c.brand;
   c.search.descriptions.translation = fi

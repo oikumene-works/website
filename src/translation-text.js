@@ -1,8 +1,8 @@
 // Editorial material. CG supplied the Finnish prototype and English suggestions.
 // Codex translated and adapted the text for Oikumene (GPT-6.3 Astra, Max reasoning effort).
 export const translationPages = {
-  fi: {label:'Apua kääntämiseen', href:'/fi/nakemyksia/apua-kaantamiseen/'},
-  en: {label:'Help with translation', href:'/en/perspectives/help-with-translation/'}
+  fi: {label:'Apua kääntämiseen', href:'/fi/apua-kaantamiseen/'},
+  en: {label:'Help with translation', href:'/en/help-with-translation/'}
 };
 
 export const languages = {

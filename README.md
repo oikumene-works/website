@@ -17,10 +17,12 @@ The website combines the third design with the approved public information. The 
 
 ## Scope
 
-- [Apua kääntämiseen](https://preview-integrated-site-website.oikumene.workers.dev/fi/nakemyksia/apua-kaantamiseen/)
-  and [Help with translation](https://preview-integrated-site-website.oikumene.workers.dev/en/perspectives/help-with-translation/)
-  are previews in Christian Belief Explorer. Readers prepare a prompt to
-  check a translation or translate a text. They add their own source text
+- [Apua kääntämiseen](https://preview-integrated-site-website.oikumene.workers.dev/fi/apua-kaantamiseen/)
+  and [Help with translation](https://preview-integrated-site-website.oikumene.workers.dev/en/help-with-translation/)
+  are previews of the same tool. Find it under For Reflection and Research
+  on the home page or alongside Explore a Bible passage on the Explore
+  Christian Perspectives page. Readers prepare a prompt to check a
+  translation or translate a text. They add their own source text
   in an AI service of their choice. The [example](src/render-translation.mjs)
   uses Psalm 115:3. The exercise translation deliberately adds a word
   expressing ability. The [prompt](src/translation-text.js) excludes the

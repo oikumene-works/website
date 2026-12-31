@@ -35,7 +35,7 @@ export function renderSite(site,projects,brand,css,language,headers,{
  const t=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
  // Suggest word breaks in visible headings even without a Finnish dictionary.
  // Keep titles, links and the editorial source free of soft hyphens.
- const breaks=new Map(['Syvä-tutkimus-ohjeen','muodos-taja','Sähkö-posti-yhteyden-otot',
+ const breaks=new Map(['Syvä-tutkimus-ohjeen','muodos-taja','kään-tä-mi-seen','Sähkö-posti-yhteyden-otot',
    'Kir-joit-ta-jan','lu-ke-mat-ta','ruudun-lukijan','lähde-koodista','kahvin-keitintä','vas-tauk-seni',
    'kir-joi-tuk-set','Kir-joi-tuk-set']
    .map(word=>[word.replaceAll('-',''),word.replaceAll('-','&shy;')]));
@@ -97,17 +97,21 @@ ${(key==='question'||key==='whatIf')&&perspectivesScript?'<script defer src="/as
  }
  // Actions may have different labels and destinations for each language. No
  // generic call to action, no empty wrapper, no compulsory external target.
- function actions(q,c,extra=''){
-  const a=(q.actions??[]).map(x=>x[c.locale]).filter(Boolean);
+ function actions(q,c,detail=false){
+  const links=detail?[...(q.actions??[]),...(q.detailActions??[])]:q.actions??[];
+  const a=links.map(x=>x[c.locale]).filter(Boolean);
   if(guide && q.id==='visual-routines')a.splice(1,0,guideAction(c));
-  return a.length?`<div class="project-actions${extra?' '+extra:''}">${a.map(x=>link(x.href,x.label)).join('')}</div>`:'';
+  return a.length?`<div class="project-actions${detail?' project-detail-actions':''}">${a.map(x=>link(x.href,x.label)).join('')}</div>`:'';
  }
  // Native, independent disclosure elements; no JavaScript needed to expand them.
  function directory(c,newest){
   const rows=area=>`<ul class="project-list">${projects.filter(q=>(q.area??'software')===area).map(q=>{
    const d=q[c.locale];
    const notes=(d.metadata??[]).filter(x=>x.showOnHome).map(x=>`<p><em>${t(x.value)}</em></p>`).join('');
-   return `<li id="entry-${t(q.id)}"><h3>${link(projectPath(c,q.id),d.name)}</h3>${d.description?p(d.description):''}${notes}${actions(q,c)}</li>`;
+   const entry=`<li id="entry-${t(q.id)}"><h3>${link(projectPath(c,q.id),d.name)}</h3>${d.description?p(d.description):''}${notes}${actions(q,c)}</li>`;
+   if(q.id!=='deep-research-guide')return entry;
+   // Translation help opens directly, without a separate project description page.
+   return entry+`<li id="entry-translation-help"><h3>${heading(c.translation.heading)}</h3>${p(c.translation.description)}<div class="project-actions">${link(c.paths.translation,c.translation.action)}</div></li>`;
   }).join('')}</ul>`;
   const folder=(id,label,body,cls='')=>`<details id="${id}" class="folder ${cls}"><summary><svg class="folder-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="folder-closed" d="M3 6h7l2 2h9v12H3z"/><path class="folder-open" d="M3 19V6h7l2 2h9v3M3 19l4-8h15l-3 8z"/></svg><span>${heading(label)}</span></summary><div class="folder-body">${body}</div></details>`;
   const groups=[
@@ -306,7 +310,7 @@ ${(key==='question'||key==='whatIf')&&perspectivesScript?'<script defer src="/as
  }
  function project(c,q){
   const d=q[c.locale],m=d.metadata??[];
-  return `<h1>${heading(d.name)}</h1>${d.description?p(d.description,'lead'):''}${actions(q,c,'project-detail-actions')}`
+  return `<h1>${heading(d.name)}</h1>${d.description?p(d.description,'lead'):''}${actions(q,c,true)}`
    +(d.detail??[]).map(s=>p(s)).join('')+sections(d.sections??[],c.paths)
    +(m.length?`<section class="project-details"><h2>${t(q.area==='reflection'?(c.locale==='fi'?'Lisätietoja':'Further information'):c.projectDetails)}</h2><dl>${m.map(x=>`<dt>${t(x.label)}</dt><dd>${x.href?link(x.href,x.value):t(x.value)}</dd>`).join('')}</dl></section>`:'')
    +`<p class="back-link">${link(c.paths.home+'#entry-'+q.id,c.home.back)}</p>`;

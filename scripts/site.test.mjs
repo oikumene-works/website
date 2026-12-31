@@ -271,7 +271,7 @@ test('every page uses the unchanged centralized brand and cache-versioned favico
  }
  for(const f of await findHtml()){const h=await readFile(f,'utf8');assert.equal((h.match(/class="brand-mark"/g)||[]).length,1,f);assert.equal((h.match(/rel="icon"/g)||[]).length,1,f);assert.ok(h.includes(brand.markUrl),f);assert.ok(h.includes(brand.faviconUrl),f);}
 });
-test('home folders are initially closed, independent and ordered; all eight entries are in the agreed area',async()=>{
+test('home folders are initially closed and ordered with eight projects and one direct tool',async()=>{
  const expected={reflection:['deep-research-guide','christian-belief-explorer'],software:['ewoc','visual-routines'],tools:['android-test-helpers','tasi','app-testing-notes','flip-the-phone']};
  for(const [area,ids] of Object.entries(expected))assert.deepEqual(projects.filter(q=>q.area===area).map(q=>q.id),ids);
  assert.equal(projects.length,8);
@@ -282,7 +282,10 @@ test('home folders are initially closed, independent and ordered; all eight entr
   assert.equal((h.match(/<details\b/g)||[]).length,folders.length);
   assert.equal((h.match(/class="folder top-folder"/g)||[]).length,4);
   assert.doesNotMatch(h,/<details\b[^>]*\bopen(?:[=\s>])/);
-  assert.equal((h.match(/<li id="entry-/g)||[]).length,8);
+  assert.equal((h.match(/<li id="entry-/g)||[]).length,projects.length+1);
+  const reflection=h.split('id="reflection-heading"')[1].split('</details>')[0];
+  assert.deepEqual([...reflection.matchAll(/<li id="entry-([^"]+)"/g)].map(m=>m[1]),
+   ['deep-research-guide','translation-help','christian-belief-explorer']);
   for(const q of projects)assert.ok(h.includes('id="entry-'+q.id+'"'));
   for(const name of folders)assert.ok(h.replaceAll('&shy;','').includes('<span>'+c.home[name]+'</span>'));
   assert.doesNotMatch(h,/home-intro|<h1>Oikumene<\/h1>/);
@@ -436,8 +439,9 @@ test('reflection leads with the available guide and shows the pilot status in bo
   const guide=await read(fileFor(pathFor(c,'deep-research-guide')));
   const pilot=await read(fileFor(pathFor(c,'christian-belief-explorer')));
   const first=home.indexOf('id="entry-deep-research-guide"');
-  const second=home.indexOf('id="entry-christian-belief-explorer"');
-  assert.ok(first>=0 && second>first);
+  const second=home.indexOf('id="entry-translation-help"');
+  const third=home.indexOf('id="entry-christian-belief-explorer"');
+  assert.ok(first>=0 && second>first && third>second);
   const lead=c.locale==='fi'?'Muodosta tekoälylle ohje sinua kiinnostavan aiheen tai kysymyksen tutkimiseen.':'Create a prompt for an AI to explore a topic or question that interests you.';
   for(const entry of [home.slice(first,second),guide]){
    assert.ok(entry.includes('<a href="'+c.paths.builder+'">'+c.builder.action+'</a>'));
@@ -445,7 +449,7 @@ test('reflection leads with the available guide and shows the pilot status in bo
   }
   const status=c.locale==='fi'?'Kehitteillä':'In development';
   assert.ok(home.slice(first,second).includes(lead) && guide.includes(lead));
-  assert.ok(home.slice(second,home.indexOf('</li>',second)).includes(status));
+  assert.ok(home.slice(third,home.indexOf('</li>',third)).includes(status));
   assert.ok(pilot.includes('<dd>'+status+'</dd>'));
   assert.ok(pilot.includes('CC0 1.0') && !home.includes('CC0 1.0'));
  }
@@ -622,7 +626,12 @@ test('zero, one and multiple actions and optional metadata; no generic compulsor
   for(const q of projects){
    const path=pathFor(c,q.id),d=await read(fileFor(path)),a=(q.actions??[]).map(x=>x[c.locale]).filter(Boolean);
    assert.ok(home.includes('href="'+path+'"'));assert.ok(d.includes(c.paths.home+'#entry-'+q.id));
-   if(a.length){assert.match(d,/class="project-actions project-detail-actions"/);for(const x of a){const s='href="'+x.href+'">'+x.label+'</a>';assert.ok(home.includes(s));assert.ok(d.includes(s));}}
+   const detail=(q.detailActions??[]).map(x=>x[c.locale]).filter(Boolean);
+   if(a.length||detail.length){
+    assert.match(d,/class="project-actions project-detail-actions"/);
+    for(const x of a)assert.ok(home.includes('href="'+x.href+'">'+x.label+'</a>'));
+    for(const x of [...a,...detail])assert.ok(d.includes('href="'+x.href+'">'+x.label+'</a>'));
+   }
    else assert.doesNotMatch(d,/project-detail-actions|Avaa projekti|Open the project<\/a>/);
    assert.equal(d.includes('class="project-details"'),!!q[c.locale].metadata?.length);
   }
@@ -1113,13 +1122,33 @@ test('chapter maxima for the 66 shared books respect each selected Finnish and E
  }
 });
 
-test('translation help has paired local pages, a manual alternative and separate comparison sources',async()=>{
+test('one translation tool per language opens directly from home and beside the passage tool',async()=>{
  for(const c of Object.values(site)){
+  const fi=c.locale==='fi',home=await read(fileFor(c.paths.home));
+  assert.equal(c.paths.translation,fi?'/fi/apua-kaantamiseen/':'/en/help-with-translation/');
+  const href='href="'+c.paths.translation+'"';
+  assert.equal(home.split(href).length,2);
+  const row=home.split('<li id="entry-translation-help">')[1].split('</li>')[0];
+  assert.ok(row.replaceAll('&shy;','').includes('<h3>'+c.translation.heading+'</h3><p>'+c.translation.description+'</p>'));
+  assert.ok(row.includes('<a '+href+'>'+c.translation.action+'</a>'));
+  assert.equal(row.split('<a ').length,2);
+  const cbe=home.split('<li id="entry-christian-belief-explorer">')[1].split('</li>')[0];
+  assert.ok(cbe.includes('href="'+c.paths.passage+'"')&&!cbe.includes(href));
   const entry='<a href="'+c.paths.translation+'">'+c.translation.heading+'</a>';
-  for(const src of [c.paths.home,pathFor(c,'christian-belief-explorer'),c.paths.perspectives]){
+  for(const src of [pathFor(c,'christian-belief-explorer'),c.paths.perspectives]){
    const page=await read(fileFor(src));
-   assert.ok(page.includes(entry)&&page.indexOf(c.paths.passage)<page.indexOf(entry),src);
+   const passage='<a href="'+c.paths.passage+'">'+c.passage.heading+'</a>';
+   assert.equal(page.split(href).length,2);
+   assert.ok(page.includes(passage+(src===c.paths.perspectives?'</li><li>':'')+entry),src);
   }
+  const h=await read(fileFor(c.paths.translation));
+  assert.ok(h.includes('href="'+c.paths.home+'#entry-translation-help">'+c.home.reflection+'</a>'));
+  const other=fi?site.en:site.fi;
+  assert.ok(h.includes('href="'+other.paths.translation+'" lang="'+other.locale+'"'));
+ }
+});
+test('translation help has a manual alternative and separate comparison sources',async()=>{
+ for(const c of Object.values(site)){
   const h=await read(fileFor(c.paths.translation));
   assert.doesNotMatch(h,/<form\b|<iframe\b|\son[a-z]+="|\bundefined\b|\bnull\b|Kokeilu 3/i);
   assert.match(h,/<input name="task" type="radio" value="check" [^>]+ checked>/);
