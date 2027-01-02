@@ -356,6 +356,8 @@ async function checkTranslation(page,route){
     await press('try');
     await expand(page);
     assert.equal(await el('reading').locator('mark').count(),2);
+    const recipient=route.startsWith('/fi/')?'Kenelle julistetaan?':'Who is the proclamation addressed to?';
+    assert.equal(await el('introTitle').textContent(),recipient);
     await state('example');
     await press('toModel');
     await page.locator('#levels input:checked').press('ArrowRight');
@@ -378,6 +380,7 @@ async function checkTranslation(page,route){
     await press('manualDone');
     await press('received');
     await expand(page);
+    if(route.startsWith('/en/'))assert.ok((await el('questions').textContent()).includes(recipient));
     await el('questions').locator('button').first().press('Enter');
     assert.ok(await focused('fallbackText'));
     await state('follow-up');
@@ -401,7 +404,9 @@ async function checkTranslation(page,route){
     await press('fiSwap');
     await state('finnish');
     await press('toLength');
+    await page.locator('#levels input:checked').press('ArrowRight');
     await press('toExtras');
+    for(const id of ['long','notes','grammar','terms','voice'])await el(id).press('Space');
     await el('own').fill('Keep names');
     await state('options');
     await press('build');
@@ -414,7 +419,14 @@ async function checkTranslation(page,route){
     await press('restore');
     await press('skipCopy');
     await press('received');
+    assert.ok(await el('bridgeNotes').isVisible());
+    assert.ok((await el('bridgeOptions').textContent()).includes(await el('customise').textContent()));
+    await state('before-transfer');
     await press('toCheck');
+    assert.equal(await page.locator('#levels input:checked').inputValue(),'basic');
+    for(const id of ['long','technical'])assert.ok(await el(id).isChecked());
+    for(const id of ['notes','grammar','terms','voice'])assert.ok(!await el(id).isChecked());
+    assert.equal(await el('own').inputValue(),'');
     assert.equal(await el('original').inputValue(),'Text <entry> & Ω!');
     assert.equal(await el('translated').inputValue(),'');
     await el('translated').fill('New check');

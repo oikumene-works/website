@@ -1182,6 +1182,12 @@ test('translation and checking have direct addresses, sources and two manual alt
    assert.ok(h.includes('id="'+hash.slice(1)+'"'));
   }
   assert.equal((h.match(/class="path toolChoice"/g)||[]).length,2);
+  const feedback=lang==='fi'?'Anna palautetta työkaluista':'Give feedback on the tools';
+  assert.ok(h.includes('<a href="'+c.paths.feedback+'">'+feedback+'</a>'));
+  assert.ok(!h.includes(c.perspectives.contact)&&!h.includes(c.perspectives.feedback));
+  assert.ok(h.includes(lang==='fi'?'Kenelle julistetaan?':'Who is the proclamation addressed to?'));
+  assert.ok(h.indexOf('id="bridgeOptions"')>h.indexOf('id="bridgeGuide"'));
+  assert.ok(h.indexOf('id="bridgeOptions"')<h.indexOf('id="toCheck"'));
   assert.ok(h.includes(practice.verse)&&h.includes(practice[lang].draft)&&h.includes(practice[lang].clean));
   assert.ok(h.includes('ἡ χαρὰ ἡμῶν')&&h.includes('ἡ χαρὰ ὑμῶν'));
   for(const verse of [2,4])assert.ok(h.includes('https://biblehub.com/texts/1_john/1-'+verse+'.htm'));

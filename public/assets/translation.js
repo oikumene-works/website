@@ -492,7 +492,7 @@ function afterResponse(s) {
   if (example)
     questions[0] = local(
       'Poimi kreikankielisestä jakeesta ne ilmaukset, joista selviää, kenelle julistetaan ja kenelle elämä tuli ilmi. Näytä kummankin vastine suomennoksessa ja selitä, mihin verbiin se kuuluu.',
-      'Find the Greek expressions that show who hears the proclamation and to whom life was revealed. Show the English equivalent of each and explain which verb it goes with.'
+      'Who is the proclamation addressed to? To whom was life revealed? Find the Greek expressions that answer these questions. Show the English equivalent of each and explain which verb it goes with.'
     );
   questions.push(
     local(
@@ -737,9 +737,10 @@ function offerReview() {
   if (current.check) return;
   const available = !!originalForReview().trim();
   $('bridgeGuide').textContent = local(
-    'Saat tarkistusohjeen samalle kieliparille. Voit käyttää aiempia valintoja tai muuttaa niitä.',
-    'You’ll get a checking prompt for the same language pair. You can keep or change the earlier choices.'
-  );
+    'Kielipari ja valitut tekstilajit säilyvät. Jos valitsit pitkän tekstin käsittelyn osissa, sekin säilyy.',
+    'Your language pair and any text types you selected carry over. If you chose to work on a long text in sections, that choice carries over too.'
+  ) + (available ? local(' Voit valita, siirtyykö alkuteksti mukaan.', ' You can choose whether to include the original text.') : '');
+  show('bridgeNotes', current.notes);
   show('carryRow', available);
   $('carrySource').checked = available && ctx.withText !== false;
   $('carryLabel').textContent = current.example
@@ -876,7 +877,7 @@ function describeLanguages() {
 function renderIntro() {
   const { check, corrected } = ctx;
   $('introTitle').textContent = check
-    ? local('Kenelle julistetaan?', 'Who hears the proclamation?')
+    ? local('Kenelle julistetaan?', 'Who is the proclamation addressed to?')
     : local('Miten jae kääntyisi suomeksi?', 'How might this verse read in English?');
   $('introLead').textContent = check
     ? corrected
@@ -886,7 +887,7 @@ function renderIntro() {
         )
       : local(
           'Vaihdoimme harjoitusta varten kahden sanan paikkaa. Katso korostettuja sanoja. Kenelle julistetaan ja kenelle elämä tuli ilmi?',
-          'We’ve swapped two words for this exercise. Look at the highlighted phrases. Who hears the proclamation, and to whom was life revealed?'
+          'We’ve swapped two words for this exercise. Look at the highlighted phrases. Who is the proclamation addressed to? To whom was life revealed?'
         )
     : local(
         'Esimerkkinä on yksi jae Ensimmäisestä Johanneksen kirjeestä (1. Joh. 1:2). Voit katsoa mallisuomennoksen, vaikka et osaisi kreikkaa.',

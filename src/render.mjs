@@ -325,7 +325,7 @@ ${(key==='question'||key==='whatIf')&&perspectivesScript?'<script defer src="/as
   // Only months are recorded. Keep the editorial order within each month.
   const newest=c.articles.toSorted((a,b)=>b.published.localeCompare(a.published));
   const bodies={home:()=>directory(c,newest),archive:()=>archive(c,newest),about:()=>about(c),feedback:()=>feedback(c),privacy:()=>info(c,c.privacy),agape:()=>agape(c),builder:()=>renderBuilder(c.builder,{t,heading,inlineText}),perspectives:()=>perspectives(c),rights:()=>info(c,c.rights)};
-  bodies.translation=()=>renderTranslation(c,{t,link,contactLink});
+  bodies.translation=()=>renderTranslation(c,{t,link});
   bodies.passage=()=>renderPassage(c,{t,link,contactLink});
   bodies.wording=()=>renderWording(c,{t,link});
   bodies.whatIf=()=>renderWhatIf(c,{t,link,promptTools,contactLink});

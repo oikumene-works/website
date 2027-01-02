@@ -15,7 +15,7 @@ function manualPrompts(lang, local, t) {
    .join('\n')}
  </div>`;
 }
-export function renderTranslation(c, { t, link, contactLink }) {
+export function renderTranslation(c, { t, link }) {
   const lang = c.locale,
     routes = toolLinks[lang],
     local = (fi, en) => (lang === 'fi' ? fi : en);
@@ -95,7 +95,7 @@ export function renderTranslation(c, { t, link, contactLink }) {
 </nav>
 <div id="settings">
   <section class="page" id="intro" hidden>
-    <h2 tabindex="-1" id="introTitle">${local('Kenelle julistetaan?', 'Who hears the proclamation?')}</h2>
+    <h2 tabindex="-1" id="introTitle">${local('Kenelle julistetaan?', 'Who is the proclamation addressed to?')}</h2>
     <p id="introLead" class="lead"></p>
     <div id="verseCard">
       <p id="verseLabel" class="eyebrow">${local('Harjoitussuomennos · 1. Joh. 1:2', 'Practice translation · 1 John 1:2')}</p>
@@ -242,7 +242,7 @@ export function renderTranslation(c, { t, link, contactLink }) {
         <div id="demoCheck">
           <h3 id="demoCheckTitle">${local('Kaksi korjausta', 'Two corrections')}</h3>
           ${local('<p id="demoWrong">…julistamme <del>meille</del> <ins>teille</ins> ikuista elämää, joka oli Isän luona ja tuli ilmi <del>teille</del> <ins>meille</ins>.</p>', '<p id="demoWrong">…we proclaim <del>to us</del> <ins>to you</ins> the eternal life that was with the Father and was revealed <del>to you</del> <ins>to us</ins>.</p>')}
-          <p id="demoReason">${local('Julistus on osoitettu teille', 'We proclaim to you')} (<span lang="grc">ὑμῖν</span>). ${local('Elämä tuli ilmi meille', 'Life was revealed to us')} (<span lang="grc">ἡμῖν</span>).</p>
+          <p id="demoReason">${local('Julistus on osoitettu teille', 'The proclamation is addressed to you')} (<span lang="grc">ὑμῖν</span>). ${local('Elämä tuli ilmi meille', 'Life was revealed to us')} (<span lang="grc">ἡμῖν</span>).</p>
         </div>
         <div id="demoTranslation" hidden>
           <h3>${local('Yksi mahdollinen suomennos', 'One possible English translation')}</h3>
@@ -344,7 +344,7 @@ export function renderTranslation(c, { t, link, contactLink }) {
   <h2 tabindex="-1" id="reviewTitle">${local('Miten arvioin vastausta?', 'How do I assess the answer?')}</h2>
   <p class="lead">${local('Tekoäly voi erehtyä. Vertaa sen vastausta alkuperäiseen tekstiin ja arvioi itse, mihin voit luottaa.', 'AI can make mistakes. Compare the answer with the original and decide for yourself what to trust.')}</p>
   <div id="answer" class="explain" hidden>
-    <h3>${local('Kenelle julistetaan, kenelle elämä tuli ilmi?', 'Who hears the proclamation? To whom was life revealed?')}</h3>
+    <h3>${local('Kenelle julistetaan, kenelle elämä tuli ilmi?', 'Who is the proclamation addressed to? To whom was life revealed?')}</h3>
     <p id="compareIntro"></p>
     <figure>
       <figcaption><span lang="grc">ἀπαγγέλλομεν ὑμῖν</span></figcaption>
@@ -378,6 +378,8 @@ export function renderTranslation(c, { t, link, contactLink }) {
   <section id="bridge" aria-labelledby="bridgeTitle" hidden>
     <h3 id="bridgeTitle">${local('Haluatko vielä tarkistaa käännöksen?', 'Would you also like to check the translation?')}</h3>
     <p id="bridgeGuide"></p>
+    <p id="bridgeOptions" class="hint">${local('Vastauksen laajuudeksi palautuu ”Lyhyt”. Muut lisätoiveet ja oma lisäohje eivät siirry. Jos haluat muuttaa valintoja tai kirjoittaa lisäohjeen uudelleen, valitse seuraavassa vaiheessa ”Käy valinnat läpi”.', 'The answer length resets to “Brief”. Other requests and your own instruction don’t carry over. To add them again, select “Review my choices” in the next step.')}
+      <span id="bridgeNotes" hidden>${local('Numeroituja viitteitä voi pyytää vain käännettäessä.', 'Numbered notes are available only when translating.')}</span></p>
     <label class="check" id="carryRow"><input autocomplete="off" type="checkbox" id="carrySource" checked><span id="carryLabel">${local('Ota alkuperäinen teksti mukaan', 'Include the original text')}</span></label>
     <p id="carryNotice" class="hint" role="status"></p>
     <button type="button" id="toCheck">${local('Siirry tarkistamaan käännöstä', 'Go to the translation check')}</button>
@@ -408,6 +410,6 @@ export function renderTranslation(c, { t, link, contactLink }) {
  </div>
  <div id="staticHelp">${manualPrompts(lang, local, t)}</div>
  <p class="hint tr-credit">${credit}</p>
- ${contactLink(c)}
+ <div class="question-contact">${link(c.paths.feedback, local('Anna palautetta työkaluista', 'Give feedback on the tools'))}</div>
  </div>`;
 }
