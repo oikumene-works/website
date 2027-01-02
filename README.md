@@ -19,19 +19,24 @@ The website combines the third design with the approved public information. The 
 
 - [Apua kääntämiseen](https://preview-integrated-site-website.oikumene.workers.dev/fi/apua-kaantamiseen/)
   and [Help with translation](https://preview-integrated-site-website.oikumene.workers.dev/en/help-with-translation/)
-  are previews of the same tool. Find it under For Reflection and Research
-  on the home page or alongside Explore a Bible passage on the Explore
-  Christian Perspectives page. Readers prepare a prompt to check a
-  translation or translate a text. They add their own source text
-  in an AI service of their choice. The [example](src/render-translation.mjs)
-  uses Psalm 115:3. The exercise translation deliberately adds a word
-  expressing ability. The [prompt](src/translation-text.js) excludes the
-  reference, word notes and comparisons. The [browser code](src/translation.js)
-  sends no entries to a service. Without JavaScript, two basic prompts
-  are available for manual copying. Publishing requires a separate decision.
-  CG supplied the Finnish prototype and some English wording. Codex, an
-  AI agent, adapted the tool, translated it into English and tested both
+  offer two tools for making prompts, one to translate a text and one to
+  check a translation. Both are available from the home page and from
+  Explore Christian Perspectives. Readers can add their own texts now or
+  later in a separate AI service. The [example](src/render-translation.mjs)
+  uses 1 John 1:2. The check starts with two recipients deliberately
+  swapped. Readers can compare the corrected version and change the
+  detail of the answer without using AI. The [prompt](src/translation-text.js)
+  includes the selected material. The [browser code](src/translation.js)
+  keeps entries in the current page and sends nothing. Without JavaScript,
+  two basic prompts are available for manual copying. Publishing requires
+  a separate decision. CG supplied the Finnish prototype. Codex, an AI
+  agent, adapted both tools, translated them into English and tested both
   languages using GPT-6.3 Astra with Max reasoning effort.
+
+  [Translate in Finnish](https://preview-integrated-site-website.oikumene.workers.dev/fi/apua-kaantamiseen/#kaantaminen)
+  · [Check in Finnish](https://preview-integrated-site-website.oikumene.workers.dev/fi/apua-kaantamiseen/#tarkistus)
+  · [Translate in English](https://preview-integrated-site-website.oikumene.workers.dev/en/help-with-translation/#translate)
+  · [Check in English](https://preview-integrated-site-website.oikumene.workers.dev/en/help-with-translation/#check)
 
 - Christian Belief Explorer includes a preview in
   [Finnish](https://preview-integrated-site-website.oikumene.workers.dev/fi/nakemyksia/tutki-raamatunkohtaa/) and

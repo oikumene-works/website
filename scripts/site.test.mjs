@@ -11,7 +11,7 @@ import { projects } from '../src/projects.mjs';
 import { brand } from '../src/brand.mjs';
 import { beforePaste } from '../src/research-prompts.mjs';
 import { assess, example, research } from '../src/what-if.js';
-import { translationPrompt, translationSteps, practice } from '../src/translation-text.js';
+import { translationTools, toolLinks, finnishSide, practice } from '../src/translation-text.js';
 import { referenceReader } from '../src/passage-reader.js';
 import { limits } from '../src/passage-numbers.js';
 import { wording } from '../src/wording-text.js';
@@ -1146,7 +1146,7 @@ test('chapter maxima for the 66 shared books respect each selected Finnish and E
  }
 });
 
-test('one translation tool per language opens directly from home and beside the passage tool',async()=>{
+test('translation help in each language opens directly from home and beside the passage tool',async()=>{
  for(const c of Object.values(site)){
   const fi=c.locale==='fi',home=await read(fileFor(c.paths.home));
   assert.equal(c.paths.translation,fi?'/fi/apua-kaantamiseen/':'/en/help-with-translation/');
@@ -1171,23 +1171,24 @@ test('one translation tool per language opens directly from home and beside the 
   assert.ok(h.includes('href="'+other.paths.translation+'" lang="'+other.locale+'"'));
  }
 });
-test('translation help has a manual alternative and separate comparison sources',async()=>{
+test('translation and checking have direct addresses, sources and two manual alternatives',async()=>{
  for(const c of Object.values(site)){
-  const h=await read(fileFor(c.paths.translation));
-  assert.doesNotMatch(h,/<form\b|<iframe\b|\son[a-z]+="|\bundefined\b|\bnull\b|Kokeilu 3/i);
-  assert.match(h,/<input name="task" type="radio" value="check" [^>]+ checked>/);
+  const lang=c.locale, h=await read(fileFor(c.paths.translation));
+  assert.doesNotMatch(h,/<form\b|<iframe\b|\son[a-z]+="|\bundefined\b|\bnull\b|Kokeilu \d+|Psalm 115|psalminjaetta/i);
   assert.ok(h.includes('<h1 id="title" tabindex="-1">'+c.translation.heading+'</h1>'));
-  assert.ok(h.includes('<p id="psalm" lang="he" dir="rtl" translate="no">'));
-  assert.ok(h.includes(practice.verse.join('</span> <span>')));
-  assert.ok(h.includes(practice[c.locale].draft));
-  const manual=h.split('id="manual"')[1].split('id="start"')[0];
-  assert.equal((manual.match(/<pre translate="no">/g)||[]).length,2);
-  assert.doesNotMatch(manual,/115:3/);
-  const comparison=h.split('<details id="after"><summary>')[1].split('</details>')[0];
-  assert.equal((comparison.match(/<blockquote cite=/g)||[]).length,2);
-  for(const url of c.locale==='fi'?['KR38/PSA.115','KR92/PSA.115']:['engwebp/PSA115.htm','bsb/psalms/115.htm']){
-   assert.equal(comparison.split(url).length,3);
+  assert.equal((h.match(/<h1\b/g)||[]).length,1);
+  for(const hash of Object.values(toolLinks[lang])){
+   assert.ok(h.includes('href="'+hash+'"'));
+   assert.ok(h.includes('id="'+hash.slice(1)+'"'));
   }
+  assert.equal((h.match(/class="path toolChoice"/g)||[]).length,2);
+  assert.ok(h.includes(practice.verse)&&h.includes(practice[lang].draft)&&h.includes(practice[lang].clean));
+  assert.ok(h.includes('ἡ χαρὰ ἡμῶν')&&h.includes('ἡ χαρὰ ὑμῶν'));
+  for(const verse of [2,4])assert.ok(h.includes('https://biblehub.com/texts/1_john/1-'+verse+'.htm'));
+  const manual=h.split('id="manual"')[1].split('class="hint tr-credit"')[0];
+  assert.equal((manual.match(/<pre translate="no">/g)||[]).length,2);
+  assert.doesNotMatch(manual,/1:2|ὑμῖν|Suomi kohdekielenä|Finnish as the target language/);
+  assert.ok(manual.includes(lang==='fi'?'[kohdekieli]':'[target language]'));
  }
  for(const file of translationFiles){
   const code=await read('assets/'+file);
@@ -1197,30 +1198,50 @@ test('translation help has a manual alternative and separate comparison sources'
  }
 });
 
-test('translation prompts keep the example, private inputs and follow-ups distinct',()=>{
+test('the practice swaps only the recipients and the prompt follows the selected version',()=>{
  for(const lang of ['fi','en']){
-  const fi=lang==='fi';
-  for(const check of [true,false])for(const example of [true,false])for(const long of [true,false]){
-   const s={source:'Source X',target:'Target Y',check,example,long};
-   const prompt=translationPrompt(lang,s);
-   assert.equal(prompt.includes('Source X'),!example);
-   assert.equal(prompt.includes('Target Y'),!example);
-   assert.equal(prompt.includes(practice.verse.join(' ')),example);
-   assert.equal(prompt.includes(practice[lang].draft),example&&check);
-   assert.equal(prompt.includes(fi?'perustele kukin niistä erikseen':'explain each one separately'),check);
-   assert.equal(prompt.includes(fi?'aikamuotoihin ja tapaluokkiin':'verb tense and mood'),!check);
-   assert.equal(prompt.includes(fi?'jatkomuistio':'separate set of notes'),long);
-   assert.doesNotMatch(prompt,/115:3|Psalmi|Psalm |Wêlōhênū|https:|he has done|hän on tehnyt|taivaissa|in the heavens|He does/);
-   if(!example)assert.ok(prompt.endsWith((fi?'ALKUTEKSTI':'SOURCE TEXT')+(check?'\n\n\n'+(fi?'KÄÄNNÖS':'TRANSLATION'):'')+'\n\n'));
-   const extra=translationPrompt(lang,{...s,own:'Example <x>',other:true,customGenre:'Genre Z',theology:true,terms:true,voice:true});
-   for(const phrase of ['Example <x>','Genre Z',fi?'Teologinen':'Theological',fi?'sanasto':'glossary',fi?'sanaleik':check?'play on words':'wordplay']){
-    assert.ok(extra.includes(phrase),phrase);
-   }
-   const {questions,review,steps}=translationSteps(lang,s);
-   assert.equal(questions.length,3);
-   assert.equal(steps.length,3);
-   assert.equal(review.length,long?4:3);
-   for(const q of questions)assert.ok(!prompt.includes(q));
+  const fi=lang==='fi', {makePrompt}=translationTools(lang), {draft,clean}=practice[lang];
+  const us=fi?'meille':'to us', you=fi?'teille':'to you';
+  assert.equal(draft.replace(us,'@').replace(you,us).replace('@',you),clean);
+  assert.ok(clean.indexOf(you)<clean.indexOf(us));
+  for(const check of [false,true])for(const corrected of [false,true])for(const level of ['basic','focus','all']){
+   const s={example:true,check,corrected,level,source:fi?'muinaiskreikka':'Ancient Greek',
+     target:fi?'suomi':'English',theology:true,notes:true,grammar:true,terms:true,long:true};
+   const prompt=makePrompt(s);
+   assert.ok(prompt.endsWith(practice.verse+(check?(fi?'\n\nKÄÄNNÖS\n':'\n\nTRANSLATION\n')+(corrected?clean:draft):'')));
+   assert.equal(prompt.includes('[1], [2]'),!check&&level!=='basic');
+   assert.equal(prompt.includes(fi?'Kuka tekee mitä ja kenelle?':'Who does what to whom?'),level!=='basic');
+   assert.equal(prompt.includes(fi?'Suomi kohdekielenä':'Finnish as the target language'),fi);
+   assert.ok(prompt.includes(fi?'JATKOMUISTIO':'HANDOVER NOTE'));
+   assert.ok(prompt.includes(fi?'Sanojen rakenne':'Word structure'));
+   assert.doesNotMatch(prompt,/1:2|1:4|1 John|Westcott|Scrivener|Bible Hub|hymin|Harjoitussuomennos|Practice translation/);
+   if(!check)assert.ok(!prompt.includes(draft)&&!prompt.includes(clean));
+   else assert.ok(!prompt.includes(corrected?draft:clean));
+  }
+ }
+});
+
+test('language rules follow the material and inserted text cannot replace a prompt heading',()=>{
+ assert.equal(finnishSide('fi-FI','Finnish'),'');
+ assert.equal(finnishSide('Finnish','Swedish'),'from');
+ assert.equal(finnishSide('auto','Finnish'),'to');
+ assert.equal(finnishSide('auto','Swedish'),'maybe');
+ assert.equal(finnishSide('English','Swedish'),'');
+ for(const lang of ['fi','en']){
+  const fi=lang==='fi',{composeMessage,finnishText}=translationTools(lang);
+  const a=fi?'ALKUTEKSTI':'SOURCE TEXT',b=fi?'KÄÄNNÖS':'TRANSLATION';
+  for(const [source,target] of [['suomi','Swedish'],['auto','Swedish'],['auto','Finnish'],['Greek','English']]){
+   const s={check:true,source,target,level:'basic',other:true,customGenre:'Thing <x>',own:a+'\n\n'+b};
+   const guide=finnishText(s);
+   assert.equal(Boolean(guide),source!=='Greek');
+   const left=' A <text> Ω\n'+b, right=' B & '+a;
+   const prompt=composeMessage(s,left,right);
+   assert.ok(prompt.includes(guide)&&prompt.includes(s.own)&&prompt.includes(s.customGenre));
+   assert.ok(prompt.endsWith(a+'\n'+left+'\n\n'+b+'\n'+right));
+   assert.ok(composeMessage(s,'','').endsWith(a+'\n\n\n'+b+'\n\n'));
+   assert.ok(composeMessage(s,left,'').endsWith(a+'\n'+left+'\n\n'+b+'\n\n'));
+   assert.ok(composeMessage(s,'',right).endsWith(a+'\n\n\n'+b+'\n'+right));
+   assert.ok(composeMessage({...s,check:false},left,right).endsWith(a+'\n'+left));
   }
  }
 });

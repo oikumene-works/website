@@ -342,8 +342,8 @@ for (const c of Object.values(site)) {
   c.paths.translation = translationPages[c.locale].href;
   c.search.titles.translation = c.translation.heading + ' | ' + c.brand;
   c.search.descriptions.translation = fi
-    ? 'Muodosta tekoälylle ohje käännöksen tarkistamiseen tai tekstin kääntämiseen. Kokeile psalminjaetta ja vertaa vastausta kahteen suomennokseen.'
-    : 'Create a prompt to check a translation or translate a text with AI. Try a verse from the Psalms and compare the result with two English translations.';
+    ? 'Muodosta tekoälylle ohje käännöksen tarkistamiseen tai tekstin kääntämiseen. Kokeile esimerkkiä Ensimmäisestä Johanneksen kirjeestä (1. Joh. 1:2) tai käytä omaa tekstiäsi.'
+    : 'Create a prompt to check a translation or translate a text with AI. Try the example from 1 John 1:2 or use your own text.';
   const trial = wording[c.locale];
   c.wording = {heading: trial.heading};
   c.paths.wording = c.locale === 'fi' ? '/fi/nakemyksia/enta-jos/sanamuodot/' : '/en/perspectives/what-if/wording/';

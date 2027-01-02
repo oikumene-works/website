@@ -35,18 +35,15 @@ The preferred source form is available in this repository. In the tracked previe
 
 ## Translation exercise
 
-The [translation example](../src/render-translation.mjs) quotes Psalm 115:3
-to compare specific wording. CG supplied the Hebrew text with vowel points,
-the Finnish quotations and the practice translation. The Hebrew follows the
-[Westminster Leningrad Codex](https://www.studylight.org/interlinear-study-bible/hebrew/psalms/115-3.html)
-without cantillation or meteg marks. The two Finnish quotations come from
-the [1933](https://www.raamattu.fi/raamattu/KR38/PSA.115) and
-[1992](https://www.raamattu.fi/raamattu/KR92/PSA.115) editions. The English
-comparisons use the [World English Bible Updated](https://ebible.org/engwebp/PSA115.htm)
-and the [Berean Standard Bible](https://biblehub.com/bsb/psalms/115.htm).
-The page identifies each edition and marks emphasis added for comparison.
-Codex, an AI agent, checked the sources and integrated the example using
-GPT-6.3 Astra with Max reasoning effort.
+The [translation example](../src/render-translation.mjs) uses the Greek of
+[1 John 1:2](https://biblehub.com/texts/1_john/1-2.htm) from Westcott and
+Hort (1881), with final punctuation omitted. The comparison of “our joy”
+and “your joy” in [verse 4](https://biblehub.com/texts/1_john/1-4.htm)
+uses Westcott and Hort (1881) and Scrivener (1894), respectively.
+CG supplied the Greek excerpts, the Finnish prototype and its practice
+translations. Codex, an AI agent, checked the editions, adapted the
+exercise for English and integrated both versions using GPT-6.3 Astra
+with Max reasoning effort.
 
 ## Bible passage numbering
 

@@ -1,312 +1,413 @@
 // SPDX-License-Identifier: MPL-2.0
-import {languages, practice, translationPrompt} from './translation-text.js';
+import { practice, toolLinks, translationTools } from './translation-text.js';
 
-// Keep the Hebrew, transliteration and exercise distinct from the later comparison.
-function example(lang, local, t, external) {
-  const words=[
-    ['וֵאלֹהֵינוּ','wêlōhênū','ja meidän Jumalamme, mutta meidän Jumalamme','and our God, but our God'],
-    ['בַשָּׁמָיִם','ḇaššāmāyim','taivaassa, taivaissa','in heaven, in the heavens'],
-    ['כֹּל','kōl','kaikki, kaiken','all, everything'],
-    ['אֲשֶׁר','ʾăšer','mitä','that, which'],
-    ['חָפֵץ','ḥāp̄êṣ','hän tahtoo, hän on tahtonut','he pleases, he has desired'],
-    ['עָשָׂה','ʿāśāh','hän tekee, hän on tehnyt','he does, he has done']
-  ];
-  return `<div id="examples" hidden>
-    <p class="tr-caption">${local('Alkuteksti hepreaksi','Hebrew source text')}</p>
-    <p id="psalm" lang="he" dir="rtl" translate="no">${practice.verse.map(line=>`<span>${t(line)}</span>`).join(' ')}</p>
-    <div id="draftBlock" hidden>
-      <p class="tr-caption">${local('Tarkistettava suomennos','English translation to check')}</p>
-      <p id="draft" translate="no">${t(practice[lang].draft)}</p>
-      <p class="hint">${local('Suomennos on laadittu tätä harjoitusta varten.','This translation was written for this exercise.')}</p>
-    </div>
-    <details id="translit">
-      <summary>${local('Näytä translitterointi','Show the transliteration')}</summary>
-      <p class="latin" lang="he-Latn" dir="ltr" translate="no">Wêlōhênū ḇaššāmāyim, kōl ʾăšer-ḥāp̄êṣ ʿāśāh.</p>
-      <p class="hint">${local('Translitterointi esittää heprean sanat latinalaisin kirjaimin. Lue vasemmalta oikealle.', 'Transliteration represents the Hebrew words in Latin letters. Read from left to right.')}</p>
-      <p class="hint">${local('Suomalaiselle lukijalle suuntaa antava lukutapa','An approximate guide for English speakers')}</p>
-      <p class="latin" dir="ltr" translate="no">${local('Velohenu vaššamajim, kol ašer-ḥafets ʿasa.', 'Veh-loh-HAY-noo vah-shah-MAH-yim, kohl ah-SHER kha-FETS ah-SAH.')}</p>
-      <p class="hint">${local('Š on suhuässä, ḥ on kurkussa ääntyvä h ja ʿ merkitsee heprean ʿajin-kirjainta.',
-        'Š sounds like “sh”. The ḥ is a throaty h, approximated here by “kh”. The sign ʿ stands for the Hebrew letter ayin.')}</p>
-    </details>
-    <details id="gloss">
-      <summary>${local('Näytä sanojen merkitykset','Show word meanings')}</summary>
-      <p class="hint">${local('Hepreaa luetaan oikealta vasemmalle. Ensimmäinen sana on alla ylimpänä. Vastineet kuvaavat sanojen merkitystä tässä jakeessa.',
-        'Read Hebrew from right to left. The first word appears at the top of the list. The meanings given here are for this verse.')}</p>
-      <dl class="words">${words.map(([he,latin,fi,en])=>`
-        <div><dt><bdi lang="he" dir="rtl" translate="no">${he}</bdi><small lang="he-Latn" dir="ltr" translate="no">${latin}</small></dt><dd>${local(fi,en)}</dd></div>`).join('')}
-      </dl>
-      <p class="hint">${local('Heprean ensimmäisestä lauseesta puuttuu suomen sanaa ”on” vastaava erillinen verbi. Suomenkielisessä lauseessa se on luonteva.',
-        'The first Hebrew clause has no separate verb corresponding to “is”. It’s natural to include it in English.')}</p>
-    </details>
-    <details id="source">
-      <summary>${local('Näytä alkutekstin lähde','Show the source of the Hebrew text')}</summary>
-      <p>${local('Psalmi 115, jae 3. Teksti noudattaa', 'Psalm 115, verse 3. The text follows the')} <i lang="en">Westminster Leningrad Codex</i>${local(' -laitosta. Vokaalimerkit on säilytetty. Lukemista ohjaavat sävelmerkit ja meteg-merkit on jätetty pois.',
-        '. The vowel points are retained. The cantillation and meteg marks have been omitted.')}</p>
-      <p>${external('https://www.studylight.org/interlinear-study-bible/hebrew/psalms/115-3.html',local('Hepreankielinen jae eri laitoksissa (StudyLight)','The Hebrew verse in different editions (StudyLight)'))}</p>
-      <p>${external('https://biblehub.com/interlinear/psalms/115-3.htm',local('Sanat, translitterointi ja kielioppi (Bible Hub)','Words, transliteration and grammar (Bible Hub)'))}</p>
-      <p class="hint">${local('Lähteet avautuvat uuteen välilehteen. Niissä on myös englanninkielisiä käännöksiä.', 'The sources open in a new tab. They also include English translations.')}</p>
-    </details>
-  </div>`;
+// Manual prompts remain available if the interactive module cannot run.
+function manualPrompts(lang, local, t) {
+  const { makePrompt } = translationTools(lang);
+  return `<div id="manual">
+ <p>${local('Ilman JavaScriptiä voit kopioida alla olevan perusohjeen. Vaihda [kohdekieli] haluamasi kielen nimeksi ja lisää tekstisi otsikoiden alle valitsemassasi tekoälypalvelussa.', 'Without JavaScript, you can copy a basic prompt below. Replace [target language] with the language you want and add your texts under the headings in the AI service you choose.')}</p>
+ ${[false, true]
+   .map((check) => {
+     const prompt = makePrompt({ source: 'auto', target: local('[kohdekieli]', '[target language]'), check, manual: true, level: 'basic' });
+     return `<details><summary>${check ? local('Käännöksen tarkistus', 'Check a translation') : local('Kääntäminen', 'Translate a text')}</summary>
+ <pre translate="no">${t(prompt)}</pre></details>`;
+   })
+   .join('\n')}
+ </div>`;
 }
-
-function comparison(lang, local, external) {
-  const editions=lang==='fi'?[
-    ['https://www.raamattu.fi/raamattu/KR38/PSA.115','Kirkkoraamattu 1933 · Ps. 115:3',
-      'Meidän Jumalamme on <em>taivaissa</em>;<br>mitä ikinä hän tahtoo, sen hän <em>tekee</em>.'],
-    ['https://www.raamattu.fi/raamattu/KR92/PSA.115','Kirkkoraamattu 1992 · Ps. 115:3',
-      'Meidän Jumalamme on <em>taivaassa</em>.<br>Kaiken, mitä hän tahtoo, hän myös <em>tekee</em>.']
-  ]:[
-    ['https://ebible.org/engwebp/PSA115.htm','World English Bible Updated · Psalm 115:3',
-      'But our God is <em>in the heavens</em>.<br>He <em>does</em> whatever he pleases.'],
-    ['https://biblehub.com/bsb/psalms/115.htm','Berean Standard Bible · Psalm 115:3',
-      'Our God is <em>in heaven</em>;<br>He <em>does</em> as He pleases.']
-  ];
-  return `<div id="answer" hidden>
-    <h3>${local('Psalmi 115:3 kahdessa kirkkoraamatussa','Psalm 115:3 in two English translations')}</h3>
-    <p id="compareIntro"></p>
-    ${editions.map(([url,name,verse])=>`<figure>
-      <figcaption>${external(url,name)}</figcaption>
-      <blockquote cite="${url}" translate="no">${verse}</blockquote>
-    </figure>`).join('\n')}
-    <p class="hint">${local('Korostukset on lisätty vertailua varten. Linkeistä voit lukea koko psalmin.', 'Emphasis added for comparison. Follow the links to read the whole psalm.')}</p>
-    <h4 id="actionTitle"></h4>
-    <p id="actionCheck">${lang==='fi'?'Lisäsimme harjoituskäännökseen tarkoituksella sanan <strong>voi</strong>. ”Hän voi tehdä” kertoo kyvystä. ”Hän tekee” kertoo, että hän myös toimii. Ensimmäinen ilmaus jättää avoimeksi, toteutuuko se, mitä hän tahtoo.':
-      'CG deliberately included <strong>can</strong> in the practice translation. “He can do” describes ability. “He does” says that he acts. The first expression leaves open whether he actually does what he wants.'}</p>
-    <p id="actionTranslation">${local('Miten tekoäly ilmaisi jakeen viimeisen sanan? Vertaa ilmauksia ”hän tekee” ja ”hän voi tehdä”. Jälkimmäinen kertoo kyvystä ja jättää itse tekemisen avoimeksi.',
-      'How did the AI translate the final Hebrew verb? Compare “he does” with “he can do”. The latter describes ability and leaves open whether he acts.')}</p>
-    <p>${local('Heprean','The Hebrew verb')} <bdi dir="rtl" lang="he">עָשָׂה</bdi> (<i lang="he-Latn">ʿāśāh</i>) ${local('voidaan tässä kääntää myös ”hän on tehnyt”. Aikamuodosta riippumatta jae puhuu tekemisestä. Molemmissa kirkkoraamatuissa käytetään preesensiä.',
-      'can also be translated here as “he has done”. Either way, the verse speaks of action. Both English versions above use the present tense.')}</p>
-    <h4>${local('Taivaassa vai taivaissa?', 'In heaven or in the heavens?')}</h4>
-    <p>${local('Samalle heprean ilmaukselle','The same Hebrew expression')} <bdi dir="rtl" lang="he">בַשָּׁמָיִם</bdi> ${local('on näissä kahdessa suomennoksessa eri vastineet. Molemmat ovat tässä mahdollisia. Pelkkä ero sanamuodossa ei vielä osoita käännösvirhettä.',
-      'is translated in two different ways here. Both are possible in this context. A difference in wording alone doesn’t establish an error.')}</p>
-    <p id="assessment"></p>
-    <p class="hint">${local('Tekoäly saattaa tunnistaa tutun jakeen. Yhdestä onnistuneesta vastauksesta ei vielä voi päätellä, miten se selviytyy vieraasta tekstistä.',
-      'The AI may recognise a familiar verse. One good answer tells you little about how it will handle an unfamiliar text.')}</p>
-  </div>`;
-}
-
-export function renderTranslation(c,{t,link,contactLink}){
-  const lang=c.locale, fi=lang==='fi';
-  const local=(f,e)=>t(fi?f:e);
-  const external=(url,title)=>link(url,title,'target="_blank" rel="noopener noreferrer"');
-  const check=local('Tarkistaa käännöksen','Check a translation');
-  const translate=local('Kääntää tekstin','Translate a text');
-  const generate=local('Muodosta ohje tekoälylle','Create a prompt for AI');
-  const trial=local('Kokeile esimerkillä','Try the example');
-  const more=local('Mitä tekoälyn pitäisi huomioida?','What should the AI take into account?');
-  const after=local('Saitko jo vastauksen?','Already have an answer?');
-  const optional=`<span class="optional">${local('(voit jättää tyhjäksi)','(optional)')}</span>`;
-  const help=`<details id="help">
-    <summary><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6C9 4.1 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-.9-10 1Z"/><path d="M12 6v14"/></svg>${local('Käyttöohje vaihe vaiheelta','Step-by-step guide')}</span></summary>
-    ${fi?`<p><strong>Haluatko vain kokeilla?</strong> Paina <i>${trial}</i>. Saat lyhyen hepreankielisen psalminjakeen. Tarkistustehtävässä mukana on myös harjoitusta varten laadittu suomennos. Voit avata sanojen selitykset tai palata niihin vasta kokeilun jälkeen.</p>
-    <ol>
-      <li><strong>Valitse tehtävä.</strong> Jos sinulla on jo alkuteksti ja käännös, valitse <i>${check}</i>. Jos sinulla on pelkkä alkuteksti, valitse <i>${translate}</i>.</li>
-      <li><strong>Valitse kielet.</strong> Aluksi tekoälyä pyydetään tunnistamaan alkukieli. Kohdekielenä on suomi. Voit vaihtaa kumpaakin omaa tekstiä varten. Esimerkissä käännetään aina raamatunhepreasta suomeen.</li>
-      <li><strong>Lisää toiveita, jos haluat.</strong> Kohdasta <i>${more}</i> voit valita esimerkiksi tekstilajin. Voit myös jatkaa suoraan.</li>
-      <li><strong>Paina <i>${generate}</i>.</strong> Saat luettavaksi tekstin, jota voit muokata ja jonka voit kopioida. Mikään ei lähde täältä tekoälylle.</li>
-      <li><strong>Avaa tekoälypalvelu toisessa välilehdessä tai sovelluksessa.</strong> Seuraavalla sivulla näet, miten liität ohjeen ja omat tekstisi samaan viestiin. Yksi kappale riittää alkuun.</li>
-      <li><strong>Palaa tänne saatuasi vastauksen.</strong> Kohdasta <i>${after}</i> löydät arviointiohjeet ja valmiita jatkokysymyksiä.</li>
-    </ol>`:`<p><strong>Just want to try it?</strong> Choose <i>${trial}</i>. You’ll get a short verse from the Psalms in Hebrew. If you choose to check a translation, you’ll also get an English version written for this exercise. You can look up the words now or come back to them afterwards.</p>
-    <ol>
-      <li><strong>Choose a task.</strong> If you have both the source text and a translation, choose <i>${check}</i>. If you only have the source text, choose <i>${translate}</i>.</li>
-      <li><strong>Choose the languages.</strong> By default, the prompt asks the AI to identify the source language. The target language is English. For your own text, you can change either language. The example always uses Biblical Hebrew and English.</li>
-      <li><strong>Add details if you like.</strong> Under <i>${more}</i> you can choose the type of text, for example. You can also skip this step.</li>
-      <li><strong>Choose <i>${generate}</i>.</strong> You’ll get a prompt you can read, edit and copy. This page sends nothing to the AI.</li>
-      <li><strong>Open your AI service in another tab or app.</strong> The next screen shows how to paste the prompt and your own texts into the same message. One paragraph is enough to start with.</li>
-      <li><strong>Come back when you have an answer.</strong> Under <i>${after}</i> you’ll find ways to assess the reply and questions you can ask next.</li>
-    </ol>`}
-    <div id="findHere">
-      <details id="findAI">
-        <summary>${local('Mistä löydän tekoälyn?','Where can I find an AI chat service?')}</summary>
-        <p>${local('Jos sinulla on jo käytössäsi tekoälypalvelu, voit kokeilla sitä. Muuten voit etsiä selaimesi hakukoneella esimerkiksi seuraavilla sanoilla.',
-          'If you already use an AI service, you can try it. Otherwise, try searching in your browser with a phrase like this one.')}</p>
-        <p><strong>${local('ilmainen tekoäly suomeksi ilman kirjautumista','free AI chat in English without signing in')}</strong></p>
-        <p>${local('Tarkista palvelun sivulta, onnistuuko kokeilu maksutta ja ilman kirjautumista. Jos et tunne palvelua, kokeile ensin tämän sivun esimerkkitekstillä.',
-          'Check the service’s website to see whether you can try it for free without signing in. If the service is unfamiliar, try the example from this page first.')}</p>
-      </details>
-    </div>
-    <p class="hint">${local('Valinnat käsitellään vain selaimessasi. Anna tekoälypalvelulle vain sellaista aineistoa, jonka voit jakaa sen kanssa.',
-      'Your choices are processed only in your browser. Give the AI service only material you can share with it.')}</p>
-    <p class="hint">${local('Kielenvaihto ja sivun lataaminen uudelleen palauttavat alkuvalinnat. Kopioi muokkaamasi ohje ensin.',
-      'Changing the page language or reloading resets your choices. Copy any edits you want to keep first.')}</p>
-  </details>`;
-  const longGuide=`<details id="longGuide" hidden>
-    <summary>${local('Pitkä teksti osa kerrallaan','A long text, one part at a time')}</summary>
-    <p>${local('Jatkomuistio on lyhyt luettelo sovituista ratkaisuista ja avoimista kysymyksistä. Tallenna se itsellesi, jotta voit jatkaa myös toisessa keskustelussa.',
-      'Keep brief notes on agreed decisions and open questions. Save a copy so you can continue in another chat.')}</p>
-    ${fi?`<ol>
-      <li><strong>Aloita yhdestä osasta.</strong> Numeroi osat. Jos kappaleilla on numerot, säilytä ne. <span id="pairTip"></span></li>
-      <li><strong>Tarkista tulos.</strong> Vertaa sitä alkutekstiin. Kerro tekoälylle, mitkä ratkaisut hyväksyt ja mitkä haluat jättää auki.</li>
-      <li><strong>Pyydä päivitetty jatkomuistio.</strong> Voit kopioida alla olevan pyynnön samaan keskusteluun.</li>
-      <li><strong>Tallenna muistio.</strong> Lue se ensin. Korjaa väärin kirjatut ratkaisut ja tallenna viimeisin versio omaan tiedostoosi. Säilytä myös työohje ja tarkistamasi käännös.</li>
-      <li><strong>Jatka seuraavaan osaan.</strong> Uudessa keskustelussa liitä ensin sama työohje. Lisää ennen otsikkoa ALKUTEKSTI oma otsikko JATKOMUISTIO ja liitä sen alle uusin muistio. Täytä sitten seuraavan osan tekstit. Lähetä vasta lopuksi.</li>
-    </ol>`:`<ol>
-      <li><strong>Start with one part.</strong> Number the parts. Keep any existing paragraph numbers. <span id="pairTip"></span></li>
-      <li><strong>Check the result.</strong> Compare it with the source text. Tell the AI which choices you accept and which you want to leave open.</li>
-      <li><strong>Ask for updated notes.</strong> You can copy the request below into the same chat.</li>
-      <li><strong>Save the notes.</strong> Read them first. Correct any misreported decisions and save the latest version in your own file. Keep the prompt and the translation you’ve checked as well.</li>
-      <li><strong>Continue with the next part.</strong> In a new chat, paste the same prompt with the spaces for your texts still empty. Add the heading NOTES FOR THE NEXT PART before SOURCE TEXT and paste your latest notes under the new heading. Then insert the texts for the next part. Send the message once everything is in place.</li>
-    </ol>`}
-    <div id="memo"></div>
-    <p class="hint">${local('Jos jatkat samassa keskustelussa, kerro seuraavan osan numero ja liitä uusi aineisto. Varmista, että aikaisemmat ratkaisut pysyvät mukana.',
-      'If you stay in the same chat, give the number of the next part and paste the new material. Check that the earlier decisions still apply.')}</p>
-  </details>`;
-
-  const artwork=`<svg class="art" aria-hidden="true" viewBox="0 0 178 130" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
- <ellipse cx="92" cy="111" rx="74" ry="7" fill="var(--pale)" stroke="none"/>
- <g transform="rotate(-11 59 61)" stroke-width="1.55">
- <path d="M22 18Q22 14 26 14H83L97 29V103Q97 107 93 107H26Q22 107 22 103Z" fill="var(--white)"/>
- <path d="M82 14V27Q82 30 85 30H97" fill="var(--pale)"/>
- <path d="M33 31H65M33 39H73M33 47H62M33 55H77M33 63H65M33 71H74M33 79H57M33 87H50" stroke-opacity=".63"/>
- <path d="M30 50H59" stroke="var(--gold)" stroke-width="2"/>
- </g>
- <g transform="rotate(6 106 64)" stroke-width="1.65">
- <rect x="61" y="23" width="79" height="89" rx="4" fill="var(--white)"/>
- <path d="M74 39H101M74 48H126M74 57H121M74 66H111M74 75H124M74 84H102M74 93H111" stroke-opacity=".65"/>
- <path d="M89 69h20m-36 18h24" stroke="var(--gold)" stroke-width="2"/>
- <path d="M115 35l4 4 8-10" stroke="var(--green)" stroke-width="2.4"/>
- </g>
- <g transform="rotate(34 144 66)" stroke-width="1.5"><rect x="137" y="20" width="13" height="72" rx="2" fill="var(--honeypaper)"/>
- <path d="M137 92l6.5 16 6.5-16M137 31h13m-13 4h13m-6.5 0v57" fill="var(--white)"/>
- <path d="M141 102l2.5 6 2.5-6Z" fill="currentColor"/></g>
-</svg>`;
-  const language=(id,title,custom)=>`<div>
-    <label for="${id}">${title}</label>
-    <select id="${id}" autocomplete="off" required>${id==='src'?`
-      <option value="auto">${local('Pyydä tunnistamaan','Ask the AI to identify it')}</option>`:''}
-      ${languages[lang].map(v=>`<option value="${t(v)}">${t(v[0].toUpperCase()+v.slice(1))}</option>`).join('\n      ')}
-      <option value="other">${local('Muu kieli…','Another language…')}</option>
-    </select>
-    <label id="${id}Label" for="${id}Other" hidden>${custom}</label>
-    <input type="text" id="${id}Other" autocomplete="off" spellcheck="false" maxlength="70" hidden disabled>
-  </div>`;
-  const choices=[
-    ['general','Yleiskielistä','General'],
-    ['theology','Teologista','Theological'],
-    ['history','Historiallista','Historical'],
-    ['literature','Kaunokirjallista','Literary'],
-    ['science','Tieteellistä','Scientific'],
-    ['technical','Teknistä','Technical'],
-    ['other','Muunlaista','Other']
-  ];
-  const option=(id,title,hint)=>`<label class="tr-check"><input type="checkbox" id="${id}" autocomplete="off"><span><b>${title}</b><small>${hint}</small></span></label>`;
-  const settings=`<div id="settings">
-    <fieldset aria-describedby="modeNote">
-      <legend>${local('Mitä haluat tehdä?','What would you like to do?')}</legend>
-      <div class="tr-grid modes">
-        <label><input name="task" type="radio" value="check" autocomplete="off" checked><span>${check}</span></label>
-        <label><input name="task" type="radio" value="translate" autocomplete="off"><span>${translate}</span></label>
-      </div>
-      <p class="hint" id="modeNote" aria-live="polite"></p>
-    </fieldset>
-    <div class="tr-grid langs">
-      ${language('src',local('Mistä kielestä?','From which language?'),local('Kirjoita alkukieli','Enter the source language'))}
-      ${language('dst',local('Mille kielelle?','Into which language?'),local('Kirjoita kohdekieli','Enter the target language'))}
-    </div>
-    <details id="more"><summary><span>${more}<small id="selection"></small></span></summary>
-      <fieldset id="genre" aria-describedby="genreHelp">
-        <legend>${local('Millaista tekstiä käsittelet?','What kind of text are you working with?')}</legend>
-        <p id="genreHelp" class="hint">${local('Voit valita useita tai jättää kaikki valitsematta.', 'Choose as many as you like, or leave them all unchecked.')}</p>
-        <div class="tr-grid">${choices.map(([id,f,e])=>`
-          <label class="tr-check"><input type="checkbox" id="${id}" autocomplete="off"><span>${local(f,e)}</span></label>`).join('')}
-        </div>
-        <div id="forOther" hidden>
-          <label for="customGenre">${local('Mitä esimerkiksi?', 'What type of text?')} ${optional}</label>
-          <input id="customGenre" maxlength="160" type="text" autocomplete="off" spellcheck="false" placeholder="${local('Esim. kirjeenvaihtoa tai matkakertomus','For example, letters or a travel diary')}">
-        </div>
-        <p class="hint" id="theologyNote" hidden>${local('Tekoälyä pyydetään ottamaan huomioon kirjoittajan omat käsitteet, teologinen kanta ja raamatunlainausten sanamuodot.',
-          'The prompt asks the AI to consider the author’s own concepts, theological position and wording of Bible quotations.')}</p>
-      </fieldset>
-      ${option('voice',local('Säilytä myös kirjoittajan ääni.', 'Preserve the author’s voice too.'),local('Kiinnitä huomiota sävyyn, sanaleikkeihin ja aikakaudelle ominaiseen ilmaisuun.', 'Pay attention to tone, wordplay and expressions typical of the period.'))}
-      ${option('terms',local('Kokoa sanasto.', 'Compile a glossary.'),local('Merkitse muistiin keskeiset ilmaukset ja niiden vastineet.', 'List key expressions and their translations.'))}
-      ${option('long',local('Käsittelen pitkää tekstiä osissa.', 'I’m working on a long text in parts.'),local('Tekoälyä pyydetään kokoamaan tärkeät ratkaisut jatkomuistioon.', 'The prompt asks the AI to keep notes on important decisions for the next part.'))}
-      <div id="longBefore">${longGuide}</div>
-      <label for="own">${local('Oma toiveesi','Your request')} ${optional}</label>
-      <textarea id="own" rows="2" placeholder="${local('Esim. Kiinnitä erityistä huomiota siihen, mitä kirjoittaja sanoo tahdosta.','For example, pay close attention to what the author says about the will.')}" maxlength="2400" spellcheck="false" autocomplete="off"></textarea>
-    </details>
-    <p id="error" role="alert" hidden></p>
-    <div class="tr-actions">
-      <button type="button" id="generate">${generate}</button>
-      <button type="button" class="tr-link" id="try" aria-describedby="tryNote">${trial}</button>
-    </div>
-    <p class="hint" id="tryNote">${local('Esimerkkinä on lyhyt psalminjae. Hepreaa ei tarvitse osata.', 'Try a short verse from the Psalms. No knowledge of Hebrew is needed.')}</p>
-  </div>`;
-
-  const result=`<section id="result" hidden aria-labelledby="outTitle">
-    <button class="tr-link" type="button" id="back">${local('Muuta valintoja','Change choices')}</button>
-    <div id="warn" hidden role="group" aria-labelledby="warntitle">
-      <p id="warntitle">${local('Olet muokannut ohjetta. Jos jatkat, käsin tekemäsi muutokset häviävät.', 'You’ve edited the prompt. If you continue, you’ll lose your edits.')}</p>
-      <div class="tr-actions">
-        <button id="stay" type="button" aria-describedby="warntitle">${local('Jatka muokkausta','Keep editing')}</button>
-        <button class="tr-link" id="discard" type="button">${local('Jatka silti','Discard edits and continue')}</button>
-      </div>
-    </div>
-    <h2 id="outTitle" tabindex="-1"></h2>
-    <p id="outNotice" class="hint"></p>
-    ${example(lang,local,t,external)}
-    <ol id="steps"></ol>
-    <label for="prompt">${local('Tekoälylle annettava ohje','Prompt for the AI')} <span class="optional">${local('(voit muokata)','(you can edit this)')}</span></label>
-    <textarea id="prompt" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" translate="no"></textarea>
-    <div class="tr-actions">
-      <button type="button" id="copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg>${local('Kopioi koko ohje','Copy entire prompt')}</button>
-      <button type="button" class="tr-link" id="selectAll">${local('Valitse koko teksti','Select all text')}</button>
-    </div>
-    <p role="status" id="copied"></p>
-    <details id="howto"><summary></summary>
-      <ol id="pasteSteps"></ol>
-      <div id="template" hidden>
-        <p class="tr-caption">${local('Viestin loppu näyttää täytettynä tältä.', 'Here’s how the end of your message should look.')}</p>
-        <b>${local('ALKUTEKSTI','SOURCE TEXT')}</b>
-        <p>${local('Tähän liität alkuperäisen katkelman.', 'Paste the original passage here.')}</p>
-        <div id="translated">
-          <b>${local('KÄÄNNÖS','TRANSLATION')}</b>
-          <p>${local('Tähän liität saman katkelman käännöksen.', 'Paste the translation of that passage here.')}</p>
-        </div>
-      </div>
-      <p id="earlyTip" class="hint">${local('Jos viesti lähti liian aikaisin, lähetä puuttuva teksti otsikkoineen seuraavassa viestissä.',
-        'If you sent the message too soon, send the missing text with its heading in the next message.')}</p>
-      <div id="findThere"></div>
-    </details>
-    <details id="after"><summary>${after}</summary>
-      ${comparison(lang,local,external)}
-      <h3 id="reviewTitle"></h3>
-      <ol id="review"></ol>
-      <h3>${local('Voit jatkaa kysymällä','Questions you can ask next')}</h3>
-      <p>${local('Valitse vastauksesta kohta, jota haluat selvittää. Liitä jokin alla olevista kysymyksistä samaan keskusteluun ja kerro, mitä kohtaa tarkoitat.',
-        'Pick a passage in the reply you’d like to explore. Paste one of these questions into the same chat and say which passage you mean.')}</p>
-      <div id="questions"></div>
-    </details>
-    <div id="longAfter"></div>
-    <p class="hint" id="safety"></p>
-  </section>`;
-  const manual=`<div id="manual">
-    <p>${local('Valintoihin tarvitaan JavaScript. Voit kopioida alta perusohjeen käsin. Liitä omat tekstisi otsikoiden alle vasta valitsemassasi tekoälypalvelussa.',
-      'The interactive options need JavaScript. You can copy a basic prompt by hand below. Add your own texts under the headings only in the AI service you choose.')}</p>
-    ${[true,false].map(mode=>`<details><summary>${mode?check:translate}</summary>
-      <pre translate="no">${t(translationPrompt(lang,{check:mode,source:'auto',target:practice[lang].target}))}</pre>
-    </details>`).join('\n')}
-  </div>`;
-  const credit=fi
-    ? `${link(c.paths.cg,'CG')} laati suomenkielisen mallin ja ehdotti englanninkielisiä sanamuotoja. Tekoälyagentti ${link(c.paths.codex,'Codex')} sovitti työkalun sivustolle, käänsi sen englanniksi ja testasi molemmat versiot (GPT-6.3 Astra, suurin päättelyteho).`
-    : `${link(c.paths.cg,'CG')} created the Finnish prototype and suggested some English wording. ${link(c.paths.codex,'Codex')}, an AI agent, adapted the tool for this site, translated it into English and tested both versions (GPT-6.3 Astra, Max reasoning effort).`;
+export function renderTranslation(c, { t, link, contactLink }) {
+  const lang = c.locale,
+    routes = toolLinks[lang],
+    local = (fi, en) => (lang === 'fi' ? fi : en);
+  const cg = link(c.paths.cg, 'CG'),
+    cx = link(c.paths.codex, 'Codex');
+  const credit = local(
+    cg +
+      ' laati suomenkielisen mallin. Tekoälyagentti ' +
+      cx +
+      ' sovitti työkalut sivustolle, käänsi ne englanniksi ja testasi molemmat kieliversiot (GPT-6.3 Astra, suurin päättelyteho).',
+    cg +
+      ' created the Finnish prototype. ' +
+      cx +
+      ', an AI agent, adapted both tools for this site, translated them into English and tested both language versions (GPT-6.3 Astra, Max reasoning effort).'
+  );
   return `<div class="translation">
-    <p class="question-back">${link(c.paths.home+'#entry-translation-help',c.home.reflection)}</p>
-    <div class="tr-hero">
-      <div><h1 id="title" tabindex="-1">${t(c.translation.heading)}</h1>
-      <p id="intro">${local('Saat täältä ohjeen, jonka voit kopioida tekoälylle. Tekstisi annat vasta valitsemassasi tekoälypalvelussa.',
-        'Create a prompt you can copy into an AI chat. You’ll add your own texts in the AI service you choose.')}</p></div>
-      ${artwork}
+ <p class="question-back" id="${routes.home.slice(1)}">${link(c.paths.home + '#entry-translation-help', c.home.reflection)}</p>
+ <h1 id="title" tabindex="-1">${t(c.translation.heading)}</h1>
+ <div id="interactive" hidden>
+<div class="hero" id="heading">
+  <div>
+    <p>${local('Valitse työkalu ja kokoa ohje, jonka voit antaa tekoälylle. Kumpaakin työkalua voi kokeilla esimerkillä.', 'Choose a tool to build a prompt for an AI assistant. You can try either tool with an example.')}</p></div>
+  <svg class="art" aria-hidden="true" viewBox="0 0 178 130" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="92" cy="111" rx="74" ry="7" fill="var(--pale)" stroke="none"/>
+    <g transform="rotate(-11 59 61)" stroke-width="1.55">
+      <path d="M22 18Q22 14 26 14H83L97 29V103Q97 107 93 107H26Q22 107 22 103Z" fill="var(--white)"/>
+      <path d="M82 14V27Q82 30 85 30H97" fill="var(--pale)"/>
+      <path d="M33 31H65M33 39H73M33 47H62M33 55H77M33 63H65M33 71H74M33 79H57M33 87H50" stroke-opacity=".63"/>
+      <path d="M30 50H59" stroke="var(--gold)" stroke-width="2"/>
+    </g>
+    <g transform="rotate(6 106 64)" stroke-width="1.65">
+      <rect x="61" y="23" width="79" height="89" rx="4" fill="var(--white)"/>
+      <path d="M74 39H101M74 48H126M74 57H121M74 66H111M74 75H124M74 84H102M74 93H111" stroke-opacity=".65"/>
+      <path d="M89 69h20m-36 18h24" stroke="var(--gold)" stroke-width="2"/>
+      <path d="M115 35l4 4 8-10" stroke="var(--green)" stroke-width="2.4"/>
+    </g>
+    <g transform="rotate(34 144 66)" stroke-width="1.5"><rect x="137" y="20" width="13" height="72" rx="2" fill="var(--honeypaper)"/>
+      <path d="M137 92l6.5 16 6.5-16M137 31h13m-13 4h13m-6.5 0v57" fill="var(--white)"/>
+      <path d="M141 102l2.5 6 2.5-6Z" fill="currentColor"/></g>
+  </svg>
+</div>
+<section id="home" aria-labelledby="title">
+  <h2 class="questionTitle">${local('Mitä haluat tehdä?', 'What would you like to do?')}</h2>
+  <div class="routes" id="toolChoices">
+    <a class="path toolChoice" id="${routes.translation.slice(1)}" href="${routes.translation}">
+    <span class="disc"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h15M10.5 3v4M15 7c-.8 5-4 9.5-11.2 13M6 11c1.7 4 5.2 7.2 8.5 8.4M15 28l6.5-16L28 28M17.5 22h8"/></svg></span>
+    <span><b>${local('Haluan kääntää tekstin', 'Translate a text')}</b><small>${local('Pyydä tekoälyltä käännös ja perustelut epävarmoille sanavalinnoille.', 'Ask AI for a translation and an explanation of any uncertain word choices.')}</small></span>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+  </a>
+    <a class="path toolChoice" id="${routes.review.slice(1)}" href="${routes.review}">
+    <span class="disc"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M15 25.8C12 23 7 22.7 3 23V5c4-.5 9 0 12 3 4-3 8-3.5 13-3v9M15 8v17M6.5 10c1.8-.2 3.5.2 5 1M6.5 14.5c2-.2 3.6.1 5 .9M19 11l5-1M19 22l3.5 3.5L30 17"/></svg></span>
+    <span><b>${local('Haluan tarkistaa käännöksen', 'Check a translation')}</b><small>${local('Pyydä tekoälyä vertaamaan käännöstä alkuperäiseen tekstiin. Onko merkitys säilynyt?', 'Ask AI to compare a translation with the original. Does it convey the same meaning?')}</small></span>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+  </a>
+  </div>
+  <details id="howItWorks" class="inside copyHelp"><summary>${local('Mitä ohjeella tehdään?', 'What do I do with a prompt?')}</summary>
+    <p>${local('Ohje on teksti, jonka voit liittää tekoälyn viestikenttään. Siinä voi lukea vaikkapa näin.', 'A prompt is a message you can paste into an AI chat. Here’s one example.')}</p>
+    <blockquote>${local('Vertaa käännöstä alkutekstiin. Tarkista erityisesti, kuka tekee mitä ja kenelle.', 'Compare the translation with the original. Pay particular attention to who does what to whom.')}</blockquote>
+    <p>${local('Tämä sivu kokoaa pyynnön valintojesi perusteella. Saat lopuksi vaiheittaiset ohjeet kopioimiseen, lähettämiseen ja vastauksen arviointiin.', 'This page builds your prompt from your choices. At the end you’ll get step-by-step help with copying it, sending it and assessing the answer.')}</p></details>
+  <p class="hint privacy">${local('Sivu ei lähetä mitään tekoälylle. Päätät itse, käytätkö ohjetta.', 'This page sends nothing to an AI service. You decide whether to use the prompt.')}</p>
+</section>
+<section id="toolStart" hidden aria-labelledby="toolTitle">
+  <a href="${routes.home}" class="both"><span aria-hidden="true">←</span> ${local('Molemmat työkalut', 'Both tools')}</a>
+  <h2 id="toolTitle" tabindex="-1">${local('Kääntäminen', 'Translate a text')}</h2>
+  <p class="lead" id="toolIntro"></p>
+  <h3 class="questionTitle">${local('Mistä haluat aloittaa?', 'Where would you like to start?')}</h3>
+  <div class="routes">
+    <button type="button" id="try" class="path primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4.1 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-.9-10 1Z"/><path d="M12 6v14"/></svg><span><b>${local('Kokeilen esimerkillä', 'Try an example')}</b><small id="sampleDescription">${local('Näet valmiin mallin ilman tekoälyä.', 'See a sample answer without using AI.')}</small></span></button>
+    <button type="button" id="useOwn" class="path"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M8 16l1-4L19 2l3 3-10 10-4 1Z"/></svg><span><b>${local('Käytän omaa tekstiä', 'Use my own text')}</b><small id="ownDescription">${local('Voit liittää tekstisi heti tai tehdä pelkän ohjeen ja lisätä tekstisi myöhemmin.', 'Paste your text now or make a prompt and add the text later.')}</small></span></button>
+  </div>
+  <button type="button" class="link" id="resumeCheck" hidden>${local('Jatka viimeisintä kääntämisestä aloitettua tarkistusta', 'Resume the last check started from a translation')}</button>
+  <p class="hint privacy">${local('Sivu kokoaa ohjeen selaimessasi. Päätät itse, lähetätkö sen tekoälylle.', 'This page builds the prompt in your browser. You decide whether to send it to an AI service.')}</p>
+</section>
+<nav id="trail" aria-label="${local('Vaiheissa liikkuminen', 'Move between steps')}" hidden>
+  <div class="flowHead"><button type="button" id="back" class="link">${local('Takaisin', 'Back')}</button><span id="stepName"></span><button type="button" id="homeLink" class="link">${local('Alkuun', 'Start')}</button></div>
+  <div id="track" aria-hidden="true"></div>
+</nav>
+<div id="settings">
+  <section class="page" id="intro" hidden>
+    <h2 tabindex="-1" id="introTitle">${local('Kenelle julistetaan?', 'Who hears the proclamation?')}</h2>
+    <p id="introLead" class="lead"></p>
+    <div id="verseCard">
+      <p id="verseLabel" class="eyebrow">${local('Harjoitussuomennos · 1. Joh. 1:2', 'Practice translation · 1 John 1:2')}</p>
+      <p id="draft" hidden class="quote">${t(practice[lang].draft)}</p>
+      <p class="quote" id="reading"></p>
     </div>
-    ${manual}
-    <div id="start" hidden>${help}${settings}</div>
-    ${result}
-    <div id="fallback" hidden>
-      <label for="fallbackText">${local('Valittu teksti on valmis kopioitavaksi','The selected text is ready to copy')}</label>
-      <p class="hint" id="fallbackHint">${local('Käytä laitteesi Kopioi-toimintoa.', 'Use your device’s Copy command.')}</p>
-      <textarea id="fallbackText" readonly rows="4" aria-describedby="fallbackHint"></textarea>
-      <button type="button" class="tr-link" id="closeFallback">${local('Sulje','Close')}</button>
+    <div id="greekHere"><details id="sample"><summary id="greekSummary">${local('Katso alkutekstiä ja sanojen merkityksiä', 'See the original and what the words mean')}</summary>
+        <p id="verse" lang="grc" translate="no">${t(practice.verse)}</p>
+        <div class="verseHelp">
+          <details id="translit">
+            <summary>${local('Näytä teksti latinalaisin kirjaimin', 'Show the text in Latin letters')}</summary>
+            <p class="latin" lang="grc-Latn">kai hē zōē ephanerōthē, kai heōrakamen kai martyroumen kai apangellomen hymin tēn zōēn tēn aiōnion hētis ēn pros ton patera kai ephanerōthē hēmin</p>
+            <p class="hint">${local('Translitterointi auttaa tunnistamaan sanat. Painomerkkejä ei ole merkitty. Pitkiä vokaaleja kuvaavat ē ja ō.', 'The transliteration helps you identify the words. It omits accent marks. The letters ē and ō represent long vowels.')}</p>
+          </details>
+          <details id="gloss">
+            <summary>${local('Näytä jakeen sanat ja niiden merkitykset', 'Show the words in the verse and their meanings')}</summary>
+            <p class="hint">${local('Sanat ovat jakeen mukaisessa järjestyksessä. Vastineet kuvaavat niiden merkitystä tässä yhteydessä.', 'The words appear in the order of the verse. The translations give their meaning in this context.')}</p>
+            <dl class="words">
+              <div><dt><bdi lang="grc">καὶ ἡ ζωὴ</bdi><small lang="grc-Latn">kai hē zōē</small></dt><dd>${local('ja elämä', 'and life')}</dd></div>
+              <div><dt><bdi lang="grc">ἐφανερώθη</bdi><small lang="grc-Latn">ephanerōthē</small></dt><dd>${local('tuli ilmi, tuli näkyviin', 'was revealed, became visible')}</dd></div>
+              <div><dt><bdi lang="grc">καὶ ἑωράκαμεν</bdi><small lang="grc-Latn">kai heōrakamen</small></dt><dd>${local('ja olemme nähneet', 'and we have seen')}</dd></div>
+              <div><dt><bdi lang="grc">καὶ μαρτυροῦμεν</bdi><small lang="grc-Latn">kai martyroumen</small></dt><dd>${local('ja todistamme', 'and we testify')}</dd></div>
+              <div><dt><bdi lang="grc">καὶ ἀπαγγέλλομεν</bdi><small lang="grc-Latn">kai apangellomen</small></dt><dd>${local('ja julistamme, ilmoitamme', 'and we proclaim, we announce')}</dd></div>
+              <div><dt><bdi lang="grc">ὑμῖν</bdi><small lang="grc-Latn">hymin</small></dt><dd>${local('teille', 'to you')}</dd></div>
+              <div><dt><bdi lang="grc">τὴν ζωὴν τὴν αἰώνιον</bdi><small lang="grc-Latn">tēn zōēn tēn aiōnion</small></dt><dd>${local('ikuista elämää', 'the eternal life')}</dd></div>
+              <div><dt><bdi lang="grc">ἥτις ἦν πρὸς τὸν πατέρα</bdi><small lang="grc-Latn">hētis ēn pros ton patera</small></dt><dd>${local('joka oli Isän luona', 'that was with the Father')}</dd></div>
+              <div><dt><bdi lang="grc">καὶ ἐφανερώθη</bdi><small lang="grc-Latn">kai ephanerōthē</small></dt><dd>${local('ja tuli ilmi, tuli näkyviin', 'and was revealed, became visible')}</dd></div>
+              <div><dt><bdi lang="grc">ἡμῖν</bdi><small lang="grc-Latn">hēmin</small></dt><dd>${local('meille', 'to us')}</dd></div>
+            </dl>
+          </details>
+          <details id="source">
+            <summary>${local('Näytä alkutekstin lähde', 'Show the source of the Greek text')}</summary>
+            <p>${local('Ensimmäinen Johanneksen kirje 1:2. Kreikankielinen teksti on Westcottin ja Hortin laitoksesta vuodelta 1881. Jakeen lopun välimerkit on jätetty pois.', 'First Letter of John 1:2. The Greek text comes from Westcott and Hort’s 1881 edition. The punctuation at the end of the verse has been omitted.')}</p>
+            <p><a href="https://biblehub.com/texts/1_john/1-2.htm" target="_blank" rel="noopener noreferrer">${local('Kreikankieliset laitokset rinnakkain (Bible Hub)', 'Compare Greek editions (Bible Hub)')}</a></p>
+            <p><a href="https://biblehub.com/text/1_john/1-2.htm" target="_blank" rel="noopener noreferrer">${local('Sanojen muodot ja merkitykset (Bible Hub)', 'Word forms and meanings (Bible Hub)')}</a></p>
+            <p class="hint">${local('Linkit avautuvat uuteen välilehteen. Selitykset ovat englanniksi.', 'Both links open in a new tab.')}</p>
+          </details>
+        </div>
+      </details></div>
+    <p class="intent" id="exampleGoal"></p>
+    <div class="do"><button type="button" id="toModel">${local('Katso mallivastaus', 'See a sample answer')}</button></div>
+  </section>
+  <section id="material" class="page" hidden>
+    <h2 tabindex="-1" id="materialTitle">${local('Haluatko liittää tekstisi nyt?', 'Would you like to add your text now?')}</h2>
+    <p class="lead" id="materialIntro"></p>
+    <p id="handoffHint" class="intent" hidden></p>
+    <div class="dataRow">
+      <div class="inputBar"><label class="lbl" for="original">${local('Alkuperäinen teksti', 'Original text')}</label><span class="meter" id="originalCount"></span></div>
+      <textarea autocomplete="off" rows="5" id="original" dir="auto" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${local('Liitä tai kirjoita alkuperäinen teksti tähän.', 'Paste or type the original here.')}"></textarea>
     </div>
-    <p class="hint tr-credit">${credit}</p>
-    ${contactLink(c)}
-  </div>`;
+    <div class="dataRow" id="translatedRow">
+      <div class="inputBar"><label class="lbl" for="translated">${local('Tarkistettava käännös', 'Translation to check')}</label><span class="meter" id="translatedCount"></span></div>
+      <textarea autocomplete="off" rows="5" id="translated" dir="auto" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${local('Liitä tähän saman kohdan käännös.', 'Paste the translation of the same passage here.')}"></textarea>
+    </div>
+    <p class="hint" id="onlyHere">${local('Tämä työkalu käsittelee tekstit selaimessasi. Se ei lähetä niitä minnekään. Säilytä alkuperäiset tekstit myös omalla laitteellasi.', 'This tool handles your texts in your browser. It doesn’t send them anywhere. Keep your own copies on your device.')}</p>
+    <div class="intent" id="dataPlan"><b>${local('Mitä viestiin tulee?', 'What will the message include?')}</b><p id="dataEffect" role="status"></p></div>
+    <div class="do"><button type="button" id="acceptMaterial">${local('Jatka tekstilajin valintaan', 'Choose the type of text')}</button><button type="button" id="customise" class="link" hidden>${local('Käy valinnat läpi', 'Review my choices')}</button><button type="button" id="onlyPrompt" class="link" hidden>${local('Käytä pelkkää ohjetta', 'Use the prompt alone')}</button></div>
+    <details class="inside copyHelp" id="longHelp"><summary>${local('Entä jos teksti on pitkä?', 'What if the text is long?')}</summary>
+      <p id="longHint"></p>
+      <p>${local('Valitse myöhemmin lisätoiveista', 'Under additional requests, select')} <i>${local('Käsittelen pitkää tekstiä osissa.', 'I’m working on a long text in sections.')}</i> ${local('Silloin tekoälyltä pyydetään lyhyt muistio seuraavaa osaa varten.', 'This asks the AI assistant to write a short note for the next section.')}</p>
+    </details>
+  </section>
+  <section class="page" id="textType" hidden>
+    <h2 tabindex="-1" id="genreTitle">${local('Millaista tekstiä käsittelet?', 'What kind of text are you working on?')}</h2>
+    <p id="genreHelp" class="lead">${local('Valitse yksi tai useampi tekstilaji. Jos et ole varma, voit jatkaa valitsematta mitään.', 'Choose one or more types. If you’re unsure, you can continue without choosing any.')}</p>
+    <fieldset id="genre" aria-labelledby="genreTitle" aria-describedby="genreHelp">
+      <div class="genreGrid">
+        <label class="check"><input autocomplete="off" type="checkbox" id="general">${local('Yleiskielistä', 'General')}</label>
+        <label class="check"><input autocomplete="off" type="checkbox" id="theology">${local('Teologista', 'Theological')}</label>
+        <label class="check"><input autocomplete="off" type="checkbox" id="history">${local('Historiallista', 'Historical')}</label>
+        <label class="check"><input autocomplete="off" type="checkbox" id="literature">${local('Kaunokirjallista', 'Literary')}</label>
+        <label class="check"><input autocomplete="off" type="checkbox" id="science">${local('Tieteellistä', 'Scientific')}</label>
+        <label class="check"><input autocomplete="off" type="checkbox" id="technical">${local('Teknistä', 'Technical')}</label>
+        <label class="check"><input autocomplete="off" type="checkbox" id="other">${local('Muunlaista', 'Other')}</label>
+      </div>
+      <div id="forOther" hidden><label class="lbl" for="customGenre">${local('Miten kuvailisit tekstiäsi?', 'How would you describe your text?')} <span class="optional">${local('(voit jättää tyhjäksi)', '(optional)')}</span></label>
+        <input autocomplete="off" id="customGenre" maxlength="160" type="text" spellcheck="false" placeholder="${local('Esim. seurakuntalehden pääkirjoitus', 'For example, an editorial in a parish magazine')}"></div>
+    </fieldset>
+    <div class="intent" id="genreInfo"><b>${local('Näin valinta vaikuttaa', 'How this affects the prompt')}</b>
+      <div id="genreEffect" role="status" aria-atomic="true"></div></div>
+    <div class="do"><button type="button" id="toLanguages">${local('Jatka kielivalintaan', 'Choose the languages')}</button></div>
+  </section>
+  <section class="page" id="languages" hidden>
+    <h2 tabindex="-1" id="langTitle">${local('Mitkä ovat tekstien kielet?', 'What languages are the texts in?')}</h2>
+    <p class="lead" id="langLead"></p>
+    <div class="grid langs">
+      <div><label class="lbl" for="src">${local('Mistä kielestä?', 'From which language?')}</label><div class="select"><select autocomplete="off" id="src" required></select></div>
+        <input autocomplete="off" type="text" spellcheck="false" id="srcOther" aria-label="${local('Kirjoita alkukieli', 'Enter the source language')}" placeholder="${local('Kirjoita alkukieli', 'Enter the source language')}" maxlength="70" hidden disabled></div>
+      <div><label class="lbl" for="dst">${local('Mille kielelle?', 'Into which language?')}</label><div class="select"><select autocomplete="off" id="dst" required></select></div>
+        <input autocomplete="off" type="text" spellcheck="false" id="dstOther" aria-label="${local('Kirjoita kohdekieli', 'Enter the target language')}" placeholder="${local('Kirjoita kohdekieli', 'Enter the target language')}" maxlength="70" hidden disabled></div>
+    </div>
+    <p class="err" role="alert" id="error" hidden></p>
+    <div id="langPanel" class="intent" aria-live="polite"><b>${local('Näin valinta vaikuttaa', 'How this affects the prompt')}</b><p id="langEffect"></p></div>
+    <div id="ownFi"><details id="fiPanel" class="inside">
+        <summary><span>${local('Miten suomen päätteet huomioidaan?', 'How does the prompt handle Finnish word endings?')}</span></summary>
+        <p id="fiRule"></p>
+        <div class="fiTry">
+          <h3>${local('Kenen terveiset?', 'Whose greetings?')}</h3>
+          <p>${local('Kokeile, miten kahden omistusliitteen vaihtaminen vaikuttaa virkkeen merkitykseen.', 'Try swapping two possessive suffixes and see how the meaning changes.')}</p>
+          <div id="fiPair" aria-live="polite" aria-atomic="true">
+            <p lang="fi" translate="no" class="fiQuote">Lähetä<strong>mme</strong> terveise<mark id="fiGreeting">mme</mark> seurakunna<span class="fiCase">lle</span><mark id="fiParish">nne</mark>.</p>
+            <dl class="fiRoles">
+              <div><dt>${local('Kuka lähettää?', 'Who sends the greetings?')}</dt><dd>${local('Me.', 'We do.')}</dd></div>
+              <div><dt>${local('Kenen terveiset?', 'Whose greetings?')}</dt><dd id="fiWhose">${local('Meidän.', 'Ours.')}</dd></div>
+              <div><dt>${local('Kenelle?', 'To whom?')}</dt><dd id="fiWhom">${local('Teidän seurakunnallenne.', 'To your congregation.')}</dd></div>
+            </dl>
+          </div>
+          <button type="button" class="smallAction" id="fiSwap" aria-controls="fiPair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg><span id="fiSwapText">${local('Vaihda omistusliitteet', 'Swap the possessive suffixes')}</span></button>
+          ${local('<p class="fiExplain">Sanan <i>lähetämme</i> persoonapääte <b>‑mme</b> kertoo, että me lähetämme. Sijapääte <b>‑lle</b> osoittaa tässä, että vastaanottaja on seurakunta. Kumpikin pysyy paikallaan.</p>', '<p class="fiExplain">In <i lang="fi">lähetämme</i> (we send), the personal ending <b lang="fi">‑mme</b> tells us who is sending the greetings. The case ending <b lang="fi">‑lle</b> identifies the congregation as the recipient. Both endings stay in place.</p>')}
+          ${local('<p class="fiExplain">Vain alleviivatut omistusliitteet <b>‑mme</b> ja <b>‑nne</b> vaihtavat paikkaa. Ne kertovat, kenen terveiset välitämme ja kenen seurakunnalle.</p>', '<p class="fiExplain">Only the underlined possessive suffixes <b lang="fi">‑mme</b> and <b lang="fi">‑nne</b> swap places. They tell us whose greetings we’re sending and whose congregation will receive them.</p>')}
+        </div>
+        <details id="fiMore">
+          <summary>${local('Mitä muuta sanamuoto voi kertoa?', 'What else can a word form tell us?')}</summary>
+          ${local('<p><b>Meille vai teille?</b> Vertaa muotoja <i>mei‑lle</i> ja <i>tei‑lle</i>. Persoona selviää sanan alkuosasta. Sijapääte on molemmissa <i>‑lle</i>. Vertaa myös ilmauksia <i>meille kerrottiin teistä</i> ja <i>teille kerrottiin meistä</i>. Kertojaa ei nimetä kummassakaan.</p>', '<p><b>To us or to you?</b> Compare <i lang="fi">mei‑lle</i> and <i lang="fi">tei‑lle</i>. The stem tells you which group is meant. Both words have the same case ending, <i lang="fi">‑lle</i>. Compare <i lang="fi">meille kerrottiin teistä</i> (we were told about you) with <i lang="fi">teille kerrottiin meistä</i> (you were told about us). Neither sentence tells us who did the telling.</p>')}
+          ${local('<p><b>Tultuamme</b> voi tarkoittaa esimerkiksi <i>kun olimme tulleet</i>. Omistusliite kertoo tässä, kuka tuli.</p>', '<p><b lang="fi">Tultuamme</b> can mean <i lang="fi">kun olimme tulleet</i> (after we had arrived). Here the possessive suffix tells us who arrived.</p>')}
+          ${local('<p><b>Ilmoitamme.</b> Vertaa muotoja <i>hän ilmoittaa</i> ja <i>me ilmoitamme</i>. Kun erotat jälkimmäisestä päätteen <i>‑mme</i>, jäljelle jää <i>ilmoita‑</i> yhdellä t-kirjaimella. Tätä vaihtelua kutsutaan astevaihteluksi.</p>', '<p><b lang="fi">Ilmoitamme</b> means “we announce”. Compare <i lang="fi">hän ilmoittaa</i> (he or she announces) with <i lang="fi">me ilmoitamme</i> (we announce). Remove <i lang="fi">‑mme</i> from the latter and the stem is <i lang="fi">ilmoita‑</i>, with one t. This alternation is called consonant gradation.</p>')}
+          ${local('<p><b>Kiitos kirjeestänne.</b> Kirjoittaja voi kiittää useita ihmisiä tai teititellä yhtä. Pelkkä <i>‑nne</i> ei ratkaise asiaa. Jos kyse on suomennoksesta, tarkista alkuperäisestä tekstistä, keitä puhutellaan.</p>', '<p><b lang="fi">Kiitos kirjeestänne</b> means “Thank you for your letter.” The writer may be addressing several people or one person formally. The suffix <i lang="fi">‑nne</i> alone doesn’t settle it. If you’re reading a Finnish translation, check the original to see who is being addressed.</p>')}
+          <p class="hint">${local('Lisätietoa Kielitoimiston ohjepankissa', 'More from the Finnish language office (in Finnish)')}</p>
+          <p class="fiLinks"><a href="https://kielitoimistonohjepankki.fi/ohje/omistusliitteet/" target="_blank" rel="noopener noreferrer">${local('Omistusliitteet', 'Possessive suffixes')}</a> <a href="https://kielitoimistonohjepankki.fi/ohje/teitittely-oletteko-kokeillut-tata/" target="_blank" rel="noopener noreferrer">${local('Teitittely', 'Formal address')}</a></p>
+        </details>
+        <details id="fiText">
+          <summary>${local('Näytä ohjeeseen tuleva lisäys', 'Show the additional instructions in the prompt')}</summary>
+          <p id="fiPreview"></p>
+        </details>
+        <p class="hint fiEnd">${local('Kokeilu ei muuta valintojasi. Terveisiä koskevat virkkeet jäävät tälle sivulle.', 'This exercise leaves your choices unchanged. The sentences about greetings stay on this page.')}</p>
+      </details></div>
+    <div class="do"><button type="button" id="toLength">${local('Valitse vastauksen laajuus', 'Choose how much detail you want')}</button></div>
+  </section>
+  <section class="page" id="length" hidden>
+    <h2 tabindex="-1" id="sizeTitle">${local('Kuinka paljon haluat lukea?', 'How much would you like to read?')}</h2>
+    <p class="lead" id="sizeLead"></p>
+    <fieldset id="levels" aria-describedby="lengthHint">
+      <legend class="sr">${local('Vastauksen laajuus', 'Length of the answer')}</legend>
+      <div class="lengthChoices">
+        <label><input autocomplete="off" type="radio" name="level" value="basic" checked>${local('Lyhyt', 'Brief')}</label>
+        <label><input autocomplete="off" type="radio" name="level" value="focus">${local('Tarkennettu', 'Focused')}</label>
+        <label><input autocomplete="off" type="radio" name="level" value="all">${local('Yksityiskohtainen', 'Detailed')}</label>
+      </div>
+      <p class="hint" id="lengthHint" role="status"></p>
+    </fieldset>
+    <div id="demo" hidden>
+      <div id="demoOutput">
+        <p id="demoCaption" class="eyebrow"></p>
+        <div id="demoCheck">
+          <h3 id="demoCheckTitle">${local('Kaksi korjausta', 'Two corrections')}</h3>
+          ${local('<p id="demoWrong">…julistamme <del>meille</del> <ins>teille</ins> ikuista elämää, joka oli Isän luona ja tuli ilmi <del>teille</del> <ins>meille</ins>.</p>', '<p id="demoWrong">…we proclaim <del>to us</del> <ins>to you</ins> the eternal life that was with the Father and was revealed <del>to you</del> <ins>to us</ins>.</p>')}
+          <p id="demoReason">${local('Julistus on osoitettu teille', 'We proclaim to you')} (<span lang="grc">ὑμῖν</span>). ${local('Elämä tuli ilmi meille', 'Life was revealed to us')} (<span lang="grc">ἡμῖν</span>).</p>
+        </div>
+        <div id="demoTranslation" hidden>
+          <h3>${local('Yksi mahdollinen suomennos', 'One possible English translation')}</h3>
+          <p class="quote" id="cleanText">${t(practice[lang].clean)}</p>
+          <div id="annotated" hidden><h4>${local('Suomennos viitteineen', 'Translation with numbered notes')}</h4><p class="quote" id="markedText"></p></div>
+        </div>
+        <div id="demoRefs" hidden>
+          <h4 id="refTitle">${local('Tärkeimmät henkilöviittaukset', 'Key references to people')}</h4>
+          <dl id="demoList"></dl>
+        </div>
+        <div id="demoStructure" hidden>
+          <h4>${local('Sanojen rakenne', 'Word structure')}</h4>
+          <p id="structureIntro"></p>
+          <dl id="wordList"></dl>
+          <p class="hint">${local('Tarkista etenkin, mihin vartalo päättyy ja mistä pääte alkaa. Sanan voi jakaa väärästäkin kohdasta, vaikka osista saisi kootuksi saman sanan.', 'Look at the whole expression. English often uses separate words where a Greek ending tells us who is acting.')}</p>
+        </div>
+      </div>
+      <p class="hint" id="demoNote">${local('Tämä on etukäteen kirjoitettu malli. Tekoälyn vastaus voi olla erilainen.', 'This sample was written in advance. An AI assistant may answer differently.')}</p>
+      <button type="button" class="smallAction" id="compare">${local('Kokeile korjattua suomennosta', 'Try the corrected translation')}</button>
+    </div>
+    <div id="ownEffect" class="intent"><b>${local('Mitä tekoälyä pyydetään tekemään?', 'What does the prompt ask the AI assistant to do?')}</b><p id="ownImpact"></p></div>
+    <p id="sameCheck">${local('Myös lyhyessä vastauksessa tekoälyä pyydetään tarkistamaan, kuka tekee mitä ja kenelle.', 'Even for a brief answer, the prompt asks the assistant to check who does what to whom.')}</p>
+    <div class="do" id="sizeActions">
+      <button type="button" id="sampleBuild">${local('Katso valmista ohjetta', 'See the finished prompt')}</button>
+      <button type="button" id="toExtras">${local('Jatka lisätoiveisiin', 'Continue to additional requests')}</button>
+    </div>
+    <p class="hint" id="finishIntro">${local('Jos halusit vain tutustua, voit lopettaa tähän.', 'If you just wanted to try the example, you can stop here.')} <button type="button" id="fromDemo" class="link">${local('Käytän omaa tekstiä', 'Use my own text')}</button></p>
+    <details id="why" class="inside"><summary>${local('Miten valinta näkyy ohjeessa?', 'How does my choice appear in the prompt?')}</summary>
+      <p>${local('Ote tekoälylle annettavasta ohjeesta', 'An excerpt from your prompt')}</p>
+      <blockquote id="chosenWords"></blockquote>
+      <p class="hint">${local('Tämä on pyyntö. Tekoäly voi silti vastata toisin.', 'This is a request. The AI assistant may still respond differently.')}</p>
+    </details>
+    <div id="peopleHere"><details class="inside copyHelp" id="whatPeople"><summary>${local('Miten henkilöviittaukset tarkistetaan?', 'How does the prompt check references to people?')}</summary>
+        <p>${local('Tekoälyä pyydetään selvittämään, kuka puhuu, ketä puhutellaan ja kenestä puhutaan. Se vertaa näitä tietoja alkutekstissä ja käännöksessä. Myös puhujan vaihdokset ja omistussuhteet tarkistetaan.', 'It asks the assistant to identify who is speaking, who is being addressed and who is being discussed in both texts. It also asks about changes of speaker and who owns what.')}</p>
+        <p>${local('Suomen sanassa', 'The Finnish word')} <i lang="fi">kirjoitamme</i> ${local('on jo mukana', '(we write) already conveys')} <i>${local('me', 'we')}</i>${local('. Sanassa', '. The word')} <i lang="fi">kirjeenne</i> ${local('on mukana', '(your letter) already conveys')} <i>${local('teidän', 'your')}</i>${local('. Erillistä pronominia ei aina tarvita.', '. A separate pronoun isn’t always necessary.')}</p>
+        <p>${local('Tekoälyä pyydetään arvioimaan puhuttelua alkukielen ja tekstin syntyajan perusteella. Jos esimerkiksi', 'The prompt asks the assistant to consider how people addressed one another in the original language at the time of writing. If a pronoun such as')} <i>${local('hän', 'she')}</i> ${local('voi tarkoittaa kahta eri ihmistä, tekoälyä pyydetään näyttämään, mitä kumpikin tulkinta muuttaisi. Jos asiaa ei voi ratkaista, sen pitää kertoa, mikä jäi auki.', 'could refer to two people, the assistant should show how each reading affects the meaning and explain what remains uncertain.')}</p>
+      </details></div><div id="sampleFi"></div>
+  </section>
+  <section class="page" id="extras" hidden>
+    <h2 tabindex="-1">${local('Onko sinulla lisätoiveita?', 'Do you have any other requests?')}</h2>
+    <p class="lead" id="extraIntro"></p>
+    <fieldset id="wishes">
+      <legend class="sr">${local('Lisätoiveet tekoälylle', 'Additional requests for the AI assistant')}</legend>
+      <label class="check" id="grammarChoice"><input autocomplete="off" type="checkbox" id="grammar" aria-describedby="grammarCaution"><span><b>${local('Näytä myös sanojen kieliopillinen rakenne.', 'Show how words are formed.')}</b><small id="grammarCaution">${local('Tekoäly voi ymmärtää sanan merkityksen oikein ja silti erehtyä sen rakenteesta.', 'AI can get a word’s meaning right and still get its structure wrong.')}</small></span></label>
+      <label class="check" id="noteChoice" hidden><input autocomplete="off" type="checkbox" id="notes"><span><b>${local('Lisää käännökseen numeroidut viitteet.', 'Add numbered notes to the translation.')}</b><small>${local('Saat myös puhtaan tekstin ilman viitenumeroita.', 'You’ll also get a clean copy without numbers.')}</small></span></label>
+      <label class="check"><input autocomplete="off" type="checkbox" id="voice"><span><b>${local('Huomioi myös kirjoittajan tyyli.', 'Pay attention to the writer’s style.')}</b><small>${local('Tekoälyä pyydetään kiinnittämään huomiota tekstin sävyyn ja sanaleikkeihin.', 'Ask the assistant to consider tone and wordplay.')}</small></span></label>
+      <label class="check"><input autocomplete="off" type="checkbox" id="terms"><span><b>${local('Kokoa sanasto.', 'Make a glossary.')}</b><small>${local('Tekoälyltä pyydetään luettelo tärkeistä sanoista ja niiden käännöksistä.', 'Ask for a list of key terms and their translations.')}</small></span></label>
+      <label class="check"><input autocomplete="off" type="checkbox" id="long"><span><b>${local('Käsittelen pitkää tekstiä osissa.', 'I’m working on a long text in sections.')}</b><small>${local('Pyydät seuraavaa osaa varten lyhyen muistion siitä, mihin jäitte ja mitä sovitte.', 'Ask for a short note on where you left off and what you agreed, ready for the next section.')}</small></span></label>
+    </fieldset>
+    <p id="exampleNotes" class="hint" hidden></p>
+    <div id="freeWish">
+      <label for="own" class="lbl">${local('Lisäohje omin sanoin', 'An instruction in your own words')}</label>
+      <p id="freeHelp" class="hint">${local('Kirjoittamasi lisäohje liitetään pyyntöön sellaisenaan. Voit jättää kentän tyhjäksi.', 'Your instruction will be included as written. You can leave this field blank.')}</p>
+      <textarea autocomplete="off" id="own" aria-describedby="freeHelp" rows="3" placeholder="${local('Esimerkiksi ”Säilytä henkilöiden nimet alkuperäisessä muodossaan.”', 'For example, “Keep the characters’ names in their original form.”')}" maxlength="2400" spellcheck="false"></textarea>
+    </div>
+    <div class="do"><button type="button" id="build">${local('Muodosta ohje', 'Build my prompt')}</button></div>
+  </section>
+</div>
+<section class="page" id="result" hidden>
+  <h2 id="outTitle" tabindex="-1">${local('Ohje on valmis', 'Your prompt is ready')}</h2>
+  <p id="readyLead" class="lead"></p>
+  <div id="recap" class="panel"><dl id="summaryList"></dl></div>
+  <div id="editDataBar"><button type="button" class="link" id="editData">${local('Muuta tekstejä', 'Edit texts')}</button></div>
+  <p class="hint" id="editStatus" role="status"></p>
+  <details id="editor"><summary>${local('Lue ja muokkaa koko viestiä', 'Read and edit the full message')}</summary>
+    <p class="hint">${local('Kopioitavaksi tulee kaikki alla oleva teksti. Tässä tehdyt muutokset koskevat tätä viestiä. Ne eivät muuta alussa antamiasi tekstejä.', 'Everything below will be copied. Changes here apply only to this message. The texts you entered at the start stay as they are.')}</p>
+    <div class="prompthead"><label class="lbl" for="prompt">${local('Viesti tekoälylle', 'Message for the AI assistant')} <span class="optional">${local('(voit muokata)', '(editable)')}</span></label>
+      <button type="button" id="fullText" class="link" aria-controls="prompt" aria-expanded="false">${local('Näytä koko viesti', 'Show the whole message')}</button></div>
+    <textarea autocomplete="off" id="prompt" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <div class="editTools"><button type="button" class="link" id="selectAll">${local('Valitse koko teksti', 'Select all the text')}</button><button type="button" class="link" id="restore" hidden>${local('Palauta alkuperäinen viesti', 'Restore the original message')}</button></div>
+  </details>
+  <p id="nextTip" class="helper"></p>
+  <div class="do"><button type="button" id="copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg><span>${local('Kopioi ohje ja jatka', 'Copy the prompt and continue')}</span></button><button type="button" class="link" id="skipCopy">${local('Katso ensin käyttöohje', 'Read the instructions first')}</button></div>
+  <p role="status" id="copied"></p>
+  <div id="manualActions" hidden><button type="button" class="smallAction" id="manualDone">${local('Kopioin itse, jatka', 'I’ve copied it myself, continue')}</button></div>
+  <div id="findHere"></div><div id="prepLong"></div>
+  <p class="hint privacy">${local('Kopioiminen ei lähetä mitään. Jaa vain sellaista aineistoa, jonka voit antaa valitsemasi palvelun käsiteltäväksi.', 'Copying sends nothing. Only share material you can entrust to the service you choose.')}</p>
+</section>
+<section class="page" id="use" hidden>
+  <h2 id="useTitle" tabindex="-1">${local('Miten käytän ohjetta?', 'How do I use the prompt?')}</h2>
+  <p class="lead" id="pasteIntro"></p>
+  <ol id="pasteSteps" class="guide"></ol>
+
+  <div id="findThere"><details id="findAI" class="inside copyHelp"><summary>${local('Mistä löydän tekoälyn?', 'Where can I find an AI assistant?')}</summary>
+      <p>${local('Jos sinulla on jo käytössäsi tekoälypalvelu, voit kokeilla sitä. Muuten voit etsiä selaimesi hakukoneella esimerkiksi seuraavilla sanoilla.', 'If you already use an AI service, you can try it. Otherwise, try searching the web with words like these.')}</p>
+      <p class="findline">${local('ilmainen tekoäly suomeksi ilman kirjautumista', 'free AI chat in English without signing in')}</p>
+      <p>${local('Tarkista palvelun sivulta, onnistuuko kokeilu maksutta ja ilman kirjautumista. Jos et tunne palvelua, kokeile ensin tämän sivun esimerkkitekstillä.', 'Check whether the service lets you try it free without signing in. If you’re unfamiliar with it, start with the example on this page.')}</p>
+    </details></div>
+  <details class="inside copyHelp" id="keys"><summary>${local('Entä jos liittäminen ei onnistu?', 'What if I can’t paste the message?')}</summary>
+    <p>${local('Jos viestikenttä jää tyhjäksi tai siihen ilmestyy väärä teksti, kopioi viesti uudelleen. Valitse tekoälypalvelun tyhjä viestikenttä ja liitä viesti siihen ennen kuin kopioit muuta.', 'If the message box is empty or the wrong text appears, copy the message again. Select the empty message box in the AI chat and paste the message before you copy anything else.')}</p>
+    <p>${local('Jos viesti lähti liian aikaisin, voit lähettää puuttuvan tekstin otsikkoineen seuraavassa viestissä.', 'If you sent the message too soon, you can send the missing text with its heading in a follow-up message.')}</p>
+  </details>
+  <div id="repeatGroup" class="do"><button type="button" id="copyAgain" class="link">${local('Kopioi ohje uudelleen', 'Copy the prompt again')}</button></div>
+  <p role="status" class="hint" id="againStatus"></p>
+  <p class="helper">${local('Kun olet saanut vastauksen, palaa tälle sivulle.', 'Once you have an answer, come back to this page.')}</p>
+  <div class="do"><button type="button" id="received">${local('Sain vastauksen', 'I’ve received an answer')}</button></div>
+</section>
+<section class="page" id="reviewPage" hidden>
+  <h2 tabindex="-1" id="reviewTitle">${local('Miten arvioin vastausta?', 'How do I assess the answer?')}</h2>
+  <p class="lead">${local('Tekoäly voi erehtyä. Vertaa sen vastausta alkuperäiseen tekstiin ja arvioi itse, mihin voit luottaa.', 'AI can make mistakes. Compare the answer with the original and decide for yourself what to trust.')}</p>
+  <div id="answer" class="explain" hidden>
+    <h3>${local('Kenelle julistetaan, kenelle elämä tuli ilmi?', 'Who hears the proclamation? To whom was life revealed?')}</h3>
+    <p id="compareIntro"></p>
+    <figure>
+      <figcaption><span lang="grc">ἀπαγγέλλομεν ὑμῖν</span></figcaption>
+      <blockquote>${local('Julistamme', 'We proclaim')} <em>${local('teille', 'to you')}</em> ${local('ikuista elämää.', 'the eternal life.')}</blockquote>
+    </figure>
+    <figure>
+      <figcaption><span lang="grc">ἐφανερώθη ἡμῖν</span></figcaption>
+      <blockquote>${local('Elämä tuli ilmi', 'Life was revealed')} <em>${local('meille', 'to us')}</em>.</blockquote>
+    </figure>
+    <p>${local('Sanat', 'The words')} <span lang="grc">ὑμῖν</span> (<i lang="grc-Latn">hymin</i>${local(') ja', ') and')} <span lang="grc">ἡμῖν</span> (<i lang="grc-Latn">hēmin</i>${local(') eroavat toisistaan vain alkukirjaimeltaan. Katso, liittyykö kumpikin oikeaan verbiin. Suomen sanoissa', ') differ only in their first letter. Check which verb goes with each. In English,')} <i>${local('teille', 'to you')}</i> ${local('ja', 'and')} <i>${local('meille', 'to us')}</i> ${local('on sama pääte', 'both start with')} <i>${local('‑lle', 'to')}</i>${local('. Ratkaiseva ero onkin sanan alussa.', '. The pronoun that follows makes all the difference.')}</p>
+    <p>${local('Entä kuka näki, todistaa ja julistaa? Se selviää jo verbien taivutuksesta. Erillistä', 'Who saw, testifies and proclaims? Greek verb endings tell us. English uses the pronoun')} <i>${local('me', 'we')}</i>${local('-sanaa ei tarvita.', '.')}</p>
+    <div id="secondRun" hidden>
+      <h4>${local('Haluatko kokeilla toisin päin?', 'Would you like to try the other version?')}</h4>
+      <p id="secondText"></p>
+      <button type="button" class="smallAction" id="switchDraft">${local('Kokeile korjattua suomennosta', 'Try the corrected translation')}</button>
+    </div>
+    <details class="inside variant" id="variant">
+      <summary>${local('Voisivatko ”meidän” ja ”teidän” olla molemmat oikein?', 'Could “our” and “your” both be right?')}</summary>
+      <p>${local('Joskus kääntäjillä on edessään eri alkuteksti. Kaksi jaetta myöhemmin, kohdassa 1. Joh. 1:4, Westcottin ja Hortin laitoksessa (1881) lukee', 'Translators sometimes work from different source texts. Two verses later, in 1 John 1:4, Westcott and Hort’s 1881 edition reads')} <span lang="grc">ἡ χαρὰ ἡμῶν</span>${local(', ”meidän ilomme”. Scrivenerin laitoksessa (1894) lukee', ', “our joy”. Scrivener’s 1894 edition reads')} <span lang="grc">ἡ χαρὰ ὑμῶν</span>${local(', ”teidän ilonne”.', ', “your joy”.')}</p>
+      <p>${local('Kumpikin suomennos vastaa omaa lähtötekstiään. Siksi tekoälyä pyydetään vertaamaan käännöstä juuri sille annettuun tekstiin.', 'Each translation matches its own source. That’s why the prompt asks the assistant to compare the translation with the exact text provided.')}</p>
+      <p><a href="https://biblehub.com/texts/1_john/1-4.htm" target="_blank" rel="noopener noreferrer">${local('Vertaa jakeen 4 tekstilaitoksia (Bible Hub, uusi välilehti)', 'Compare editions of verse 4 (Bible Hub, new tab)')}</a></p>
+    </details>
+    <p class="hint">${local('Tekoäly saattaa tunnistaa tutun jakeen. Yhdestä vastauksesta ei vielä voi päätellä, miten se selviytyy vieraasta tekstistä.', 'An AI assistant may recognise a familiar verse. One answer tells you little about how it will handle an unfamiliar text.')}</p>
+  </div>
+  <div id="reviewHome"><details class="inside" id="reviewExtra"><summary>${local('Mitä muuta kannattaa tarkistaa?', 'What else should I check?')}</summary><div id="reviewSlot"></div></details></div>
+  <div id="reviewMain"><ol id="review" class="guide"></ol></div>
+  <details class="inside copyHelp"><summary>${local('Pyydä tekoälyltä perusteluja', 'Ask the AI assistant to explain')}</summary>
+    <p>${local('Valitse alta kysymys ja liitä se samaan keskusteluun. Kerro, mitä kohtaa tarkoitat.', 'Choose a question below and paste it into the same chat. Say which passage you mean.')}</p>
+    <div id="questions"></div></details>
+  <div id="longAfter"></div>
+  <section id="bridge" aria-labelledby="bridgeTitle" hidden>
+    <h3 id="bridgeTitle">${local('Haluatko vielä tarkistaa käännöksen?', 'Would you also like to check the translation?')}</h3>
+    <p id="bridgeGuide"></p>
+    <label class="check" id="carryRow"><input autocomplete="off" type="checkbox" id="carrySource" checked><span id="carryLabel">${local('Ota alkuperäinen teksti mukaan', 'Include the original text')}</span></label>
+    <p id="carryNotice" class="hint" role="status"></p>
+    <button type="button" id="toCheck">${local('Siirry tarkistamaan käännöstä', 'Go to the translation check')}</button>
+    <p class="hint">${local('Aloita tarkistusta varten uusi keskustelu. Voit myös kokeilla toista tekoälyä.', 'Start a new chat for the check. You could also try a different AI assistant.')}</p>
+  </section>
+
+  <div class="do"><button type="button" id="finish">${local('Palaa alkuun', 'Back to the start')}</button><button type="button" class="link" id="again">${local('Muuta valintoja', 'Change my choices')}</button></div>
+</section>
+<details id="longGuide" hidden>
+  <summary>${local('Pitkä teksti osa kerrallaan', 'Work through a long text in sections')}</summary>
+  <p>${local('Vastauksen loppuun pyydetään lyhyt muistio siitä, mihin jäitte ja mitä seuraavassa osassa tarvitset. Muistioon pyydetään enintään viisi kohtaa ja yhteensä enintään 70 sanaa. Yksikin kohta voi riittää.', 'The prompt asks for a brief note at the end of the answer to record where you left off and what you’ll need next. It asks for up to five points and no more than 70 words in total. One point may be enough.')}</p>
+  <ol>
+    <li><strong>${local('Aloita yhdestä osasta.', 'Start with one section.')}</strong> ${local('Numeroi osat. Jos kappaleilla on numerot, säilytä ne. Jos viittaus riippuu edellisestä kappaleesta, liitä se mukaan otsikolla ASIAYHTEYS.', 'Number the sections. Keep any existing paragraph numbers. If a reference depends on the previous paragraph, include it under the heading CONTEXT.')} <span id="pairTip"></span></li>
+    <li><strong>${local('Tarkista tulos.', 'Check the result.')}</strong> ${local('Vertaa sitä alkutekstiin. Kerro tekoälylle, mitkä ratkaisut hyväksyt ja mitkä haluat jättää auki.', 'Compare it with the original. Tell the assistant which choices you accept and which you want to leave open.')}</li>
+    <li><strong>${local('Pyydä päivitetty jatkomuistio.', 'Ask for an updated handover note.')}</strong> ${local('Voit kopioida alla olevan pyynnön samaan keskusteluun.', 'You can copy the request below into the same chat.')}</li>
+    <li><strong>${local('Tallenna muistio.', 'Save the note.')}</strong> ${local('Tarkista, että muistiossa on erotettu omat päätöksesi tekoälyn ehdotuksista. Säilytä työohje, käännös ja pysyvät sanavalinnat myös erikseen. Lyhyt muistio ei välttämättä sisällä niitä kaikkia.', 'Check that the note distinguishes your decisions from the assistant’s suggestions. Keep separate copies of the prompt, the translation and any agreed wording. A short note may omit some of them.')}</li>
+    <li><strong>${local('Jatka seuraavaan osaan.', 'Move to the next section.')}</strong> ${local('Uudessa keskustelussa liitä ensin sama työohje. Liitä uusin muistio otsikkoineen juuri ennen kohtaa ALKUTEKSTI. Korvaa edellisen osan tekstit seuraavan osan teksteillä. Lähetä vasta lopuksi.', 'In a new chat, paste the same prompt first. Insert the latest note with its heading just before SOURCE TEXT. Replace any texts from the previous section with those for the next one. Send the message once everything is in place.')}</li>
+  </ol>
+  <div id="memo"></div>
+  <p class="hint">${local('Jos jatkat samassa keskustelussa, kerro seuraavan osan numero ja liitä uusi aineisto. Tarkista, että aiemmin sopimasi ratkaisut ovat yhä mukana.', 'If you’re continuing in the same chat, give the next section number and add the new material. Check that the choices you agreed on are still there.')}</p>
+</details>
+<div id="fallback" hidden>
+  <label for="fallbackText" class="lbl">${local('Valittu teksti on valmis kopioitavaksi', 'The selected text is ready to copy')}</label>
+  <p id="copyHint" class="hint">${local('Käytä laitteesi Kopioi-toimintoa.', 'Use your device’s Copy command.')}</p>
+  <textarea spellcheck="false" autocomplete="off" id="fallbackText" aria-describedby="copyHint" readonly rows="4"></textarea>
+  <button type="button" class="link" id="closeFallback">${local('Sulje', 'Close')}</button>
+</div>
+ </div>
+ <div id="staticHelp">${manualPrompts(lang, local, t)}</div>
+ <p class="hint tr-credit">${credit}</p>
+ ${contactLink(c)}
+ </div>`;
 }
